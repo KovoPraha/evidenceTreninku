@@ -8,7 +8,12 @@ Stav: implementace ověřována. Zdroj a rozsah: [plán](../../UI_UX_AUDIT_2026-
 | Rodič, sportovec a pracovní pozice na syntetických datech | PASS v uvedeném vzorku | Rodič 11 tras × 390/1280 px; sportovec 5 tras × 390/1280 px (rodina/objednávky správně přesměrovány na rodičovské přihlášení); systémový správce 3, trenér 6 a registrář 7 tras × dvě šířky. Všechny očekávané vlastní cesty HTTP 200, H1 a bez vodorovného posunu stránky; v nesprávné trenérské pozici `prehled_trenera.php` správně 403. |
 | Interakce a opravy UI01–UI03 | PASS lokálně | Mobilní veřejná nabídka, přechod do kroužků, přepnutí účelu registrace a povinnosti data narození, zobrazení hesla, cesta k obnově hesla, přepnutí pracovní pozice a otevření mobilní pracovní nabídky → soupisky. Stránkování 15 kombinací šířky/strany, filtr/řazení a kliknutí „Další stránka“ PASS. |
 | Dokumentace, syntaxe, diff, manifest a styl | PASS k 1. 12. | `php tools/check-current-docs.php`: 0 chyb, CURRENT 32 řádků; `git diff --check`, lint čtyř změněných aplikačních PHP, asset manifest `--check`, `composer validate --strict`, styl šesti PHP souborů PASS. Celá sada `composer test`: 2570 testů, 60 830 assertions, 8 skipped, exit 0. |
-| PR, merge, deploy, lidské UAT | NOT RUN | Oddělené stavy. |
+| Push a PR | PASS | Commit `e57e0b3f` pushnut do `codex/uiux-audit-20261201`; [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) otevřený, CI čeká. |
+| Merge, deploy, lidské UAT | NOT RUN | Oddělené stavy. |
+
+## CI po prvním pushi
+
+První běh PR #565: dokumentace, PHPStan/styl, CodeQL a Apache/Chrome kontrola PASS; historické profily `PublicAccountAssets` a `StableAssets` FAIL na záměrných změnách HTML/assetů, protože jejich zdrojové kontrakty připouštěly jen přesné starší úpravy. Kontrakty jsou rozšířeny o přesně ověřené atributy a SHA současného katalogu/CSS, zachovávají kontrolu nezměněných součástí. `WorkspaceAssets` FAIL kvůli dřívější změně sdílené hlavičky vůči historickému baseline; ve srovnání obou variant se použije identická aktuální hlavička. Navazující CI zatím `NOT RUN`.
 
 ## UI01 — katalog přetéká na mobilu
 

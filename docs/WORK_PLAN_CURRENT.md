@@ -2,7 +2,7 @@
 
 ## UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
 
-K OVĚŘENÍ. Vlastník vývoj KIS; oprávnění vlastníka ke kontrole a opravám 1. 12. 2026. Větev `codex/uiux-audit-20261201`, worktree mimo hlavní checkout, base `a90c1cc9`. [Rozsah, postup, varianty a akceptace](UI_UX_AUDIT_2026-12-01.md), [výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md). Závislost přihlášených toků: pouze syntetické účty a oddělená DB. Další krok: dokončit úplnou testovací sadu, PR/review; merge/deploy/lidské UAT samostatně.
+K OVĚŘENÍ. Vlastník vývoj KIS; oprávnění vlastníka ke kontrole a opravám 1. 12. 2026. Větev `codex/uiux-audit-20261201` pushnuta, worktree mimo hlavní checkout, base `a90c1cc9`; [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) otevřený. [Rozsah, postup, varianty a akceptace](UI_UX_AUDIT_2026-12-01.md), [výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md). Závislost přihlášených toků: pouze syntetické účty a oddělená DB. Lokální testy PASS; další krok CI/review; merge/deploy/lidské UAT samostatně.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

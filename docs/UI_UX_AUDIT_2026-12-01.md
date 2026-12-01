@@ -1,6 +1,6 @@
 # UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
 
-Stav: K OVĚŘENÍ. Vlastník: vývoj KIS; zadání vlastníka 1. 12. 2026 výslovně povoluje kontrolu a přímé opravy nalezených problémů. Větev `codex/uiux-audit-20261201`, worktree `C:\Users\Marek\Documents\Codex\evidence-uiux-audit-20261201`, základ `origin/main` na `a90c1cc9`. Registr: [UI-UX-AUDIT-01](WORK_PLAN_CURRENT.md#ui-ux-audit-01--hloubková-kontrola-rozhraní-1-12-2026).
+Stav: K OVĚŘENÍ. Vlastník: vývoj KIS; zadání vlastníka 1. 12. 2026 výslovně povoluje kontrolu a přímé opravy nalezených problémů. Větev `codex/uiux-audit-20261201` pushnuta, [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) otevřený; worktree `C:\Users\Marek\Documents\Codex\evidence-uiux-audit-20261201`, základ `origin/main` na `a90c1cc9`. Registr: [UI-UX-AUDIT-01](WORK_PLAN_CURRENT.md#ui-ux-audit-01--hloubková-kontrola-rozhraní-1-12-2026).
 
 ## Rozsah a postup
 
@@ -19,4 +19,4 @@ Produkční anonymní katalog 1. 12. vykresloval všech 19 stránkovacích odkaz
 
 ## Zjištění, opravy a další krok
 
-Zahájeno z čistého `origin/main`; cizí rozpracovaná hlavní kopie zůstala nedotčená. V anonymní produkci byl reprodukován UI01. V oddělené syntetické databázi byly prověřeny hlavní trasy rodiče, sportovce, trenéra, registráře a systémového správce. Opraven UI01 (stránkování a mobilní šířka), UI02 (automatické vyplňování přihlášení/registrace) a UI03 (ikona webu). Přesné počty, kroky, PASS/FAIL/NOT RUN a meze jsou v [protokolu](verification/ui-ux-audit-20261201/RESULTS.md). Úplná sada `composer test` prošla: 2570 testů, 60 830 assertions, 8 skipped. Další krok: předat PR a provést review; merge, nasazení a lidská přejímka zůstávají oddělené.
+Zahájeno z čistého `origin/main`; cizí rozpracovaná hlavní kopie zůstala nedotčená. V anonymní produkci byl reprodukován UI01. V oddělené syntetické databázi byly prověřeny hlavní trasy rodiče, sportovce, trenéra, registráře a systémového správce. Opraven UI01 (stránkování a mobilní šířka), UI02 (automatické vyplňování přihlášení/registrace) a UI03 (ikona webu). Přesné počty, kroky, PASS/FAIL/NOT RUN a meze jsou v [protokolu](verification/ui-ux-audit-20261201/RESULTS.md). Úplná sada `composer test` prošla: 2570 testů, 60 830 assertions, 8 skipped. Další krok: CI a review [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565); merge, nasazení a lidská přejímka zůstávají oddělené.
