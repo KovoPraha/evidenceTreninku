@@ -1,0 +1,286 @@
+<?php
+
+declare(strict_types=1);
+
+/** One-off, fail-closed production import for NEW-MEMBER-IMPORT-01. */
+function newMemberImportMain(): void
+{
+    $root = realpath((string)getenv('APP_ROOT'));
+    $payloadPath = (string)getenv('NEW_MEMBER_PAYLOAD');
+    $mode = (string)getenv('NEW_MEMBER_MODE');
+    $expectedHash = (string)getenv('NEW_MEMBER_EXPECT_SHA256');
+    if (PHP_SAPI !== 'cli' || getenv('APP_HOST') !== 'kis.kovopraha.cz'
+        || $root === false || !is_file($root . '/config.php')
+        || !in_array($mode, ['preview', 'apply', 'status'], true)
+        || !preg_match('/^[a-f0-9]{64}$/D', $expectedHash)
+        || !is_file($payloadPath)) {
+        throw new RuntimeException('Unexpected import target or inputs.');
+    }
+    $bytes = file_get_contents($payloadPath);
+    if ($bytes === false || !hash_equals($expectedHash, hash('sha256', $bytes))) {
+        throw new RuntimeException('Private payload checksum mismatch.');
+    }
+    $payload = json_decode($bytes, true, 512, JSON_THROW_ON_ERROR);
+    $rows = newMemberImportValidate($payload);
+    $_SERVER['HTTP_HOST'] = 'kis.kovopraha.cz';
+    $_SERVER['SERVER_NAME'] = 'kis.kovopraha.cz';
+    require $root . '/config.php';
+    if (!defined('JE_LOKALNE') || JE_LOKALNE !== false) {
+        throw new RuntimeException('Production target required.');
+    }
+    $deployment = json_decode((string)file_get_contents($root . '/var/deployment.json'), true, 512, JSON_THROW_ON_ERROR);
+    $deploymentSha = (string)($deployment['sha'] ?? '');
+    $expectedDeploymentSha = (string)getenv('NEW_MEMBER_DEPLOY_SHA');
+    if (!preg_match('/^[a-f0-9]{40}$/D', $deploymentSha)
+        || ($mode !== 'preview' && (!preg_match('/^[a-f0-9]{40}$/D', $expectedDeploymentSha)
+            || !hash_equals($expectedDeploymentSha, $deploymentSha)))
+        || ($mode === 'preview' && $expectedDeploymentSha !== ''
+            && !hash_equals($expectedDeploymentSha, $deploymentSha))) {
+        throw new RuntimeException('Production deployment SHA mismatch.');
+    }
+    require_once $root . '/includes/person_match.php';
+    require_once $root . '/includes/person_sensitive.php';
+    require_once $root . '/includes/sportovec_history_lib.php';
+    require_once $root . '/includes/club_event_notification.php';
+    $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    newMemberImportSchema($pdo);
+    if ($mode === 'status') {
+        echo json_encode(newMemberImportStatus($pdo, $rows), JSON_THROW_ON_ERROR) . "\n";
+        return;
+    }
+    $lock = false;
+    try {
+        if ($mode === 'apply') {
+            if (getenv('NEW_MEMBER_BACKUP_OK') !== '1') {
+                throw new RuntimeException('Verified backup required.');
+            }
+            $lock = (int)$pdo->query("SELECT GET_LOCK('new_member_import_20261201',10)")->fetchColumn() === 1;
+            if (!$lock) {
+                throw new RuntimeException('Import lock unavailable.');
+            }
+        }
+        $pdo->exec($mode === 'preview' ? 'START TRANSACTION READ ONLY' : 'START TRANSACTION');
+        $preflight = newMemberImportPreflight($pdo, $rows);
+        if ($mode === 'preview') {
+            $pdo->rollBack();
+            echo json_encode(['ok' => $preflight['ok'], 'read_only' => true,
+                'deployment_sha' => $deploymentSha, 'rows' => $preflight['rows']], JSON_THROW_ON_ERROR) . "\n";
+            return;
+        }
+        if (!$preflight['ok']) {
+            throw new RuntimeException('Production preflight found possible duplicates; no rows imported.');
+        }
+        $personIds = [];
+        $noticeIds = [];
+        foreach ($rows as $row) {
+            $personId = newMemberImportCreatePerson($pdo, $row);
+            $personIds[] = $personId;
+            $noticeIds[] = newMemberImportQueueNotice($pdo, $row, $personId);
+        }
+        if (count($personIds) !== 4 || count(array_unique($personIds)) !== 4 || count($noticeIds) !== 4) {
+            throw new RuntimeException('Import postcondition failed.');
+        }
+        $pdo->commit();
+        echo json_encode(['ok' => true, 'created_count' => 4, 'queued_count' => 4,
+            'person_ids' => $personIds, 'notice_ids' => $noticeIds], JSON_THROW_ON_ERROR) . "\n";
+    } finally {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        if ($lock) {
+            $pdo->query("SELECT RELEASE_LOCK('new_member_import_20261201')")->fetchColumn();
+        }
+    }
+}
+
+/** @return list<array<string,mixed>> */
+function newMemberImportValidate(mixed $payload): array
+{
+    if (!is_array($payload) || ($payload['batch'] ?? null) !== 'NEW-MEMBER-IMPORT-01-20261201'
+        || !isset($payload['rows']) || !is_array($payload['rows']) || count($payload['rows']) !== 4) {
+        throw new InvalidArgumentException('Unexpected private payload shape.');
+    }
+    $emails = [];
+    foreach ($payload['rows'] as $index => $row) {
+        if (!is_array($row) || ($row['source_row'] ?? null) !== $index + 1) {
+            throw new InvalidArgumentException('Unexpected source row.');
+        }
+        foreach (['first_name','last_name','email','phone','subject','body'] as $key) {
+            if (!isset($row[$key]) || !is_string($row[$key]) || trim($row[$key]) === '') {
+                throw new InvalidArgumentException('Required field missing.');
+            }
+        }
+        if (mb_strlen($row['first_name']) > 100 || mb_strlen($row['last_name']) > 200
+            || !filter_var($row['email'], FILTER_VALIDATE_EMAIL)
+            || preg_match('/^[0-9]{9}$/D', $row['phone']) !== 1
+            || preg_match('/[\r\n]/', $row['subject']) === 1 || mb_strlen($row['subject']) > 255
+            || strlen($row['body']) > 4000 || in_array(mb_strtolower($row['email']), $emails, true)) {
+            throw new InvalidArgumentException('Invalid person or notice field.');
+        }
+        $emails[] = mb_strtolower($row['email']);
+        $birth = $row['birth_date'] ?? null;
+        $parsedDate = is_string($birth) ? DateTimeImmutable::createFromFormat('!Y-m-d', $birth) : false;
+        if ($birth !== null && (!$parsedDate || $parsedDate->format('Y-m-d') !== $birth)) {
+            throw new InvalidArgumentException('Invalid date.');
+        }
+        $rc = $row['birth_number'] ?? null;
+        if ($rc !== null && (!is_string($rc) || $birth === null)) {
+            throw new InvalidArgumentException('Invalid birth number context.');
+        }
+        if (!isset($row['address']) || !is_array($row['address'])) {
+            throw new InvalidArgumentException('Invalid address.');
+        }
+        foreach (['street','house_number','orientation_number','city','postal_code'] as $field) {
+            if (($row['address'][$field] ?? null) !== null && !is_string($row['address'][$field])) {
+                throw new InvalidArgumentException('Invalid address field.');
+            }
+        }
+    }
+    return array_values($payload['rows']);
+}
+
+function newMemberImportSchema(PDO $pdo): void
+{
+    foreach (['sportovci' => ['narozeni','stav_clenstvi','stav_manualni','rc','hash'],
+        'osoba_citlive_udaje' => ['rc_blind_index','sportovec_id','request_id'],
+        'club_event_notifications' => ['dedupe_key','registration_id','registration_event_id','status']] as $table => $required) {
+        $columns = array_column($pdo->query('SHOW COLUMNS FROM ' . $table)->fetchAll(), 'Field');
+        if (array_diff($required, $columns) !== []) {
+            throw new RuntimeException('Production schema missing required fields.');
+        }
+    }
+    $nullable = $pdo->query("SELECT IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='sportovci' AND COLUMN_NAME='narozeni'")->fetchColumn();
+    if ($nullable !== 'YES') {
+        throw new RuntimeException('Missing nullable birth date migration.');
+    }
+    foreach (['registration_id', 'registration_event_id'] as $column) {
+        $check = $pdo->prepare("SELECT IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='club_event_notifications' AND COLUMN_NAME=?");
+        $check->execute([$column]);
+        if ($check->fetchColumn() !== 'YES') {
+            throw new RuntimeException('Missing notification outbox migration.');
+        }
+    }
+}
+
+/** @param list<array<string,mixed>> $rows */
+function newMemberImportPreflight(PDO $pdo, array $rows): array
+{
+    $results = [];
+    $ok = true;
+    foreach ($rows as $row) {
+        $match = personMatchV1($pdo, ['jmeno' => $row['first_name'], 'prijmeni' => $row['last_name'], 'narozeni' => $row['birth_date']]);
+        $contact = $pdo->prepare('SELECT COUNT(*) FROM sportovci WHERE LOWER(email)=LOWER(?) OR telefon=?');
+        $contact->execute([$row['email'], $row['phone']]);
+        $contactCount = (int)$contact->fetchColumn();
+        $rcCount = 0;
+        if ($row['birth_number'] !== null) {
+            $digits = personSensitiveValidateBirthNumber($row['birth_number'], $row['birth_date']);
+            $keyring = personSensitiveConfig();
+            $blind = hash_hmac('sha256', $digits, $keyring['index_key'], true);
+            $sensitive = $pdo->prepare('SELECT COUNT(*) FROM osoba_citlive_udaje WHERE rc_blind_index=?');
+            $sensitive->execute([$blind]);
+            $legacy = $pdo->prepare("SELECT COUNT(*) FROM sportovci WHERE REPLACE(REPLACE(rc,'/',''),' ','')=?");
+            $legacy->execute([$digits]);
+            $rcCount = (int)$sensitive->fetchColumn() + (int)$legacy->fetchColumn();
+            sodium_memzero($digits);
+        }
+        $notice = $pdo->prepare('SELECT COUNT(*) FROM club_event_notifications WHERE dedupe_key=?');
+        $notice->execute([newMemberImportDedupe($row)]);
+        $noticeCount = (int)$notice->fetchColumn();
+        $clear = $match['level'] === PERSON_MATCH_NONE && $contactCount === 0 && $rcCount === 0 && $noticeCount === 0;
+        $ok = $ok && $clear;
+        $results[] = ['source_row' => $row['source_row'], 'clear' => $clear,
+            'name_candidate_count' => count($match['candidates']), 'contact_candidate_count' => $contactCount,
+            'birth_number_candidate_count' => $rcCount, 'prior_notice_count' => $noticeCount];
+    }
+    return ['ok' => $ok, 'rows' => $results];
+}
+
+function newMemberImportCreatePerson(PDO $pdo, array $row): int
+{
+    $hash = public_profile_token_generate();
+    $collision = $pdo->prepare('SELECT id FROM sportovci WHERE hash=?');
+    for ($attempt = 0; $attempt < 3; $attempt++) {
+        $collision->execute([$hash]);
+        if (!$collision->fetchColumn()) {
+            break;
+        }
+        $hash = public_profile_token_generate();
+    }
+    $collision->execute([$hash]);
+    if ($collision->fetchColumn()) {
+        throw new RuntimeException('Public profile token collision.');
+    }
+    $address = $row['address'];
+    $insert = $pdo->prepare('INSERT INTO sportovci (jmeno,prijmeni,narozeni,email,telefon,hash,uci,stav_clenstvi,stav_manualni,rc,adresa_ulice,adresa_cp,adresa_co,adresa_obec,adresa_psc) '
+        . "VALUES (?,?,?,?,?,?,0,'cekajici',1,NULL,?,?,?,?,?)");
+    $insert->execute([$row['first_name'], $row['last_name'], $row['birth_date'], $row['email'], $row['phone'], $hash,
+        $address['street'], $address['house_number'], $address['orientation_number'], $address['city'], $address['postal_code']]);
+    $id = (int)$pdo->lastInsertId();
+    if ($row['birth_number'] !== null) {
+        $digits = personSensitiveValidateBirthNumber($row['birth_number'], $row['birth_date']);
+        $token = bin2hex(random_bytes(16));
+        $encrypted = personSensitiveEncrypt($digits, $token, 0, null, $id);
+        $pdo->prepare('INSERT INTO osoba_citlive_udaje '
+            . '(record_token,request_id,sportovec_id,rc_ciphertext,rc_nonce,rc_key_version,rc_blind_index,'
+            . "contract_version,status) VALUES (?,NULL,?,?,?,?,?,'person-sensitive-person-v1','approved')")
+            ->execute([$token,$id,$encrypted['ciphertext'],$encrypted['nonce'],$encrypted['key_version'],$encrypted['blind_index']]);
+        sodium_memzero($digits);
+    }
+    sportovecLogEvent(
+        $pdo,
+        $id,
+        'new_member_import',
+        'Založení čekajícího profilu',
+        [],
+        ['batch' => 'NEW-MEMBER-IMPORT-01-20261201', 'source_row' => $row['source_row'], 'state' => 'cekajici'],
+        'system'
+    );
+    return $id;
+}
+
+function newMemberImportDedupe(array $row): string
+{
+    return 'new_member_20261201:' . $row['source_row'];
+}
+
+function newMemberImportQueueNotice(PDO $pdo, array $row, int $personId): int
+{
+    $check = $pdo->prepare("SELECT id,stav_clenstvi FROM sportovci WHERE id=? AND stav_clenstvi='cekajici' AND stav_manualni=1");
+    $check->execute([$personId]);
+    if (!$check->fetch()) {
+        throw new RuntimeException('Profile verification failed before notice.');
+    }
+    $insert = $pdo->prepare('INSERT INTO club_event_notifications (dedupe_key,notification_type,recipient_email,recipient_name,subject_plain,body_plain) VALUES (?,?,?,?,?,?)');
+    $insert->execute([newMemberImportDedupe($row),'member_profile_added',$row['email'],
+        $row['first_name'] . ' ' . $row['last_name'],$row['subject'],$row['body']]);
+    return (int)$pdo->lastInsertId();
+}
+
+/** @param list<array<string,mixed>> $rows */
+function newMemberImportStatus(PDO $pdo, array $rows): array
+{
+    $result = [];
+    foreach ($rows as $row) {
+        $notice = $pdo->prepare('SELECT id,status,sent_at,attempts FROM club_event_notifications WHERE dedupe_key=?');
+        $notice->execute([newMemberImportDedupe($row)]);
+        $item = $notice->fetch();
+        $result[] = ['source_row' => $row['source_row'], 'notice_id' => $item ? (int)$item['id'] : null,
+            'status' => $item['status'] ?? 'missing', 'attempts' => $item ? (int)$item['attempts'] : 0,
+            'sent_at' => $item['sent_at'] ?? null];
+    }
+    return ['ok' => true, 'rows' => $result];
+}
+
+if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
+    try {
+        newMemberImportMain();
+    } catch (Throwable $e) {
+        fwrite(STDERR, "Import stopped: " . get_class($e) . "\n");
+        exit(1);
+    }
+}

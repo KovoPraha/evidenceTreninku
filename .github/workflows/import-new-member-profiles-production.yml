@@ -1,0 +1,182 @@
+name: Import čtyř čekajících profilů (1. 12. 2026)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview = pouze čtení; apply = založení a fronta; status = stav oznámení'
+        required: true
+        type: choice
+        options: [preview, apply, status]
+      payload_sha256:
+        description: 'SHA-256 soukromého podkladu (bez osobních údajů)'
+        required: true
+        type: string
+      deployed_sha:
+        description: 'Pro apply/status: přesný produkční SHA z úspěšného preview'
+        required: false
+        type: string
+      confirmation:
+        description: 'Pro apply napište IMPORT-4-PROFILY; pro preview/status OVERIT-4-PROFILY'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkce-kis
+  cancel-in-progress: false
+
+env:
+  APP_HOST: ${{ vars.KIS_APP_HOST }}
+  REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
+  DEPLOY_BASE: data/.kis-deploy
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - name: Ověřit cíl, režim a kontrolní součet
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
+        run: |
+          set -euo pipefail
+          test "$APP_HOST" = 'kis.kovopraha.cz'
+          [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$REMOTE_DIR" != *..* ]]
+          [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          if [ "$MODE" = apply ]; then
+            test "$CONFIRMATION" = 'IMPORT-4-PROFILY'
+          else
+            test "$CONFIRMATION" = 'OVERIT-4-PROFILY'
+          fi
+          if [ "$MODE" = preview ]; then
+            test -z "$DEPLOY_SHA" || [[ "$DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          else
+            [[ "$DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          fi
+
+      - name: Stáhnout ověřený kód
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Připravit SSH a soukromý podklad
+        env:
+          SSH_HOST_SECRET: ${{ secrets.SSH_HOST }}
+          SSH_PORT_SECRET: ${{ secrets.SSH_PORT }}
+          SSH_USER_SECRET: ${{ secrets.SSH_USER }}
+          SSH_KEY_SECRET: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS_SECRET: ${{ secrets.SSH_KNOWN_HOSTS }}
+          PRIVATE_PAYLOAD: ${{ secrets.KIS_NEW_MEMBER_IMPORT_20261201 }}
+          PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST_SECRET SSH_USER_SECRET SSH_KEY_SECRET SSH_KNOWN_HOSTS_SECRET PRIVATE_PAYLOAD; do test -n "${!name}"; done
+          PORT="${SSH_PORT_SECRET:-22}"
+          [[ "$PORT" =~ ^[0-9]+$ ]] && [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ]
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY_SECRET" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS_SECRET" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+          if [ "$PORT" = 22 ]; then LOOKUP="$SSH_HOST_SECRET"; else LOOKUP="[$SSH_HOST_SECRET]:$PORT"; fi
+          ssh-keygen -F "$LOOKUP" -f ~/.ssh/known_hosts >/dev/null
+          echo "SSH_HOST=$SSH_HOST_SECRET" >> "$GITHUB_ENV"
+          echo "SSH_PORT=$PORT" >> "$GITHUB_ENV"
+          echo "SSH_USER=$SSH_USER_SECRET" >> "$GITHUB_ENV"
+          umask 077
+          printf '%s' "$PRIVATE_PAYLOAD" > /tmp/kis-new-members.json
+          test "$(sha256sum /tmp/kis-new-members.json | cut -d' ' -f1)" = "$PAYLOAD_SHA256"
+
+      - name: Přenést nástroj a podklad mimo veřejný adresář
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          REMOTE_JOB="$DEPLOY_BASE/new-member-$GITHUB_RUN_ID"
+          echo "REMOTE_JOB=$REMOTE_JOB" >> "$GITHUB_ENV"
+          production_retry "${SSH[@]}" "mkdir -m 700 '$REMOTE_JOB'"
+          production_retry "${SCP[@]}" /tmp/kis-new-members.json "$SSH_USER@$SSH_HOST:$REMOTE_JOB/payload.json"
+          production_retry "${SCP[@]}" bin/import-new-member-profiles.php "$SSH_USER@$SSH_HOST:$REMOTE_JOB/import.php"
+          production_retry "${SSH[@]}" "chmod 600 '$REMOTE_JOB/payload.json' '$REMOTE_JOB/import.php'"
+
+      - name: Vytvořit ověřenou zálohu před zápisem
+        if: inputs.mode == 'apply'
+        env:
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          production_retry "${SCP[@]}" bin/db-backup.php "$SSH_USER@$SSH_HOST:$REMOTE_JOB/db-backup.php"
+          cat > /tmp/run-new-member-backup.php <<EOF
+          <?php
+          putenv('APP_HOST=$APP_HOST');
+          putenv('DEPLOY_GIT_SHA=$DEPLOY_SHA');
+          putenv('DEPLOY_RUN_ID=$GITHUB_RUN_ID');
+          putenv('BACKUP_APP_ROOT=$REMOTE_DIR');
+          putenv('BACKUP_TARGET_DIR=' . dirname(dirname(__DIR__)) . '/.kis-backups');
+          putenv('BACKUP_KEEP=20');
+          putenv('BACKUP_JSON=1');
+          require __DIR__ . '/db-backup.php';
+          EOF
+          production_retry "${SCP[@]}" /tmp/run-new-member-backup.php "$SSH_USER@$SSH_HOST:$REMOTE_JOB/run-backup.php"
+          production_retry_capture "${SSH[@]}" "php '$REMOTE_JOB/run-backup.php'" > /tmp/new-member-backup-result.json
+          jq -e '.ok == true and .tables > 0 and (.sha256 | length == 64)' /tmp/new-member-backup-result.json >/dev/null
+          echo 'Ověřená produkční záloha vznikla.'
+          echo 'NEW_MEMBER_BACKUP_OK=1' >> "$GITHUB_ENV"
+
+      - name: Spustit kontrolu nebo import
+        env:
+          MODE: ${{ inputs.mode }}
+          PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          cat > /tmp/run-new-member-import.php <<EOF
+          <?php
+          putenv('APP_HOST=$APP_HOST');
+          putenv('APP_ROOT=$REMOTE_DIR');
+          putenv('NEW_MEMBER_PAYLOAD=' . __DIR__ . '/payload.json');
+          putenv('NEW_MEMBER_MODE=$MODE');
+          putenv('NEW_MEMBER_EXPECT_SHA256=$PAYLOAD_SHA256');
+          putenv('NEW_MEMBER_DEPLOY_SHA=$DEPLOY_SHA');
+          putenv('NEW_MEMBER_BACKUP_OK=${NEW_MEMBER_BACKUP_OK:-0}');
+          require __DIR__ . '/import.php';
+          try { newMemberImportMain(); }
+          catch (Throwable \$e) { fwrite(STDERR, 'Import stopped: ' . get_class(\$e) . "\n"); exit(1); }
+          EOF
+          production_retry "${SCP[@]}" /tmp/run-new-member-import.php "$SSH_USER@$SSH_HOST:$REMOTE_JOB/run.php"
+          if [ "$MODE" = apply ]; then
+            "${SSH[@]}" "php '$REMOTE_JOB/run.php'" > /tmp/new-member-result.json
+          else
+            production_retry_capture "${SSH[@]}" "php '$REMOTE_JOB/run.php'" > /tmp/new-member-result.json
+          fi
+          cat /tmp/new-member-result.json
+          if [ "$MODE" = preview ]; then
+            jq -e '.ok == true and .read_only == true and (.rows | length == 4) and all(.rows[]; .clear == true)' /tmp/new-member-result.json >/dev/null
+          elif [ "$MODE" = apply ]; then
+            jq -e '.ok == true and .created_count == 4 and .queued_count == 4 and (.person_ids | length == 4)' /tmp/new-member-result.json >/dev/null
+          else
+            jq -e '.ok == true and (.rows | length == 4)' /tmp/new-member-result.json >/dev/null
+          fi
+
+      - name: Smazat soukromý podklad a dočasné skripty
+        if: always()
+        continue-on-error: true
+        run: |
+          rm -f /tmp/kis-new-members.json /tmp/new-member-backup-result.json /tmp/new-member-result.json /tmp/run-new-member-backup.php /tmp/run-new-member-import.php
+          if [ -n "${SSH_HOST:-}" ] && [ -n "${REMOTE_JOB:-}" ]; then
+            source .github/scripts/production-ssh-retry.sh
+            production_ssh_init
+            production_retry "${SSH[@]}" "rm -f -- '$REMOTE_JOB/payload.json' '$REMOTE_JOB/import.php' '$REMOTE_JOB/db-backup.php' '$REMOTE_JOB/run-backup.php' '$REMOTE_JOB/run.php' && rmdir '$REMOTE_JOB'"
+          fi

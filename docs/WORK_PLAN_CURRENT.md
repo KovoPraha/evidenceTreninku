@@ -2,7 +2,12 @@
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
-K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68`; vlastník Marek/klub, vývoj KIS. Implementační commit `4ac1362b` má [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46682951226) 11/11 PASS včetně souběhu platby s omluvou i rezervací na MariaDB 10.3/11.4. Evidenční commit s výsledky čeká na vlastní CI. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: CI/review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
+K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68` synchronizovaná s `a0a7b55c`; vlastník Marek/klub, vývoj KIS. Implementace `4ac1362b` i evidence `ca94c54e` mají 11/11 CI PASS včetně souběhu platby s omluvou/rezervací na MariaDB 10.3/11.4; [poslední běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46685361679). Synchronizační commit čeká na CI. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: CI/review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
+
+## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
+
+IMPORT VLASTNÍKEM POVOLEN, PRODUKČNÍ ZÁPIS NOT RUN. Chybějící datum/RČ/adresa řádku 3 a PSČ řádku 4 se doplní až v administraci. Jednorázový kód a chráněný workflow připraveny, místní test 8/8 PASS, obecná živá diagnostika PASS. [Změna postupu a preflight](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [rozhodnutí](DECISION_LOG.md#d2026-12-01-02--čekající-profily-s-neúplnými-údaji-a-pozdějším-doplněním), [protokol](verification/new-member-import-20261201/RESULTS.md). Další krok: CI [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555), merge, cílený živý preview, záloha a přesná transakce; oznámení až po založení. Celý web není třeba nasazovat.
+
 
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)
 
