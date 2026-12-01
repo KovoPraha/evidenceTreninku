@@ -603,3 +603,10 @@ Technický aktér jen audituje vazbu soupisky; uvedené jméno není přihláše
 Veřejný write token a osobní Ricky read token jsou oddělené.
 Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymous sweep. Deploy/aktivace NOT RUN.
 [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+
+
+### Telegram MVP — předání PR
+
+Kód a ověření pushnuty do [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
+Bot a Ricky read CLI v [PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1).
+Lokální kontroly PASS, GitHub CI probíhá; merge/deploy/aktivace NOT RUN.

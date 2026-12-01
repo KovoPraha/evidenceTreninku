@@ -99,3 +99,12 @@ První širší běh odhalil nutnost doplnit pevný seznam migrací a backup kon
 opraveno. Testovací PHP image potřeboval Git/GD WebP a vyšší memory_limit;
 konečný plný běh výše je PASS. Produkční deployment, aktivační credentials,
 Linux izolace, živý Telegram a Ricky runtime jsou NOT RUN.
+
+## GitHub předání
+
+Implementace pushnuta: [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563),
+bot: [klubovy-asistent PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1).
+PR #563 nahrazuje starší koncepční PR #560 a obsahuje jeho aktualizovanou dokumentaci.
+Převzato aktuální main a90c1cc9 včetně cizích provozních výsledků; zdrojový kód
+po plném PASS nezměněn, dokumentační merge znovu ověřen. GitHub CI probíhá.
+Merge do main, produkční nasazení a aktivace této integrace NOT RUN.

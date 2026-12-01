@@ -2,7 +2,7 @@
 
 TRAINING-TELEGRAM-01 v4: přímý platný zápis „přes bota“, bez schvalování.
 API submit/teams a oddělené Ricky read, bot v soukromém klubovém repozitáři.
-[Plán, oprávnění a výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+[Plán a výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
 Větev codex/telegram-training-api-20261201; 2579 PHP testů + MariaDB souběh PASS; deploy/aktivace NOT RUN.
 
 MAKEUP-EXTERNAL-PAYMENT-01 NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ: [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) 11/11 CI PASS a merge `d515810c`; [chráněný deploy 46704133646](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46704133646) SUCCESS na stejném SHA. Ověřená záloha 403 tabulek, migrace `current=true`, `pending=[]`, zachované VS, aktivace a HTTP 200; finanční admin anonymně 302 na login. Jednotlivé externí platby nebyly potvrzeny, přihlášené UAT NOT RUN. [plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [registr](WORK_PLAN_CURRENT.md#makeup-external-payment-01--externí-platby-kroužků-1-12-2026), [výsledek](verification/makeup-external-payments-20261201/RESULTS.md#produkční-vydání-1-12-2026). Další krok: klub doloží konkrétní účasti a úhrady, správce je jednotlivě ověří.
