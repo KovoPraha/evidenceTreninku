@@ -1,14 +1,16 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
-## TRAINING-TELEGRAM-01 — osobní Ricky a veřejný Telegram (1. 12. 2026)
+## TRAINING-TELEGRAM-01 — klubový AI asistent na místní stanici (1. 12. 2026)
 
-KONCEPT. Vlastník KIS žádá dvě oddělené cesty, veřejnou prakticky bez ověřování
-s nulovým přístupem k Rickymu. [Plán, varianty, etapy a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
-Oprávnění: průzkum a dokumentace; implementace, merge, nasazení a provoz NOT RUN.
-Vlastní větev/worktree `codex/training-telegram-concept-20261201`, base `001127b7`.
-Další krok: politika přijetí, rozsah docházky a konkrétní host; bez odpovědi
-pouze pracovní návrh hlášení ke kontrole bez jmenné docházky. Zdrojový přístup PASS.
-Předání: [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560), nesloučen; dokumentační kontrola a diff PASS.
+KONCEPT v2 po upřesnění vlastníka: samostatný AI asistent na stejné stanici jako
+Ricky, s vlastní pamětí; evidence, vybrané Dropbox/knížky/plány, web a HC64.
+[Plán, moduly, datové hranice a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Osobní cesta přes Rickyho zachována; projekty a osobní data se nepřebírají.
+Topení pouze po owner potvrzení konkrétní karty, navázat na dokončený HC64 adaptér.
+Vlastník KIS; větev/worktree `codex/training-telegram-concept-20261201`.
+Pověření průzkum/plán; instalace, nové přístupy a provoz NOT RUN.
+Další krok: publikum interních dat, vybrané složky a čtecí inventura místního runtime.
+[Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560), nesloučen.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

@@ -6,12 +6,12 @@
     {
       "id": "PL-training-telegram-20261201",
       "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
-      "title": "Ricky a veřejný Telegram pro zápisy tréninků",
+      "title": "Klubový AI asistent na místní stanici: evidence, znalosti a HC64",
       "primary": true,
       "role": "concept",
       "status": "CONCEPT",
       "registry": "TRAINING-TELEGRAM-01",
-      "disposition": "Dvě oddělené cesty; politika přijetí, docházka a host otevřené. Implementace/provoz NOT RUN.",
+      "disposition": "Místní samostatná klubová instance, paměť, KIS, knihovna, web a HC64. Publika dat a implementace otevřené; provoz NOT RUN.",
       "evidence": []
     },
     {

@@ -1,5 +1,16 @@
 # Deník událostí projektu
 
+## E2026-12-01-CLUB-AI — rozšíření konceptu na místního klubového asistenta
+
+Po upřesnění vlastníka přepracován [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
+a přehledy v [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
+Čtecí průzkum NanoClaw potvrdil použitelný základ Telegram/paměť/učení,
+nikoli hotovou klubovou konfiguraci. Relevantní HC64 předání je souběžně
+rozpracované; jeho zdroje ani živé řízení se neměnily. Publika dat, konkrétní
+složky, model a provedení OS izolace zůstávají otevřené. CIM: Windows 11 Home / asi 32 GiB RAM;
+Hyper-V role není pro Home podporovaná, konkrétní runtime dosud nevybraný.
+Kontrola dokumentace v2 a diff PASS. Provoz NOT RUN.
+
 ## E2026-12-01-TRAINING-TELEGRAM — průzkum a koncept dvou vstupů
 
 Ověřen přístup přes GitHub a existující místní kopie; vytvořena izolovaná větev

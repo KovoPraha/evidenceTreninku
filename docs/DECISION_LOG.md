@@ -1,5 +1,17 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-CLUB-AI — místní klubová instance a širší schopnosti
+
+Vlastník upřesnil běh na této stanici s Rickym a rozsah téměř samostatného
+AI asistenta: evidence, paměť/učení, vybrané trenérské zdroje/Dropbox,
+minulé plány, web a topení BMR HC64. Nahrazuje se původní preferovaný
+server/formulářový bot; osobní cesta zůstává. Návrh je samostatná modulová
+instance s OS izolací, novou pamětí a identitami. Sdílet lze kód a určené
+klubové zdroje, ne osobní runtime. Veřejné publikum nedostává automaticky
+interní data. Zachováno výslovné HC64 pravidlo vlastníka: změny až po potvrzení
+konkrétní karty; budoucí dva klienti vyžadují společnou řízenou službu.
+[Koncept v2](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md); instalace/aktivace NOT RUN.
+
 ## D2026-12-01-TRAINING-TELEGRAM — oddělení veřejného vstupu od Rickyho
 
 Požadavek vlastníka: osobní ovládání přes Rickyho a veřejný Telegram pro trenéry

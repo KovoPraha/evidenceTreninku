@@ -1,8 +1,8 @@
 # Aktuální stav projektu
 
-TRAINING-TELEGRAM-01 KONCEPT: [dvě oddělené cesty](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
-pro vlastníka přes Rickyho a veřejná hlášení trenérů přes samostatného bota.
-Zdrojový přístup ověřen; politika přijetí a jmenná docházka otevřené.
+TRAINING-TELEGRAM-01 KONCEPT v2: [klubový AI asistent na této stanici](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md),
+vlastní instance/paměť; KIS, vybrané trenérské zdroje, web a budoucí HC64.
+Topení jen po konkrétní kartě vlastníka; publikum interních dat otevřené.
 [Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560); implementace/provoz NOT RUN.
 
 
