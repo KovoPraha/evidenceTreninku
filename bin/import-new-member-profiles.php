@@ -23,7 +23,7 @@ function newMemberImportMain(): void
     $payload = json_decode($bytes, true, 512, JSON_THROW_ON_ERROR);
     $rows = newMemberImportValidate($payload);
     $noticeExisting = $payload['notice_existing'] ?? false;
-    if ($mode === 'apply' && (($rows[0]['expected_existing_id'] ?? null) === null
+    if ($mode === 'apply' && (!$noticeExisting || ($rows[0]['expected_existing_id'] ?? null) === null
         || ($rows[1]['expected_existing_id'] ?? null) !== null
         || ($rows[2]['expected_existing_id'] ?? null) === null
         || ($rows[3]['expected_existing_id'] ?? null) !== null)) {
