@@ -112,11 +112,40 @@ def browser(variant, role):
     assert len(cases) == 3
     template = (root / "tests/Support/FullHttpBrowserProfile.js").read_text()
     template = template.replace("JSON.parse('__P11_CONFIG__')", json.dumps(dict(role=role, base_url="http://127.0.0.1:18099", cases=cases)))
+    template = template.replace("errors.push(m.text())", "errors.push(JSON.stringify({message:m.text(),url:m.location().url}))")
     template = template.replace("  const context =", "  await page.setViewportSize({width:1036,height:703});\n  const context =", 1)
     script = runtime / (session + ".js")
     script.write_text(template)
     report = result(cli(session, "run-code", "--filename=" + str(script)))
     assert report["complete"] and len(report["cases"]) == 3 and all(len(c["samples"]) == 13 for c in report["cases"])
+
+    failed_samples = [(c["id"], s) for c in report["cases"] for s in c["samples"]
+                      if s["console_errors"] or s["failed_requests"]]
+    if failed_samples:
+        # Keep credentials, query strings, full console text and fixture contents private.
+        from urllib.parse import urlsplit
+        def resource(raw):
+            parsed = urlsplit(raw)
+            path = parsed.path if re.fullmatch(r"/[A-Za-z0-9_./-]+", parsed.path) else "<redacted>"
+            return dict(host=parsed.hostname, path=path)
+        diagnostics = []
+        for case_id, sample in failed_samples:
+            errors = []
+            for raw in sample["console_errors"]:
+                try:
+                    error = json.loads(raw)
+                except (ValueError, TypeError):
+                    error = dict(message=str(raw), url="")
+                errors.append(dict(resource=resource(error.get("url", "")),
+                    kinds=re.findall(r"status of [0-9]{3}|net::ERR_[A-Z_]+|ReferenceError|TypeError|SyntaxError|not defined",
+                                     error.get("message", ""))))
+            failures = [dict(resource=resource(f["url"]),
+                kinds=re.findall(r"net::ERR_[A-Z_]+", f.get("error", ""))) for f in sample["failed_requests"]]
+            diagnostics.append(dict(case=case_id, cache=sample["cache"], errors=errors, failures=failures))
+        evidence = dict(variant=variant, browser_failures=diagnostics)
+        (safe / f"browser-failures-{variant}.json").write_text(json.dumps(evidence))
+        print(json.dumps(evidence), flush=True)
+
     assert all(not s["console_errors"] and not s["failed_requests"] for c in report["cases"] for s in c["samples"])
     (output / f"browser-{role}-{variant}.json").write_text(json.dumps(report))
     if variant == "after":

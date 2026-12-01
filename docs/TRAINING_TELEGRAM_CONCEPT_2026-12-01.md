@@ -108,3 +108,14 @@ PR #563 nahrazuje starší koncepční PR #560 a obsahuje jeho aktualizovanou do
 Převzato aktuální main a90c1cc9 včetně cizích provozních výsledků; zdrojový kód
 po plném PASS nezměněn, dokumentační merge znovu ověřen. GitHub CI probíhá.
 Merge do main, produkční nasazení a aktivace této integrace NOT RUN.
+
+### Doplňující CI kontrola
+
+GitHub PHP 8.2, PHPStan, dokumentace a nativní tréninkové profily PASS.
+Integrační Chrome kontrola dvakrát selhala už na původní before variantě;
+doplněna bezpečná diagnostika bez query, credentials a plného konzolového textu,
+původní přísná kontrola zůstává. CI profily zdravotních/plánovacích čtení
+odhalily pevný povolený schema-only rozdíl proti zmrazenému baseline;
+pro novou receipt tabulku/migraci upraveno z +13/+7 na +14/+8.
+Nedochází ke změně porovnávání doménových výsledků nebo tolerancí.
+Finální CI této korekce se znovu ověřuje; produkční aktivace NOT RUN.
