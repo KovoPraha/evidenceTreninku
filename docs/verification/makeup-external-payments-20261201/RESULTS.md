@@ -39,3 +39,12 @@ Po synchronizaci s `main` `6c63ea44` má [běh 46690121875](https://github.com/K
 ## Vydání po pokynu vlastníka
 
 Pokyn „nasadit“ 1. 12. 2026: schválen merge a chráněné vydání kódu a migrace, bez automatického označení skutečných účastí. [Běh CI 46694054503](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) na `e7c9f913` po synchronizaci s `main` `001127b7`: 11/11 PASS, PR slučitelný. Merge NOT RUN; chráněný deploy NOT RUN; produkční migrace NOT RUN; produkční ověření NOT RUN; přihlášené UAT NOT RUN. Produkční seznam plateb k jednotlivému potvrzení dosud nepředán.
+
+## Produkční vydání 1. 12. 2026
+
+- Implementace: [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) sloučen po 11/11 PASS na headu `3e76d870` ([CI 46700922319](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46700922319)); merge v `main` `d515810c8c3ca0528ffb77e9a688155442289c0c` PASS.
+- Chráněný [deploy 46704133646](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46704133646) z `main` na stejném SHA SUCCESS; vstupy `potvrzeni=NASADIT`, `uat_schvaleno=false`, `importovat_krouzky=false`. Předletová kontrola bez varování PASS, lokální testy workflow PASS.
+- Záloha PASS: ověřený výsledek `ok=true`, 403 tabulek a 64znakový SHA-256; soukromý klíč archivu zálohován. Migrace v připraveném release PASS: `ok=true`, `current=true`, `catalog_count=169`, `pending=[]` při apply i check. Obsahuje `20261201120000_makeup_external_payment.php`. Variabilní symboly před/po `unchanged=true`.
+- Aktivace release PASS, krok importu produktů kroužků SKIPPED. Interní HTTP smoke PASS; nezávislé čtení `https://kis.kovopraha.cz/` HTTP 200 a `club_program_external_payments_admin.php` HTTP 302 na login.
+- Přímý čtecí dotaz na aktivní `var/deployment.json` zvenku vrací HTTP 403 (chráněný soubor); shoda nasazeného SHA je doložena během workflow na přesném SHA, vytvořeným release a úspěšnou aktivací, nikoli nezávislým čtením manifestu po aktivaci.
+- Přihlášené finanční UAT NOT RUN. Potvrzení jakékoli skutečné externí platby NOT RUN; žádný hromadný převod účastí. Dále potřebujeme konkrétní účasti a důkazy úhrady pro jednotlivá potvrzení.
