@@ -1,0 +1,47 @@
+<?php
+declare(strict_types=1);
+
+namespace Tests\Unit;
+
+use PDO;
+use PHPUnit\Framework\TestCase;
+
+require_once dirname(__DIR__, 2) . '/bin/import-new-member-profiles.php';
+require_once dirname(__DIR__, 2) . '/includes/person_match.php';
+require_once dirname(__DIR__, 2) . '/includes/person_sensitive.php';
+require_once dirname(__DIR__, 2) . '/includes/sportovec_history_lib.php';
+require_once dirname(__DIR__, 2) . '/includes/club_event_notification.php';
+
+final class NewMemberImportTest extends TestCase
+{
+    public function testFourPendingProfilesWithMissingFieldsQueueExactlyFourNoticesAndBlockReplay(): void
+    {
+        $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        $pdo->exec('CREATE TABLE sportovci(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,narozeni TEXT NULL,email TEXT NOT NULL,telefon TEXT NULL,hash TEXT NOT NULL,uci INTEGER NOT NULL,stav_clenstvi TEXT NOT NULL,stav_manualni INTEGER NOT NULL,rc TEXT NULL,adresa_ulice TEXT NULL,adresa_cp TEXT NULL,adresa_co TEXT NULL,adresa_obec TEXT NULL,adresa_psc TEXT NULL,kis_external_id TEXT NULL)');
+        $pdo->exec('CREATE TABLE osoba_citlive_udaje(id INTEGER PRIMARY KEY AUTOINCREMENT,rc_blind_index BLOB)');
+        $pdo->exec('CREATE TABLE club_event_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,dedupe_key TEXT UNIQUE,notification_type TEXT,recipient_email TEXT,recipient_name TEXT,subject_plain TEXT,body_plain TEXT,status TEXT DEFAULT \'pending\',attempts INTEGER DEFAULT 0,sent_at TEXT NULL)');
+        $pdo->exec('CREATE TABLE sportovec_history(id INTEGER PRIMARY KEY AUTOINCREMENT,sportovec_id INTEGER,created_by INTEGER,source TEXT,event_type TEXT,title TEXT,detail TEXT,old_json TEXT,new_json TEXT,ref_table TEXT,ref_id INTEGER)');
+        $rows = [];
+        for ($i = 1; $i <= 4; $i++) {
+            $rows[] = ['source_row' => $i, 'first_name' => 'Test' . $i, 'last_name' => 'Dite' . $i,
+                'birth_date' => $i === 3 ? null : '2015-01-02', 'birth_number' => null,
+                'address' => ['street' => null, 'house_number' => null, 'orientation_number' => null,
+                    'city' => null, 'postal_code' => null], 'email' => "rodic{$i}@example.test",
+                'phone' => '77700000' . $i, 'subject' => 'Potvrzení evidence', 'body' => 'Profil založen.'];
+        }
+        self::assertCount(4, \newMemberImportValidate(['batch' => 'NEW-MEMBER-IMPORT-01-20261201', 'rows' => $rows]));
+        self::assertTrue(\newMemberImportPreflight($pdo, $rows)['ok']);
+        $pdo->beginTransaction();
+        foreach ($rows as $row) {
+            $personId = \newMemberImportCreatePerson($pdo, $row);
+            \newMemberImportQueueNotice($pdo, $row, $personId);
+        }
+        $pdo->commit();
+        self::assertSame(4, (int)$pdo->query('SELECT COUNT(*) FROM sportovci')->fetchColumn());
+        self::assertSame(4, (int)$pdo->query('SELECT COUNT(*) FROM club_event_notifications')->fetchColumn());
+        self::assertSame(4, (int)$pdo->query("SELECT COUNT(*) FROM sportovci WHERE stav_clenstvi='cekajici' AND stav_manualni=1")->fetchColumn());
+        self::assertSame(1, (int)$pdo->query("SELECT COUNT(*) FROM sportovci WHERE jmeno='Test3' AND narozeni IS NULL")->fetchColumn());
+        self::assertFalse(\newMemberImportPreflight($pdo, $rows)['ok']);
+    }
+}

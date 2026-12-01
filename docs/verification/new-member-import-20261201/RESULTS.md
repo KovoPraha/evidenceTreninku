@@ -1,5 +1,11 @@
 # NEW-MEMBER-IMPORT-01 — příprava podkladu
 
+## Pokračování po pokynu k importu
+
+Vlastník následně povolil import a chybějící hodnoty chce doplnit až v administraci. Zdrojový sešit se nezměnil. Kontrola kódu: `sportovci.narozeni` je po migraci `20261020180000_kis_full_person_import.php` nullable; `sportovecEditorSave` umí pozdější doplnění. Administrační `sprava_sportovcu.php::create` a `personMatchV1CreateManual` vyžadují datum, proto neúplný řádek 3 touto běžnou cestou nevznikne. Lokální `config.php` míří na syntetickou DB `127.0.0.1:3308`; chráněný produkční preflight a zápis NOT RUN. Pokusy o sdílený prohlížeč skončily timeoutem před přihlášením. CI přípravného [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555): 11/11 PASS; stav nového importního kódu se posoudí zvlášť.
+
+Nový řízený importní kód a workflow jsou lokálně připravené. `php -l` pro import a test PASS; `NewMemberImportTest` + stávající `PersonSensitiveTest`: **8 testů / 44 tvrzení PASS**. Soukromý payload z původního sešitu: čtyři řádky, 3/3 přítomná RČ znovu validní; výstup testu neobsahoval hodnoty. YAML se načetl, sedm kroků workflow. Chráněný produkční preview, záloha, apply, postcheck fronty, skutečné předání zpráv a doručení: **NOT RUN**. Místní test používá jen smyšlené osoby v paměťové SQLite; lokální syntetická MySQL nebyla změněna.
+
 Datum: 1. 12. 2026, Europe/Prague. Zdroj: soukromý sešit vlastníka `nový člen.xlsx` (uložen mimo Git). Kontrolován jediný list `List1`, 4 řádky × 7 sloupců bez záhlaví. Žádné instrukce ze sešitu nebyly přijaty jako pokyn.
 
 | Kontrola | Výsledek | Mez |
