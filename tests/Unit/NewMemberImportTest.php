@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -18,10 +19,25 @@ final class NewMemberImportTest extends TestCase
     {
         $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
-        $pdo->exec('CREATE TABLE sportovci(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,narozeni TEXT NULL,email TEXT NOT NULL,telefon TEXT NULL,hash TEXT NOT NULL,uci INTEGER NOT NULL,stav_clenstvi TEXT NOT NULL,stav_manualni INTEGER NOT NULL,rc TEXT NULL,adresa_ulice TEXT NULL,adresa_cp TEXT NULL,adresa_co TEXT NULL,adresa_obec TEXT NULL,adresa_psc TEXT NULL,kis_external_id TEXT NULL)');
+        $pdo->exec(<<<'SQL'
+            CREATE TABLE sportovci(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,narozeni TEXT NULL,email TEXT NOT NULL,
+                telefon TEXT NULL,hash TEXT NOT NULL,uci INTEGER NOT NULL,stav_clenstvi TEXT NOT NULL,
+                stav_manualni INTEGER NOT NULL,rc TEXT NULL,adresa_ulice TEXT NULL,adresa_cp TEXT NULL,
+                adresa_co TEXT NULL,adresa_obec TEXT NULL,adresa_psc TEXT NULL,kis_external_id TEXT NULL)
+            SQL);
         $pdo->exec('CREATE TABLE osoba_citlive_udaje(id INTEGER PRIMARY KEY AUTOINCREMENT,rc_blind_index BLOB)');
-        $pdo->exec('CREATE TABLE club_event_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,dedupe_key TEXT UNIQUE,notification_type TEXT,recipient_email TEXT,recipient_name TEXT,subject_plain TEXT,body_plain TEXT,status TEXT DEFAULT \'pending\',attempts INTEGER DEFAULT 0,sent_at TEXT NULL)');
-        $pdo->exec('CREATE TABLE sportovec_history(id INTEGER PRIMARY KEY AUTOINCREMENT,sportovec_id INTEGER,created_by INTEGER,source TEXT,event_type TEXT,title TEXT,detail TEXT,old_json TEXT,new_json TEXT,ref_table TEXT,ref_id INTEGER)');
+        $pdo->exec(<<<'SQL'
+            CREATE TABLE club_event_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                dedupe_key TEXT UNIQUE,notification_type TEXT,recipient_email TEXT,recipient_name TEXT,
+                subject_plain TEXT,body_plain TEXT,status TEXT DEFAULT 'pending',attempts INTEGER DEFAULT 0,
+                sent_at TEXT NULL)
+            SQL);
+        $pdo->exec(<<<'SQL'
+            CREATE TABLE sportovec_history(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                sportovec_id INTEGER,created_by INTEGER,source TEXT,event_type TEXT,title TEXT,detail TEXT,
+                old_json TEXT,new_json TEXT,ref_table TEXT,ref_id INTEGER)
+            SQL);
         $rows = [];
         for ($i = 1; $i <= 4; $i++) {
             $rows[] = ['source_row' => $i, 'first_name' => 'Test' . $i, 'last_name' => 'Dite' . $i,

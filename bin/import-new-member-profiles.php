@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /** One-off, fail-closed production import for NEW-MEMBER-IMPORT-01. */
@@ -139,8 +140,7 @@ function newMemberImportSchema(PDO $pdo): void
 {
     foreach (['sportovci' => ['narozeni','stav_clenstvi','stav_manualni','rc','hash'],
         'osoba_citlive_udaje' => ['rc_blind_index','sportovec_id','request_id'],
-        'club_event_notifications' => ['dedupe_key','registration_id','registration_event_id','status']]
-        as $table => $required) {
+        'club_event_notifications' => ['dedupe_key','registration_id','registration_event_id','status']] as $table => $required) {
         $columns = array_column($pdo->query('SHOW COLUMNS FROM ' . $table)->fetchAll(), 'Field');
         if (array_diff($required, $columns) !== []) {
             throw new RuntimeException('Production schema missing required fields.');
@@ -218,12 +218,21 @@ function newMemberImportCreatePerson(PDO $pdo, array $row): int
         $digits = personSensitiveValidateBirthNumber($row['birth_number'], $row['birth_date']);
         $token = bin2hex(random_bytes(16));
         $encrypted = personSensitiveEncrypt($digits, $token, 0, null, $id);
-        $pdo->prepare("INSERT INTO osoba_citlive_udaje (record_token,request_id,sportovec_id,rc_ciphertext,rc_nonce,rc_key_version,rc_blind_index,contract_version,status) VALUES (?,NULL,?,?,?,?,?,'person-sensitive-person-v1','approved')")
+        $pdo->prepare('INSERT INTO osoba_citlive_udaje '
+            . '(record_token,request_id,sportovec_id,rc_ciphertext,rc_nonce,rc_key_version,rc_blind_index,'
+            . "contract_version,status) VALUES (?,NULL,?,?,?,?,?,'person-sensitive-person-v1','approved')")
             ->execute([$token,$id,$encrypted['ciphertext'],$encrypted['nonce'],$encrypted['key_version'],$encrypted['blind_index']]);
         sodium_memzero($digits);
     }
-    sportovecLogEvent($pdo, $id, 'new_member_import', 'Založení čekajícího profilu', [],
-        ['batch' => 'NEW-MEMBER-IMPORT-01-20261201', 'source_row' => $row['source_row'], 'state' => 'cekajici'], 'system');
+    sportovecLogEvent(
+        $pdo,
+        $id,
+        'new_member_import',
+        'Založení čekajícího profilu',
+        [],
+        ['batch' => 'NEW-MEMBER-IMPORT-01-20261201', 'source_row' => $row['source_row'], 'state' => 'cekajici'],
+        'system'
+    );
     return $id;
 }
 
