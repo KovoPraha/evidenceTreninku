@@ -2,7 +2,7 @@
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
-K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68` synchronizovaná s `6c63ea44`; vlastník Marek/klub, vývoj KIS. Implementace `4ac1362b` i evidence `ca94c54e` mají 11/11 CI PASS včetně souběhu platby s omluvou/rezervací na MariaDB 10.3/11.4; [poslední běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46685361679). Synchronizační commit čeká na CI. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: CI/review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
+K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68` synchronizovaná s `6c63ea44`; vlastník Marek/klub, vývoj KIS. Commit `0a26ee38` má [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46690121875) 11/11 PASS včetně souběhu platby s omluvou/rezervací na MariaDB 10.3/11.4; PR je slučitelný. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
 
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
 
