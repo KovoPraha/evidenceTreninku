@@ -165,7 +165,7 @@ jobs:
           if [ "$MODE" = preview ]; then
             jq -e '.ok == true and .read_only == true and (.rows | length == 4) and all(.rows[]; .clear == true)' /tmp/new-member-result.json >/dev/null
           elif [ "$MODE" = apply ]; then
-            jq -e '.ok == true and .created_count == 4 and .queued_count == 4 and (.person_ids | length == 4)' /tmp/new-member-result.json >/dev/null
+            jq -e '.ok == true and .created_count == 2 and .reused_count == 2 and .queued_count == 4 and .expected_notice_count == 4 and (.person_ids | length == 4)' /tmp/new-member-result.json >/dev/null
           else
             jq -e '.ok == true and (.rows | length == 4)' /tmp/new-member-result.json >/dev/null
           fi
