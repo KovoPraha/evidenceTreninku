@@ -682,7 +682,8 @@ function clubMakeupCreditUsableOn(PDO $pdo, array $credit, string $targetDate): 
     $follow = $pdo->prepare("SELECT 1 FROM club_program_enrollments e JOIN club_program_offers o ON o.id=e.offer_id LEFT JOIN shop_order_items oi ON "
         . "oi.id=e.source_order_item_id LEFT JOIN club_makeup_offer_periods c ON c.offer_id=o.id WHERE "
         . "e.sportovec_id=? AND e.status='active' AND e.valid_from<=? AND e.valid_to>=? AND o.program_id=? AND "
-        . "o.team_id=? AND o.id=? AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed') LIMIT 1");
+        . "o.team_id=? AND o.id=? AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed') LIMIT 1"
+        . ($pdo->inTransaction() && $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : ''));
     $follow->execute([(int)$credit['sportovec_id'],$targetDate,$targetDate,(int)$offer['program_id'],(int)$offer['team_id'],
 
     (int)$credit['carry_offer_id']]);

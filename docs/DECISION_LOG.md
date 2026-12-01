@@ -2,7 +2,7 @@
 
 ## D2026-12-01-01 — oddělená externí účast a platba
 
-Na základě zadání vlastníka z 1. 12. se zavádí explicitní externí potvrzení u konkrétní účasti. Nová účast bez položky e-shopu smí vzniknout jen při existující aktivní soupisce; samotné členství nestačí. Fiktivní objednávka by zkreslovala prodej a odvození platby ze soupisky by uznalo i nezaplacené děti. Zrušení potvrzení blokuje budoucí nároky, již vzniklé kredity a rezervace nepřepisuje. [Plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).
+Na základě zadání vlastníka z 1. 12. se zavádí explicitní externí potvrzení u konkrétní účasti. Nová účast bez položky e-shopu smí vzniknout jen při existující aktivní soupisce; samotné členství nestačí. Fiktivní objednávka by zkreslovala prodej a odvození platby ze soupisky by uznalo i nezaplacené děti. Zrušení potvrzení blokuje budoucí nároky, již vzniklé kredity a rezervace nepřepisuje. Kontrola platby při nové omluvě i rezervaci převedeného kreditu se v MySQL transakci serializuje řádkovým zámkem účasti; volné čtení pro zobrazení zůstává bez zámku. [Plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).
 
 SERVER-STORAGE-01 dokončeno 27. 11. 2026: historická vydání a vlastní záložní položky odstraněny podle [rozhodnutí D2026-11-26-02](#d2026-11-26-02--vlastník-požaduje-odstranit-historická-vydání-i-vlastní-zálohy); hostingové zálohy zachovány. [Plán a uzavření](SERVER_STORAGE_AUDIT_2026-11-25.md#dokončený-úklid-27-11), [protokol](verification/server-storage-20261125/RESULTS.md), [událost E2026-11-27-05](EVENT_LOG.md), [výsledkový PR #553](https://github.com/KovoPraha/evidenceTreninku/pull/553) sloučen jako `5ab2f209`.
 

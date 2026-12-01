@@ -16,7 +16,7 @@ Prostředí: izolovaný worktree `codex/makeup-external-payments-20261201` z `or
 | Rodič/sportovec nemůže potvrzovat | PASS — `testParentOrAthleteCannotConfirmPayment`; služba vyžaduje aktivního trenéra s finanční pozicí. Stránka používá přihlášení, pracovní pozici a CSRF; HTTP anonymní sweep níže. |
 | Audit změn | PASS — `testFinanceManagerConfirmsCorrectsAndRevokesWithAudit`, časy/správce/reference v účasti a tři auditní události. |
 | Stávající kredity a rezervace | PASS pro zachování kreditu po odvolání v `testExternalContinuationAndOldCreditsArePreservedAfterRevocation`; existující rezervace se zápisem potvrzení nemění (bez mutace této tabulky). |
-| Současná změna platby a omluva/rezervace | NOT RUN na MySQL/MariaDB; kód zapisuje v transakci se zámkem účasti a čtení nároku v MySQL transakci používá `FOR UPDATE`. Syntetická SQLite neověří skutečné souběžné zámky InnoDB. |
+| Současná změna platby a omluva/rezervace | Připraven syntetický dvouprocesový MariaDB smoke `ClubExternalPaymentMariaDbSmoke.php`: nezapsané potvrzení blokuje omluvu, nezapsané zrušení blokuje kontrolu platby při rezervaci navazující náhrady; po commitu se vrátí nový stav. CI výsledek zatím NOT RUN. SQLite neověří skutečné souběžné zámky InnoDB. |
 | Nová účast bez fiktivní objednávky | PASS — `testOrderlessEnrollmentNeedsExistingActiveRosterAndDoesNotDuplicate`; bez aktivní soupisky odmítnuto, po ní účast s `NULL source_order_item_id`, opakování nevytvoří další řádek. |
 | Migrace | PASS — `testMigrationPreservesExistingEnrollmentAndAllowsOrderlessOne`; dvojí běh, zachování vazby, nová null účast, foreign key check. MariaDB integrační smoke 10.3/11.4 v prvním CI běhu PASS. Produkční migrace NOT RUN. |
 

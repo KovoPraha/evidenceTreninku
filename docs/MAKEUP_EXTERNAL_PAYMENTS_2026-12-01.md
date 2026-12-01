@@ -26,3 +26,5 @@ Implementováno: `club_program_external_payments_admin.php` v pracovní pozici F
 Předání: commit `c5b9d543` pushnut do origin; [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) otevřený, CI běží. Merge, nasazení, migrace produkce a přihlášené UAT NOT RUN.
 
 CI doplnění: `98d6a266` opravuje fixtures a anotaci PHPStan; nový migrační záznam vyžádal úpravu tří připnutých porovnávačů výkonových profilů. [Přesné výsledky a meze](verification/makeup-external-payments-20261201/RESULTS.md). PR zůstává draft, produkční kroky NOT RUN.
+
+Souběh: kontrola platby navazující účasti při rezervaci nyní v MySQL transakci zamyká čtený řádek stejně jako nárok při omluvě. Přidán dvouprocesový syntetický MariaDB test obou cest do CI pro 10.3 i 11.4; jeho výsledek zatím čeká na běh. Již založené nároky a rezervace se při zrušení externího potvrzení nemění.

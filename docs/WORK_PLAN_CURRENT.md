@@ -2,7 +2,7 @@
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
-K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68`; vlastník Marek/klub, vývoj KIS. Místní testy a MariaDB smoke PASS; fixtures, PHPStan a počet migrací ve výkonových profilech opraveny, finální CI otevřené. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: opakovat CI/review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
+K OVĚŘENÍ: implementace a migrace v [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68`; vlastník Marek/klub, vývoj KIS. Místní testy PASS; poslední CI na `f6cb80b9` má celý PHPUnit, PHPStan, docs, CodeQL a MariaDB profily 10.3/11.4 PASS, integrační smoke ještě běží. Připraven zámek při rezervaci a dvouprocesový MariaDB test pro nový běh. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: push, CI/review, pak samostatně odsouhlasit produkční nasazení a konkrétní externí účasti; přihlášené UAT otevřené.
 
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)
 
