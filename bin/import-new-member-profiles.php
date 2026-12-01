@@ -173,9 +173,31 @@ function newMemberImportPreflight(PDO $pdo, array $rows): array
     $ok = true;
     foreach ($rows as $row) {
         $match = personMatchV1($pdo, ['jmeno' => $row['first_name'], 'prijmeni' => $row['last_name'], 'narozeni' => $row['birth_date']]);
-        $contact = $pdo->prepare('SELECT COUNT(*) FROM sportovci WHERE LOWER(email)=LOWER(?) OR telefon=?');
+        $contact = $pdo->prepare('SELECT id FROM sportovci WHERE LOWER(email)=LOWER(?) OR telefon=? ORDER BY id');
         $contact->execute([$row['email'], $row['phone']]);
-        $contactCount = (int)$contact->fetchColumn();
+        $contactIds = array_map('intval', $contact->fetchAll(PDO::FETCH_COLUMN));
+        $contactCount = count($contactIds);
+        $candidateDetails = [];
+        foreach ($match['candidates'] as $candidate) {
+            $candidateQuery = $pdo->prepare('SELECT email,telefon,narozeni,stav_clenstvi,rc FROM sportovci WHERE id=?');
+            $candidateQuery->execute([$candidate['id']]);
+            $existing = $candidateQuery->fetch(PDO::FETCH_ASSOC);
+            if (!$existing) {
+                throw new RuntimeException('Candidate disappeared during preview.');
+            }
+            $sensitiveQuery = $pdo->prepare('SELECT COUNT(*) FROM osoba_citlive_udaje WHERE sportovec_id=?');
+            $sensitiveQuery->execute([$candidate['id']]);
+            $candidateDetails[] = [
+                'id' => $candidate['id'], 'level' => $candidate['level'], 'rules' => $candidate['rules'],
+                'email_match' => mb_strtolower((string)$existing['email']) === mb_strtolower($row['email']),
+                'phone_match' => (string)$existing['telefon'] === $row['phone'],
+                'birth_date_match' => $row['birth_date'] === null ? null : $existing['narozeni'] === $row['birth_date'],
+                'existing_birth_date_present' => personMatchV1BirthDate($existing['narozeni']) !== null,
+                'sensitive_record_present' => (int)$sensitiveQuery->fetchColumn() > 0,
+                'legacy_birth_number_present' => trim((string)$existing['rc']) !== '',
+                'state' => (string)$existing['stav_clenstvi'],
+            ];
+        }
         $rcCount = 0;
         if ($row['birth_number'] !== null) {
             $digits = personSensitiveValidateBirthNumber($row['birth_number'], $row['birth_date']);
@@ -194,7 +216,8 @@ function newMemberImportPreflight(PDO $pdo, array $rows): array
         $clear = $match['level'] === PERSON_MATCH_NONE && $contactCount === 0 && $rcCount === 0 && $noticeCount === 0;
         $ok = $ok && $clear;
         $results[] = ['source_row' => $row['source_row'], 'clear' => $clear,
-            'name_candidate_count' => count($match['candidates']), 'contact_candidate_count' => $contactCount,
+            'name_candidate_count' => count($match['candidates']), 'name_candidates' => $candidateDetails,
+            'contact_candidate_count' => $contactCount, 'contact_candidate_ids' => $contactIds,
             'birth_number_candidate_count' => $rcCount, 'prior_notice_count' => $noticeCount];
     }
     return ['ok' => $ok, 'rows' => $results];

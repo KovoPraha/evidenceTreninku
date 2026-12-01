@@ -26,7 +26,7 @@ final class NewMemberImportTest extends TestCase
                 stav_manualni INTEGER NOT NULL,rc TEXT NULL,adresa_ulice TEXT NULL,adresa_cp TEXT NULL,
                 adresa_co TEXT NULL,adresa_obec TEXT NULL,adresa_psc TEXT NULL,kis_external_id TEXT NULL)
             SQL);
-        $pdo->exec('CREATE TABLE osoba_citlive_udaje(id INTEGER PRIMARY KEY AUTOINCREMENT,rc_blind_index BLOB)');
+        $pdo->exec('CREATE TABLE osoba_citlive_udaje(id INTEGER PRIMARY KEY AUTOINCREMENT,sportovec_id INTEGER,rc_blind_index BLOB)');
         $pdo->exec(<<<'SQL'
             CREATE TABLE club_event_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,
                 dedupe_key TEXT UNIQUE,notification_type TEXT,recipient_email TEXT,recipient_name TEXT,
@@ -58,6 +58,12 @@ final class NewMemberImportTest extends TestCase
         self::assertSame(4, (int)$pdo->query('SELECT COUNT(*) FROM club_event_notifications')->fetchColumn());
         self::assertSame(4, (int)$pdo->query("SELECT COUNT(*) FROM sportovci WHERE stav_clenstvi='cekajici' AND stav_manualni=1")->fetchColumn());
         self::assertSame(1, (int)$pdo->query("SELECT COUNT(*) FROM sportovci WHERE jmeno='Test3' AND narozeni IS NULL")->fetchColumn());
-        self::assertFalse(\newMemberImportPreflight($pdo, $rows)['ok']);
+        $repeat = \newMemberImportPreflight($pdo, $rows);
+        self::assertFalse($repeat['ok']);
+        self::assertSame('exact', $repeat['rows'][0]['name_candidates'][0]['level']);
+        self::assertTrue($repeat['rows'][0]['name_candidates'][0]['email_match']);
+        self::assertTrue($repeat['rows'][0]['name_candidates'][0]['phone_match']);
+        self::assertNull($repeat['rows'][2]['name_candidates'][0]['birth_date_match']);
+        self::assertArrayNotHasKey('email', $repeat['rows'][0]['name_candidates'][0]);
     }
 }
