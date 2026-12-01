@@ -2,7 +2,7 @@
 
 ## SEC02 — hloubková bezpečnostní kontrola (1. 12. 2026)
 
-K OVĚŘENÍ v [draft PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564). Vlastník vývoj KIS; větev `codex/security-deep-audit-20261201`, oddělený worktree z `origin/main` `a90c1cc9`, implementační commit `d4470bd7` pushnutý. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md). Opraveno čtení dvou AJAX tras po odebrání práva a delegace koordinátora. Cílené testy 80/2887 (3 Windows skip), PHPStan dotčených souborů, styl, anonymní sweep, docs a diff PASS. Úplná místní sada a celoplošný PHPStan narazily na pětiminutový limit Composeru; další krok CI a revize. Merge/deploy/UAT NOT RUN.
+K REVIZI v [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564). Vlastník vývoj KIS; větev `codex/security-deep-audit-20261201`, oddělený worktree z `origin/main` `a90c1cc9`, implementační commit `d4470bd7` pushnutý. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md). Opraveno čtení dvou AJAX tras po odebrání práva a delegace koordinátora. Místní cílené testy 80/2887 (3 Windows skip) a ostatní kontroly PASS; plná místní sada překročila limit Composeru. CI na `5d596241` 11/11 PASS, včetně PHPUnit 2570/60882 a MariaDB 10.3/11.4. Další krok: revize, následně samostatné rozhodnutí o merge a vydání. Merge/deploy/UAT NOT RUN.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
