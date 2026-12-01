@@ -18,4 +18,6 @@ Základ: `origin/main` `a90c1cc9`; samostatná větev a worktree uvedené v [pl�
 | `composer test`, `composer analyse` pro celý strom | NOT RUN do konce: obě kontroly skončily na limitu 300 s spouštěče Composeru; průběžně bez hlášeného FAIL, nikoli plný PASS. Rozhodující plné Linux CI po PR. |
 | CI, merge, deploy, aktivace, produkční UAT | NOT RUN |
 
+Předání: commit `d4470bd7` pushnutý na `codex/security-deep-audit-20261201`, otevřen [draft PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564). CI po finálním dokumentačním commitu čeká; žádná změna dosud není v `main`.
+
 Čtecí audit zahrnul session revokaci a pracovní pozice, POST/CSRF vstupní body, dynamické SQL identifikátory, soukromé soubory a upload, webhooky/externí HTTPS volání, bezpečnostní hlavičky a `.htaccess`. Šlo o statický a regresní průchod současným stromem; neprokazuje úplné pokrytí všech rolí ani konfigurace hostingu. Původní SEC01 pro soukromé úložiště zůstává samostatným starším výsledkem.

@@ -2,13 +2,13 @@
 
 ## SEC02 — hloubková kontrola současného kódu (1. 12. 2026)
 
-- Stav: K OVĚŘENÍ v PR; místní oprava a cílené kontroly hotové, CI/merge/deploy/UAT oddělené. Vlastník vývoj KIS, zadání vlastníka v této relaci.
+- Stav: K OVĚŘENÍ v [draft PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564); místní oprava a cílené kontroly hotové, CI/merge/deploy/UAT oddělené. Vlastník vývoj KIS, zadání vlastníka v této relaci.
 - Rozsah oprávnění: čtecí audit, oprava potvrzených vad, syntetické ověření, dokumentace a PR. Produkční nasazení a provozní aktivace nejsou tímto zadáním určeny.
 - Základ `origin/main` `a90c1cc9`, větev `codex/security-deep-audit-20261201`, samostatný worktree `C:\xampp\worktrees\evidencePavel-security-deep-20261201`.
 - Postup: zmapovat webové hranice, autentizaci/autorizaci, CSRF, vstupy, SQL, soubory, externí volání a zamčené závislosti; nálezy reprodukovat, opravit a přidat cílené regrese.
 - Varianty: starší SEC01 je výchozí podklad; nové závěry se opírají o současný zdroj. Preventivní refaktor bez doložené vady není součástí opravy.
 - Akceptace: výsledkový protokol s konkrétními PASS/FAIL/NOT RUN, kontrola dokumentace a diffu, předání přes PR. Závislosti: dostupné místní PHP/Composer, CI a revize.
-- Další krok: dokončit PR a CI, poté revize. Produkční nasazení a přihlášená přejímka vyžadují samostatný krok.
+- Předání: implementační commit `d4470bd7` pushnutý na vlastní větev; draft PR #564 otevřený. Další krok: dokončit CI a revizi. Produkční nasazení a přihlášená přejímka vyžadují samostatný krok.
 
 ### SEC02-1 — čtecí AJAX sportovišť obcházel nastavené oprávnění (střední)
 

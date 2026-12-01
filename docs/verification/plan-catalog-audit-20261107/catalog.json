@@ -77,7 +77,7 @@
       "role": "plan",
       "status": "PARTIAL",
       "registry": "WIP-AUDIT-01/SEC01; SEC02",
-      "disposition": "SEC01 #504 sloučený a nasazený; provozní přejímka soukromého dokumentu otevřená. SEC02 místní oprava AJAX práv a cílené testy PASS; PR/CI/nasazení otevřené.",
+      "disposition": "SEC01 #504 sloučený a nasazený; provozní přejímka soukromého dokumentu otevřená. SEC02 oprava AJAX práv v draft PR #564; CI/merge/nasazení otevřené.",
       "evidence": [
         "docs/verification/worktree-reconciliation-20261121/RESULTS.md",
         "docs/verification/security-deep-audit-20261201/RESULTS.md"
