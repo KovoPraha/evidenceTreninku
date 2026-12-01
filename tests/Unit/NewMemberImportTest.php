@@ -74,6 +74,38 @@ final class NewMemberImportTest extends TestCase
         self::assertFalse(\newMemberImportPreflight($pdo, $rows)['ok']);
     }
 
+    public function testSendsOnlyFourExactNoticesAndBlocksReplay(): void
+    {
+        $pdo = $this->database();
+        $rows = $this->rows();
+        foreach ($rows as $index => &$row) {
+            $reused = $index === 0 || $index === 2;
+            $id = \newMemberImportCreatePerson($pdo, $row);
+            if ($reused) {
+                $pdo->exec("UPDATE sportovci SET stav_clenstvi='aktivni' WHERE id=$id");
+                $row['expected_existing_id'] = $id;
+            } else {
+                $row['expected_existing_id'] = null;
+            }
+            \newMemberImportQueueNotice($pdo, $row, $id, $reused);
+        }
+        unset($row);
+        $pdo->exec("INSERT INTO club_event_notifications (dedupe_key,notification_type,recipient_email,"
+            . "recipient_name,subject_plain,body_plain) VALUES ('unrelated','other','other@example.test',"
+            . "'Other','Other','Other')");
+        $recipients = [];
+        $result = \newMemberImportSend($pdo, $rows, function ($email, $subject, $body) use (&$recipients): bool {
+            $recipients[] = $email;
+            return $subject === 'Potvrzení evidence' && $body === 'Profil založen.';
+        });
+        self::assertSame(['ok' => true, 'targeted_count' => 4, 'sent_count' => 4, 'failed_count' => 0], $result);
+        self::assertSame(array_column($rows, 'email'), $recipients);
+        self::assertSame(4, (int)$pdo->query("SELECT COUNT(*) FROM club_event_notifications WHERE status='sent'")->fetchColumn());
+        self::assertSame('pending', $pdo->query("SELECT status FROM club_event_notifications WHERE dedupe_key='unrelated'")->fetchColumn());
+        $this->expectException(\RuntimeException::class);
+        \newMemberImportSend($pdo, $rows, static fn (): bool => true);
+    }
+
     private function database(): PDO
     {
         $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -90,7 +122,8 @@ final class NewMemberImportTest extends TestCase
             CREATE TABLE club_event_notifications(id INTEGER PRIMARY KEY AUTOINCREMENT,
                 dedupe_key TEXT UNIQUE,notification_type TEXT,recipient_email TEXT,recipient_name TEXT,
                 subject_plain TEXT,body_plain TEXT,status TEXT DEFAULT 'pending',attempts INTEGER DEFAULT 0,
-                sent_at TEXT NULL)
+                sent_at TEXT NULL,available_at TEXT DEFAULT CURRENT_TIMESTAMP,claimed_at TEXT NULL,
+                claim_token TEXT NULL,last_error TEXT NULL,updated_at TEXT NULL)
             SQL);
         $pdo->exec(<<<'SQL'
             CREATE TABLE sportovec_history(id INTEGER PRIMARY KEY AUTOINCREMENT,

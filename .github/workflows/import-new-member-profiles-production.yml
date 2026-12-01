@@ -4,20 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview = pouze čtení; apply = založení a fronta; status = stav oznámení'
+        description: 'preview = čtení; apply = profily; send = přesně čtyři zprávy; status = stav'
         required: true
         type: choice
-        options: [preview, apply, status]
+        options: [preview, apply, send, status]
       payload_sha256:
         description: 'SHA-256 soukromého podkladu (bez osobních údajů)'
         required: true
         type: string
       deployed_sha:
-        description: 'Pro apply/status: přesný produkční SHA z úspěšného preview'
+        description: 'Pro apply/send/status: přesný produkční SHA z úspěšného preview'
         required: false
         type: string
       confirmation:
-        description: 'Pro apply napište IMPORT-4-PROFILY; pro preview/status OVERIT-4-PROFILY'
+        description: 'Pro apply IMPORT-4-PROFILY; send ODESLAT-4-ZPRAVY; preview/status OVERIT-4-PROFILY'
         required: true
         type: string
 
@@ -53,6 +53,8 @@ jobs:
           [[ "$PAYLOAD_SHA256" =~ ^[a-f0-9]{64}$ ]]
           if [ "$MODE" = apply ]; then
             test "$CONFIRMATION" = 'IMPORT-4-PROFILY'
+          elif [ "$MODE" = send ]; then
+            test "$CONFIRMATION" = 'ODESLAT-4-ZPRAVY'
           else
             test "$CONFIRMATION" = 'OVERIT-4-PROFILY'
           fi
@@ -156,7 +158,7 @@ jobs:
           catch (Throwable \$e) { fwrite(STDERR, 'Import stopped: ' . get_class(\$e) . "\n"); exit(1); }
           EOF
           production_retry "${SCP[@]}" /tmp/run-new-member-import.php "$SSH_USER@$SSH_HOST:$REMOTE_JOB/run.php"
-          if [ "$MODE" = apply ]; then
+          if [ "$MODE" = apply ] || [ "$MODE" = send ]; then
             "${SSH[@]}" "php '$REMOTE_JOB/run.php'" > /tmp/new-member-result.json
           else
             production_retry_capture "${SSH[@]}" "php '$REMOTE_JOB/run.php'" > /tmp/new-member-result.json
@@ -166,6 +168,8 @@ jobs:
             jq -e '.ok == true and .read_only == true and (.rows | length == 4) and all(.rows[]; .clear == true)' /tmp/new-member-result.json >/dev/null
           elif [ "$MODE" = apply ]; then
             jq -e '.ok == true and .created_count == 2 and .reused_count == 2 and .queued_count == 4 and .expected_notice_count == 4 and (.person_ids | length == 4)' /tmp/new-member-result.json >/dev/null
+          elif [ "$MODE" = send ]; then
+            jq -e '.ok == true and .targeted_count == 4 and .sent_count == 4 and .failed_count == 0' /tmp/new-member-result.json >/dev/null
           else
             jq -e '.ok == true and (.rows | length == 4)' /tmp/new-member-result.json >/dev/null
           fi

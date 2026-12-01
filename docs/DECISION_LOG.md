@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-05 — cílené odeslání bez cizího backlogu
+
+Produkční status po importu ukázal čtyři dosud čekající oznámení této dávky a nulový běh sdíleného klubového workeru; v téže frontě čeká 19 starších cizích zpráv. Spuštění obecného workeru by překročilo zadaný rozsah. Zvolený jednorázový režim `send` smí převzít pouze čtyři přesné klíče dávky po kontrole obsahu, rodičovského kontaktu, profilu a nepoužitého stavu. Mail transport vrátí pouze přijetí, nikoli doručení do schránky. Neurčitý výsledek se zadrží k ručnímu prověření, bez automatického opakování. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [protokol](verification/new-member-import-20261201/RESULTS.md).
+
 ## D2026-12-01-04 — zachovat dva existující profily a založit dva chybějící
 
 Detailní chráněný preview 1. 12. 2026 prokázal jeden společný jmenný a kontaktní profil u řádků 1 a 3. Řádek 1 odpovídá přesně jménem, datem a rodičovským e-mailem; telefon se liší. Řádek 3 odpovídá jménem, e-mailem i telefonem a již má v systému datum, které v podkladu chybí. Oba profily jsou aktivní. Nový profil pro ně by byl duplicitou; doplňování telefonu, RČ, data či změna stavu by nepřípustně měnily existující osoby mimo potřebný rozsah. Rozhodnutí je zachovat oba beze změny a připravit pouze chybějící řádky 2/4 jako čekající profily bez zařazení. Nový preflight musí v jednom běhu znovu doložit přesné kandidáty a čisté nové osoby; při driftu se vše zastaví. Vlastník potvrdil oznámení všem čtyřem rodičovským kontaktům; existujícím dvěma musí text pravdivě potvrzovat již evidovaný profil, nikoli nově založený profil. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [protokol](verification/new-member-import-20261201/RESULTS.md).
