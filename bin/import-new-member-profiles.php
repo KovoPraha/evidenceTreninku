@@ -29,7 +29,13 @@ function newMemberImportMain(): void
         throw new RuntimeException('Production target required.');
     }
     $deployment = json_decode((string)file_get_contents($root . '/var/deployment.json'), true, 512, JSON_THROW_ON_ERROR);
-    if (!hash_equals((string)getenv('NEW_MEMBER_DEPLOY_SHA'), (string)($deployment['sha'] ?? ''))) {
+    $deploymentSha = (string)($deployment['sha'] ?? '');
+    $expectedDeploymentSha = (string)getenv('NEW_MEMBER_DEPLOY_SHA');
+    if (!preg_match('/^[a-f0-9]{40}$/D', $deploymentSha)
+        || ($mode !== 'preview' && (!preg_match('/^[a-f0-9]{40}$/D', $expectedDeploymentSha)
+            || !hash_equals($expectedDeploymentSha, $deploymentSha)))
+        || ($mode === 'preview' && $expectedDeploymentSha !== ''
+            && !hash_equals($expectedDeploymentSha, $deploymentSha))) {
         throw new RuntimeException('Production deployment SHA mismatch.');
     }
     require_once $root . '/includes/person_match.php';
@@ -61,7 +67,8 @@ function newMemberImportMain(): void
         $preflight = newMemberImportPreflight($pdo, $rows);
         if ($mode === 'preview') {
             $pdo->rollBack();
-            echo json_encode(['ok' => $preflight['ok'], 'read_only' => true, 'rows' => $preflight['rows']], JSON_THROW_ON_ERROR) . "\n";
+            echo json_encode(['ok' => $preflight['ok'], 'read_only' => true,
+                'deployment_sha' => $deploymentSha, 'rows' => $preflight['rows']], JSON_THROW_ON_ERROR) . "\n";
             return;
         }
         if (!$preflight['ok']) {

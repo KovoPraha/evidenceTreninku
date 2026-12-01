@@ -2,7 +2,7 @@
 
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
 
-IMPORT VLASTNÍKEM POVOLEN, PRODUKČNÍ ZÁPIS NOT RUN. Chybějící datum/RČ/adresa řádku 3 a PSČ řádku 4 se doplní až v administraci. Jednorázový kód a chráněný workflow připraveny, místní test 8/8 PASS. [Změna postupu a preflight](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [rozhodnutí](DECISION_LOG.md#d2026-12-01-02--čekající-profily-s-neúplnými-údaji-a-pozdějším-doplněním), [protokol](verification/new-member-import-20261201/RESULTS.md). Další krok: CI [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555), merge/deploy, živý preview, záloha a přesná transakce; oznámení až po založení.
+IMPORT VLASTNÍKEM POVOLEN, PRODUKČNÍ ZÁPIS NOT RUN. Chybějící datum/RČ/adresa řádku 3 a PSČ řádku 4 se doplní až v administraci. Jednorázový kód a chráněný workflow připraveny, místní test 8/8 PASS, obecná živá diagnostika PASS. [Změna postupu a preflight](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [rozhodnutí](DECISION_LOG.md#d2026-12-01-02--čekající-profily-s-neúplnými-údaji-a-pozdějším-doplněním), [protokol](verification/new-member-import-20261201/RESULTS.md). Další krok: CI [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555), merge, cílený živý preview, záloha a přesná transakce; oznámení až po založení. Celý web není třeba nasazovat.
 
 
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)

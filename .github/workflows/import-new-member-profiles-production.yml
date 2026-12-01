@@ -12,6 +12,10 @@ on:
         description: 'SHA-256 soukromého podkladu (bez osobních údajů)'
         required: true
         type: string
+      deployed_sha:
+        description: 'Pro apply/status: přesný produkční SHA z úspěšného preview'
+        required: false
+        type: string
       confirmation:
         description: 'Pro apply napište IMPORT-4-PROFILY; pro preview/status OVERIT-4-PROFILY'
         required: true
@@ -41,6 +45,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           CONFIRMATION: ${{ inputs.confirmation }}
           PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
         run: |
           set -euo pipefail
           test "$APP_HOST" = 'kis.kovopraha.cz'
@@ -50,6 +55,11 @@ jobs:
             test "$CONFIRMATION" = 'IMPORT-4-PROFILY'
           else
             test "$CONFIRMATION" = 'OVERIT-4-PROFILY'
+          fi
+          if [ "$MODE" = preview ]; then
+            test -z "$DEPLOY_SHA" || [[ "$DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          else
+            [[ "$DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
           fi
 
       - name: Stáhnout ověřený kód
@@ -99,6 +109,8 @@ jobs:
 
       - name: Vytvořit ověřenou zálohu před zápisem
         if: inputs.mode == 'apply'
+        env:
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
         run: |
           set -euo pipefail
           source .github/scripts/production-ssh-retry.sh
@@ -107,7 +119,7 @@ jobs:
           cat > /tmp/run-new-member-backup.php <<EOF
           <?php
           putenv('APP_HOST=$APP_HOST');
-          putenv('DEPLOY_GIT_SHA=$GITHUB_SHA');
+          putenv('DEPLOY_GIT_SHA=$DEPLOY_SHA');
           putenv('DEPLOY_RUN_ID=$GITHUB_RUN_ID');
           putenv('BACKUP_APP_ROOT=$REMOTE_DIR');
           putenv('BACKUP_TARGET_DIR=' . dirname(dirname(__DIR__)) . '/.kis-backups');
@@ -125,6 +137,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+          DEPLOY_SHA: ${{ inputs.deployed_sha }}
         run: |
           set -euo pipefail
           source .github/scripts/production-ssh-retry.sh
@@ -136,7 +149,7 @@ jobs:
           putenv('NEW_MEMBER_PAYLOAD=' . __DIR__ . '/payload.json');
           putenv('NEW_MEMBER_MODE=$MODE');
           putenv('NEW_MEMBER_EXPECT_SHA256=$PAYLOAD_SHA256');
-          putenv('NEW_MEMBER_DEPLOY_SHA=$GITHUB_SHA');
+          putenv('NEW_MEMBER_DEPLOY_SHA=$DEPLOY_SHA');
           putenv('NEW_MEMBER_BACKUP_OK=${NEW_MEMBER_BACKUP_OK:-0}');
           require __DIR__ . '/import.php';
           try { newMemberImportMain(); }

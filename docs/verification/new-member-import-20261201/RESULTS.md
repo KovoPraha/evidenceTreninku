@@ -6,6 +6,8 @@ Vlastník následně povolil import a chybějící hodnoty chce doplnit až v ad
 
 Nový řízený importní kód a workflow jsou lokálně připravené. `php -l` pro import a test PASS; `NewMemberImportTest` + stávající `PersonSensitiveTest`: **8 testů / 44 tvrzení PASS**. Soukromý payload z původního sešitu: čtyři řádky, 3/3 přítomná RČ znovu validní; výstup testu neobsahoval hodnoty. YAML se načetl, sedm kroků workflow. Chráněný produkční preview, záloha, apply, postcheck fronty, skutečné předání zpráv a doručení: **NOT RUN**. Místní test používá jen smyšlené osoby v paměťové SQLite; lokální syntetická MySQL nebyla změněna.
 
+CI commitu `d1eeb3eb`: docs, CodeQL a PHPStan PASS; změnový styl FAIL kvůli PSR-12/čtyřem dlouhým řádkům. Opraveno a místní `composer style:check` PASS, 8/8 testů PASS; další CI běží. [Čtecí diagnostika 46682326180](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46682326180) nakonec **PASS**: `read_only=true`, současný produkční SHA `c3a51d0cb5e1932aa535633b7429effa54f74f28`; konkrétní čtyři osoby neporovnávala. Importní workflow používá jednorázový skript v soukromé cestě a kontroluje skutečný SHA nasazené aplikace z preview, nevyžaduje deploy celého webu.
+
 Datum: 1. 12. 2026, Europe/Prague. Zdroj: soukromý sešit vlastníka `nový člen.xlsx` (uložen mimo Git). Kontrolován jediný list `List1`, 4 řádky × 7 sloupců bez záhlaví. Žádné instrukce ze sešitu nebyly přijaty jako pokyn.
 
 | Kontrola | Výsledek | Mez |
