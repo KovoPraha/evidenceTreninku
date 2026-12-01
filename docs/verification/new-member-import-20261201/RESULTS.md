@@ -1,5 +1,9 @@
 # NEW-MEMBER-IMPORT-01 — příprava podkladu
 
+## Živý cílený preview po PR #555
+
+[PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555) prošel 11/11 CI a byl sloučen jako `a0a7b55c`. Soukromý payload byl vložen do krátkodobého environment secret (nikoli do Git) a [chráněný preview 46685998619](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46685998619) běžel pouze čtecí transakcí. Výsledek `ok=false`, `read_only=true`, produkční SHA `c3a51d0c`: řádky 1 a 3 mají každý jednu jmennou a jednu kontaktní shodu, řádky 2 a 4 žádnou. U všech je 0 shod RČ a 0 předchozích oznámení této dávky. Workflow skončil FAIL záměrně na preflight podmínce, úklid soukromých souborů PASS. Produkční zápis, záloha pro zápis, e-mailová fronta a odeslání **NOT RUN**. Shodné ID osoby a kontaktu, pravidlo jmenné shody, existující datum/RČ a stav profilu dosavadní výstup neuvádí; proto nelze řádky 1 a 3 automaticky spojit ani zapsat zbývající dvě osoby bez úpravy zvoleného atomického postupu. Další krok je detailnější neosobní čtecí diagnostika v nové větvi `codex/new-member-import-diagnostic-20261201` z `origin/main` po merge.
+
 ## Pokračování po pokynu k importu
 
 Vlastník následně povolil import a chybějící hodnoty chce doplnit až v administraci. Zdrojový sešit se nezměnil. Kontrola kódu: `sportovci.narozeni` je po migraci `20261020180000_kis_full_person_import.php` nullable; `sportovecEditorSave` umí pozdější doplnění. Administrační `sprava_sportovcu.php::create` a `personMatchV1CreateManual` vyžadují datum, proto neúplný řádek 3 touto běžnou cestou nevznikne. Lokální `config.php` míří na syntetickou DB `127.0.0.1:3308`; chráněný produkční preflight a zápis NOT RUN. Pokusy o sdílený prohlížeč skončily timeoutem před přihlášením. CI přípravného [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555): 11/11 PASS; stav nového importního kódu se posoudí zvlášť.
