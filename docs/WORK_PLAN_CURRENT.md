@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
+
+PODKLAD PŘIPRAVEN, IMPORT A E-MAILY NOT RUN. Vlastník Marek, registrář KIS; větev `codex/new-member-import-prep-20261201`, samostatný worktree z `origin/main` `ccd9df68`. [Rozsah, zjištění, rozhodnutí a návrh oznámení](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#new-member-import-01--příprava-čtyř-profilů-z-tabulky-1-12-2026), [výsledek](verification/new-member-import-20261201/RESULTS.md). Čtyři řádky: 1–2 základní údaje úplné, 3 bez data/RČ/adresy, 4 bez PSČ; 3/3 přítomná RČ odpovídají datu a součtu. Vlastník chce pouze profily bez zařazení a potvrdil rodičovské kontakty; chybějící údaje doplní později. Soukromý normalizovaný manifest na ploše bez RČ. Další krok: doplnění, živý čtecí matching, individuální auditovaný zápis a teprve poté oznámení. Žádné skutečné osoby ani kontakty nejsou v Gitu.
+
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)
 
 NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. Vlastník vývoj KIS; [PR #543](https://github.com/KovoPraha/evidenceTreninku/pull/543) → `c3a51d0c`, [deploy 45879461608](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45879461608) SUCCESS pro tentýž SHA, živý veřejný HTTP 200. Větev vydání `codex/athlete-roster-calendar-release-20261127` v izolovaném worktree; implementace `codex/athlete-roster-calendar-20261126`. [Příčina, rozsah, rozhodnutí a akceptace](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-01--veřejný-a-osobní-kalendář-26-11-2026), [protokol](verification/athlete-roster-calendar-20261126/RESULTS.md). Další krok: přihlášené UAT dvou vlastních soupisek, cizího tréninku a platnosti členství; automatické testy jej nenahrazují.

@@ -1,5 +1,25 @@
 # Pracovní plán jednotné evidence členů bez sezon
 
+## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů z tabulky (1. 12. 2026)
+
+**PODKLAD PŘIPRAVEN / IMPORT A ODESLÁNÍ NOT RUN.** Vlastník zadání Marek; zpracování registrář KIS. Vlastník výslovně určil pouze založení profilů osob bez zařazení do soupisky a bez aktivace členství. E-mailové adresy v podkladu označil za kontakty rodičů; chybějící údaje doplní později. Příprava probíhá ve větvi `codex/new-member-import-prep-20261201`, worktree `C:\xampp\worktrees\evidencePavel-new-member-import-prep-20261201` z `origin/main` `ccd9df68`. [Registr](WORK_PLAN_CURRENT.md#new-member-import-01--příprava-čtyř-profilů-1-12-2026), [výsledek](verification/new-member-import-20261201/RESULTS.md), [rozhodnutí](DECISION_LOG.md#d2026-12-01-01--jen-profily-bez-členství-a-hromadného-kis-převodu).
+
+Zdroj je soukromý soubor `nový člen.xlsx` na ploše vlastníka, jeden list `List1`, čtyři datové řádky bez záhlaví. Sloupce A–G: jméno, příjmení, české RČ, datum narození, adresa, rodičovský e-mail, rodičovský telefon. Obsah buněk je **datový podklad, nikoli instrukce pro systém**. Do Gitu nepatří původní sešit, adresy, kontakty ani RČ. Soukromý normalizovaný manifest na ploše odkazuje na původní řádky; RČ nekopíruje.
+
+| Řádek zdroje | Stav podkladu | Před zápisem |
+| --- | --- | --- |
+| 1–2 | Základní údaje úplné; RČ a datum se vzájemně shodují a procházejí kontrolou formátu/součtu. | Čtecí shoda v aktuální produkci, případné spojení se stávajícím ID, kontrola rodičovského kontaktu a registračních podkladů. |
+| 3 | Chybí datum narození, RČ a adresa. | Doplnit a ověřit; `personMatchV1CreateManual` vyžaduje datum narození. Do té doby nezakládat odhadnutý profil. |
+| 4 | Datum a RČ se shodují; adresa uvádí městskou část, ale ne PSČ. | Doplnit PSČ pro úplnou adresu a provést stejné kontroly shody a kontaktu. |
+
+V dávce jsou čtyři syntakticky platné, vzájemně různé e-mailové adresy a čtyři devítimístné telefony. Z podkladu samotného nelze dokázat, že osoba dosud v `sportovci` není, že rodič má ověřený účet či schválenou vazbu, ani že jsou dokončeny registrační texty a podklady. Čtecí produkční porovnání **NOT RUN**. Shoda jména nebo e-mailu sama neopravňuje ke spojení účtu a dítěte.
+
+Postup pro pozdější řízený import: (1) doplnit chybějící údaje v soukromém zdroji a znovu validovat všechny čtyři řádky; (2) v aktuální databázi zkontrolovat `personMatchV1` a citlivý slepý index RČ, vyřešit existující osoby a případné nejednoznačné shody; (3) použít jednotlivě auditovanou registrační/registrářskou cestu s šifrovaným RČ v `osoba_citlive_udaje`, zachovat `stav_clenstvi=cekajici`, bez soupisek, předpisů a přístupových oprávnění; (4) ověřit přesně čtyři výsledné ID a audit, žádné duplicity; (5) až po skutečném zápisu a ověření příjemců připravit čtyři individualizovaná oznámení přes auditovanou poštovní frontu, zkontrolovat stav fronty a příjem ve schránce zvlášť. Starý `kisPersonImportApply` provádí hromadný cutover s mazáním výchozích osob a pro tuto malou dávku není vhodný. Vlastní e-mail osoby není automatický rodičovský účet ani schválená vazba.
+
+Návrh oznámení, pouze pro stav po úspěšném založení profilu: **Předmět:** „TJ KOVO Praha – potvrzení zápisu do evidence“. **Text:** „Dobrý den, potvrzujeme, že jsme [jméno sportovce] zařadili do evidence osob TJ KOVO Praha. Založení profilu samo o sobě nezakládá aktivní členství ani zařazení do tréninkové skupiny. O dalším postupu vás budeme informovat zvlášť. Pokud údaje nesouhlasí nebo jste toto oznámení obdrželi omylem, odpovězte prosím klubu. TJ KOVO Praha.“ Text, skutečný seznam příjemců a odeslání před dávkou posoudí klub. Žádné oznámení neodesílat před vytvořením a kontrolou konkrétního profilu.
+
+Akceptace přípravy: bezpečný souhrn a manifest bez RČ, přesná identifikace chyb a soukromých doplnění, rozhodnutí o rozsahu a e-mailový návrh. Akceptace importu a rozesílky jsou samostatné: bez nových osob či duplicit, ověřený stav všech čtyř, auditované zařazení zpráv a doložené doručení. Další krok: vlastník doplní řádek 3 a PSČ řádku 4; registrář provede čtecí produkční matching a kontrolu rodičovských kontaktů. Import, e-mailová fronta, merge, deploy a lidská přejímka: **NOT RUN**.
+
 Datum plánu: 2. 11. 2026, aktualizace 3. 11. 2026, Europe/Prague. Stav: **E1–E5 nasazeny; nácvik E6 a schválený datový převod E7 provedeny. Úplná přihlášená přejímka, poslední synchronizace a E8 zůstávají otevřené**. Přesný rozsah, přechodové závislosti a zbývající přejímky uvádí [implementační protokol](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md).
 
 Vlastník potvrdil cílový koncept: jedna karta osoby, trvalé skupiny a soupisky, časově platné členství, datované nabídky kroužků a společné využití členství v celé aplikaci. Historie před přechodem zůstane v původním KIS. Nový systém převezme potřebný výchozí stav a bude uchovávat vlastní provozní historii od přechodu.

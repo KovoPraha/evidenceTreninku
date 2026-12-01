@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-01 — jen profily bez členství a hromadného KIS převodu
+
+Vlastník 1. 12. 2026 určil pro čtyři osoby z dodaného soukromého sešitu pouze založení profilů, bez soupisky a členského tarifu; e-mailové kontakty jsou podle něj rodičovské. Chybějící údaje doplní později. Pro přípravu je zvolen jednotlivě kontrolovaný a auditovaný registrační/registrářský postup, protože `kisPersonImportApply` je historický cutover odstraňující výchozí osoby a přímý SQL insert by obešel validaci RČ a shody. Alternativa okamžitého dávkového zápisu je odložena kvůli neúplným řádkům 3/4 a chybějícímu živému matching. Oznámení rodičům naváže až na skutečně založený profil; text nyní pouze návrh. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#new-member-import-01--příprava-čtyř-profilů-z-tabulky-1-12-2026), [výsledky](verification/new-member-import-20261201/RESULTS.md).
+
 SERVER-STORAGE-01 dokončeno 27. 11. 2026: historická vydání a vlastní záložní položky odstraněny podle [rozhodnutí D2026-11-26-02](#d2026-11-26-02--vlastník-požaduje-odstranit-historická-vydání-i-vlastní-zálohy); hostingové zálohy zachovány. [Plán a uzavření](SERVER_STORAGE_AUDIT_2026-11-25.md#dokončený-úklid-27-11), [protokol](verification/server-storage-20261125/RESULTS.md), [událost E2026-11-27-05](EVENT_LOG.md), [výsledkový PR #553](https://github.com/KovoPraha/evidenceTreninku/pull/553) sloučen jako `5ab2f209`.
 
 ## D2026-11-26-20 — veřejný rozvrh ponechat pro všechny, sportovci zpřístupnit osobní vstup
