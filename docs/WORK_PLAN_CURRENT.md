@@ -4,6 +4,10 @@
 
 VYDÁNÍ SCHVÁLENO / ČEKÁ CI. Vlastník vývoj KIS; pokyn „sloučit a nasadit“ 1. 12. 2026. Větev `codex/uiux-audit-20261201` pushnuta, worktree mimo hlavní checkout, base `a90c1cc9`; [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) otevřený. [Plán a postup vydání](UI_UX_AUDIT_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md). Závislost přihlášených toků: pouze syntetické účty a oddělená DB. Implementace `32ff66fc` 20/20 CI SUCCESS; po zeleném HEAD merge, chráněný deploy a čtecí postcheck. Lidské UAT samostatně.
 
+## SEC02 — hloubková bezpečnostní kontrola (1. 12. 2026)
+
+SLOUČENO / SPOLEČNÝ DEPLOY ČEKÁ. [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) → `b7d8bc94`; 11/11 CI PASS včetně PHPUnit a MariaDB 10.3/11.4. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md). Opraveno čtení dvou AJAX tras po odebrání práva a delegace koordinátora. Větev `codex/security-deep-audit-20261201`, oddělený worktree; další krok společný chráněný deploy po UI PR #565 a následné přihlášené UAT.
+
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
 NASAZENO / PŘIHLÁŠENÉ UAT A JEDNOTLIVÉ PLATBY OTEVŘENÉ. Vlastník Marek/klub, vývoj KIS; větev implementace `codex/makeup-external-payments-20261201`, vydání `codex/makeup-external-payments-release-20261201`. [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) měl 11/11 CI PASS a byl sloučen jako `d515810c`. [Chráněný deploy 46704133646](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46704133646) SUCCESS na stejném SHA, záloha 403 tabulek, migrace `pending=[]`, zachované VS, HTTP 200. [Rozsah, důvody a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md#produkční-vydání-1-12-2026). Další krok: klub dodá konkrétní účasti a doklady externích úhrad; správce je po přihlášeném ověření jednotlivě potvrdí.

@@ -1,5 +1,21 @@
 # SEC01 — Bezpečnostní audit aplikace 8. 11. 2026
 
+## SEC02 — hloubková kontrola současného kódu (1. 12. 2026)
+
+- Stav: K REVIZI v [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564); místní oprava i CI implementačního stromu hotové, merge/deploy/UAT oddělené. Vlastník vývoj KIS, zadání vlastníka v této relaci.
+- Rozsah oprávnění: čtecí audit, oprava potvrzených vad, syntetické ověření, dokumentace a PR. Produkční nasazení a provozní aktivace nejsou tímto zadáním určeny.
+- Základ `origin/main` `a90c1cc9`, větev `codex/security-deep-audit-20261201`, samostatný worktree `C:\xampp\worktrees\evidencePavel-security-deep-20261201`.
+- Postup: zmapovat webové hranice, autentizaci/autorizaci, CSRF, vstupy, SQL, soubory, externí volání a zamčené závislosti; nálezy reprodukovat, opravit a přidat cílené regrese.
+- Varianty: starší SEC01 je výchozí podklad; nové závěry se opírají o současný zdroj. Preventivní refaktor bez doložené vady není součástí opravy.
+- Akceptace: výsledkový protokol s konkrétními PASS/FAIL/NOT RUN, kontrola dokumentace a diffu, předání přes PR. Závislosti: dostupné místní PHP/Composer, CI a revize.
+- Předání: implementační commit `d4470bd7` a evidenční `5d596241` pushnuté; PR #564 připravený k revizi. CI na `5d596241` 11/11 PASS včetně PHPUnit 2570/60882, unixových 3/45 a obou MariaDB smoke běhů; [důkazy](verification/security-deep-audit-20261201/RESULTS.md). Další krok: revize a samostatné rozhodnutí o merge/vydání. Produkční nasazení a přihlášená přejímka vyžadují samostatný krok.
+
+### SEC02-1 — čtecí AJAX sportovišť obcházel nastavené oprávnění (střední)
+
+Na `origin/main` obě trasy kontrolovaly pouze přítomnost `trener_id` a pracovní pozici. `ajax_denny_rozvrh.php` vrací interní názvy tréninků, jména trenérů a zkrácené poznámky rezervací; `ajax_dostupnost_sportovist.php` vrací obsazenost. Nadřazené stránky `kalendar_sportovist.php` a `rezervovat_sportoviste.php` navíc vyžadují aktuální legacy oprávnění z DB. Pokud je trenérovi toto oprávnění odebráno nebo zpřísněno, přímé AJAX čtení původně zůstalo dostupné. Anonymní přístup ani zneužití v produkci nejsou doložené.
+
+Oprava ověřuje stejné oprávnění před prvním čtením dat. Registr tras nyní explicitně umožňuje koordinátorovi oba AJAX požadavky podporované rezervovací stránkou. Varianta omezit jen položky menu byla zamítnuta, protože přímou URL nechrání. [Rozhodnutí](DECISION_LOG.md#d2026-12-01-sec02), [ověření](verification/security-deep-audit-20261201/RESULTS.md).
+
 ## Převzetí na aktuální main — 21. 11. 2026
 
 Původní [PR #391](https://github.com/KovoPraha/evidenceTreninku/pull/391) zůstal otevřený s konflikty v obecných projektových dokumentech. Jeho změny `includes/private_storage.php` a `tests/Unit/PrivateStorageTest.php` byly porovnány s dnešním `main`: po původní základně se tyto dva soubory věcně nezměnily. Byly proto přeneseny spolu s tímto auditem do [PR #504](https://github.com/KovoPraha/evidenceTreninku/pull/504) z větve `codex/wip-reconciliation-20261121`, založené na `origin/main` po #503. Tím se nemíchají zastaralé přehledy z 8. 11. do dnešního release stavu.
