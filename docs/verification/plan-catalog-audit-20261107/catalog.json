@@ -72,15 +72,27 @@
     {
       "id": "PL-SEC01-20261108",
       "path": "docs/SECURITY_AUDIT_2026-11-08.md",
-      "title": "SEC01 — soukromé úložiště",
+      "title": "SEC01 a SEC02 — bezpečnostní audity",
       "primary": true,
       "role": "plan",
       "status": "PARTIAL",
-      "registry": "WIP-AUDIT-01/SEC01",
-      "disposition": "#504 sloučený a nasazený na 11505aed; 11 CI PASS, přihlášená provozní přejímka soukromého dokumentu otevřená.",
+      "registry": "WIP-AUDIT-01/SEC01; SEC02",
+      "disposition": "SEC01 #504 sloučený a nasazený; provozní přejímka soukromého dokumentu otevřená. SEC02 oprava AJAX práv v PR #564; CI implementačního stromu 11/11 PASS, merge/nasazení otevřené.",
       "evidence": [
-        "docs/verification/worktree-reconciliation-20261121/RESULTS.md"
+        "docs/verification/worktree-reconciliation-20261121/RESULTS.md",
+        "docs/verification/security-deep-audit-20261201/RESULTS.md"
       ]
+    },
+    {
+      "id": "PL-SEC02-result-20261201",
+      "path": "docs/verification/security-deep-audit-20261201/RESULTS.md",
+      "title": "SEC02 — výsledky kontroly",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "SEC02",
+      "disposition": "Čtecí audit, místní syntetické ověření a meze; produkční přejímka oddělená.",
+      "evidence": []
     },
     {
       "id": "PL-coach-attendance-20261113",

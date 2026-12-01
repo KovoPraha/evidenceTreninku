@@ -1,9 +1,20 @@
 <?php
+
 require_once __DIR__ . '/includes/session_security.php';
 app_session_start();
-if (!isset($_SESSION['trener_id'])) { http_response_code(403); echo json_encode(['error' => 'Unauthorized']); exit; }
+if (!isset($_SESSION['trener_id'])) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Unauthorized']);
+    exit;
+}
 require_once 'db.php';
 header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/includes/funkce.php';
+if (!canAccess('rezervace_sportovist')) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Forbidden']);
+    exit;
+}
 
 $sportId = (int)($_GET['sportoviste_id'] ?? 0);
 $datum   = $_GET['datum']  ?? '';

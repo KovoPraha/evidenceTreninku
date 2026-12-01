@@ -32,7 +32,8 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 | PL-DOC01-Q2-WINDOW-TXT | [Q2-TIME hodnoty po zavření okna](verification/training-form-uat-20261109/after-window-close-fields.txt) | artifact / SUPPORT | Q2-TIME |
 | PL-DOC01-Q2-RELOAD-PNG | [Q2-TIME stav po reloadu](verification/training-form-uat-20261109/after-reload-status.png) | artifact / SUPPORT | Q2-TIME |
 | PL-DOC01-Q2-CONCEPT-PNG | [Q2-TIME stav konceptu](verification/training-form-uat-20261109/concept-status.png) | artifact / SUPPORT | Q2-TIME |
-| PL-SEC01-20261108 | [SEC01 — soukromé úložiště](SECURITY_AUDIT_2026-11-08.md) | plan / PARTIAL | WIP-AUDIT-01/SEC01 |
+| PL-SEC01-20261108 | [SEC01 a SEC02 — bezpečnostní audity](SECURITY_AUDIT_2026-11-08.md) | plan / PARTIAL | WIP-AUDIT-01/SEC01; SEC02 |
+| PL-SEC02-result-20261201 | [SEC02 — výsledky kontroly](verification/security-deep-audit-20261201/RESULTS.md) | verification / SUPPORT | SEC02 |
 | PL-WIP-AUDIT-20261121 | [Inventura starých checkoutů](verification/worktree-reconciliation-20261121/RESULTS.md) | evidence / SUPPORT | WIP-AUDIT-01/SEC01 |
 | PL-coach-attendance-20261113 | [E4-06 — docházka trenéra z rozvrhu](COACH_ATTENDANCE_2026-11-13.md) | plan / PARTIAL | E4-06 |
 | PL-9d3bb013a4 | [KIS-ACT-01 — aktivace importovaných rodičů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md) | plan / PARTIAL | KIS-ACT-01 |
