@@ -22,6 +22,13 @@ function newMemberImportMain(): void
     }
     $payload = json_decode($bytes, true, 512, JSON_THROW_ON_ERROR);
     $rows = newMemberImportValidate($payload);
+    $noticeExisting = $payload['notice_existing'] ?? false;
+    if ($mode === 'apply' && (($rows[0]['expected_existing_id'] ?? null) === null
+        || ($rows[1]['expected_existing_id'] ?? null) !== null
+        || ($rows[2]['expected_existing_id'] ?? null) === null
+        || ($rows[3]['expected_existing_id'] ?? null) !== null)) {
+        throw new RuntimeException('Unexpected import decision plan.');
+    }
     $_SERVER['HTTP_HOST'] = 'kis.kovopraha.cz';
     $_SERVER['SERVER_NAME'] = 'kis.kovopraha.cz';
     require $root . '/config.php';
@@ -49,7 +56,7 @@ function newMemberImportMain(): void
     ]);
     newMemberImportSchema($pdo);
     if ($mode === 'status') {
-        echo json_encode(newMemberImportStatus($pdo, $rows), JSON_THROW_ON_ERROR) . "\n";
+        echo json_encode(newMemberImportStatus($pdo, $rows, $noticeExisting), JSON_THROW_ON_ERROR) . "\n";
         return;
     }
     $lock = false;
@@ -76,16 +83,30 @@ function newMemberImportMain(): void
         }
         $personIds = [];
         $noticeIds = [];
+        $createdCount = 0;
+        $reusedCount = 0;
         foreach ($rows as $row) {
-            $personId = newMemberImportCreatePerson($pdo, $row);
+            $reused = ($row['expected_existing_id'] ?? null) !== null;
+            if ($reused) {
+                $personId = $row['expected_existing_id'];
+                $reusedCount++;
+            } else {
+                $personId = newMemberImportCreatePerson($pdo, $row);
+                $createdCount++;
+            }
             $personIds[] = $personId;
-            $noticeIds[] = newMemberImportQueueNotice($pdo, $row, $personId);
+            if (!$reused || $noticeExisting) {
+                $noticeIds[] = newMemberImportQueueNotice($pdo, $row, $personId, $reused);
+            }
         }
-        if (count($personIds) !== 4 || count(array_unique($personIds)) !== 4 || count($noticeIds) !== 4) {
+        $expectedNoticeCount = $noticeExisting ? 4 : 2;
+        if (count($personIds) !== 4 || count(array_unique($personIds)) !== 4
+            || $createdCount !== 2 || $reusedCount !== 2 || count($noticeIds) !== $expectedNoticeCount) {
             throw new RuntimeException('Import postcondition failed.');
         }
         $pdo->commit();
-        echo json_encode(['ok' => true, 'created_count' => 4, 'queued_count' => 4,
+        echo json_encode(['ok' => true, 'created_count' => $createdCount, 'reused_count' => $reusedCount,
+            'queued_count' => count($noticeIds), 'expected_notice_count' => $expectedNoticeCount,
             'person_ids' => $personIds, 'notice_ids' => $noticeIds], JSON_THROW_ON_ERROR) . "\n";
     } finally {
         if ($pdo->inTransaction()) {
@@ -104,10 +125,18 @@ function newMemberImportValidate(mixed $payload): array
         || !isset($payload['rows']) || !is_array($payload['rows']) || count($payload['rows']) !== 4) {
         throw new InvalidArgumentException('Unexpected private payload shape.');
     }
+    if (isset($payload['notice_existing']) && !is_bool($payload['notice_existing'])) {
+        throw new InvalidArgumentException('Invalid notice policy.');
+    }
     $emails = [];
     foreach ($payload['rows'] as $index => $row) {
         if (!is_array($row) || ($row['source_row'] ?? null) !== $index + 1) {
             throw new InvalidArgumentException('Unexpected source row.');
+        }
+        $existingId = $row['expected_existing_id'] ?? null;
+        if ($existingId !== null && (!is_int($existingId) || $existingId < 1
+            || !in_array($index + 1, [1, 3], true))) {
+            throw new InvalidArgumentException('Unexpected existing-person assignment.');
         }
         foreach (['first_name','last_name','email','phone','subject','body'] as $key) {
             if (!isset($row[$key]) || !is_string($row[$key]) || trim($row[$key]) === '') {
@@ -213,9 +242,25 @@ function newMemberImportPreflight(PDO $pdo, array $rows): array
         $notice = $pdo->prepare('SELECT COUNT(*) FROM club_event_notifications WHERE dedupe_key=?');
         $notice->execute([newMemberImportDedupe($row)]);
         $noticeCount = (int)$notice->fetchColumn();
-        $clear = $match['level'] === PERSON_MATCH_NONE && $contactCount === 0 && $rcCount === 0 && $noticeCount === 0;
+        $existingId = $row['expected_existing_id'] ?? null;
+        $reuse = $existingId !== null && count($candidateDetails) === 1
+            && count($contactIds) === 1 && $contactIds[0] === $existingId
+            && $candidateDetails[0]['id'] === $existingId
+            && $candidateDetails[0]['email_match'] && $candidateDetails[0]['state'] === 'aktivni';
+        if ($reuse && $row['birth_date'] !== null) {
+            $reuse = $candidateDetails[0]['level'] === PERSON_MATCH_EXACT
+                && $candidateDetails[0]['birth_date_match'] === true;
+        } elseif ($reuse) {
+            $reuse = $candidateDetails[0]['level'] === PERSON_MATCH_SIMILARITY
+                && in_array('P2', $candidateDetails[0]['rules'], true)
+                && $candidateDetails[0]['phone_match']
+                && $candidateDetails[0]['existing_birth_date_present'];
+        }
+        $create = $existingId === null && $match['level'] === PERSON_MATCH_NONE && $contactCount === 0;
+        $clear = ($reuse || $create) && $rcCount === 0 && $noticeCount === 0;
         $ok = $ok && $clear;
         $results[] = ['source_row' => $row['source_row'], 'clear' => $clear,
+            'action' => $clear ? ($reuse ? 'reuse' : 'create') : 'review',
             'name_candidate_count' => count($match['candidates']), 'name_candidates' => $candidateDetails,
             'contact_candidate_count' => $contactCount, 'contact_candidate_ids' => $contactIds,
             'birth_number_candidate_count' => $rcCount, 'prior_notice_count' => $noticeCount];
@@ -271,29 +316,32 @@ function newMemberImportDedupe(array $row): string
     return 'new_member_20261201:' . $row['source_row'];
 }
 
-function newMemberImportQueueNotice(PDO $pdo, array $row, int $personId): int
+function newMemberImportQueueNotice(PDO $pdo, array $row, int $personId, bool $reused = false): int
 {
-    $check = $pdo->prepare("SELECT id,stav_clenstvi FROM sportovci WHERE id=? AND stav_clenstvi='cekajici' AND stav_manualni=1");
+    $check = $pdo->prepare('SELECT id,stav_clenstvi,stav_manualni FROM sportovci WHERE id=?');
     $check->execute([$personId]);
-    if (!$check->fetch()) {
+    $person = $check->fetch();
+    if (!$person || ($reused && $person['stav_clenstvi'] !== 'aktivni')
+        || (!$reused && ($person['stav_clenstvi'] !== 'cekajici' || (int)$person['stav_manualni'] !== 1))) {
         throw new RuntimeException('Profile verification failed before notice.');
     }
     $insert = $pdo->prepare('INSERT INTO club_event_notifications (dedupe_key,notification_type,recipient_email,recipient_name,subject_plain,body_plain) VALUES (?,?,?,?,?,?)');
-    $insert->execute([newMemberImportDedupe($row),'member_profile_added',$row['email'],
+    $insert->execute([newMemberImportDedupe($row),$reused ? 'member_profile_confirmed' : 'member_profile_added',$row['email'],
         $row['first_name'] . ' ' . $row['last_name'],$row['subject'],$row['body']]);
     return (int)$pdo->lastInsertId();
 }
 
 /** @param list<array<string,mixed>> $rows */
-function newMemberImportStatus(PDO $pdo, array $rows): array
+function newMemberImportStatus(PDO $pdo, array $rows, bool $noticeExisting = false): array
 {
     $result = [];
     foreach ($rows as $row) {
         $notice = $pdo->prepare('SELECT id,status,sent_at,attempts FROM club_event_notifications WHERE dedupe_key=?');
         $notice->execute([newMemberImportDedupe($row)]);
         $item = $notice->fetch();
+        $skipped = $row['expected_existing_id'] !== null && !$noticeExisting;
         $result[] = ['source_row' => $row['source_row'], 'notice_id' => $item ? (int)$item['id'] : null,
-            'status' => $item['status'] ?? 'missing', 'attempts' => $item ? (int)$item['attempts'] : 0,
+            'status' => $item['status'] ?? ($skipped ? 'skipped' : 'missing'), 'attempts' => $item ? (int)$item['attempts'] : 0,
             'sent_at' => $item['sent_at'] ?? null];
     }
     return ['ok' => true, 'rows' => $result];

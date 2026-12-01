@@ -2,7 +2,7 @@
 
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
 
-IMPORT VLASTNÍKEM POVOLEN, PRODUKČNÍ ZÁPIS NOT RUN. Chybějící údaje řádků 3/4 se doplní později v administraci. [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555) 11/11 CI a merge `a0a7b55c`; [cílený preview 46685998619](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46685998619) zastavil dávku na možných shodách řádků 1/3, řádky 2/4 čisté. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [protokol](verification/new-member-import-20261201/RESULTS.md). Větev `codex/new-member-import-diagnostic-20261201` z `origin/main`: neosobní detail shod, znovu živý preview, pak přesný zápis a oznámení jen po ověření.
+IMPORT VLASTNÍKEM POVOLEN, PRODUKČNÍ ZÁPIS NOT RUN. Chybějící údaje řádků 3/4 se doplní později. [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555) a [#557](https://github.com/KovoPraha/evidenceTreninku/pull/557) sloučeny, 11/11 CI. [Detailní preview 46688895476](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46688895476): řádky 1/3 již aktivní profily, 2/4 čisté. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [rozhodnutí](DECISION_LOG.md#d2026-12-01-04--zachovat-dva-existující-profily-a-založit-dva-chybějící), [protokol](verification/new-member-import-20261201/RESULTS.md). Větev `codex/new-member-import-apply-20261201`: zachovat dva stávající beze změny, založit dva čekající; nový živý preview, záloha, zápis a pravdivé oznámení rodičům podle volby vlastníka.
 
 
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)
