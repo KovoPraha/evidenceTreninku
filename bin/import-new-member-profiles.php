@@ -11,7 +11,7 @@ function newMemberImportMain(): void
     $expectedHash = (string)getenv('NEW_MEMBER_EXPECT_SHA256');
     if (PHP_SAPI !== 'cli' || getenv('APP_HOST') !== 'kis.kovopraha.cz'
         || $root === false || !is_file($root . '/config.php')
-        || !in_array($mode, ['preview', 'apply', 'status'], true)
+        || !in_array($mode, ['preview', 'apply', 'status', 'send'], true)
         || !preg_match('/^[a-f0-9]{64}$/D', $expectedHash)
         || !is_file($payloadPath)) {
         throw new RuntimeException('Unexpected import target or inputs.');
@@ -23,7 +23,7 @@ function newMemberImportMain(): void
     $payload = json_decode($bytes, true, 512, JSON_THROW_ON_ERROR);
     $rows = newMemberImportValidate($payload);
     $noticeExisting = $payload['notice_existing'] ?? false;
-    if ($mode === 'apply' && (!$noticeExisting || ($rows[0]['expected_existing_id'] ?? null) === null
+    if (in_array($mode, ['apply', 'send'], true) && (!$noticeExisting || ($rows[0]['expected_existing_id'] ?? null) === null
         || ($rows[1]['expected_existing_id'] ?? null) !== null
         || ($rows[2]['expected_existing_id'] ?? null) === null
         || ($rows[3]['expected_existing_id'] ?? null) !== null)) {
@@ -57,6 +57,19 @@ function newMemberImportMain(): void
     newMemberImportSchema($pdo);
     if ($mode === 'status') {
         echo json_encode(newMemberImportStatus($pdo, $rows, $noticeExisting), JSON_THROW_ON_ERROR) . "\n";
+        return;
+    }
+    if ($mode === 'send') {
+        $locked = (int)$pdo->query("SELECT GET_LOCK('new_member_mail_20261201',10)")->fetchColumn() === 1;
+        if (!$locked) {
+            throw new RuntimeException('Mail lock unavailable.');
+        }
+        try {
+            $result = newMemberImportSend($pdo, $rows, 'clubEventNotificationMailSender');
+            echo json_encode($result, JSON_THROW_ON_ERROR) . "\n";
+        } finally {
+            $pdo->query("SELECT RELEASE_LOCK('new_member_mail_20261201')")->fetchColumn();
+        }
         return;
     }
     $lock = false;
@@ -345,6 +358,98 @@ function newMemberImportStatus(PDO $pdo, array $rows, bool $noticeExisting = fal
             'sent_at' => $item['sent_at'] ?? null];
     }
     return ['ok' => true, 'rows' => $result];
+}
+
+/**
+ * Claim only this batch after checking all four exact queued messages and profiles.
+ * An uncertain transport outcome is held for manual review and must never be replayed blindly.
+ * @param list<array<string,mixed>> $rows
+ * @param callable(string,string,string):bool $sender
+ * @return array<string,mixed>
+ */
+function newMemberImportSend(PDO $pdo, array $rows, callable $sender): array
+{
+    if (count($rows) !== 4 || array_column($rows, 'source_row') !== [1, 2, 3, 4]) {
+        throw new RuntimeException('Unexpected mail batch.');
+    }
+    $mysql = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+    $pdo->beginTransaction();
+    try {
+        $claimed = [];
+        foreach ($rows as $row) {
+            $reused = $row['expected_existing_id'] !== null;
+            $type = $reused ? 'member_profile_confirmed' : 'member_profile_added';
+            $find = $pdo->prepare('SELECT * FROM club_event_notifications WHERE dedupe_key=?'
+                . ($mysql ? ' FOR UPDATE' : ''));
+            $find->execute([newMemberImportDedupe($row)]);
+            $notice = $find->fetch(PDO::FETCH_ASSOC);
+            if (!$notice || $notice['notification_type'] !== $type
+                || !hash_equals((string)$row['email'], (string)$notice['recipient_email'])
+                || !hash_equals((string)$row['subject'], (string)$notice['subject_plain'])
+                || !hash_equals((string)$row['body'], (string)$notice['body_plain'])
+                || $notice['recipient_name'] !== $row['first_name'] . ' ' . $row['last_name']
+                || $notice['status'] !== 'pending' || (int)$notice['attempts'] !== 0
+                || $notice['claim_token'] !== null
+                || strtotime((string)$notice['available_at']) > time()) {
+                throw new RuntimeException('Exact notice preflight failed.');
+            }
+            $profile = $pdo->prepare('SELECT id,stav_clenstvi,stav_manualni FROM sportovci '
+                . 'WHERE jmeno=? AND prijmeni=? AND email=?'
+                . ($row['birth_date'] === null ? '' : ' AND narozeni=?')
+                . ($reused ? ' AND id=?' : '')
+                . ($mysql ? ' FOR UPDATE' : ''));
+            $args = [$row['first_name'], $row['last_name'], $row['email']];
+            if ($row['birth_date'] !== null) {
+                $args[] = $row['birth_date'];
+            }
+            if ($reused) {
+                $args[] = $row['expected_existing_id'];
+            }
+            $profile->execute($args);
+            $matches = $profile->fetchAll(PDO::FETCH_ASSOC);
+            if (count($matches) !== 1
+                || $matches[0]['stav_clenstvi'] !== ($reused ? 'aktivni' : 'cekajici')
+                || (!$reused && (int)$matches[0]['stav_manualni'] !== 1)) {
+                throw new RuntimeException('Profile preflight failed.');
+            }
+            $notice['claim_token'] = bin2hex(random_bytes(16));
+            $claimed[] = $notice;
+        }
+        $claim = $pdo->prepare("UPDATE club_event_notifications SET status='processing',attempts=1,"
+            . 'claimed_at=CURRENT_TIMESTAMP,claim_token=?,updated_at=CURRENT_TIMESTAMP '
+            . "WHERE id=? AND status='pending' AND attempts=0 AND claim_token IS NULL");
+        foreach ($claimed as $notice) {
+            $claim->execute([$notice['claim_token'], (int)$notice['id']]);
+            if ($claim->rowCount() !== 1) {
+                throw new RuntimeException('Notice claim failed.');
+            }
+        }
+        $pdo->commit();
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $exception;
+    }
+    $sent = 0;
+    $failed = 0;
+    foreach ($claimed as $notice) {
+        try {
+            $accepted = $sender($notice['recipient_email'], $notice['subject_plain'], $notice['body_plain']);
+            if ($accepted !== true) {
+                clubEventNotificationHold($pdo, $notice, 'transport_rejected: manual review required');
+                $failed++;
+                continue;
+            }
+            clubEventNotificationComplete($pdo, (int)$notice['id'], $notice['claim_token'], true);
+            $sent++;
+        } catch (Throwable $exception) {
+            clubEventNotificationHold($pdo, $notice, 'delivery_unknown: manual review required');
+            $failed++;
+        }
+    }
+    return ['ok' => $sent === 4 && $failed === 0, 'targeted_count' => count($claimed),
+        'sent_count' => $sent, 'failed_count' => $failed];
 }
 
 if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
