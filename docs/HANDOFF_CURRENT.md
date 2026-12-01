@@ -3,7 +3,7 @@
 TRAINING-TELEGRAM-01 KONCEPT: [dvě oddělené cesty](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
 pro vlastníka přes Rickyho a veřejná hlášení trenérů přes samostatného bota.
 Zdrojový přístup ověřen; politika přijetí a jmenná docházka otevřené.
-Implementace/provoz NOT RUN; větev `codex/training-telegram-concept-20261201`.
+[Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560); implementace/provoz NOT RUN.
 
 
 MAKEUP-EXTERNAL-PAYMENT-01: vlastník povolil nasazení kódu a migrace, ne jednotlivých plateb. [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) v izolovaném worktree, head `e7c9f913` měl [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) 11/11 PASS; nová release evidence čeká na CI. [Plán vydání](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [registr](WORK_PLAN_CURRENT.md#makeup-external-payment-01--externí-platby-kroužků-1-12-2026), [testy](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: merge po kontrolách, chráněný deploy z `main` s UAT/import false, živá kontrola a výsledková evidence. Přihlášené UAT zatím NOT RUN.

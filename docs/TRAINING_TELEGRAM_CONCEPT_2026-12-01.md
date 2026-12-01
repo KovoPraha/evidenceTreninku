@@ -189,4 +189,6 @@ produkční čtení soukromých dat, produkční zápis, merge, deploy, aktivace
 Další krok: vlastník určí přijetí hlášení (kontrola / okamžité neověřené
 přijetí / jednorázové propojení) a zda MVP zahrnuje jmennou docházku. Poté
 upřesnit kontrakt a vybrat umístění služby podle skutečných možností hostingu.
-Předání: lokální dokumentace; push a draft PR budou zapsány po skutečném provedení.
+Předání: větev pushnuta, otevřen [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
+Souběžné změny main převzaty rebase na `4694ec46`; jejich obsah zachován.
+PR není sloučen; koncept není součástí společného main. CI viz aktuální PR.

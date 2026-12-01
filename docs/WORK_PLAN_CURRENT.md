@@ -8,6 +8,7 @@ Oprávnění: průzkum a dokumentace; implementace, merge, nasazení a provoz NO
 Vlastní větev/worktree `codex/training-telegram-concept-20261201`, base `001127b7`.
 Další krok: politika přijetí, rozsah docházky a konkrétní host; bez odpovědi
 pouze pracovní návrh hlášení ke kontrole bez jmenné docházky. Zdrojový přístup PASS.
+Předání: [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560), nesloučen; dokumentační kontrola a diff PASS.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

@@ -6,6 +6,7 @@ Ověřen přístup přes GitHub a existující místní kopie; vytvořena izolov
 `codex/training-telegram-concept-20261201` z `001127b7`. Zdrojový průzkum ukázal
 session/CSRF zápis a návaznosti uzavření docházky na náhrady. Vznikl
 [koncept](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), propojený registr a přehledy.
+Předáno přes [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560); kontrola dokumentace/diff PASS.
 Jde o návrh, ne nasazení. Politika přijetí, jmenná docházka a umístění otevřené;
 žádné soukromé runtime údaje Rickyho ani produkční data se nečetly/neměnily.
 
