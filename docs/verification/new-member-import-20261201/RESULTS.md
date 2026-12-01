@@ -15,4 +15,4 @@ Dokumentační kontrola `php tools/check-current-docs.php`: **PASS**, `CURRENT_S
 
 Soukromý normalizovaný manifest `nový člen - podklad importu 2026-12-01.json` je na ploše vlastníka. Má zdrojový řádek, normalizovaná jména, datum, původní adresní text, rodičovský kontakt, stav doplnění a čtyři individualizované návrhy oznámení. RČ neobsahuje a není určen k přímému spuštění proti databázi ani k odeslání. Po každé úpravě původního sešitu je nutné manifest a návrhy obnovit; do té doby má přednost původní sešit a tento záznam omezení.
 
-Repozitářový podklad a podmínky dokončení jsou v [pracovním plánu](../../MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#new-member-import-01--příprava-čtyř-profilů-z-tabulky-1-12-2026). Test dokumentace a stav PR se doplní při předání.
+Repozitářový podklad a podmínky dokončení jsou v [pracovním plánu](../../MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#new-member-import-01--příprava-čtyř-profilů-z-tabulky-1-12-2026). Příprava je pushnutá v [PR #555](https://github.com/KovoPraha/evidenceTreninku/pull/555), otevřeném bez merge a deploye.
