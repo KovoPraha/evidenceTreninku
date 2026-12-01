@@ -8,10 +8,10 @@
       "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
       "title": "KIS integrace klubového asistenta a Rickyho",
       "primary": true,
-      "role": "concept",
-      "status": "CONCEPT",
+      "role": "plan",
+      "status": "IN_PROGRESS",
       "registry": "TRAINING-TELEGRAM-01",
-      "disposition": "Nový soukromý klubovy-asistent a struktura hotové; Telegram MVP a Rickyho čtení/učení navrženy. API a provoz NOT RUN.",
+      "disposition": "Implementace přímého platného zápisu přes bota a odděleného Ricky read; syntetické ověřování. Produkční aktivace NOT RUN.",
       "evidence": []
     },
     {
@@ -23,7 +23,9 @@
       "status": "PARTIAL",
       "registry": "MAKEUP-EXTERNAL-PAYMENT-01",
       "disposition": "Kód připraven; PR, produkční nasazení a přihlášené UAT otevřené.",
-      "evidence": ["docs/verification/makeup-external-payments-20261201/RESULTS.md"]
+      "evidence": [
+        "docs/verification/makeup-external-payments-20261201/RESULTS.md"
+      ]
     },
     {
       "id": "PL-server-storage-20261125",
@@ -34,7 +36,9 @@
       "status": "PARTIAL",
       "registry": "SERVER-STORAGE-01",
       "disposition": "Čtecí inventura; provozní úklid a ověření obnovy hostingových záloh otevřené.",
-      "evidence": ["docs/verification/server-storage-20261125/RESULTS.md"]
+      "evidence": [
+        "docs/verification/server-storage-20261125/RESULTS.md"
+      ]
     },
     {
       "id": "PL-kis-access-status-20261124",
@@ -45,7 +49,9 @@
       "status": "PARTIAL",
       "registry": "KIS-ACCESS-STATUS-01",
       "disposition": "Místní implementace a cílené testy; produkční inventura, merge, nasazení a UAT otevřené.",
-      "evidence": ["docs/verification/account-access-status-20261124/RESULTS.md"]
+      "evidence": [
+        "docs/verification/account-access-status-20261124/RESULTS.md"
+      ]
     },
     {
       "id": "PL-auth-mail-tester-20261124",

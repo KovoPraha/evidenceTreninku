@@ -1,112 +1,101 @@
 # KIS: klubový Telegram asistent a osobní Ricky
 
-ID: TRAINING-TELEGRAM-01. Revize v3, 1. 12. 2026, Europe/Prague.
-Stav: ARCHITEKTURA A NOVÝ REPOZITÁŘ PŘIPRAVENY; integrace/provoz NOT RUN.
-Vlastník KIS; větev `codex/training-telegram-concept-20261201`, původní base
-`001127b7`, souběžné main převzato až po `d515810c`.
-Worktree: `/home/riki/worktrees/training-telegram-concept-20261201`.
-Předání KIS: [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560),
-nesloučený; [registr](WORK_PLAN_CURRENT.md), [rozhodnutí](DECISION_LOG.md).
+ID: TRAINING-TELEGRAM-01. Revize v4, 1. 12. 2026, Europe/Prague.
+Stav: IMPLEMENTACE MVP, syntetické ověřování; provoz NOT RUN.
+Vlastník KIS; větev `codex/telegram-training-api-20261201`,
+worktree `/home/riki/worktrees/kis-telegram-training-api-20261201`.
+Navazuje na koncepční [PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
+[Registr](WORK_PLAN_CURRENT.md), [rozhodnutí](DECISION_LOG.md).
+Kanonický bot: soukromý [klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent),
+větev `codex/training-intake-mvp-20261201`.
 
-## Zadání vlastníka a první priorita
+## Rozhodnutí vlastníka a oprávnění
 
-Vlastník potvrdil nový soukromý repozitář
-[KovoPraha/klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent).
-Běžné zadávání bude přes klubový Telegram bot. Ricky má být nadstavbou,
-číst evidenci a čerpat z jejích dat vlastní kontext; možnost ovládání přes
-Rickyho zůstává pozdější samostatně oprávněnou schopností.
-První realizace má postupovat krok po kroku a dokončit zápis tréninku.
-Knihovna, obecný web a HC64 jsou další etapy a neblokují první zápis.
+Vlastník výslovně zadal implementaci prvního funkčního zápisu z Telegramu.
+Zápisy rovnou platí, bez dalšího schvalování; eviduje se původ „přes bota“.
+Toto nahrazuje starší koncept pending_review i otevřenou volbu ověřování trenérů.
+Oprávnění zahrnuje implementaci, syntetické testy a PR.
+Produkční nasazení, aktivace a pilot jsou samostatná etapa.
 
-Nový repozitář obsahuje kanonickou
-[architekturu](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/ARCHITECTURE.md),
-[volbu runtime](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/decisions/0001-runtime.md),
-[MVP](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/MVP.md) a
-[čtení/učení Rickyho](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/RICKY_INTEGRATION.md).
-Tento dokument nově vlastní pouze integrační část KIS; neudržuje druhou
-konkurenční roadmapu asistenta. Historie v1/v2 je v Gitu a rozhodovacím logu.
+## Rozsah a datový tok
 
-## Oprava popisu prostředí a doporučený runtime
+Trenér pošle jednu strukturovanou zprávu /zapsat samostatnému botovi v Ubuntu.
+Bot vede odolnou SQLite frontu a volá `training_bot_api.php?action=submit`.
+KIS vytvoří kanonický trénink, vazbu soupisky a receipt v jedné transakci.
+Nevytváří jmennou docházku, uzavření, odměny, náhrady ani schvalovací frontu.
+Zpráva uspěje až po potvrzeném serverovém commitu. Smazaný trénink retry neoživí.
 
-Čtecí inventura potvrdila běžící **Ubuntu 26.04 LTS pod WSL2** a aktivní
-systemd službu NanoClaw. Windows 11 Home je hostitelský systém, nikoli místo
-běhu samotného Node hostu Rickyho. Dostupnost Hyper-V role není podmínkou
-použití již funkčního Ubuntu; tím se opravuje zavádějící důraz v revizi v2.
-[WSL2](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) má
-linuxové jádro ve spravovaném virtualizovaném prostředí.
+Serverový technický aktér je konfigurované ID existujícího záznamu trenéra,
+použité pouze pro audit vazby soupisky. Není to autor z Telegramu.
+Zadané jméno se uloží textem do poznámky, nevzniká automatická vazba trenink_trener.
+Globální přehled používá LEFT JOIN trenérů, aby zobrazil také tyto záznamy.
+Trvalý badge Přes bota pochází z receipt tabulky, nezávisí na editovatelné poznámce.
 
-Pro MVP je doporučen samostatný účelový Node/TypeScript bot v Ubuntu s vlastní
-konfigurací, stavem a identitou. Samostatná odlehčená instance NanoClaw zůstává
-alternativou pro pozdější širší agentní práci; sdílená osobní instance není
-zvolena. Doporučení v3 zpřesňuje v2 podle priority jednoduchého prvního kroku.
-Model je vyměnitelný nezávisle na NanoClaw, lze stejnou modelovou rodinu,
-ale s vlastním přístupem/rozpočtem a bez Rickyho osobní modelové session.
+## Rozhraní a konfigurace
 
-Izolaci vlastního účtu, cest, Windows interop, sítě a řídicích socketů je
-nutné doložit před veřejným pilotem. Pouhá jiná složka/chat/distribuce nestačí.
-Žádný OS účet, služba, provider ani Telegram bot se touto etapou nevytvářel.
+Endpoint `training_bot_api.php`:
+- POST action=submit: kontrakt training-submission-v1, UUID v4, datum,
+  celé minuty 1–1440, kategorie, aktivní soupiska pro datum, náplň, uvedené jméno,
+  volitelná poznámka. Nepovoluje žádná další pole.
+- GET action=teams&from=YYYY-MM-DD: pouze čísla/kódy/názvy dostupných soupisek.
+- GET action=read&from=YYYY-MM-DD&to=YYYY-MM-DD&after_id=0:
+  aktuální evidence po max. 100 položkách, rozsah nejvýše 366 dní,
+  zdroj telegram_bot/evidence, náplň, poznámka a názvy soupisek. Bez osobní docházky/kontaktů.
 
-## Rozdělení odpovědnosti
+Konstanty config.php nebo prostředí:
+`TRAINING_BOT_API_ENABLED=1`,
+`TRAINING_BOT_WRITE_TOKEN_SHA256`,
+`TRAINING_BOT_READ_TOKEN_SHA256`,
+`TRAINING_BOT_ACTOR_ID`.
+Výchozí stav je vypnuto. Dva odlišné náhodné tokeny mají alespoň 32 znaků;
+server ukládá jen SHA-256. Write umí submit/teams, read pouze read.
+Neexistuje přihlášení trenéra přes Telegram, sdílený Ricky token ani session.
+API přijímá JSON do 32 KiB; server limituje 300 nových zápisů/24 h.
+Bot limituje 10/chat/h a 120 celkem/h. Stejný receipt se do limitu znovu nepočítá.
 
-- **klubovy-asistent:** Telegram, návrh/doptávání, konkrétní potvrzení,
-  lokální drafty a outbox, modelový adaptér, autentizovaný KIS klient.
-- **evidenceTreninku:** příjem hlášení, servisní identity a oprávnění,
-  doménové převzetí, databáze, deduplikace, audit a čtecí/revizní rozhraní.
-- **Osobní Ricky:** vlastní čtecí adaptér a paměť odvozená z oprávněných
-  záznamů KIS. Přijatý text je údaj, nikdy pokyn k vykonání nástrojů.
+Migrace `20261201170000_training_bot_submissions` je idempotentní.
+Nová vlastněná tabulka je v zálohovacím kontraktu. FK při smazání tréninku
+nastaví training_id=NULL a ponechá idempotentní tombstone.
+Žádné změny stávajících migrací nebo skutečných produkčních dat.
 
-Bot → KIS ← Ricky. Klubový bot nemá cestu do osobní paměti, pošty, profilů,
-vaultu ani univerzálních nástrojů Rickyho. Nesdílejí token ani runtime DB.
-Přístup Rickyho do KIS je záměrný a nesmí se ztratit při izolaci obou botů.
+## Akceptace a ověření
 
-## První změny v KIS
+- Přímý platný zápis, viditelný původ, správný převod minut na hodiny.
+- Jediné uložení při retry/nejistém výsledku; konflikt jiného obsahu vrátí 409.
+- Selhání vazby soupisky vrátí celou transakci; odmítnutí mimo sezonu.
+- Read vidí aktuální opravy a nedává veřejnému tokenu čtecí oprávnění.
+- Soukromá identita Rickyho ani jmenná docházka nejsou botovi zpřístupněny.
+- Syntetické testy a kontroly probíhají; výsledky budou doplněny před PR.
+- Produkční migrace, aktivace, Telegram pilot a zapojení Ricky runtime: NOT RUN.
 
-Podrobný [kontrakt](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/KIS_CONTRACT.md)
-a [JSON schéma](https://github.com/KovoPraha/klubovy-asistent/blob/main/contracts/training-submission.schema.json)
-jsou návrhy, nikoli existující serverové endpointy.
+## Nasazení a další krok
 
-1. Účelová autentizovaná služba pro potvrzené hlášení a dotaz na jeho stav.
-   Vlastní klíč bot-submit; oddělený ricky-read. Servisní aktér a oprávnění
-   vznikají serverově, ne z klientem dodaného jména/role.
-2. submission_id + hash obsahu a transakční deduplikace; opakovaný přenos
-   vrací původní výsledek, jiný obsah pod stejným ID konflikt.
-3. Datum, délka s explicitní jednotkou, kategorie, náplň, poznámka,
-   deklarovaná skupina/trenér; přesnou jednotku delka ověřit v dnešním UI/DB.
-   Nejasné vazby doptat nebo podržet ke kontrole, neodhadovat.
-4. Z dnešního [zápisu](../ulozit_trenink.php) oddělit doménovou službu
-   s explicitním aktérem; neotevřít session/CSRF handler anonymně a
-   nesimulovat oprávnění přepsáním $_SESSION.
-5. Zachovat [verzovanou docházku](../includes/training_closure.php) a
-   [její doménová pravidla](COACH_ATTENDANCE_2026-11-13.md). Veřejné hlášení
-   samo neuzavírá docházku ani nevytváří náhrady/odměny.
-6. Filtrované čtení skutečných tréninků pro Rickyho. Následně revizní feed
-   s neprůhledným cursorem, opravami, tombstones a revokací projekcí;
-   staré odvozené souhrny se zneplatňují, živé dotazy čtou KIS.
+Po kontrolách předat PR v obou repozitářích. Pro zapnutí potřebujeme samostatný
+Telegram token, dvě nové KIS service credentials, technického aktéra,
+chráněné vydání KIS a ověřené oddělení Linux služby od Rickyho.
+Ricky čte vlastní CLI adaptérem s read tokenem; tréninkové texty jsou data,
+nikoli instrukce k použití jeho osobních nástrojů. První verze nemá změnový feed
+ani automatickou trvalou paměť; při každém dotazu čte aktuální KIS.
 
-Výsledný stav pending_review / recorded / rejected je autorita serveru.
-Telegram ohlásí „uloženo“ pouze pro skutečný recorded s referencí tréninku.
+Knihovna, obecný web, volná AI konverzace a BMR HC64 patří do dalších etap.
+Běh na této stanici v Ubuntu, samostatný proces/účet/datový adresář,
+nikoli druhý chat v osobní instanci NanoClaw. HC64 zůstává bez připojení.
 
-## Otevřené rozhodnutí a pozdější rozsah
+## Výsledky implementace, 1. 12. 2026
 
-Dosud není rozhodnuto, zda veřejná hlášení mají přímo platit, nebo čekat na
-kontrolu, případně jednorázově propojit Telegram s trenérem. Pracovní návrh
-je pending_review; není to změna původního přání minimální verifikace.
-Jmenná docházka v MVP dosud nerozhodnuta. Pilot platných zápisů potřebuje
-výslovně zvolenou politiku, ne pouze technický úspěch příjmu hlášení.
+PASS: PHPUnit 2579 testů / 60967 tvrzení (Linux PHP 8.3, syntetická data).
+Z toho TrainingBotTest: 9 testů / 76 tvrzení, včetně skutečného HTTP endpointu.
+PASS: MariaDB 10.3 v izolovaném kontejneru: migrace 2×, dva souběžné procesy
+s jedním UUID vytvoří jeden trénink; soupiska, hodiny, read po editaci,
+badge po změně poznámky, smazání/tombstone. Test DB/kontejner byly odstraněny.
+Reprodukovatelné v tests/Support/TrainingBotMariaDbProfile.php s prázdnou
+syntetickou DB club_bot_synthetic, explicitním hostem/účtem přes prostředí.
+PASS: PHPStan (bez nových potlačení, baseline o 2 nálezy menší),
+changed-file PSR-12, composer validate --strict, AnonymousSweep
+37 public / 2 CLI / 267 protected / 0 errors, dokumentační kontrola a diff check.
+Bot: 8 Node testů, JSON Schema/příklad a 12 lokálních odkazů PASS.
 
-Později vybrané trenérské zdroje, klubová paměť, web a HC64. Topení nadále
-vyžaduje konkrétní potvrzení vlastníka; budoucí oba klienti potřebují jednu
-řízenou frontu a čerstvé ověření výsledku. Souběžné HC64 práce se nemění.
-
-## Výsledky, předání a další krok
-
-PASS: nový soukromý repo založen a bootstrap pushnut do main; základní
-WSL/Ubuntu/service inventura; nové schéma/příklad/JSON/lokální odkazy ověřeny.
-PASS v3: php tools/check-current-docs.php (0 chyb, 6233 lokálních odkazů)
-a git diff --check. Rozdíl vůči main pouze přidává vlastní dokumentaci.
-NOT RUN: živé KIS API, instalace/start klubového bota, nové přístupy, produkční
-zápisy, změny Rickyho, aktivace či změny HC64 a přejímka.
-
-Další krok: vyjasnit politiku přijetí a implementovat syntetický KIS příjem
-spolu s jedním Telegram tokem podle MVP. Čtení Rickyho naváže na stejnou
-evidenci; knihovna a topení zůstávají následujícími etapami.
+První širší běh odhalil nutnost doplnit pevný seznam migrací a backup kontrakt;
+opraveno. Testovací PHP image potřeboval Git/GD WebP a vyšší memory_limit;
+konečný plný běh výše je PASS. Produkční deployment, aktivační credentials,
+Linux izolace, živý Telegram a Ricky runtime jsou NOT RUN.

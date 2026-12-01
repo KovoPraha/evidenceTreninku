@@ -2,15 +2,14 @@
 
 ## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
-STRUKTURA/ARCHITEKTURA PŘIPRAVENA. Vlastník potvrdil soukromý projekt
-[klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent), založen/push main.
-První priorita jeden Telegram zápis; Ricky vlastní čtecí/učení nad stejným KIS.
-[Integrační plán KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md); runtime návrh
-je samostatný lehký bot v Ubuntu/WSL2, NanoClaw alternativa pro pozdější rozsah.
-Vlastník KIS; větev `codex/training-telegram-concept-20261201`, souběžné main d515810c zachováno.
-Pověření struktura/plán/repo; API, instalace, provoz a HC64 NOT RUN.
-Další krok politika přijetí, KIS příjem a syntetický Telegram tok; knihovna/topění později.
-[Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560), nesloučen.
+Stav IMPLEMENTACE: vlastník povolil rovnou platné zápisy, pouze původ přes bota.
+[Plán, rozsah, oprávnění a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
+První krok API submit/teams/read, kanonická soupiska, receipt a odolné opakování.
+Závislosti: migrace, technický aktér, vlastní Telegram a dva nezávislé KIS tokeny.
+Testy PASS: 2579 PHP, MariaDB souběh, PHPStan a anonymous sweep. Další krok PR;
+produkční nasazení, aktivace a pilot NOT RUN.
+
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

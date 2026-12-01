@@ -591,3 +591,13 @@ Finální doklady ve vlastní větvi codex/catalog-sort-release-docs-20261119,
 zatím lokálně, po vydání vlastní docs PR bez dalšího nasazení.
 
 19. 11. 2026 — CATSORT dokončen, všechny brány i chráněný deploy PASS. **P11-CATSORT NASAZENO:** [plán](CATALOG_READ_PERFORMANCE_2026-11-07.md#p11-catsort--řazení-katalogu-19-11-2026), [výsledky](verification/catalog-sort-20261119/RESULTS.md). #500/62c00649, [deploy44473829467](https://github.com/KovoPraha/evidenceTreninku/actions/runs/44473829467) SUCCESS,13CI. 10000/1000 přehledHTTP 318.8→237.3ms / 232.7→164.0ms;30native/82HTTP scénářů naDB/4pixelpáry PASS. SQL3outside/6insideTX stejné. Přihlášené produkční UAT NOT RUN; WIP zachovaný.
+
+
+## 1. 12. 2026 — Telegram MVP implementace
+
+Vlastník výslovně zadal přímé platné zápisy bez schvalování, původ přes bota.
+Implementace ve vlastní větvi codex/telegram-training-api-20261201.
+Technický aktér jen audituje vazbu soupisky; uvedené jméno není přihlášení trenéra.
+Veřejný write token a osobní Ricky read token jsou oddělené.
+Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymous sweep. Deploy/aktivace NOT RUN.
+[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
