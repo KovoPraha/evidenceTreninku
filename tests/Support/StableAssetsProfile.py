@@ -69,8 +69,20 @@ def start_servers():
         config=(root/'config.php').read_text().replace('http://127.0.0.1:18099','http://127.0.0.1:'+('18099' if variant=='before' else '18100'))
         (document/'config.php').write_text(config)
         if variant == 'before':
-            for path in ['includes/ui_shell.php','booking/eshop.php']:
-                (document/path).write_bytes(subprocess.check_output(['git','show',base+':'+path],cwd=root))
+            # Keep today's reviewed UI in both variants. Recreate only the
+            # historical filemtime version strategy measured by this profile.
+            shell = (document/'includes/ui_shell.php').read_text()
+            version_lines = "    $versions = require $root . '/includes/ui_asset_versions.php';\n"
+            replacements = [
+                ('bootstrapCssVersion', 'assets/vendor/bootstrap/bootstrap.min.css'),
+                ('bootstrapJsVersion', 'assets/vendor/bootstrap/bootstrap.bundle.min.js'),
+                ('iconsVersion', 'assets/vendor/bootstrap-icons/font/bootstrap-icons.css'),
+                ('cssVersion', 'assets/app-ui.css'), ('jsVersion', 'assets/app-ui.js'),
+            ]
+            old = version_lines + ''.join(f"    ${variable} = $versions['{asset}'];\n" for variable, asset in replacements)
+            earlier = ''.join(f"    ${variable} = (string)(filemtime($root . '/{asset}') ?: '1');\n" for variable, asset in replacements)
+            assert shell.count(old) == 1, 'Expected one reviewed asset version block'
+            (document/'includes/ui_shell.php').write_text(shell.replace(old, earlier))
         stamp=1794302581 if release=='r1' else 1794311532
         for path in paths: os.utime(document/path,(stamp,stamp))
         args=['php','-d','memory_limit=512M','-d','date.timezone=Europe/Prague','-d','display_errors=1','-d','session.save_path='+str(runtime/'sessions'),'-S','127.0.0.1:'+str(port),'-t',str(document)]

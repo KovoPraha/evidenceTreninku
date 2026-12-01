@@ -13,7 +13,7 @@ Stav: implementace ověřována. Zdroj a rozsah: [plán](../../UI_UX_AUDIT_2026-
 
 ## CI po prvním pushi
 
-První běh PR #565: dokumentace, PHPStan/styl, CodeQL a Apache/Chrome kontrola PASS; historické profily `PublicAccountAssets` a `StableAssets` FAIL na záměrných změnách HTML/assetů, protože jejich zdrojové kontrakty připouštěly jen přesné starší úpravy. Kontrakty jsou rozšířeny o přesně ověřené atributy a SHA současného katalogu/CSS, zachovávají kontrolu nezměněných součástí. `WorkspaceAssets` FAIL kvůli dřívější změně sdílené hlavičky vůči historickému baseline; ve srovnání obou variant se použije identická aktuální hlavička. Navazující CI zatím `NOT RUN`.
+První běh PR #565: dokumentace, PHPStan/styl, CodeQL a Apache/Chrome kontrola PASS; historické profily `PublicAccountAssets` a `StableAssets` FAIL na záměrných změnách HTML/assetů, protože jejich zdrojové kontrakty připouštěly jen přesné starší úpravy. Kontrakty jsou rozšířeny o přesně ověřené atributy a SHA současného katalogu/CSS, zachovávají kontrolu nezměněných součástí. `WorkspaceAssets` FAIL kvůli dřívější změně sdílené hlavičky vůči historickému baseline; ve srovnání obou variant se použije identická aktuální hlavička. Druhý běh: `WorkspaceAssets` na MariaDB 10.3 PASS, `PublicAccountAssets` stále FAIL na celém HTML přihlášení a `StableAssets` FAIL na celém HTML po přidání ikony. Přihlašovací srovnání nyní normalizuje pouze dva zdrojovým kontraktem ověřené atributy; stabilní assetový profil připravuje oba běhy z aktuálního UI a mění jen historickou strategii verzování. Třetí CI zatím `NOT RUN`.
 
 ## UI01 — katalog přetéká na mobilu
 
