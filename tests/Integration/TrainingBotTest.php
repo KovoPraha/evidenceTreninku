@@ -61,7 +61,7 @@ final class TrainingBotTest extends TestCase
             $pipes,
             $dir,
             [
-                'TRAINING_BOT_API_ENABLED' => '1', 'TRAINING_BOT_ACTOR_ID' => '7',
+                'TRAINING_BOT_API_ENABLED' => '1', 'TRAINING_BOT_ACTOR_ID' => '7', 'TRAINING_BOT_LEGACY_ENABLED' => '1',
                 'TRAINING_BOT_WRITE_TOKEN_SHA256' => hash('sha256', $write),
                 'TRAINING_BOT_READ_TOKEN_SHA256' => hash('sha256', $read),
             ]

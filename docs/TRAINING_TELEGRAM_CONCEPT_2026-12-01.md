@@ -1,7 +1,7 @@
 # KIS: klubový Telegram asistent a osobní Ricky
 
-ID: TRAINING-TELEGRAM-01. Revize v4, 1. 12. 2026, Europe/Prague.
-Stav: IMPLEMENTACE MVP, syntetické ověřování; provoz NOT RUN.
+ID: TRAINING-TELEGRAM-01. Revize v5, 1. 12. 2026, Europe/Prague.
+Stav: hlasové MVP implementováno a lokálně ověřeno; provoz NOT RUN.
 Vlastník KIS; větev `codex/telegram-training-api-20261201`,
 worktree `/home/riki/worktrees/kis-telegram-training-api-20261201`.
 Navazuje na koncepční [PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
@@ -9,7 +9,12 @@ Navazuje na koncepční [PR #560](https://github.com/KovoPraha/evidenceTreninku/
 Kanonický bot: soukromý [klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent),
 větev `codex/training-intake-mvp-20261201`.
 
-## Rozhodnutí vlastníka a oprávnění
+Aktuálně platí [revize v5](#revize-v5--hlasový-zápis-existujícího-plánu-rozpracováno)
+a [finální výsledky](#finální-ověření-v5). Historický popis v4 níže je nahrazen:
+zápis musí patřit existujícímu plánu, obsahuje skutečnou účast a trenéra.
+Rickyho read vrací také účastníky; v1 endpoint/teams je defaultně vypnutý.
+
+## Historické rozhodnutí v4 a oprávnění
 
 Vlastník výslovně zadal implementaci prvního funkčního zápisu z Telegramu.
 Zápisy rovnou platí, bez dalšího schvalování; eviduje se původ „přes bota“.
@@ -125,3 +130,57 @@ Chrome diagnostika doložila jedinou chybu before varianty: implicitní
 na této adrese existující klubové PNG logo. Nemění tréninkové stránky ani
 jejich měření a nepřeskakuje žádnou konzolovou/síťovou kontrolu.
 Důkaz: běh 46716650625, job 142890440774, safe browser-failures-before.json.
+
+## Revize v5 — hlasový zápis existujícího plánu (rozpracováno)
+
+Nové zadání vlastníka 1. 12. nahrazuje výše popsaný samostatný textový zápis.
+Cíl: zapsat trénink → vybrat vlastní existující plán podle data → hlasově
+vyplnit skutečnou délku, konkrétní účastníky a náplň → okamžitě uložit.
+Whisper běží lokálně; klub používá samostatnou službu bez Rickyho dat.
+Jednorázová serverová vazba Telegram účtu na aktivního trenéra chrání výběr
+plánů a jmennou soupisku. Po přiřazení není přihlášení ani schvalovací fronta.
+Konfigurace skutečných vazeb je otevřená; implementace podporuje více trenérů.
+První hlasový průvodce se ptá na jednotlivá pole; neurčitá jména vyžadují
+upřesnění. Vypsání nového tréninku a obecná AI konverzace jsou další etapa.
+V2 kontrakt nese plán, Telegram identitu, minuty, ID účastníků a náplň.
+KIS znovu ověří aktéra/plán, zamkne plán a atomicky uloží evidenci, docházku,
+vazbu trenéra, snapshot soupisky, stav plánu a receipt; zachová doménové
+finalizace náhrad jako webový formulář. Žádné automatické finanční uzavření.
+V1 endpoint bude výchozím nastavením vypnutý. Nová DB migrace není potřeba:
+vazbu drží stávající planovane_treninky.trenink_id a receipt hash obsahuje plán.
+Akceptace: oddělení účtů, odebraná oprávnění, přesná docházka, neplatný plán,
+souběh/retry bez duplicit, obnova hlasového dialogu, omezené stahování audia,
+smazání dočasného audia, žádné zapsání chybějících či nejasných údajů.
+Větev/worktree/vlastník zůstávají výše. Nasazení, token, pilot: NOT RUN.
+
+## Finální ověření v5
+
+PASS: plný PHPUnit 2586 testů / 61021 tvrzení na PHP 8.3, syntetické DB.
+Z toho oba TrainingBot testy 16 / 122: skutečný HTTP endpoint, scopes,
+vlastní/cizí plán, odebraná role, neznámý účet, revision, docházka,
+rollback, replay a tombstone. Read vrací aktuální skutečné účastníky.
+PASS: MariaDB 10.3 průběžná v5 a MariaDB 11.4 finální v5:
+dva procesy souběžně uloží jediný trénink, docházku, trenéra a stav plánu.
+PASS: PHPStan bez nových potlačení, changed-file PSR-12, anonymous sweep
+37 public / 2 CLI / 267 protected / 0 errors, dokumentace a diff check.
+Bot: 15 testů PASS, včetně skutečného HTTP multipart adapteru a odolného dialogu.
+Český syntetický hlas → místní Whisper → 90 minut PASS (4 CPU, přibližně 39 s).
+Whisper Dockerfile z připnutého v1.9.2 sestaven; klubový samostatný runtime
+nevyžaduje kopii osobního NanoClaw ani jeho credentials.
+
+Konfigurace: TRAINING_BOT_API_ENABLED=1, dva odlišné SHA-256 service tokenů,
+TRAINING_BOT_TRAINER_BINDINGS_JSON jako JSON objekt Telegram ID → integer trainer ID.
+Příklad pouze se syntetickými ID: {"22":7}. Skutečné vazby dosud nenastavené.
+TRAINING_BOT_LEGACY_ENABLED ponechat 0. Botův token @KovoPraha_bot není uložený.
+První verze pracuje po třech hlasových polích, ne jedním volným AI diktátem.
+Zastupování, host mimo soupisku a tvorba plánu zůstávají na webu.
+
+[Bot PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1) a
+[KIS PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563) zůstávají
+předáním implementace. Nové CI bude následovat po pushi; merge NOT RUN.
+Nasazení/migrace, aktivační credentials, efektivní firewall/BPF,
+autostart stanice, skutečný Telegram pilot a zapojení Ricky runtime NOT RUN.
+
+Doplňující finální přepis PASS na vlastním image klubovy-asistent-whisper:1.9.2:
+český WAV 43,44 s, OGG/Opus 40,21 s → 90 minut; tmpfs po konverzi prázdný.
+Testovací služby a sítě odstraněné, produkční runtime nebyl spuštěn.

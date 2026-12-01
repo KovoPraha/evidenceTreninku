@@ -1065,3 +1065,19 @@ Technický aktér jen audituje vazbu soupisky; uvedené jméno není přihláše
 Veřejný write token a osobní Ricky read token jsou oddělené.
 Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymous sweep. Deploy/aktivace NOT RUN.
 [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+
+## 1. 12. 2026 — TRAINING-TELEGRAM-01 v5 hlasový zápis plánu
+
+Nové zadání vlastníka nahrazuje standalone textovou šablonu: výběr vlastního
+existujícího plánu, hlasová délka, jmenná účast a náplň, bez schvalování.
+Implementace ve stejných PR #563 a klubovy-asistent #1; produkce NOT RUN.
+[Plán, rozhodnutí a průběžné výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#revize-v5--hlasový-zápis-existujícího-plánu-rozpracováno).
+Lokální Whisper byl ověřen českým syntetickým hlasem v odděleném kontejneru.
+KIS používá serverové vazby Telegram účtů na trenéry; konkrétní vazby dosud
+nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověření PASS:
+2586 PHP testů / 61021 tvrzení, MariaDB 11.4 souběh, PHPStan, PSR-12,
+15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.
+
+Volba: deterministický průvodce místo odhadu účasti; revision plánu proti
+změně během diktování, atomický zápis docházky a původu. Model není autorita
+pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už existují.

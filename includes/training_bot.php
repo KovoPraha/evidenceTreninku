@@ -20,7 +20,7 @@ function trainingBotAuthorized(string $action, string $authorization): bool
     if (!preg_match('/^[a-f0-9]{64}$/D', $write) || !preg_match('/^[a-f0-9]{64}$/D', $read) || hash_equals($write, $read)) {
         return false;
     }
-    $expected = in_array($action, ['submit', 'teams'], true) ? $write : ($action === 'read' ? $read : '');
+    $expected = in_array($action, ['submit', 'teams', 'plans', 'plan'], true) ? $write : ($action === 'read' ? $read : '');
     return $expected !== '' && preg_match('/^Bearer ([A-Za-z0-9_-]{32,256})$/D', $authorization, $match)
         && hash_equals($expected, hash('sha256', $match[1]));
 }
@@ -138,7 +138,7 @@ function trainingBotSubmit(PDO $pdo, array $input, int $actorId): array
     }
 }
 
-/** Current data, not a cached submission snapshot. No attendance, health or contact data. */
+/** Current data, not a cached submission snapshot. Read credential includes basic attendance, never health or contact data. */
 function trainingBotRead(PDO $pdo, string $from, string $to, int $afterId = 0): array
 {
     trainingBotDate($from);
@@ -157,6 +157,7 @@ function trainingBotRead(PDO $pdo, string $from, string $to, int $afterId = 0): 
     $rows = array_slice($rows, 0, 100);
     $ids = array_column($rows, 'id');
     $teams = [];
+    $participants = [];
     if ($ids !== []) {
         $links = $pdo->prepare('SELECT trenink_id,team_id,team_code_snapshot AS code,team_name_snapshot AS name
             FROM training_roster_links WHERE trenink_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY team_id');
@@ -165,7 +166,18 @@ function trainingBotRead(PDO $pdo, string $from, string $to, int $afterId = 0): 
             $teams[(int) $link['trenink_id']][] = ['id' => (int) $link['team_id'], 'code' => $link['code'], 'name' => $link['name']];
         }
     }
+    if ($ids !== []) {
+        $attendance = $pdo->prepare('SELECT ts.trenink_id,sp.id,sp.jmeno,sp.prijmeni FROM trenink_sportovec ts
+            JOIN sportovci sp ON sp.id=ts.sportovec_id WHERE ts.trenink_id IN ('
+            . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY sp.prijmeni,sp.jmeno,sp.id');
+        $attendance->execute($ids);
+        foreach ($attendance->fetchAll(PDO::FETCH_ASSOC) as $person) {
+            $participants[(int) $person['trenink_id']][] = ['id' => (int) $person['id'],
+                'label' => trim($person['prijmeni'] . ' ' . $person['jmeno'])];
+        }
+    }
     foreach ($rows as &$row) {
+        $row['participants'] = $participants[(int) $row['id']] ?? [];
         $row['teams'] = $teams[(int) $row['id']] ?? [];
     }
     unset($row);

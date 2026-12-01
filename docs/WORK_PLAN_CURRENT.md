@@ -5,9 +5,9 @@
 Stav IMPLEMENTACE: vlastník povolil rovnou platné zápisy, pouze původ přes bota.
 [Plán, rozsah, oprávnění a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
 Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
-První krok API submit/teams/read, kanonická soupiska, receipt a odolné opakování.
-Závislosti: migrace, technický aktér, vlastní Telegram a dva nezávislé KIS tokeny.
-Testy PASS: 2579 PHP, MariaDB souběh, PHPStan a anonymous sweep. Další krok PR;
+Revize v5: API plans/plan/submit/read, vlastní plán, skutečná docházka a hlasový průvodce.
+Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a oddělený Whisper.
+V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
 produkční nasazení, aktivace a pilot NOT RUN.
 
 

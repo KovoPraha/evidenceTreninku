@@ -610,3 +610,15 @@ Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymou
 Kód a ověření pushnuty do [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
 Bot a Ricky read CLI v [PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1).
 Lokální kontroly PASS, GitHub CI probíhá; merge/deploy/aktivace NOT RUN.
+
+## 1. 12. 2026 — TRAINING-TELEGRAM-01 v5 hlasový zápis plánu
+
+Nové zadání vlastníka nahrazuje standalone textovou šablonu: výběr vlastního
+existujícího plánu, hlasová délka, jmenná účast a náplň, bez schvalování.
+Implementace ve stejných PR #563 a klubovy-asistent #1; produkce NOT RUN.
+[Plán, rozhodnutí a průběžné výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#revize-v5--hlasový-zápis-existujícího-plánu-rozpracováno).
+Lokální Whisper byl ověřen českým syntetickým hlasem v odděleném kontejneru.
+KIS používá serverové vazby Telegram účtů na trenéry; konkrétní vazby dosud
+nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověření PASS:
+2586 PHP testů / 61021 tvrzení, MariaDB 11.4 souběh, PHPStan, PSR-12,
+15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.

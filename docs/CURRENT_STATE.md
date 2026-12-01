@@ -1,9 +1,9 @@
 # Aktuální stav projektu
 
-TRAINING-TELEGRAM-01 v4: přímý platný zápis „přes bota“, bez schvalování.
-API submit/teams a oddělené Ricky read, bot v soukromém klubovém repozitáři.
+TRAINING-TELEGRAM-01 v5 IMPLEMENTOVÁNO: hlasový zápis existujícího plánu.
+Výběr vlastního plánu, minuty, jmenná účast a náplň; lokální Whisper, oddělený bot.
 [Plán a výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
-Větev codex/telegram-training-api-20261201; 2579 PHP testů + MariaDB souběh PASS; deploy/aktivace NOT RUN.
+Větev codex/telegram-training-api-20261201; 2586 PHP testů, MariaDB, 15 Node a český Whisper PASS; deploy/aktivace NOT RUN.
 
 MAKEUP-EXTERNAL-PAYMENT-01 NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ: [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) 11/11 CI PASS a merge `d515810c`; [chráněný deploy 46704133646](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46704133646) SUCCESS na stejném SHA. Ověřená záloha 403 tabulek, migrace `current=true`, `pending=[]`, zachované VS, aktivace a HTTP 200; finanční admin anonymně 302 na login. Jednotlivé externí platby nebyly potvrzeny, přihlášené UAT NOT RUN. [plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [registr](WORK_PLAN_CURRENT.md#makeup-external-payment-01--externí-platby-kroužků-1-12-2026), [výsledek](verification/makeup-external-payments-20261201/RESULTS.md#produkční-vydání-1-12-2026). Další krok: klub doloží konkrétní účasti a úhrady, správce je jednotlivě ověří.
 NEW-MEMBER-IMPORT-01 TECHNICKY HOTOVO: [import 46693732372](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46693732372) založil 2 čekající profily bez soupisky a zachoval 2 existující; [cílené odeslání 46700360825](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46700360825) předalo 4/4 zpráv transportu, [postcheck 46700586116](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46700586116) 4× `sent`, jeden pokus. Produkční secret odstraněn. Doručení do schránek a lidské doplnění neúplných údajů NOT RUN. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [registr](WORK_PLAN_CURRENT.md#new-member-import-01--příprava-čtyř-profilů-1-12-2026), [protokol](verification/new-member-import-20261201/RESULTS.md).
