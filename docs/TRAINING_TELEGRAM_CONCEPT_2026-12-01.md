@@ -184,3 +184,13 @@ autostart stanice, skutečný Telegram pilot a zapojení Ricky runtime NOT RUN.
 Doplňující finální přepis PASS na vlastním image klubovy-asistent-whisper:1.9.2:
 český WAV 43,44 s, OGG/Opus 40,21 s → 90 minut; tmpfs po konverzi prázdný.
 Testovací služby a sítě odstraněné, produkční runtime nebyl spuštěn.
+
+## Předání v5 na GitHub
+
+Implementace pushnuta jako 53df8831 do [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
+Bot 32a6e08 v [PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1).
+GitHub [dokumentace PASS](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728377384);
+[Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728376563),
+[PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728376654)
+a [parity](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728376465) při předání běží.
+Pracovní větve čisté; lokální výsledky výše PASS. Merge/produkce/pilot NOT RUN.
