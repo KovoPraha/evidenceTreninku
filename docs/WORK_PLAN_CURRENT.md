@@ -1,8 +1,12 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
+
+VYDÁNÍ SCHVÁLENO / ČEKÁ CI. Vlastník vývoj KIS; pokyn „sloučit a nasadit“ 1. 12. 2026. Větev `codex/uiux-audit-20261201` pushnuta, worktree mimo hlavní checkout, base `a90c1cc9`; [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) otevřený. [Plán a postup vydání](UI_UX_AUDIT_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md). Závislost přihlášených toků: pouze syntetické účty a oddělená DB. Implementace `32ff66fc` 20/20 CI SUCCESS; po zeleném HEAD merge, chráněný deploy a čtecí postcheck. Lidské UAT samostatně.
+
 ## SEC02 — hloubková bezpečnostní kontrola (1. 12. 2026)
 
-K REVIZI v [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564). Vlastník vývoj KIS; větev `codex/security-deep-audit-20261201`, oddělený worktree z `origin/main` `a90c1cc9`, implementační commit `d4470bd7` pushnutý. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md). Opraveno čtení dvou AJAX tras po odebrání práva a delegace koordinátora. Místní cílené testy 80/2887 (3 Windows skip) a ostatní kontroly PASS; plná místní sada překročila limit Composeru. CI na `5d596241` 11/11 PASS, včetně PHPUnit 2570/60882 a MariaDB 10.3/11.4. Další krok: revize, následně samostatné rozhodnutí o merge a vydání. Merge/deploy/UAT NOT RUN.
+SLOUČENO / SPOLEČNÝ DEPLOY ČEKÁ. [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) → `b7d8bc94`; 11/11 CI PASS včetně PHPUnit a MariaDB 10.3/11.4. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md). Opraveno čtení dvou AJAX tras po odebrání práva a delegace koordinátora. Větev `codex/security-deep-audit-20261201`, oddělený worktree; další krok společný chráněný deploy po UI PR #565 a následné přihlášené UAT.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

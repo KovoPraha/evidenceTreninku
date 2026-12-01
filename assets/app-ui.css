@@ -240,6 +240,18 @@ body.app-loading .app-loading-bar {
     background: #fff;
 }
 
+.app-catalog-pagination {
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.app-catalog-pagination .page-link {
+    min-width: 2.5rem;
+    margin-left: 0;
+    border-radius: .375rem;
+    text-align: center;
+}
+
 .app-shop-nav {
     position: relative;
     z-index: 1010;

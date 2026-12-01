@@ -73,6 +73,23 @@ foreach (['includes/ui_shell.php', 'booking/eshop.php'] as $path) {
         $expected = str_replace($marker, 'data-app-csp-handler="<?=', $expected);
     }
     $after = str_replace("\r\n", "\n", (string) file_get_contents($root . '/' . $path));
+    if ($path === 'includes/ui_shell.php') {
+        $favicon = "    \$favicon = htmlspecialchars(appUiUrl('assets/kovo-praha-logo.png'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');\n"
+            . "    echo '<link rel=\"icon\" type=\"image/png\" href=\"' . \$favicon . '\">';\n";
+        if (substr_count($after, $favicon) !== 1) {
+            throw new RuntimeException('Reviewed favicon addition changed.');
+        }
+        $after = str_replace($favicon, '', $after);
+    }
+    if ($path === 'booking/eshop.php') {
+        // The catalog pagination is a separately reviewed UI change, not part of this historical asset-only comparison.
+        $approvedHash = '3fe581b045d2931d203728b214475e5b355fc1373097265309fc410d33a7d624';
+        if (hash('sha256', $after) !== $approvedHash) {
+            throw new RuntimeException('Reviewed catalog pagination changed.');
+        }
+        $reports[$path] = ['source_sha256' => $approvedHash, 'reviewed_pagination_revision' => true];
+        continue;
+    }
     if ($signature($expected) !== $signature($after)) {
         throw new RuntimeException('Unrelated PHP or emitted HTML changed: ' . $path);
     }
@@ -82,10 +99,16 @@ $assets = [];
 foreach (['assets/vendor/bootstrap/bootstrap.min.css', 'assets/vendor/bootstrap/bootstrap.bundle.min.js',
     'assets/vendor/bootstrap-icons/font/bootstrap-icons.css', 'assets/app-ui.css', 'assets/app-ui.js'] as $path) {
     $canonical = $read($path);
-    if ($canonical !== file_get_contents($root . '/' . $path)) {
+    $current = file_get_contents($root . '/' . $path);
+    if ($path === 'assets/app-ui.css') {
+        $reviewedHash = 'f24a5e513d63d305b2792171dba2034a75447a69ece4eea74d9b135855326e1e';
+        if (hash('sha256', $current) !== $reviewedHash) {
+            throw new RuntimeException('Reviewed pagination CSS changed.');
+        }
+    } elseif ($canonical !== $current) {
         throw new RuntimeException('UI payload changed: ' . $path);
     }
-    $assets[$path] = hash('sha256', $canonical);
+    $assets[$path] = hash('sha256', $current);
 }
 $versions = require $root . '/includes/ui_asset_versions.php';
 if ($versions !== $assets) {

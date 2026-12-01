@@ -1,5 +1,13 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-UI02 — společné vydání UI a bezpečnostní opravy
+
+Vlastník 1. 12. 2026 výslovně schválil merge a deploy UI-UX-AUDIT-01. Souběžný schválený SEC02 [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) je již v `main` jako `b7d8bc94`. Po převzetí těchto změn, zeleném CI a merge [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) poběží jeden chráněný produkční deploy výsledného `main`; dvě rychle po sobě jdoucí produkční vydání by zbytečně opakovala zálohování a měnila aktivní SHA mezi kontrolami. Vstupy `uat_schvaleno=false`, `importovat_krouzky=false` nevyjadřují lidskou přejímku ani povolení importu. [Plán](UI_UX_AUDIT_2026-12-01.md#schválené-vydání-1-12-2026), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).
+
+## D2026-12-01-UI01 — omezené stránkování katalogu
+
+Na základě reprodukovaného mobilního přesahu veřejného e-shopu 1. 12. 2026 zvolil vývoj KIS okno pěti čísel s dostupnou první/poslední stranou, výpustkami a předchozí/další stranou. Zalamování drží ovládání v šířce mobilu. Pouhé `overflow: hidden` by skrylo odkazy, horizontální rolování by ponechalo obtížné ovládání a výpis všech stran by rostl s katalogem. Parametry filtru a řazení se zachovávají v každém odkazu. [Plán](UI_UX_AUDIT_2026-12-01.md), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).
+
 ## D2026-12-01-SEC02
 
 AJAX čtení rozvrhu a obsazenosti sportovišť musí mít stejnou kontrolu legacy oprávnění jako nadřazené stránky; samotná přihlášená trenérská session a vlastnictví trasy pracovní pozicí nestačí, pokud je příslušné oprávnění v DB odebráno nebo zpřísněno. Koordinátor programu má mít explicitní delegaci obou AJAX tras, protože používá podporovanou stránku rezervací. Oprava zachovává stávající role a neprovádí změnu produkčních práv. [Plán](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md).

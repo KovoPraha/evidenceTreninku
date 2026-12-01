@@ -8,6 +8,9 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | plan / PARTIAL | UI-UX-AUDIT-01 |
+| PL-uiux-audit-result-20261201 | [UI-UX-AUDIT-01 — výsledky a reprodukce](verification/ui-ux-audit-20261201/RESULTS.md) | verification / SUPPORT | UI-UX-AUDIT-01 |
+| PL-uiux-audit-screenshot-20261201 | [UI-UX-AUDIT-01 — syntetický snímek opraveného katalogu](verification/ui-ux-audit-20261201/pagination-after.png) | artifact / SUPPORT | UI-UX-AUDIT-01 |
 | PL-makeup-external-20261201 | [Externí platby kroužků](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md) | plan / PARTIAL | MAKEUP-EXTERNAL-PAYMENT-01 |
 | PL-server-storage-20261125 | [SERVER-STORAGE-01 — inventura kapacity hostingu](SERVER_STORAGE_AUDIT_2026-11-25.md) | plan / PARTIAL | SERVER-STORAGE-01 |
 | PL-kis-access-status-20261124 | [Aktivace účtů a stavy členství](ACCOUNT_ACTIVATION_AND_MEMBER_STATUS_2026-11-24.md) | plan / PARTIAL | KIS-ACCESS-STATUS-01 |

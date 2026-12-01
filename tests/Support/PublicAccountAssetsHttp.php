@@ -41,7 +41,9 @@ $cases = [
     'control' => '/booking/znovu_overit_email.php',
 ];
 $normalize = static function (array $response): string {
-    return (string) preg_replace('/(name="csrf_token"\s+value=")[^"]*(")/', '$1SYNTHETIC_CSRF$2', fullHttpNormalizedHtml($response));
+    $html = (string) preg_replace('/(name="csrf_token"\s+value=")[^"]*(")/', '$1SYNTHETIC_CSRF$2', fullHttpNormalizedHtml($response));
+    // Login autocomplete is checked exactly by PublicAccountAssetsSourceContract.
+    return str_replace([' autocomplete="username"', ' autocomplete="current-password"'], '', $html);
 };
 $report = ['complete' => false, 'samples' => [], 'signatures' => [], 'csrf_denials' => [], 'raw' => []];
 foreach (range(-4, 16) as $round) {
