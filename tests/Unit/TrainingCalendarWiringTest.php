@@ -11,6 +11,12 @@ final class TrainingCalendarWiringTest extends TestCase
     public function testVenueCalendarsUseSharedDeduplicatedPlansAndRecordedBadge(): void
     {
         $root = dirname(__DIR__, 2);
+        $daily = (string)file_get_contents($root . '/ajax_denny_rozvrh.php');
+        $capacity = (string)file_get_contents($root . '/ajax_dostupnost_sportovist.php');
+        self::assertStringContainsString("canAccess('kalendar_sportovist')", $daily);
+        self::assertStringContainsString("canAccess('rezervace_sportovist')", $capacity);
+        self::assertLessThan(strpos($daily, '$treneri = $pdo->query'), strpos($daily, "canAccess('kalendar_sportovist')"));
+        self::assertLessThan(strpos($capacity, '$stMax = $pdo->prepare'), strpos($capacity, "canAccess('rezervace_sportovist')"));
         foreach (['kalendar_sportovist.php', 'ajax_denny_rozvrh.php'] as $file) {
             $source = (string)file_get_contents($root . '/' . $file);
             self::assertStringContainsString('venueCalendarUnreservedPlans', $source);

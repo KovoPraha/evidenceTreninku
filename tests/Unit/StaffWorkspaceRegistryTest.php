@@ -65,6 +65,8 @@ final class StaffWorkspaceRegistryTest extends TestCase
         self::assertSame(['coach', 'sports_lead'], \staffRouteAllowedPositions('nacti_podskupiny.php'));
         self::assertSame(['sports_lead', 'coach'], \staffRouteAllowedPositions('update_trenink.php'));
         self::assertSame(['coach', 'program_coordinator'], \staffRouteAllowedPositions('kalendar_sportovist.php'));
+        self::assertSame(['coach', 'program_coordinator'], \staffRouteAllowedPositions('ajax_denny_rozvrh.php'));
+        self::assertSame(['coach', 'sports_lead', 'program_coordinator'], \staffRouteAllowedPositions('ajax_dostupnost_sportovist.php'));
     }
 
     public function testEnvironmentSpecificItemsAreHiddenFromProductionMenus(): void
@@ -90,7 +92,7 @@ final class StaffWorkspaceRegistryTest extends TestCase
 
     public function testDailyLessonJourneyIsAvailableOnlyToCoachingPositions(): void
     {
-        foreach (['training_rsvps_admin.php','formular.php','ulozit_trenink.php','ajax_dostupnost_sportovist.php'] as $route) {
+        foreach (['training_rsvps_admin.php','formular.php','ulozit_trenink.php'] as $route) {
             self::assertSame(['coach','sports_lead'], \staffRouteAllowedPositions($route), $route);
         }
     }
