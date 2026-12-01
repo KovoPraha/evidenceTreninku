@@ -1,5 +1,14 @@
 # Deník událostí projektu
 
+## E2026-12-01-TRAINING-TELEGRAM — průzkum a koncept dvou vstupů
+
+Ověřen přístup přes GitHub a existující místní kopie; vytvořena izolovaná větev
+`codex/training-telegram-concept-20261201` z `001127b7`. Zdrojový průzkum ukázal
+session/CSRF zápis a návaznosti uzavření docházky na náhrady. Vznikl
+[koncept](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), propojený registr a přehledy.
+Jde o návrh, ne nasazení. Politika přijetí, jmenná docházka a umístění otevřené;
+žádné soukromé runtime údaje Rickyho ani produkční data se nečetly/neměnily.
+
 Průběžná evidence významných změn stavu, plánů, implementací, ověření a předání.
 Časy/dny jsou Europe/Prague, pokud zdroj neuvádí UTC. Nové záznamy přidávej
 nahoru s jedinečným ID `EYYYY-MM-DD-NN`, vazbou na práci a odkazy.

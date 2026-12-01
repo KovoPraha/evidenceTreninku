@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-training-telegram-20261201",
+      "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
+      "title": "Ricky a veřejný Telegram pro zápisy tréninků",
+      "primary": true,
+      "role": "concept",
+      "status": "CONCEPT",
+      "registry": "TRAINING-TELEGRAM-01",
+      "disposition": "Dvě oddělené cesty; politika přijetí, docházka a host otevřené. Implementace/provoz NOT RUN.",
+      "evidence": []
+    },
+    {
       "id": "PL-makeup-external-20261201",
       "path": "docs/MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md",
       "title": "MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků",

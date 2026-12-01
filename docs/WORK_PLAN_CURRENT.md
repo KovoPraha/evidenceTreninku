@@ -1,5 +1,14 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## TRAINING-TELEGRAM-01 — osobní Ricky a veřejný Telegram (1. 12. 2026)
+
+KONCEPT. Vlastník KIS žádá dvě oddělené cesty, veřejnou prakticky bez ověřování
+s nulovým přístupem k Rickymu. [Plán, varianty, etapy a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Oprávnění: průzkum a dokumentace; implementace, merge, nasazení a provoz NOT RUN.
+Vlastní větev/worktree `codex/training-telegram-concept-20261201`, base `001127b7`.
+Další krok: politika přijetí, rozsah docházky a konkrétní host; bez odpovědi
+pouze pracovní návrh hlášení ke kontrole bez jmenné docházky. Zdrojový přístup PASS.
+
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 
 NASAZENÍ POVOLENO / JEŠTĚ NEPROBĚHLO: vlastník 1. 12. řekl „nasadit“ pro kód a migraci v [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), bez potvrzení skutečných plateb. Větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68` synchronizovaná s `001127b7`; vlastník Marek/klub, vývoj KIS. Head `e7c9f913` má [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) 11/11 PASS včetně souběhu na MariaDB 10.3/11.4; release evidence čeká na CI. [Plán vydání, rozsah a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: merge po kontrolách, chráněný deploy z `main`, kontrola zálohy/migrace/živého SHA/HTTP, poté výsledková evidence. Přihlášené UAT a jednotlivé platební doklady otevřené.

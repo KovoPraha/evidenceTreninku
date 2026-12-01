@@ -1,5 +1,16 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-TRAINING-TELEGRAM — oddělení veřejného vstupu od Rickyho
+
+Požadavek vlastníka: osobní ovládání přes Rickyho a veřejný Telegram pro trenéry
+prakticky bez ověřování, bez přístupu k čemukoli Rickyho. Návrh Codexu:
+samostatný bot/služba/klíč a omezený příjem hlášení v KIS; osobní cesta používá
+vlastní servisní identitu. Veřejný účet není ověřený trenér. Doporučené hlášení
+ke kontrole, přímé neověřené přijetí a jednorázové propojení jsou dosud varianty,
+nikoli schválená politika. Stanice není nutnost; host se vybere po ověření možností.
+[Koncept a důvody](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md). Implementace/provoz NOT RUN.
+
+
 ## D2026-12-01-07 — vydat podporu externích plateb bez označení účastí
 
 Vlastník 1. 12. 2026 dal pokyn „nasadit“ pro MAKEUP-EXTERNAL-PAYMENT-01. Vydání zahrne kód a schématovou migraci, ale žádnému dítěti samo nepotvrdí platbu. Chráněný deploy poběží z `main` s `potvrzeni=NASADIT`, `uat_schvaleno=false` a `importovat_krouzky=false`; konkrétní externí účasti a doklady vyžadují pozdější jednotlivou kontrolu. Tím se odděluje aktivace schopnosti systému od neověřeného hromadného zásahu do plateb. [Plán vydání](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).
