@@ -27,4 +27,4 @@ Předání: commit `c5b9d543` pushnut do origin; [draft PR #556](https://github.
 
 CI doplnění: `98d6a266` opravuje fixtures a anotaci PHPStan; nový migrační záznam vyžádal úpravu tří připnutých porovnávačů výkonových profilů. [Přesné výsledky a meze](verification/makeup-external-payments-20261201/RESULTS.md). PR zůstává draft, produkční kroky NOT RUN.
 
-Souběh: kontrola platby navazující účasti při rezervaci nyní v MySQL transakci zamyká čtený řádek stejně jako nárok při omluvě. Přidán dvouprocesový syntetický MariaDB test obou cest do CI pro 10.3 i 11.4; jeho výsledek zatím čeká na běh. Již založené nároky a rezervace se při zrušení externího potvrzení nemění.
+Souběh: kontrola platby navazující účasti při rezervaci nyní v MySQL transakci zamyká čtený řádek stejně jako nárok při omluvě. Dvouprocesový syntetický MariaDB test obou cest na 10.3 i 11.4 PASS v [CI 46682951226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46682951226). Již založené nároky a rezervace se při zrušení externího potvrzení nemění. Implementační commit `4ac1362b` má 11/11 zelených kontrol; merge/deploy/přihlášené UAT NOT RUN.
