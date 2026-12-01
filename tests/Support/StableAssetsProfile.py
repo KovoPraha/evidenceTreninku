@@ -83,6 +83,10 @@ def start_servers():
             earlier = ''.join(f"    ${variable} = (string)(filemtime($root . '/{asset}') ?: '1');\n" for variable, asset in replacements)
             assert shell.count(old) == 1, 'Expected one reviewed asset version block'
             (document/'includes/ui_shell.php').write_text(shell.replace(old, earlier))
+            catalog = (document/'booking/eshop.php').read_text()
+            marker = 'data-app-csp-handler="<?='
+            assert catalog.count(marker) == 1, 'Expected one trusted image marker'
+            (document/'booking/eshop.php').write_text(catalog.replace(marker, 'data-app-csp-handler="\n    <?='))
         stamp=1794302581 if release=='r1' else 1794311532
         for path in paths: os.utime(document/path,(stamp,stamp))
         args=['php','-d','memory_limit=512M','-d','date.timezone=Europe/Prague','-d','display_errors=1','-d','session.save_path='+str(runtime/'sessions'),'-S','127.0.0.1:'+str(port),'-t',str(document)]
