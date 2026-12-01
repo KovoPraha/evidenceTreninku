@@ -257,29 +257,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="col-12 col-sm-6">
                             <label class="form-label" for="registration-first-name">Jméno</label>
                             <input type="text" name="jmeno" id="registration-first-name" class="form-control"
-                                   value="<?= h($_POST['jmeno'] ?? '') ?>" required>
+                                   value="<?= h($_POST['jmeno'] ?? '') ?>" autocomplete="given-name" required>
                         </div>
                         <div class="col-12 col-sm-6">
                             <label class="form-label" for="registration-last-name">Příjmení</label>
                             <input type="text" name="prijmeni" id="registration-last-name" class="form-control"
-                                   value="<?= h($_POST['prijmeni'] ?? '') ?>" required>
+                                   value="<?= h($_POST['prijmeni'] ?? '') ?>" autocomplete="family-name" required>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="registration-email">Email</label>
                         <input type="email" name="email" id="registration-email" class="form-control"
-                               value="<?= h($_POST['email'] ?? '') ?>" required>
+                               value="<?= h($_POST['email'] ?? '') ?>" autocomplete="username" required>
                     </div>
                     <div class="mb-3" id="registration-birth-field" <?=$purpose === 'sport' ? '' : 'hidden'?> >
                         <label class="form-label" for="registration-birth-date"><?php
                 ?>Datum narození <span id="registration-birth-required" class="text-muted small">(povinné pro sportovní profil)</span></label>
                         <input type="date" name="narozeni" id="registration-birth-date" class="form-control"
-                               value="<?= h($_POST['narozeni'] ?? '') ?>" <?=$purpose === 'sport' ? 'required' : 'disabled'?> >
+                               value="<?= h($_POST['narozeni'] ?? '') ?>" autocomplete="bday" <?=$purpose === 'sport' ? 'required' : 'disabled'?> >
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="registration-phone">Telefon (nepovinný)</label>
                         <input type="tel" name="telefon" id="registration-phone" class="form-control"
-                               value="<?= h($_POST['telefon'] ?? '') ?>">
+                               value="<?= h($_POST['telefon'] ?? '') ?>" autocomplete="tel">
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="registration-password">Heslo <small class="text-muted">(12–200 znaků)</small></label>

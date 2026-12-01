@@ -36,6 +36,8 @@ function appUiAssets(): void
     $css = htmlspecialchars(appUiUrl('assets/app-ui.css') . '?v=' . rawurlencode($cssVersion), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $js = htmlspecialchars(appUiUrl('assets/app-ui.js') . '?v=' . rawurlencode($jsVersion), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $nonce = htmlspecialchars(app_csp_nonce(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $favicon = htmlspecialchars(appUiUrl('assets/kovo-praha-logo.png'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    echo '<link rel="icon" type="image/png" href="' . $favicon . '">';
     echo '<link href="' . $bootstrapCss . '" rel="stylesheet">';
     echo '<link href="' . $icons . '" rel="stylesheet">';
     echo '<link href="' . $css . '" rel="stylesheet">';

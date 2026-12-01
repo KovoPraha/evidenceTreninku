@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-UI01 — omezené stránkování katalogu
+
+Na základě reprodukovaného mobilního přesahu veřejného e-shopu 1. 12. 2026 zvolil vývoj KIS okno pěti čísel s dostupnou první/poslední stranou, výpustkami a předchozí/další stranou. Zalamování drží ovládání v šířce mobilu. Pouhé `overflow: hidden` by skrylo odkazy, horizontální rolování by ponechalo obtížné ovládání a výpis všech stran by rostl s katalogem. Parametry filtru a řazení se zachovávají v každém odkazu. [Plán](UI_UX_AUDIT_2026-12-01.md), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).
+
 ## D2026-12-01-07 — vydat podporu externích plateb bez označení účastí
 
 Vlastník 1. 12. 2026 dal pokyn „nasadit“ pro MAKEUP-EXTERNAL-PAYMENT-01. Vydání zahrne kód a schématovou migraci, ale žádnému dítěti samo nepotvrdí platbu. Chráněný deploy poběží z `main` s `potvrzeni=NASADIT`, `uat_schvaleno=false` a `importovat_krouzky=false`; konkrétní externí účasti a doklady vyžadují pozdější jednotlivou kontrolu. Tím se odděluje aktivace schopnosti systému od neověřeného hromadného zásahu do plateb. [Plán vydání](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).

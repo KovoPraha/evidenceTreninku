@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-uiux-audit-20261201",
+      "path": "docs/UI_UX_AUDIT_2026-12-01.md",
+      "title": "UI-UX-AUDIT-01 — hloubková kontrola rozhraní",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "UI-UX-AUDIT-01",
+      "disposition": "Kontrola a opravy v oddělené větvi; PR, merge, deploy a lidské UAT otevřené.",
+      "evidence": ["docs/verification/ui-ux-audit-20261201/RESULTS.md"]
+    },
+    {
       "id": "PL-makeup-external-20261201",
       "path": "docs/MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md",
       "title": "MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků",
