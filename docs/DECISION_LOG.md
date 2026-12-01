@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-06 — vydat podporu externích plateb bez označení účastí
+
+Vlastník 1. 12. 2026 dal pokyn „nasadit“ pro MAKEUP-EXTERNAL-PAYMENT-01. Vydání zahrne kód a schématovou migraci, ale žádnému dítěti samo nepotvrdí platbu. Chráněný deploy poběží z `main` s `potvrzeni=NASADIT`, `uat_schvaleno=false` a `importovat_krouzky=false`; konkrétní externí účasti a doklady vyžadují pozdější jednotlivou kontrolu. Tím se odděluje aktivace schopnosti systému od neověřeného hromadného zásahu do plateb. [Plán vydání](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).
+
 ## D2026-12-01-05 — oddělená externí účast a platba
 
 Na základě zadání vlastníka z 1. 12. se zavádí explicitní externí potvrzení u konkrétní účasti. Nová účast bez položky e-shopu smí vzniknout jen při existující aktivní soupisce; samotné členství nestačí. Fiktivní objednávka by zkreslovala prodej a odvození platby ze soupisky by uznalo i nezaplacené děti. Zrušení potvrzení blokuje budoucí nároky, již vzniklé kredity a rezervace nepřepisuje. Kontrola platby při nové omluvě i rezervaci převedeného kreditu se v MySQL transakci serializuje řádkovým zámkem účasti; volné čtení pro zobrazení zůstává bez zámku. [Plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).

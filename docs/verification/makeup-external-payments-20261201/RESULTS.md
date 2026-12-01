@@ -35,3 +35,7 @@ Dva výkonové profily prvního běhu skončily na `Incomplete or incomparable m
 Po opravě čtení navazující platby v `clubMakeupCreditUsableOn()` přibyl dvouprocesový test ve workflow pro MariaDB 10.3 i 11.4. Oba kroky „Ověřit souběh externí platby s omluvou a rezervací náhrady“ v [běhu 46682951226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46682951226) PASS. Test drží nezapsanou změnu účasti v první transakci, druhý proces čte skutečnou funkci omluvy nebo kontrolu rezervace; ověřuje čekání na zámek a konečný výsledek po commitu. Celé integrační joby PASS.
 
 Po synchronizaci s `main` `6c63ea44` má [běh 46690121875](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46690121875) na `0a26ee38` 11/11 PASS; souběžný krok PASS na obou MariaDB verzích. PR #556 je slučitelný, zůstává draft; merge, produkční migrace/deploy a přihlášená praktická přejímka NOT RUN.
+
+## Vydání po pokynu vlastníka
+
+Pokyn „nasadit“ 1. 12. 2026: schválen merge a chráněné vydání kódu a migrace, bez automatického označení skutečných účastí. [Běh CI 46694054503](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) na `e7c9f913` po synchronizaci s `main` `001127b7`: 11/11 PASS, PR slučitelný. Merge NOT RUN; chráněný deploy NOT RUN; produkční migrace NOT RUN; produkční ověření NOT RUN; přihlášené UAT NOT RUN. Produkční seznam plateb k jednotlivému potvrzení dosud nepředán.
