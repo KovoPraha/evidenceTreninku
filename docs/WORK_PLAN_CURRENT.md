@@ -1,15 +1,15 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
-## TRAINING-TELEGRAM-01 — klubový AI asistent na místní stanici (1. 12. 2026)
+## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
-KONCEPT v2 po upřesnění vlastníka: samostatný AI asistent na stejné stanici jako
-Ricky, s vlastní pamětí; evidence, vybrané Dropbox/knížky/plány, web a HC64.
-[Plán, moduly, datové hranice a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
-Osobní cesta přes Rickyho zachována; projekty a osobní data se nepřebírají.
-Topení pouze po owner potvrzení konkrétní karty, navázat na dokončený HC64 adaptér.
-Vlastník KIS; větev/worktree `codex/training-telegram-concept-20261201`.
-Pověření průzkum/plán; instalace, nové přístupy a provoz NOT RUN.
-Další krok: publikum interních dat, vybrané složky a čtecí inventura místního runtime.
+STRUKTURA/ARCHITEKTURA PŘIPRAVENA. Vlastník potvrdil soukromý projekt
+[klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent), založen/push main.
+První priorita jeden Telegram zápis; Ricky vlastní čtecí/učení nad stejným KIS.
+[Integrační plán KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md); runtime návrh
+je samostatný lehký bot v Ubuntu/WSL2, NanoClaw alternativa pro pozdější rozsah.
+Vlastník KIS; větev `codex/training-telegram-concept-20261201`, souběžné main d515810c zachováno.
+Pověření struktura/plán/repo; API, instalace, provoz a HC64 NOT RUN.
+Další krok politika přijetí, KIS příjem a syntetický Telegram tok; knihovna/topění později.
 [Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560), nesloučen.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)

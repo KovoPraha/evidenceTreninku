@@ -1,5 +1,14 @@
 # Deník událostí projektu
 
+## E2026-12-01-CLUB-REPO — založen soukromý klubovy-asistent
+
+Po potvrzení vlastníka založen [KovoPraha/klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent)
+a pushnut bootstrap architektury, MVP, ADR, schématu a struktury kódu do main.
+WSL/Ubuntu a NanoClaw active/running ověřeny pouze čtením. JSON Schema,
+syntetický příklad, 13 lokálních odkazů a diff PASS. KIS [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
+propojen s novým repem, souběžné main d515810c převzato bez ztráty jeho obsahu.
+Bot, API, modelové přístupy, instalace a provoz NOT RUN; HC64 beze změny.
+
 ## E2026-12-01-CLUB-AI — rozšíření konceptu na místního klubového asistenta
 
 Po upřesnění vlastníka přepracován [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)

@@ -1,5 +1,17 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-CLUB-REPO — samostatný projekt a první Telegram zápis
+
+Vlastník potvrdil soukromý KovoPraha/klubovy-asistent a prioritu postupovat
+po krocích: běžné zápisy přes klubový bot, Ricky čte a učí se z evidence.
+Nové repo vlastní architekturu/runtime asistenta, KIS vlastní databázi/doménu/API.
+Čtecí inventura potvrdila Ubuntu 26.04 pod WSL2 a aktivní NanoClaw službu;
+Windows/Hyper-V není blokátor již existujícího Linux prostředí.
+Pro MVP navržen lehký samostatný bot, místo předčasné kopie celé NanoClaw
+instalace s osobními moduly; model zůstává nezávislý a vyměnitelný.
+Samostatná NanoClaw instance zůstává alternativou. [Plán a návazné ADR](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Politika přijetí a provozní implementace tím nejsou rozhodnuté ani provedené.
+
 ## D2026-12-01-CLUB-AI — místní klubová instance a širší schopnosti
 
 Vlastník upřesnil běh na této stanici s Rickym a rozsah téměř samostatného

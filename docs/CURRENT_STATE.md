@@ -1,9 +1,9 @@
 # Aktuální stav projektu
 
-TRAINING-TELEGRAM-01 KONCEPT v2: [klubový AI asistent na této stanici](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md),
-vlastní instance/paměť; KIS, vybrané trenérské zdroje, web a budoucí HC64.
-Topení jen po konkrétní kartě vlastníka; publikum interních dat otevřené.
-[Draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560); implementace/provoz NOT RUN.
+TRAINING-TELEGRAM-01 v3: založen soukromý [klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent).
+První etapa Telegram zápisy, Ricky čte/učí se z KIS; potvrzeno Ubuntu/WSL2.
+[Integrační plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
+Struktura/architektura hotová; API, bot a provoz NOT RUN, politika přijetí otevřená.
 
 
 MAKEUP-EXTERNAL-PAYMENT-01 NASAZENÍ POVOLENO: vlastník řekl „nasadit“ pro [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), kód a migraci bez označení skutečných plateb. Head `e7c9f913` na `main` `001127b7` má [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) 11/11 PASS; release dokumentace čeká na vlastní CI. Merge/deploy/přihlášené UAT NOT RUN. Chráněný deploy z `main`: `NASADIT`, UAT/import false; záloha, migrace a živý smoke. [Plán](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [registr](WORK_PLAN_CURRENT.md#makeup-external-payment-01--externí-platby-kroužků-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md).

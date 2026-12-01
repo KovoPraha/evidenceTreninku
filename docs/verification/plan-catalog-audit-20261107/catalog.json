@@ -6,12 +6,12 @@
     {
       "id": "PL-training-telegram-20261201",
       "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
-      "title": "Klubový AI asistent na místní stanici: evidence, znalosti a HC64",
+      "title": "KIS integrace klubového asistenta a Rickyho",
       "primary": true,
       "role": "concept",
       "status": "CONCEPT",
       "registry": "TRAINING-TELEGRAM-01",
-      "disposition": "Místní samostatná klubová instance, paměť, KIS, knihovna, web a HC64. Publika dat a implementace otevřené; provoz NOT RUN.",
+      "disposition": "Nový soukromý klubovy-asistent a struktura hotové; Telegram MVP a Rickyho čtení/učení navrženy. API a provoz NOT RUN.",
       "evidence": []
     },
     {
