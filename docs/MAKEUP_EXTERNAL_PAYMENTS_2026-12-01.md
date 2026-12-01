@@ -24,3 +24,5 @@ Pokrýt automatickými testy KIS, externí, neplacenou/neaktivní účast, pozdn
 Implementováno: `club_program_external_payments_admin.php` v pracovní pozici Finance; zápisová služba ověřuje aktuální finanční pozici v DB, konkrétní nabídku a sportovce, zámkem serializuje změny, zapíše audit. U nové externí účasti vyžaduje existující aktivní soupisku po celou dobu účasti. E-shopová účast zůstává navázaná na svůj doklad. Zrušení označí potvrzení `revoked`; audit zachová původní čas, správce a referenci. [Průběžné výsledky](verification/makeup-external-payments-20261201/RESULTS.md).
 
 Předání: commit `c5b9d543` pushnut do origin; [draft PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556) otevřený, CI běží. Merge, nasazení, migrace produkce a přihlášené UAT NOT RUN.
+
+CI doplnění: `98d6a266` opravuje fixtures a anotaci PHPStan; nový migrační záznam vyžádal úpravu tří připnutých porovnávačů výkonových profilů. [Přesné výsledky a meze](verification/makeup-external-payments-20261201/RESULTS.md). PR zůstává draft, produkční kroky NOT RUN.
