@@ -1,5 +1,17 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-01-03 — jednorázový chráněný import bez nasazení celého webu
+
+Pro čtyři profily se importní CLI skript po sloučení do `main` přenese do soukromé dočasné cesty na hostingu. Použije stávající produkční knihovny a schéma, čtecí preview vrátí aktuální produkční SHA a zapisující režim vyžaduje stejný SHA, čistou shodu, zámek, transakci a ověřenou zálohu. Celé vydání webu by měnilo i nesouvisející kód a není pro tento úkon potřebné. GitHub prostředí `production` stále vyžaduje samostatné schválení běhu; toto pravidlo se neobchází. Soukromý payload je krátkodobým environment secret a po běhu se odstraní. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [výsledky](verification/new-member-import-20261201/RESULTS.md).
+
+## D2026-12-01-02 — čekající profily s neúplnými údaji a pozdějším doplněním
+
+Po připravené analýze vlastník 1. 12. 2026 výslovně zadal import a sdělil, že chybějící údaje doplní až v administraci. Přijatý rozsah: čtyři čekající profily bez členství a soupisek; u řádku 3 prázdné datum, RČ a adresa, u řádku 4 prázdné PSČ. Migrace již povoluje `sportovci.narozeni=NULL` a editor umožňuje pozdější opravu. Varianta doplnit smyšlené datum či RČ je nepřijatelná, varianta použít historický hromadný cutover by měnila jiné osoby. Řízený import se zastaví při jakékoli nejasné živé shodě; samotný pokyn nepředjímá výsledek preflightu. Rodičovské zprávy až po ověřeném zápisu. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [výsledky](verification/new-member-import-20261201/RESULTS.md).
+
+## D2026-12-01-01 — jen profily bez členství a hromadného KIS převodu
+
+Vlastník 1. 12. 2026 určil pro čtyři osoby z dodaného soukromého sešitu pouze založení profilů, bez soupisky a členského tarifu; e-mailové kontakty jsou podle něj rodičovské. Chybějící údaje doplní později. Pro přípravu je zvolen jednotlivě kontrolovaný a auditovaný registrační/registrářský postup, protože `kisPersonImportApply` je historický cutover odstraňující výchozí osoby a přímý SQL insert by obešel validaci RČ a shody. Alternativa okamžitého dávkového zápisu je odložena kvůli neúplným řádkům 3/4 a chybějícímu živému matching. Oznámení rodičům naváže až na skutečně založený profil; text nyní pouze návrh. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#new-member-import-01--příprava-čtyř-profilů-z-tabulky-1-12-2026), [výsledky](verification/new-member-import-20261201/RESULTS.md).
+
 SERVER-STORAGE-01 dokončeno 27. 11. 2026: historická vydání a vlastní záložní položky odstraněny podle [rozhodnutí D2026-11-26-02](#d2026-11-26-02--vlastník-požaduje-odstranit-historická-vydání-i-vlastní-zálohy); hostingové zálohy zachovány. [Plán a uzavření](SERVER_STORAGE_AUDIT_2026-11-25.md#dokončený-úklid-27-11), [protokol](verification/server-storage-20261125/RESULTS.md), [událost E2026-11-27-05](EVENT_LOG.md), [výsledkový PR #553](https://github.com/KovoPraha/evidenceTreninku/pull/553) sloučen jako `5ab2f209`.
 
 ## D2026-11-26-20 — veřejný rozvrh ponechat pro všechny, sportovci zpřístupnit osobní vstup
