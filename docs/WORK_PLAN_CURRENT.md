@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
+
+K OVĚŘENÍ: implementace a migrace připravené v `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68`; vlastník Marek/klub, vývoj KIS. Oprávnění: lokální kód/testy/PR, bez produkčních změn dat, deploye či aktivace. [Plán, příčina, varianty a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: dokončit kontroly a CI/PR, pak samostatně odsouhlasit rozsah produkčního nasazení a konkrétních externích účastí; přihlášené UAT otevřené.
+
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář tréninků (26. 11. 2026)
 
 NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. Vlastník vývoj KIS; [PR #543](https://github.com/KovoPraha/evidenceTreninku/pull/543) → `c3a51d0c`, [deploy 45879461608](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45879461608) SUCCESS pro tentýž SHA, živý veřejný HTTP 200. Větev vydání `codex/athlete-roster-calendar-release-20261127` v izolovaném worktree; implementace `codex/athlete-roster-calendar-20261126`. [Příčina, rozsah, rozhodnutí a akceptace](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-01--veřejný-a-osobní-kalendář-26-11-2026), [protokol](verification/athlete-roster-calendar-20261126/RESULTS.md). Další krok: přihlášené UAT dvou vlastních soupisek, cizího tréninku a platnosti členství; automatické testy jej nenahrazují.

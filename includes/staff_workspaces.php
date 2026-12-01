@@ -335,6 +335,8 @@ function staffPositionDefinitions(): array
     => 'Doložená pravidla a otevřené úkoly hospodáře','icon' => 'clipboard-check'],
                     ['route' => 'eshop_payments_admin.php', 'label' => 'Platby a vratky', 'description'
     => 'Úkoly čekající na ověření v bance', 'icon' => 'cash-coin'],
+                    ['route' => 'club_program_external_payments_admin.php', 'label' => 'Externí platby kroužků',
+                        'description' => 'Potvrzení zaplacené účasti mimo KIS', 'icon' => 'check2-circle'],
                     ['route' => 'eshop_payment_methods_admin.php', 'label' => 'Způsoby platby', 'description'
     => 'QR převod nebo karta přes SumUp podle nabídky', 'icon' => 'credit-card-2-front'],
                     ['route' => 'eshop_fio_admin.php', 'label' => 'Fio párování', 'description' => 'Návrhy bankovních shod',
