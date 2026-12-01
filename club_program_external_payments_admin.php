@@ -6,6 +6,8 @@ require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/club_program_external_payment.php';
 
+/** @var PDO $pdo Connection initialized by includes/init.php. */
+
 header('Cache-Control: no-store, private');
 if (!isset($_SESSION['trener_id'])) {
     header('Location: login.php', true, 302);

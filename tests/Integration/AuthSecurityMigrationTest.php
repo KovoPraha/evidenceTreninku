@@ -192,6 +192,7 @@ final class AuthSecurityMigrationTest extends TestCase
                 '20261124160000_existing_email_trust',
                 '20261124161000_monthly_overdue_alerts',
                 '20261124162000_athlete_self_access',
+                '20261201120000_makeup_external_payment',
 
             ],
             array_keys($catalog)
