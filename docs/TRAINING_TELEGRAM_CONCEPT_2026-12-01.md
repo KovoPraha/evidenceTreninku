@@ -119,3 +119,9 @@ odhalily pevný povolený schema-only rozdíl proti zmrazenému baseline;
 pro novou receipt tabulku/migraci upraveno z +13/+7 na +14/+8.
 Nedochází ke změně porovnávání doménových výsledků nebo tolerancí.
 Finální CI této korekce se znovu ověřuje; produkční aktivace NOT RUN.
+
+Chrome diagnostika doložila jedinou chybu before varianty: implicitní
+/favicon.ico vracelo 404. Vlastní CI router nyní v obou variantách servíruje
+na této adrese existující klubové PNG logo. Nemění tréninkové stránky ani
+jejich měření a nepřeskakuje žádnou konzolovou/síťovou kontrolu.
+Důkaz: běh 46716650625, job 142890440774, safe browser-failures-before.json.

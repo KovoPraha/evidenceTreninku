@@ -176,7 +176,19 @@ def start_server(instrument=False):
             "-d", "session.save_path=" + str(runtime / "sessions")]
     if instrument:
         args += ["-d", "auto_prepend_file=" + str(root / "tests/Support/FullHttpReadInstrument.php")]
-    args += ["-S", "127.0.0.1:18099", "-t", str(root)]
+    # Chrome's implicit favicon request must be served by both fixture variants.
+    # This keeps console/network checks strict without changing measured routes.
+    router = runtime / "fixture-router.php"
+    router.write_text("""<?php
+if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/favicon.ico') {
+    header('Content-Type: image/png');
+    header('Cache-Control: public, max-age=3600');
+    readfile($_SERVER['DOCUMENT_ROOT'] . '/assets/kovo-praha-logo.png');
+    return true;
+}
+return false;
+""")
+    args += ["-S", "127.0.0.1:18099", "-t", str(root), str(router)]
     env = os.environ | {"P11_HTTP_METRICS": str(runtime / "metrics")}
     log = (runtime / "private-http.log").open("ab")
     server = subprocess.Popen(args, cwd=root, env=env, stdout=log, stderr=log)
