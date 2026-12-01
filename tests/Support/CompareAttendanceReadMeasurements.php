@@ -19,9 +19,9 @@ $newCases = array_filter($after['cases'], static fn (array $case): bool => $case
 $indexes = [1 => array_keys($oldCases), 2 => array_keys($newCases)];
 $oldCases = array_values($oldCases);
 $newCases = array_values($newCases);
-// Makeup adds four tables; AUTH-MAIL-04 adds one; AUTH-MAIL-05 adds five and one migration row.
+// Makeup, AUTH-MAIL-04/05, KIS-ACCESS-STATUS-01 and external payments add seven migration rows.
 $knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 13
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 6;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 7;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

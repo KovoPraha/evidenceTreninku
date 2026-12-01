@@ -385,9 +385,11 @@ function clubMakeupExcuseEntitlement(PDO $pdo, int $planId, int $sportovecId, Da
         . 'JOIN club_makeup_excuse_rules r ON r.plan_id=p.id AND r.policy_id=q.id '
         . "JOIN club_program_enrollments e ON e.offer_id=o.id AND e.sportovec_id=? AND e.status='active' AND e.valid_from<=p.datum "
             . "AND e.valid_to>=p.datum "
-        . 'JOIN shop_order_items oi ON oi.id=e.source_order_item_id AND oi.line_amount_minor>0 '
+        . 'LEFT JOIN shop_order_items oi ON oi.id=e.source_order_item_id '
         . "WHERE p.id=? AND p.stav IN (" . ($allowRecorded ? "'planovany','evidovany'" : "'planovany'")
-         . ") ORDER BY CASE WHEN o.id IN (SELECT offer_id FROM club_makeup_offer_periods WHERE period_kind='annual') THEN 0 ELSE 1 END,e.id"
+         . ") AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed') "
+         . "ORDER BY CASE WHEN o.id IN (SELECT offer_id FROM club_makeup_offer_periods WHERE period_kind='annual') THEN 0 ELSE 1 END,e.id"
+         . ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' && $pdo->inTransaction() ? ' FOR UPDATE' : '')
     );
     $query->execute([$sportovecId,$planId]);
     foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
@@ -414,7 +416,7 @@ function clubMakeupExcuseFailureReason(
         return 'unavailable';
     }
     $query = $pdo->prepare(
-        'SELECT p.datum,p.cas_od,o.team_id,q.id AS policy_id,q.enabled,r.excuse_hours,e.id AS enrollment_id,oi.line_amount_minor '
+        'SELECT p.datum,p.cas_od,o.team_id,q.id AS policy_id,q.enabled,r.excuse_hours,e.id AS enrollment_id,oi.line_amount_minor,e.external_payment_status '
         . 'FROM planovane_treninky p JOIN training_roster_links l ON l.plan_id=p.id '
         . 'JOIN club_program_offers o ON o.starts_on<=p.datum AND o.ends_on>=p.datum '
         . 'LEFT JOIN club_makeup_policies q ON q.id=(SELECT policy_id FROM club_makeup_offer_policies WHERE offer_id=o.id) '
@@ -444,7 +446,7 @@ function clubMakeupExcuseFailureReason(
             continue;
         }
         $hasRule = true;
-        if ((int)$row['line_amount_minor'] <= 0 || (int)$row['enrollment_id'] <= 0) {
+        if (((int)$row['line_amount_minor'] <= 0 && $row['external_payment_status'] !== 'confirmed') || (int)$row['enrollment_id'] <= 0) {
             continue;
         }
         $hasPaidEnrollment = true;
@@ -513,10 +515,11 @@ function clubMakeupFinalizeSource(PDO $pdo, int $planId, int $trainingId, int $a
             . 'enrollment_id,e.offer_id,o.ends_on,o.program_id,o.team_id,'
         . 'cfg.period_kind,cfg.next_offer_id,n.ends_on AS next_ends_on '
         . 'FROM training_rsvps r JOIN club_program_enrollments e ON e.id=r.makeup_source_enrollment_id '
-        . 'JOIN shop_order_items oi ON oi.id=e.source_order_item_id AND oi.line_amount_minor>0 '
+        . 'LEFT JOIN shop_order_items oi ON oi.id=e.source_order_item_id '
         . 'JOIN club_program_offers o ON o.id=e.offer_id LEFT JOIN club_makeup_offer_periods cfg ON cfg.offer_id=o.id '
         . 'LEFT JOIN club_program_offers n ON n.id=cfg.next_offer_id '
-        . "WHERE r.plan_id=? AND r.response='not_going' AND r.makeup_excused_at IS NOT NULL AND e.status='active'".
+        . "WHERE r.plan_id=? AND r.response='not_going' AND r.makeup_excused_at IS NOT NULL AND e.status='active' "
+        . "AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed')".
 
     $locking
     );
@@ -676,10 +679,11 @@ function clubMakeupCreditUsableOn(PDO $pdo, array $credit, string $targetDate): 
     if (!(int)$credit['carry_offer_id']) {
         return false;
     }
-    $follow = $pdo->prepare("SELECT 1 FROM club_program_enrollments e JOIN club_program_offers o ON o.id=e.offer_id JOIN shop_order_items oi ON "
-        . "oi.id=e.source_order_item_id AND oi.line_amount_minor>0 LEFT JOIN club_makeup_offer_periods c ON c.offer_id=o.id WHERE "
+    $follow = $pdo->prepare("SELECT 1 FROM club_program_enrollments e JOIN club_program_offers o ON o.id=e.offer_id LEFT JOIN shop_order_items oi ON "
+        . "oi.id=e.source_order_item_id LEFT JOIN club_makeup_offer_periods c ON c.offer_id=o.id WHERE "
         . "e.sportovec_id=? AND e.status='active' AND e.valid_from<=? AND e.valid_to>=? AND o.program_id=? AND "
-        . "o.team_id=? AND o.id=? LIMIT 1");
+        . "o.team_id=? AND o.id=? AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed') LIMIT 1"
+        . ($pdo->inTransaction() && $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : ''));
     $follow->execute([(int)$credit['sportovec_id'],$targetDate,$targetDate,(int)$offer['program_id'],(int)$offer['team_id'],
 
     (int)$credit['carry_offer_id']]);
@@ -1234,8 +1238,8 @@ function clubMakeupReconcileRecordedAttendance(PDO $pdo, int $trainingId, int $a
         throw new ClubMakeupException('Datum tréninku s náhradními lekcemi musí odpovídat plánovanému termínu.');
     }
     $planId = (int)$plan['id'];
-    $query = $pdo->prepare('SELECT c.id,c.sportovec_id,c.status,e.status AS enrollment_status,oi.line_amount_minor,r.response,r.makeup_excused_at '
-        . 'FROM club_makeup_credits c JOIN club_program_enrollments e ON e.id=c.source_enrollment_id JOIN shop_order_items oi ON '
+    $query = $pdo->prepare('SELECT c.id,c.sportovec_id,c.status,e.status AS enrollment_status,e.external_payment_status,oi.line_amount_minor,r.response,r.makeup_excused_at '
+        . 'FROM club_makeup_credits c JOIN club_program_enrollments e ON e.id=c.source_enrollment_id LEFT JOIN shop_order_items oi ON '
         . 'oi.id=e.source_order_item_id LEFT JOIN training_rsvps r ON r.plan_id=c.source_plan_id AND r.sportovec_id=c.sportovec_id '
         . 'WHERE c.source_plan_id=?'.$locking);
     $query->execute([$planId]);
@@ -1253,7 +1257,7 @@ function clubMakeupReconcileRecordedAttendance(PDO $pdo, int $trainingId, int $a
         } elseif (!$present
             && $credit['status'] === 'revoked'
             && $credit['enrollment_status'] === 'active'
-            && (int)$credit['line_amount_minor'] > 0
+            && ((int)$credit['line_amount_minor'] > 0 || $credit['external_payment_status'] === 'confirmed')
             && $credit['response'] === 'not_going'
             && $credit['makeup_excused_at'] !== null) {
             $pdo->prepare("UPDATE club_makeup_credits SET status='available' WHERE id=? AND status='revoked'")->execute([(int)$credit['id']]);
@@ -1318,10 +1322,10 @@ function clubMakeupOnEnrollmentCancelled(PDO $pdo, int $enrollmentId, int $actor
         . "('booked','attended','no_show') JOIN planovane_treninky p ON p.id=r.target_plan_id AND p.datum>o.ends_on WHERE "
         . "cancelled.id=?");
     $follow->execute([$enrollmentId]);
-    $otherPaid = $pdo->prepare("SELECT 1 FROM club_program_enrollments e JOIN club_program_offers o ON o.id=e.offer_id JOIN shop_order_items oi ON "
-        . "oi.id=e.source_order_item_id AND oi.line_amount_minor>0 LEFT JOIN club_makeup_offer_periods period ON "
+    $otherPaid = $pdo->prepare("SELECT 1 FROM club_program_enrollments e JOIN club_program_offers o ON o.id=e.offer_id LEFT JOIN shop_order_items oi ON "
+        . "oi.id=e.source_order_item_id LEFT JOIN club_makeup_offer_periods period ON "
         . "period.offer_id=o.id WHERE e.sportovec_id=? AND e.status='active' AND e.valid_from<=? AND e.valid_to>=? AND "
-        . "o.program_id=? AND o.team_id=? AND o.id=? LIMIT 1");
+        . "o.program_id=? AND o.team_id=? AND o.id=? AND (oi.line_amount_minor>0 OR e.external_payment_status='confirmed') LIMIT 1");
     foreach ($follow->fetchAll(PDO::FETCH_ASSOC) as $credit) {
         $otherPaid->execute([(int)$credit['sportovec_id'],
             (string)$credit['datum'],

@@ -155,7 +155,8 @@ final class CoachAttendanceTest extends TestCase
         $pdo->exec('CREATE TABLE club_makeup_credits(id INTEGER PRIMARY KEY,source_plan_id INTEGER,sportovec_id INTEGER,source_enrollment_id INTEGER,status TEXT)');
         $pdo->exec('CREATE TABLE club_makeup_reservations(id INTEGER PRIMARY KEY,credit_id INTEGER,target_plan_id INTEGER,sportovec_id INTEGER,status TEXT,active_token TEXT)');
         $pdo->exec('CREATE TABLE club_makeup_events(id INTEGER PRIMARY KEY,credit_id INTEGER,reservation_id INTEGER,action TEXT,actor_type TEXT,actor_id INTEGER)');
-        $pdo->exec('CREATE TABLE club_program_enrollments(id INTEGER PRIMARY KEY,source_order_item_id INTEGER,offer_id INTEGER,status TEXT)');
+        $pdo->exec("CREATE TABLE club_program_enrollments(id INTEGER PRIMARY KEY,source_order_item_id INTEGER,offer_id INTEGER,"
+            . "status TEXT,external_payment_status TEXT NOT NULL DEFAULT 'unconfirmed')");
         $pdo->exec('CREATE TABLE shop_order_items(id INTEGER PRIMARY KEY,line_amount_minor INTEGER)');
         $pdo->exec('CREATE TABLE club_program_offers(id INTEGER PRIMARY KEY,ends_on TEXT,program_id INTEGER,team_id INTEGER)');
         foreach (['makeup_source_enrollment_id INTEGER','makeup_excused_at TEXT','makeup_cutoff_hours INTEGER'] as $column) {

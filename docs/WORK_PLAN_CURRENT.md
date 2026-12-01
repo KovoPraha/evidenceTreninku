@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
+
+NASAZENÍ POVOLENO / JEŠTĚ NEPROBĚHLO: vlastník 1. 12. řekl „nasadit“ pro kód a migraci v [PR #556](https://github.com/KovoPraha/evidenceTreninku/pull/556), bez potvrzení skutečných plateb. Větev `codex/makeup-external-payments-20261201` z `origin/main` `ccd9df68` synchronizovaná s `001127b7`; vlastník Marek/klub, vývoj KIS. Head `e7c9f913` má [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46694054503) 11/11 PASS včetně souběhu na MariaDB 10.3/11.4; release evidence čeká na CI. [Plán vydání, rozsah a akceptace](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md#schválené-vydání-1-12-2026), [výsledky](verification/makeup-external-payments-20261201/RESULTS.md). Další krok: merge po kontrolách, chráněný deploy z `main`, kontrola zálohy/migrace/živého SHA/HTTP, poté výsledková evidence. Přihlášené UAT a jednotlivé platební doklady otevřené.
+
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů (1. 12. 2026)
 
 Pokračování: společný klubový worker v produkci neběžel a má 19 starších čekajících zpráv. Cílený režim `send` připraven ve větvi `codex/new-member-import-result-20261201`; lokální 10 testů / 64 tvrzení PASS, produkční odeslání zatím NOT RUN. [Plán](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#pokyn-k-importu-a-změna-postupu-1-12-2026), [výsledek](verification/new-member-import-20261201/RESULTS.md). Další krok CI, PR, chráněný běh a přesný stavový postcheck.

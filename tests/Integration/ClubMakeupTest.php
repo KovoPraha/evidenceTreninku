@@ -13,6 +13,67 @@ require_once dirname(__DIR__, 2).'/includes/training_rsvp.php';
 
 final class ClubMakeupTest extends TestCase
 {
+    public function testExternalPaymentRequiresActiveEnrollmentAndTimelyExcuse(): void
+    {
+        $pdo = $this->fixture();
+        $pdo->exec("UPDATE club_program_enrollments SET status='active' WHERE id=41");
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=0 WHERE id=31');
+        $future = date('Y-m-d', strtotime('+3 days'));
+        $pdo->prepare("INSERT INTO planovane_treninky VALUES(300,1,NULL,'Budoucí trénink',?,'16:00:00','planovany',NULL)")
+            ->execute([$future]);
+        $pdo->exec('INSERT INTO training_roster_links VALUES(3,300,10)');
+        \clubMakeupPolicySave($pdo, 1, 12, true, 12, true);
+        self::assertNull(\clubMakeupExcuseEntitlement($pdo, 300, 10, \clubMakeupNow()));
+        self::assertSame('unpaid', \clubMakeupExcuseFailureReason($pdo, 300, 10, \clubMakeupNow()));
+
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='confirmed' WHERE id=41");
+        self::assertSame(41, \clubMakeupExcuseEntitlement($pdo, 300, 10, \clubMakeupNow())['enrollment_id']);
+        self::assertNull(\clubMakeupExcuseEntitlement($pdo, 300, 10, new \DateTimeImmutable($future . ' 15:00:00')));
+        $pdo->exec("UPDATE club_program_enrollments SET status='cancelled' WHERE id=41");
+        self::assertNull(\clubMakeupExcuseEntitlement($pdo, 300, 10, \clubMakeupNow()));
+        $pdo->exec("UPDATE club_program_enrollments SET status='active',external_payment_status='revoked' WHERE id=41");
+        self::assertNull(\clubMakeupExcuseEntitlement($pdo, 300, 10, \clubMakeupNow()));
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=10000 WHERE id=31');
+        self::assertSame(41, \clubMakeupExcuseEntitlement($pdo, 300, 10, \clubMakeupNow())['enrollment_id']);
+    }
+
+    public function testExternalContinuationAndOldCreditsArePreservedAfterRevocation(): void
+    {
+        $pdo = $this->fixture();
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='confirmed' WHERE id=40");
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=0 WHERE id=30');
+        $pdo->exec("UPDATE club_program_enrollments SET status='active',external_payment_status='confirmed' WHERE id=41");
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=0 WHERE id=31');
+        \clubMakeupOfferPeriodSave($pdo, 1, 12, 'second', null);
+        \clubMakeupOfferPeriodSave($pdo, 1, 11, 'first', 12);
+        \clubMakeupFinalizeSource($pdo, 100, 500, 1);
+        \clubMakeupFinalizeSource($pdo, 100, 500, 1);
+        $credit = $pdo->query('SELECT * FROM club_makeup_credits')->fetch(PDO::FETCH_ASSOC);
+        self::assertSame(1, (int) $pdo->query('SELECT COUNT(*) FROM club_makeup_credits')->fetchColumn());
+        self::assertTrue(\clubMakeupCreditUsableOn($pdo, $credit, date('Y-m-d', strtotime('+1 day'))));
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='revoked' WHERE id=41");
+        self::assertFalse(\clubMakeupCreditUsableOn($pdo, $credit, date('Y-m-d', strtotime('+1 day'))));
+        self::assertSame('available', $pdo->query('SELECT status FROM club_makeup_credits')->fetchColumn());
+    }
+
+    public function testExternalAndKisPaymentDoNotDuplicateCreditAndAttendanceStillWins(): void
+    {
+        $pdo = $this->fixture();
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='confirmed' WHERE id=40");
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=0 WHERE id=30');
+        $pdo->exec('INSERT INTO trenink_sportovec(trenink_id,sportovec_id) VALUES(500,10)');
+        \clubMakeupFinalizeSource($pdo, 100, 500, 1);
+        self::assertSame(0, (int) $pdo->query('SELECT COUNT(*) FROM club_makeup_credits')->fetchColumn());
+        $pdo->exec('DELETE FROM trenink_sportovec WHERE trenink_id=500');
+        $pdo->exec('UPDATE shop_order_items SET line_amount_minor=10000 WHERE id=30');
+        \clubMakeupFinalizeSource($pdo, 100, 500, 1);
+        \clubMakeupFinalizeSource($pdo, 100, 500, 1);
+        self::assertSame(1, (int) $pdo->query('SELECT COUNT(*) FROM club_makeup_credits')->fetchColumn());
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='revoked' WHERE id=40");
+        self::assertSame('available', $pdo->query('SELECT status FROM club_makeup_credits')->fetchColumn());
+    }
+
+
     public function testAutomaticSettingsKeepMigrationHistoryAndLimitNewCredits(): void
     {
         $pdo = $this->fixture();
@@ -73,9 +134,9 @@ final class ClubMakeupTest extends TestCase
         $pdo->exec("INSERT INTO sportovci VALUES(12,'Cyril','Testový','2017-04-01','aktivni')");
         $pdo->exec("INSERT INTO sportovci VALUES(13,'Dana','Testová','2017-04-01','aktivni')");
         $pdo->exec("INSERT INTO child_access_accounts VALUES(53,13,'dana',1,1)");
-        $pdo->exec("INSERT INTO club_program_enrollments VALUES(42,21,11,30,'active','2020-01-01','2030-01-01')");
-        $pdo->exec("INSERT INTO club_program_enrollments VALUES(43,21,12,31,'active','2020-01-01','2030-01-01')");
-        $pdo->exec("INSERT INTO club_program_enrollments VALUES(44,12,13,31,'active','2020-01-01','2030-01-01')");
+        $pdo->exec("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(42,21,11,30,'active','2020-01-01','2030-01-01')");
+        $pdo->exec("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(43,21,12,31,'active','2020-01-01','2030-01-01')");
+        $pdo->exec("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(44,12,13,31,'active','2020-01-01','2030-01-01')");
         \clubMakeupPolicySave($pdo, 1, 12, true, 12, false);
         \clubMakeupPolicySave($pdo, 1, 21, true, 12, false);
         \clubMakeupRouteSave($pdo, 1, 12, 21, false);
@@ -300,7 +361,7 @@ final class ClubMakeupTest extends TestCase
     .
     'ear_to) VALUES(13,1,1,10,?,?,?,2016,2018)'))->execute(['Zubříci celoročně',$start,$end]);
         $pdo->exec('INSERT INTO shop_order_items VALUES(34,20000)');
-        $pdo->prepare("INSERT INTO club_program_enrollments VALUES(44,13,10,34,'active',?,?)")->execute([$start,
+        $pdo->prepare("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(44,13,10,34,'active',?,?)")->execute([$start,
 
     $end]);
         $pdo->exec('UPDATE training_rsvps SET makeup_source_enrollment_id=44 WHERE plan_id=100');
@@ -324,11 +385,11 @@ final class ClubMakeupTest extends TestCase
         $firstEnd = date('Y-m-d', strtotime('-1 day'));
         $secondStart = date('Y-m-d');
         $secondEnd = date('Y-m-d', strtotime('+3 months'));
-        $pdo->prepare("INSERT INTO club_program_enrollments VALUES(42,11,11,32,'active',?,?)")->execute([date(
+        $pdo->prepare("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(42,11,11,32,'active',?,?)")->execute([date(
             'Y-m-d',
             strtotime('-3 months')
         ),$firstEnd]);
-        $pdo->prepare("INSERT INTO club_program_enrollments VALUES(43,12,11,33,'active',?,?)")->execute([$secondStart,
+        $pdo->prepare("INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(43,12,11,33,'active',?,?)")->execute([$secondStart,
 
     $secondEnd]);
         $pdo->exec("INSERT INTO club_roster_members VALUES(2,10,11,'active','2020-01-01',NULL)");
@@ -579,7 +640,7 @@ final class ClubMakeupTest extends TestCase
             'CREATE TABLE shop_order_items(id INTEGER PRIMARY KEY,line_amount_minor INTEGER)',
             ('CREATE TABLE club_program_enrollments(id INTEGER PRIMARY KEY,offer_id INTEGER,sportovec_id ' .
 
-    'INTEGER,source_order_item_id INTEGER,status TEXT,valid_from TEXT,valid_to TEXT)'),
+    "INTEGER,source_order_item_id INTEGER,status TEXT,valid_from TEXT,valid_to TEXT,external_payment_status TEXT NOT NULL DEFAULT 'unconfirmed')"),
             ('CREATE TABLE planovane_treninky(id INTEGER PRIMARY KEY,trener_id INTEGER,serie_id INTEGER,nazev TEXT,datum '
     .
     'TEXT,cas_od TEXT,stav TEXT,trenink_id INTEGER)'),
@@ -630,7 +691,7 @@ final class ClubMakeupTest extends TestCase
         $offer->execute([12,1,1,10,'Zubříci druhé',$secondStart,$secondEnd,2016,2018]);
         $offer->execute([21,2,1,20,'Morčata druhé',$secondStart,$secondEnd,2016,2018]);
         $pdo->exec('INSERT INTO shop_order_items VALUES(30,10000),(31,10000)');
-        $enrollment = $pdo->prepare('INSERT INTO club_program_enrollments VALUES(?,?,?,?,?,?,?)');
+        $enrollment = $pdo->prepare('INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,source_order_item_id,status,valid_from,valid_to) VALUES(?,?,?,?,?,?,?)');
         $enrollment->execute([40,11,10,30,'active',date('Y-m-d', strtotime('-3 months')),$firstEnd]);
         $enrollment->execute([41,12,10,31,'pending',$secondStart,$secondEnd]);
         $plans = $pdo->prepare('INSERT INTO planovane_treninky VALUES(?,?,?,?,?,?,?,?)');

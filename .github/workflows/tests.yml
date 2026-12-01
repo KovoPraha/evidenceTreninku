@@ -180,6 +180,9 @@ jobs:
       - name: Ověřit souběžný idempotentní checkout na MariaDB
         run: php tests/Support/ShopCheckoutMariaDbSmoke.php
 
+      - name: Ověřit souběh externí platby s omluvou a rezervací náhrady
+        run: php tests/Support/ClubExternalPaymentMariaDbSmoke.php
+
       - name: Ověřit ruční původ katalogu na MariaDB
         run: php tests/Support/ShopManualCatalogOriginMariaDbSmoke.php
 

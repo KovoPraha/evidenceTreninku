@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-makeup-external-20261201",
+      "path": "docs/MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md",
+      "title": "MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "MAKEUP-EXTERNAL-PAYMENT-01",
+      "disposition": "Kód připraven; PR, produkční nasazení a přihlášené UAT otevřené.",
+      "evidence": ["docs/verification/makeup-external-payments-20261201/RESULTS.md"]
+    },
+    {
       "id": "PL-server-storage-20261125",
       "path": "docs/SERVER_STORAGE_AUDIT_2026-11-25.md",
       "title": "SERVER-STORAGE-01 — inventura kapacity hostingu",
