@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
+
+ROZPRACOVÁNO (baseline): vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree z `e3bc3db0` plus evidenční `b556090d`. Syntetická baseline pro 1/50/100 eligible objednávek prokázala 3/150/300 SQL; produkční odezva neznámá. [Rozsah, účetní invarianta a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md). Kód/testy/CI/PR/merge/deploy/UAT NOT RUN. Další krok: sloučit evidenční #568 a implementovat dávkový read-only výpočet v oddělené větvi; zachovat PR #563 a souběžné docs.
+
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
 ROZPRACOVÁNO / M1 NASAZENA: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov; M1 [PR #567](https://github.com/KovoPraha/evidenceTreninku/pull/567) po 11/11 CI sloučen jako e3bc3db0 a [deploy 46980472589](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46980472589) SUCCESS. Přihlášené UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: M2 obchod až po dalším měřeném čtecím nálezu, M3 autorizace jen po profilu; doložit přihlášené UAT M1. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.

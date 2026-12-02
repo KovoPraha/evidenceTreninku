@@ -4,6 +4,28 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-modular-refactor-m2-baseline-script-20261202",
+      "path": "tests/Support/RefundCoverageBaseline.php",
+      "title": "M2 — syntetický reprodukční skript čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Syntetická reprodukce 1/50/100 bez osobních dat.",
+      "evidence": ["docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md"]
+    },
+    {
+      "id": "PL-modular-refactor-m2-result-20261202",
+      "path": "docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md",
+      "title": "MODULAR-REFACTOR-M2 — průběžný protokol čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Syntetická baseline; implementace a vydání otevřené.",
+      "evidence": []
+    },
+    {
       "id": "PL-modular-refactor-20261202",
       "path": "docs/MODULAR_REFACTORING_2026-12-02.md",
       "title": "MODULAR-REFACTOR-01 — navazující refaktoring po modulech",
