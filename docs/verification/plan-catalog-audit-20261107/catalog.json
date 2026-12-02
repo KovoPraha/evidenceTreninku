@@ -4,6 +4,28 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-modular-refactor-20261202",
+      "path": "docs/MODULAR_REFACTORING_2026-12-02.md",
+      "title": "MODULAR-REFACTOR-01 — navazující refaktoring po modulech",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "MODULAR-REFACTOR-01",
+      "disposition": "M1 místně ověřen; Linux CI a vydání otevřené.",
+      "evidence": ["docs/verification/modular-refactor-20261202/RESULTS.md"]
+    },
+    {
+      "id": "PL-modular-refactor-result-20261202",
+      "path": "docs/verification/modular-refactor-20261202/RESULTS.md",
+      "title": "MODULAR-REFACTOR-01 — průběžné ověření",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-01",
+      "disposition": "Průběžné ověření a meze jednotlivých modulů.",
+      "evidence": []
+    },
+    {
       "id": "PL-uiux-audit-20261201",
       "path": "docs/UI_UX_AUDIT_2026-12-01.md",
       "title": "UI-UX-AUDIT-01 — hloubková kontrola rozhraní",

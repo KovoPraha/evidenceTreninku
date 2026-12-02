@@ -6,6 +6,29 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/includes/coach_roster_read.php';
 
+final class CoachRosterSqlTrace
+{
+    /** @var list<string> */
+    public array $executed = [];
+
+    /** @var list<?array> */
+    public array $parameters = [];
+}
+
+final class CoachRosterTracingStatement extends PDOStatement
+{
+    protected function __construct(private CoachRosterSqlTrace $trace)
+    {
+    }
+
+    public function execute(?array $params = null): bool
+    {
+        $this->trace->executed[] = $this->queryString;
+        $this->trace->parameters[] = $params;
+        return parent::execute($params);
+    }
+}
+
 final class CoachRosterReadTest extends TestCase
 {
     private const TODAY = '2026-11-10';
@@ -72,6 +95,87 @@ final class CoachRosterReadTest extends TestCase
         self::assertSame('Anežka', coachRosterMembers($pdo, 21, self::TODAY, 'Testová Anežka')[0]['jmeno']);
         self::assertSame([], coachRosterMembers($pdo, 20, self::TODAY));
         self::assertSame([], coachRosterMembers($pdo, 21, self::TODAY, 'Čekající'));
+    }
+
+    public function testMemberCountsAreBatchedOnlyForCurrentlyAuthorizedTeams(): void
+    {
+        $pdo = $this->database();
+        $trace = new CoachRosterSqlTrace();
+        $pdo->setAttribute(PDO::ATTR_STATEMENT_CLASS, [CoachRosterTracingStatement::class, [$trace]]);
+
+        $teams = coachRosterAssignedTeams($pdo, self::TODAY);
+
+        self::assertSame([0, 1], array_column($teams, 'member_count'));
+        self::assertCount(1, array_filter(
+            $trace->executed,
+            static fn (string $sql): bool => str_contains($sql, 'COUNT(DISTINCT m.sportovec_id)')
+        ));
+        $countIndex = array_search(true, array_map(
+            static fn (string $sql): bool => str_contains($sql, 'COUNT(DISTINCT m.sportovec_id)'),
+            $trace->executed
+        ), true);
+        self::assertSame([20, 21, self::TODAY, self::TODAY], $trace->parameters[$countIndex]);
+
+        $pdo->exec('UPDATE coach_scope_grants SET revoked_at=CURRENT_TIMESTAMP WHERE scope_id=21');
+        $trace->executed = [];
+        self::assertSame([0], array_column(coachRosterAssignedTeams($pdo, self::TODAY), 'member_count'));
+        self::assertCount(1, array_filter(
+            $trace->executed,
+            static fn (string $sql): bool => str_contains($sql, 'COUNT(DISTINCT m.sportovec_id)')
+        ));
+
+        $pdo->exec('UPDATE coach_scope_grants SET revoked_at=CURRENT_TIMESTAMP WHERE scope_id=20');
+        $trace->executed = [];
+        self::assertSame([], coachRosterAssignedTeams($pdo, self::TODAY));
+        self::assertCount(0, array_filter(
+            $trace->executed,
+            static fn (string $sql): bool => str_contains($sql, 'COUNT(DISTINCT m.sportovec_id)')
+        ));
+    }
+
+    public function testMemberCountsStayDistinctAndIncludeBothValidityBoundaries(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec("INSERT INTO club_roster_members VALUES(21,1,'active','2026-09-01',NULL),"
+            . "(21,2,'active','2026-11-10','2026-11-10'),"
+            . "(21,3,'active','2026-11-11',NULL)");
+
+        self::assertSame([0, 1], array_column(coachRosterAssignedTeams($pdo, '2026-11-09'), 'member_count'));
+        self::assertSame([0, 2], array_column(coachRosterAssignedTeams($pdo, '2026-11-10'), 'member_count'));
+        self::assertSame([0, 2], array_column(coachRosterAssignedTeams($pdo, '2026-11-11'), 'member_count'));
+    }
+
+    public function testMemberCountBatchesStayBelowParameterLimits(): void
+    {
+        $pdo = $this->database();
+        $team = $pdo->prepare("INSERT INTO club_teams VALUES(?,'Extra','roster','cycling',1,'active')");
+        $grant = $pdo->prepare("INSERT INTO coach_scope_grants(trainer_id,scope_kind,scope_id,valid_from,reason,created_by_trainer_id) "
+            . "VALUES(8,'team',?,datetime('now','-1 day'),'Test',8)");
+        $pdo->beginTransaction();
+        for ($id = 1000; $id < 1499; ++$id) {
+            $team->execute([$id]);
+            $grant->execute([$id]);
+        }
+        $pdo->exec("INSERT INTO club_roster_members VALUES(1498,2,'active','2026-09-01',NULL)");
+        $pdo->commit();
+
+        $trace = new CoachRosterSqlTrace();
+        $pdo->setAttribute(PDO::ATTR_STATEMENT_CLASS, [CoachRosterTracingStatement::class, [$trace]]);
+        $teams = coachRosterAssignedTeams($pdo, self::TODAY);
+        $counts = array_column($teams, 'member_count', 'id');
+
+        self::assertCount(501, $teams);
+        self::assertSame(0, $counts[20]);
+        self::assertSame(1, $counts[21]);
+        self::assertSame(1, $counts[1498]);
+        $countParameters = [];
+        foreach ($trace->executed as $index => $sql) {
+            if (str_contains($sql, 'COUNT(DISTINCT m.sportovec_id)')) {
+                $countParameters[] = $trace->parameters[$index];
+            }
+        }
+        self::assertCount(2, $countParameters);
+        self::assertSame([502, 3], array_map('count', $countParameters));
     }
 
     public function testApprovalAndEndOfMembershipImmediatelyChangeProjection(): void

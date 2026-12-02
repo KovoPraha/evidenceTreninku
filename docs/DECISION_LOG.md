@@ -85,6 +85,10 @@ Společný vstup pro rozhodnutí napříč projektem. Aktuální stav je v
 `DYYYY-MM-DD-NN`; ID neměň. Starší doménová rozhodnutí nepřečíslovávej.
 Při nahrazení doplň stav a odkaz na nástupce; zachovej původní důvody.
 
+## D2026-12-02-01 — pořadí navazujícího modulového refaktoringu
+
+Vlastník 2. 12. zadal autonomní refaktoring a optimalizaci modul po modulu se subagenty, dokumentací a produkčním vydáním po testech. Po třech čtecích auditech je první M1 trenérský čtecí přehled soupisek: samostatné počty členů vykazují N+1 dotazů a lze je změnit bez zásahu do writerů. M2 odstraní dvojí schema probe v seznamu objednávek až po M1; auth M3 vyžaduje profil, protože jeho potenciální přínos zatím není prokázaný a riziko oprávnění je vyšší. Varianta znovu provést uzavřené W6–W15 by duplikovala hotovou práci; paralelní změny do stejného release by ztížily dohledání regrese. Chráněný produkční workflow a oddělení technického výsledku od lidského UAT zůstávají závazné. [Plán](MODULAR_REFACTORING_2026-12-02.md), [výsledky](verification/modular-refactor-20261202/RESULTS.md).
+
 ## D2026-11-24-07 — samostatný přístup sportovce pro všechny profily
 
 **PŘIJATO vlastníkem 24. 11. 2026 pro implementaci.** Na výslovnou otázku, zda přístup sportovcům bez dosavadního loginu založit automaticky, vlastník odpověděl „Automaticky pro všechny sportovce“. Jednorázový převod proto vytvoří pro každý dosud nepokrytý profil samostatný vypnutý účet s náhodným heslem a unikátním loginem; prokazatelně připojenou současnou adresu uzná podle [D2026-11-24-06](#d2026-11-24-06--současné-e-mailové-adresy-v-databázi-jsou-ověřené). První přístup vznikne až použitím jednorázového odkazu zaslaného na tuto adresu. Sdílená adresa vyžaduje login konkrétního sportovce; chybějící/neplatná adresa zůstane výjimkou bez samoobslužné obnovy. Nepřidávají se schválené rodinné vazby ani automatické e-maily. Důvod: každý sportovec má mít vlastní možnost nastavit/obnovit heslo bez závislosti na rodičovském účtu, přitom adresní kolize nesmějí vybrat náhodný profil. [Realizace a testy](ACCOUNT_ACTIVATION_AND_MEMBER_STATUS_2026-11-24.md#implementace-po-schválení-24-11-2026).

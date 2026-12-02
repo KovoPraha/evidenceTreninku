@@ -1,6 +1,6 @@
 # Katalog všech plánů a konceptů
 
-Aktualizováno 1. 12. 2026. Součást jediného [registru práce](WORK_PLAN_CURRENT.md),
+Aktualizováno 2. 12. 2026. Součást jediného [registru práce](WORK_PLAN_CURRENT.md),
 nikoli druhé pořadí realizace. Záznam identifikuje soubor, dispozici, položku
 registru, důkaz nebo meze ověření. Záměr v historickém auditu není schválený úkol.
 HOTOVO/DONE označuje pouze vymezený technický/dokumentační řez, ne všechny
@@ -17,6 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
+| PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | PARTIAL / MODULAR-REFACTOR-01 | M1 místně ověřen; [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md), Linux CI a vydání otevřené. |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | NASAZENO / UI-UX-AUDIT-01, UAT otevřené | [Výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026), [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) → `94536963` po 20/20 CI, [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) SUCCESS; přihlášené UAT NOT RUN. |
 | PL-makeup-external-20261201 | [Externí platby kroužků](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md) | K OVĚŘENÍ / MAKEUP-EXTERNAL-PAYMENT-01 | [Syntetické výsledky](verification/makeup-external-payments-20261201/RESULTS.md); PR/produkce/UAT otevřené. |
 | PL-server-storage-20261125 | [SERVER-STORAGE-01 — inventura kapacity hostingu](SERVER_STORAGE_AUDIT_2026-11-25.md) | PARTIAL / SERVER-STORAGE-01 | Čtecí inventura, [protokol](verification/server-storage-20261125/RESULTS.md); provozní úklid a ověření obnovy hostingových záloh otevřené. |
