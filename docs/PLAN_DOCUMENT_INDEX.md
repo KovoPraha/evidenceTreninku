@@ -1,6 +1,6 @@
 # Úplný index verzovaných podkladů
 
-Inventura založena 7. 11. 2026, aktualizována 24. 11. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
+Inventura založena 7. 11. 2026, aktualizována 2. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
 plány, koncepty a vložené ověřovací plány; tento seznam eviduje i zbytek
 textové dokumentace i binární plány/přílohy, aby žádný soubor nezmizel jen kvůli názvu, formátu nebo složce.
 Historický protokol/fixture není nové schválení ani tvrzení o dnešním provozu.
@@ -8,6 +8,8 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | plan / PARTIAL | MODULAR-REFACTOR-01 |
+| PL-modular-refactor-result-20261202 | [Průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-01 |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | plan / PARTIAL | UI-UX-AUDIT-01 |
 | PL-uiux-audit-result-20261201 | [UI-UX-AUDIT-01 — výsledky a reprodukce](verification/ui-ux-audit-20261201/RESULTS.md) | verification / SUPPORT | UI-UX-AUDIT-01 |
 | PL-uiux-audit-screenshot-20261201 | [UI-UX-AUDIT-01 — syntetický snímek opraveného katalogu](verification/ui-ux-audit-20261201/pagination-after.png) | artifact / SUPPORT | UI-UX-AUDIT-01 |
