@@ -12,13 +12,14 @@ require_once dirname(__DIR__, 2) . '/includes/shop_payment_presentation.php';
 
 final class ShopRefundReadBatchTest extends TestCase
 {
-    private function database(): QueryProfilePdo
+    private function database(bool $caseInsensitiveCurrency = false): QueryProfilePdo
     {
         $pdo = new QueryProfilePdo('sqlite::memory:');
+        $currencyColumn = $caseInsensitiveCurrency ? 'TEXT COLLATE NOCASE' : 'TEXT';
         $pdo->exec('CREATE TABLE accounting_refund_payments (decision_id INTEGER, amount_minor INTEGER, effective_on TEXT); '
             . 'CREATE TABLE accounting_refund_decisions (id INTEGER PRIMARY KEY, original_movement_id INTEGER, '
-            . 'original_document_id INTEGER, currency TEXT); '
-            . 'CREATE TABLE accounting_movements (id INTEGER PRIMARY KEY, currency TEXT, case_type TEXT, case_id INTEGER); '
+            . "original_document_id INTEGER, currency $currencyColumn); "
+            . "CREATE TABLE accounting_movements (id INTEGER PRIMARY KEY, currency $currencyColumn, case_type TEXT, case_id INTEGER); "
             . 'CREATE TABLE accounting_documents (id INTEGER PRIMARY KEY, status TEXT, source_type TEXT, source_id INTEGER)');
         return $pdo;
     }
@@ -80,9 +81,9 @@ final class ShopRefundReadBatchTest extends TestCase
         self::assertSame('paid', $single[12]['status']);
     }
 
-    public function testBatchUsesConstantCoverageQueriesForOneFiftyAndHundredAuthorizedOrders(): void
+    public function testBatchUsesConstantCoverageQueriesForUpToTwoHundredAuthorizedOrders(): void
     {
-        foreach ([1, 50, 100] as $count) {
+        foreach ([1, 50, 100, 200] as $count) {
             $pdo = $this->database();
             $orders = [];
             for ($id = 1; $id <= $count; $id++) {
@@ -98,6 +99,21 @@ final class ShopRefundReadBatchTest extends TestCase
             self::assertSame([], $pdo->profile);
             self::assertSame('pending', \shopOrderPaymentPresentations($pdo, [$this->order(999, 'pending')])[0]['status']);
             self::assertSame([], $pdo->profile);
+        }
+    }
+
+    public function testBatchFollowsDatabaseCurrencyCollationLikeSingleOrderHelper(): void
+    {
+        foreach ([false, true] as $caseInsensitive) {
+            $pdo = $this->database($caseInsensitive);
+            $pdo->exec("INSERT INTO accounting_movements VALUES(1,'czk','shop_order',1);
+                INSERT INTO accounting_refund_decisions VALUES(1,1,NULL,'czk');
+                INSERT INTO accounting_refund_payments VALUES(1,5000,'2026-01-12')");
+            $order = $this->order(1, 'paid', 'CZK');
+            $single = \shopOrderPaymentPresentation($pdo, $order);
+            $batch = \shopOrderPaymentPresentations($pdo, [$order])[0];
+            self::assertSame($single, $batch);
+            self::assertSame($caseInsensitive ? 'partially_refunded' : 'paid', $batch['status']);
         }
     }
 
@@ -125,6 +141,6 @@ final class ShopRefundReadBatchTest extends TestCase
         $pdo->profiling = true;
         self::assertSame('paid', \shopOrderPaymentPresentations($pdo, [$this->order(1)])[0]['status']);
         self::assertCount(3, $pdo->profile);
-        self::assertNotContains(99, $pdo->profile[2]['parameters']);
+        self::assertSame(0, \accountingLedgerOrderRefundCoverageBatch($pdo, [1 => 'CZK'])[1]['total']);
     }
 }

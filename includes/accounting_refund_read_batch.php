@@ -30,29 +30,33 @@ function accountingLedgerOrderRefundCoverageBatch(PDO $pdo, array $orderCurrenci
         return $coverage;
     }
 
-    $orderIds = array_keys($coverage);
-    $currencies = array_values(array_unique(array_values($orderCurrencies)));
-    $idPlaceholders = implode(',', array_fill(0, count($orderIds), '?'));
-    $currencyPlaceholders = implode(',', array_fill(0, count($currencies), '?'));
     $effectiveOrderId = "CASE WHEN doc.status='issued' AND doc.source_type='order' THEN doc.source_id ELSE m.case_id END";
-    $sql = "SELECT $effectiveOrderId AS order_id,d.currency,"
-        . 'SUM(p.amount_minor) AS total,MAX(p.effective_on) AS last_date '
-        . 'FROM accounting_refund_payments p '
-        . 'JOIN accounting_refund_decisions d ON d.id=p.decision_id '
-        . 'JOIN accounting_movements m ON m.id=d.original_movement_id '
-        . 'LEFT JOIN accounting_documents doc ON doc.id=d.original_document_id '
-        . "WHERE d.currency=m.currency AND d.currency IN ($currencyPlaceholders) "
-        . "AND ((doc.status='issued' AND doc.source_type='order' AND doc.source_id IN ($idPlaceholders)) "
-        . "OR (d.original_document_id IS NULL AND m.case_type='shop_order' AND m.case_id IN ($idPlaceholders))) "
-        . "GROUP BY $effectiveOrderId,d.currency";
-    $query = $pdo->prepare($sql);
-    $query->execute(array_merge($currencies, $orderIds, $orderIds));
-    foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        $orderId = (int) $row['order_id'];
-        if (($orderCurrencies[$orderId] ?? null) !== (string) $row['currency']) {
-            continue;
+    foreach (array_chunk($orderCurrencies, 200, true) as $orderChunk) {
+        $pairs = [];
+        $parameters = [];
+        foreach ($orderChunk as $orderId => $currency) {
+            // Match both currency columns against this order's currency using the database's own collation.
+            $pairs[] = "($effectiveOrderId=? AND d.currency=? AND m.currency=?)";
+            array_push($parameters, (int) $orderId, $currency, $currency);
         }
-        $coverage[$orderId] = ['total' => (int) $row['total'], 'last_date' => $row['last_date']];
+        $sql = "SELECT $effectiveOrderId AS order_id,"
+            . 'SUM(p.amount_minor) AS total,MAX(p.effective_on) AS last_date '
+            . 'FROM accounting_refund_payments p '
+            . 'JOIN accounting_refund_decisions d ON d.id=p.decision_id '
+            . 'JOIN accounting_movements m ON m.id=d.original_movement_id '
+            . 'LEFT JOIN accounting_documents doc ON doc.id=d.original_document_id '
+            . "WHERE ((doc.status='issued' AND doc.source_type='order') "
+            . "OR (d.original_document_id IS NULL AND m.case_type='shop_order')) "
+            . 'AND (' . implode(' OR ', $pairs) . ") GROUP BY $effectiveOrderId";
+        $query = $pdo->prepare($sql);
+        foreach ($parameters as $index => $parameter) {
+            $query->bindValue($index + 1, $parameter, is_int($parameter) ? PDO::PARAM_INT : PDO::PARAM_STR);
+        }
+        $query->execute();
+        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $orderId = (int) $row['order_id'];
+            $coverage[$orderId] = ['total' => (int) $row['total'], 'last_date' => $row['last_date']];
+        }
     }
     return $coverage;
 }
