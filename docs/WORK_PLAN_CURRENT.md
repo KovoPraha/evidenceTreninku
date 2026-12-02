@@ -2,7 +2,7 @@
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 
-ROZPRACOVÁNO (baseline): vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree z `e3bc3db0` plus evidenční `b556090d`. Syntetická baseline pro 1/50/100 eligible objednávek prokázala 3/150/300 SQL; produkční odezva neznámá. [Rozsah, účetní invarianta a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md). Kód/testy/CI/PR/merge/deploy/UAT NOT RUN. Další krok: sloučit evidenční #568 a implementovat dávkový read-only výpočet v oddělené větvi; zachovat PR #563 a souběžné docs.
+ROZPRACOVÁNO (baseline): vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree z `origin/main` `b0c55748`, plánový commit `c9616f44`. Syntetická baseline pro 1/50/100 eligible objednávek prokázala 3/150/300 SQL; produkční odezva neznámá. [Rozsah, účetní invarianta a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md). Kód/testy/CI/PR/merge/deploy/UAT NOT RUN. Další krok: integrovat dávkový read-only výpočet v oddělené větvi; zachovat PR #563 a souběžné docs.
 
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
