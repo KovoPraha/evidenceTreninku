@@ -2,7 +2,7 @@
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly
 
-KONCEPT k výběru vlastníkem. [Rozšířený prompt, mapa, pořadí 11 návrhů a dvě místní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, samostatné worktree `evidencePavel-vazby-20261202`. Doporučen první rodinný scénář. Vedení klubu rozhodne o výřezu podle četnosti a potřeb obsluhy.
+KONCEPT k výběru vlastníkem. [Rozšířený prompt, mapa, pořadí 11 návrhů a dvě místní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, samostatné worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Doporučen první rodinný scénář. Vedení klubu rozhodne o výřezu podle četnosti a potřeb obsluhy.
 
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
