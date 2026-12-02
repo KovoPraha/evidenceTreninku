@@ -79,6 +79,26 @@ foreach ($insertions as $path => $changes) {
         array_splice($tokens, $position, 0, $braces);
     }
     $after = str_replace("\r\n", "\n", (string) file_get_contents($root . '/' . $path));
+    if ($path === 'booking/moje_objednavky.php') {
+        // MODULAR-REFACTOR-M2 changes only PHP data preparation for the order list.
+        // Pin the reviewed route and retain literal HTML parity with the CSS baseline.
+        $approvedHash = '1e5b8666d70210bcd24d399fc652c014d56ee5b8c0d7ecc97fce26af9758a758';
+        $html = static fn (array $items): string => implode('', array_map(
+            static fn (array $item): string => $item[1],
+            array_values(array_filter($items, static fn ($item): bool => is_array($item) && $item[0] === 'T_INLINE_HTML'))
+        ));
+        if (hash('sha256', $after) !== $approvedHash) {
+            throw new RuntimeException('Order route differs from approved M2 source: ' . hash('sha256', $after));
+        }
+        if ($html($tokens) !== $html($signature($after))) {
+            throw new RuntimeException('Order route differs from literal HTML baseline.');
+        }
+        $routes[$path] = ['source_sha256' => $approvedHash, 'approved_m2_batch_read_revision' => true,
+            'whole_literal_html_except_exact_duplicate_equal' => true,
+            'php_tokens_except_exact_listed_guard_braces_equal' => false,
+            'brace_insertions' => []];
+        continue;
+    }
     if ($path === 'booking/moje_programy.php') {
         // KIS-ACCESS-STATUS-01 adds a read-only schedule preview to this route.
         // Keep the complete reviewed source pinned; the other routes retain token parity.
