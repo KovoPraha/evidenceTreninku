@@ -11,7 +11,7 @@
       "role": "plan",
       "status": "PARTIAL",
       "registry": "MODULAR-REFACTOR-01",
-      "disposition": "M1 vybrán po auditu; implementace, CI a vydání otevřené.",
+      "disposition": "M1 místně ověřen; Linux CI a vydání otevřené.",
       "evidence": ["docs/verification/modular-refactor-20261202/RESULTS.md"]
     },
     {

@@ -2,7 +2,7 @@
 
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
-ROZPRACOVÁNO: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov, M1 trenérské soupisky vybrán. Kód, CI, PR, merge, deploy a UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: charakterizace a omezená implementace M1; M2 obchod až po vydání M1, M3 autorizace jen po profilu. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
+K OVĚŘENÍ: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov, M1 trenérské soupisky implementovány a místně ověřeny v commitu c889e4cc. CI, PR, merge, deploy a UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: Linux CI, PR a chráněné vydání M1; M2 obchod až po vydání M1, M3 autorizace jen po profilu. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
 
 ## UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
 
