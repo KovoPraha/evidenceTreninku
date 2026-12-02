@@ -40,6 +40,7 @@ function myOrdersPayment(string $status): string
 }
 
 $orders = shopOrderListForAccount($pdo, (int)$_SESSION['verejny_uzivatel_id']);
+$paymentViews = shopOrderPaymentPresentations($pdo, $orders);
 ?>
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moje objednávky</title><?php
@@ -62,10 +63,7 @@ if ($orders === []):
 endif;
 ?>
 <div class="row g-3"><?php
-foreach ($orders as $order):$paymentView = shopOrderPaymentPresentation(
-    $pdo,
-    $order
-);
+foreach ($orders as $orderIndex => $order):$paymentView = $paymentViews[$orderIndex];
     [$style,$label] = myOrdersStatus((string)$order['status']);
     $label = shopOrderSystemStatusLabel($order);
     ?><div class="col-12"><article class="card border-0 shadow-sm"><div class="card-body"><div class="row align-items-center g-3">
