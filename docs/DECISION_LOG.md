@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-02-VAZ01 — doporučený první výřez propojení KIS
+
+Plánovač navrhuje začít hostem na náhradě v rodinném kalendáři. Rezervace už existuje a společný zdroj obsluhuje web i ICS. Místní syntetický příklad ukázal chybějící cílovou lekci. Alternativní první výřez zpřístupní v přehledu programů oprávněné rodině platnou účast uhrazenou mimo e-shop. Její vynechání se podařilo také reprodukovat. Vlastník si vyžádal plánování a rozšířený prompt, výběr realizace zůstává otevřený. [Koncept, důkazy a varianty](KIS_PROPOJENI_MODULU_2026-12-02.md).
+
 ## D2026-12-01-UI02 — společné vydání UI a bezpečnostní opravy
 
 Vlastník 1. 12. 2026 výslovně schválil merge a deploy UI-UX-AUDIT-01. Souběžný schválený SEC02 [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) je již v `main` jako `b7d8bc94`. Po převzetí těchto změn, zeleném CI a merge [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) poběží jeden chráněný produkční deploy výsledného `main`; dvě rychle po sobě jdoucí produkční vydání by zbytečně opakovala zálohování a měnila aktivní SHA mezi kontrolami. Vstupy `uat_schvaleno=false`, `importovat_krouzky=false` nevyjadřují lidskou přejímku ani povolení importu. [Plán](UI_UX_AUDIT_2026-12-01.md#schválené-vydání-1-12-2026), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).

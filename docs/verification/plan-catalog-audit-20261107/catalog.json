@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-vazby-20261202",
+      "path": "docs/KIS_PROPOJENI_MODULU_2026-12-02.md",
+      "title": "Kde mohou moduly KIS lépe spolupracovat",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Produktový průzkum a návrh pořadí k výběru vlastníkem.",
+      "evidence": []
+    },
+    {
       "id": "PL-modular-refactor-20261202",
       "path": "docs/MODULAR_REFACTORING_2026-12-02.md",
       "title": "MODULAR-REFACTOR-01 — navazující refaktoring po modulech",

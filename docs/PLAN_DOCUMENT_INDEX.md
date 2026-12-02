@@ -8,6 +8,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-kis-vazby-20261202 | [Propojení modulů KIS](KIS_PROPOJENI_MODULU_2026-12-02.md) | plan / CONCEPT | KIS-VAZBY-01 |
 | PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | plan / PARTIAL | MODULAR-REFACTOR-01 |
 | PL-modular-refactor-result-20261202 | [Průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-01 |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | plan / PARTIAL | UI-UX-AUDIT-01 |

@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-VAZBY-01 — produktový průzkum napříč moduly
+
+KONCEPT k výběru vlastníkem. [Rozšířený prompt, mapa, pořadí 11 návrhů a dvě místní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, samostatné worktree `evidencePavel-vazby-20261202`. Doporučen první rodinný scénář. Vedení klubu rozhodne o výřezu podle četnosti a potřeb obsluhy.
+
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
 K OVĚŘENÍ: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov, M1 trenérské soupisky implementovány a místně ověřeny v commitu c889e4cc. CI, PR, merge, deploy a UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: Linux CI, PR a chráněné vydání M1; M2 obchod až po vydání M1, M3 autorizace jen po profilu. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
