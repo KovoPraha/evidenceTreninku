@@ -21,7 +21,7 @@ Subagenti souběžně provedli čtecí průzkum tří oblastí. Pro jednu realiz
 
 ## M2 — dávkové zobrazení vratek v seznamu objednávek
 
-ID MODULAR-REFACTOR-M2; stav **ROZPRACOVÁNO (baseline reprodukována, dávková implementace otevřená)**, datum 2. 12. 2026. Vlastník: Marek / vývoj e-shopu. Oprávnění vyplývá z pokynu k autonomnímu refaktoringu a vydávání po testech; žádná skutečná platba, refundace ani nový finanční zápis není součástí M2. Pracovní větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree `C:/Users/Marek/Documents/Codex/evidencePavel-modular-refactor-m2-20261202`; výchozí `origin/main` `b0c55748` po sloučení evidenčního PR #568, plánový commit `c9616f44`. Před PR znovu ověřit aktuální `origin/main`; souběžný PR #563 se dotýká společných docs, ne dotčeného kódu. [Registr](WORK_PLAN_CURRENT.md#modular-refactor-m2--čtení-vratek-v-seznamu-objednávek-2-12-2026), [výsledky](verification/modular-refactor-m2-shop-20261202/RESULTS.md).
+ID MODULAR-REFACTOR-M2; stav **K OVĚŘENÍ (dávková implementace a místní parita PASS, MariaDB CI otevřené)**, datum 2. 12. 2026. Vlastník: Marek / vývoj e-shopu. Oprávnění vyplývá z pokynu k autonomnímu refaktoringu a vydávání po testech; žádná skutečná platba, refundace ani nový finanční zápis není součástí M2. Pracovní větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree `C:/Users/Marek/Documents/Codex/evidencePavel-modular-refactor-m2-20261202`; výchozí `origin/main` `b0c55748` po sloučení evidenčního PR #568, plánový commit `c9616f44`. Před PR znovu ověřit aktuální `origin/main`; souběžný PR #563 se dotýká společných docs, ne dotčeného kódu. [Registr](WORK_PLAN_CURRENT.md#modular-refactor-m2--čtení-vratek-v-seznamu-objednávek-2-12-2026), [výsledky](verification/modular-refactor-m2-shop-20261202/RESULTS.md).
 
 ### Důvod, varianty a rozsah
 
@@ -31,6 +31,8 @@ Zvolený kandidát je dávková read-only projekce coverage pouze pro ID aktuál
 
 Implementační volba po prvním testu: nový `includes/accounting_refund_read_batch.php` ponese pouze batch read helper a bude načten přes `shop_payment_presentation.php`; původní `accounting_ledger.php` a jeho jednotlivý helper zůstanou beze změny. Přímá úprava historicky neformátovaného velkého ledger souboru by kvůli stylové bráně vyvolala rozsáhlý nesouvisející diff. [Důvod a hranice](DECISION_LOG.md#d2026-12-02-04--samostatný-čtecí-helper-m2-místo-přepisu-ledgeru).
 
+Nezávislá revize prvního diffu našla kolaci měny: MariaDB může podle kolace porovnat historické `czk` s `CZK`, ale přísný PHP filtr by řádek vyřadil. Oprava používá pro každé autorizované ID dvojici měnových SQL predikátů `d.currency=?` a `m.currency=?`, shodně s původním single helperem; PHP měnu znovu nesrovnává. Dávky mají nejvýše 200 objednávek a 600 bind parametrů. SQLite testy ověřují citlivou i necitlivou kolaci, nový syntetický MariaDB smoke v CI ověří obě podporované verze. [Rozhodnutí](DECISION_LOG.md#d2026-12-02-05--měnovou-kolaci-m2-vyhodnocuje-databáze).
+
 ### Postup a akceptace
 
 1. Reprodukovat verzovaný syntetický baseline skript bez osobních dat pro 1/50/100 paid objednávek; doplnit paritní scénář s mixem `pending`/`paid`/`refund_required` a obou účetních větví.
@@ -38,7 +40,7 @@ Implementační volba po prvním testu: nový `includes/accounting_refund_read_b
 3. Změřit počet SQL i párový čas celé čtecí cesty na syntetické SQLite a podle dostupného CI na MariaDB 10.3/11.4; výkonový výsledek neodvozovat z jediné rychlé SQLite iterace. Cíl počtu coverage SQL pro ≤100 eligible objednávek: nejvýše 2 schema probe + 1 dávková agregace namísto 3N; případné jiné dotazy stránky evidovat zvlášť. Pokud se parita nebo přínos nepotvrdí, změnu nevydávat a zapsat důvod.
 4. Projít cílené integrační testy, PHPStan/styl, syntax, `php tools/check-current-docs.php`, `git diff --check`, čisté Linux CI a nezávislou revizi účetních invariantů. Teprve pak PR/merge, chráněný deploy z přesného `main` SHA s `uat_schvaleno=false` a `importovat_krouzky=false`, čtecí postcheck. Skutečná platba/refundace a přihlášené produkční UAT jsou oddělené.
 
-Další krok: převzít subagentovu implementaci M2 čtecího kódu a testů z vlastního worktree, provést paritní revizi a čisté CI. Syntetický baseline skript a lokální reprodukce PASS; dávkový kód, paritní testy, CI, PR, merge, deploy i UAT jsou **NOT RUN**.
+Další krok: převzít subagentovu implementaci M2 čtecího kódu a testů z vlastního worktree, provést paritní revizi a čisté CI. Syntetický baseline a dávkový kód `7c13917a`/oprava kolace `58c24573` místně PASS; MariaDB CI, PR, merge, deploy i UAT jsou **NOT RUN**.
 
 ## Brána M1 a vydání
 

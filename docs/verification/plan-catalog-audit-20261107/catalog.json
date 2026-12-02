@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-modular-refactor-m2-mariadb-smoke-20261202",
+      "path": "tests/Support/ShopRefundReadBatchMariaDbSmoke.php",
+      "title": "M2 — syntetický MariaDB smoke čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Přímá parita dávkového SQL na MariaDB 10.3/11.4, CI otevřené.",
+      "evidence": ["docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md"]
+    },
+    {
       "id": "PL-modular-refactor-m2-baseline-script-20261202",
       "path": "tests/Support/RefundCoverageBaseline.php",
       "title": "M2 — syntetický reprodukční skript čtení vratek",
@@ -33,7 +44,7 @@
       "role": "plan",
       "status": "PARTIAL",
       "registry": "MODULAR-REFACTOR-01",
-      "disposition": "M1 nasazena; přihlášené UAT a další moduly otevřené.",
+      "disposition": "M1 nasazena; M2 místně ověřena, Linux CI/produkce a přihlášené UAT otevřené.",
       "evidence": ["docs/verification/modular-refactor-20261202/RESULTS.md"]
     },
     {
