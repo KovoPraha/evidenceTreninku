@@ -10,6 +10,7 @@
 - Potvrzená účast zahrnuje ručně potvrzeného účastníka i potvrzenou registraci. Při vazbě mezi oběma musí být potvrzené oba záznamy. Storno plánované účasti, zrušená či archivovaná akce vyloučí pozvánku. Uzavření přihlašování na stále platnou akci ji zachová.
 - PASS na místní SQLite a MariaDB 10.4.32 se syntetickými daty. Ověřeno opakované spuštění migrace, zacílení v hierarchii, publikum za každou osobu a přepočet pozvánky. Automatizované scénáře jsou v [integračních testech](../tests/Integration/RosterWhatsappTest.php).
 - Izolovaný HTTP test na MariaDB načetl přímou pozvánku a QR jako rodič i sportovec. Nezávislý dekodér přečetl z obou SVG přesně adresu odpovídající přesměrování. Obě cesty odmítly anonymní a cizí účet, odpovědi nesly privátní cache a přesměrování zakázalo referrer. Anonymní sweep celého stromu prošel s 268 chráněnými trasami.
+- Registrář v izolovaném HTTP testu otevřel formulář, vybral soupisku, ověřil dosah, zveřejnil skupinu, otevřel uložený záznam a archivoval jej. Kontrola CSRF PASS. Cílené PHPUnit 7 testů / 133 tvrzení, PHPStan level 5, styl změněných PHP, Composer a kontrola dokumentace PASS. Linuxové kontroly implementace jsou u [commitu v PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks).
 - Produkční migrace, nasazení, skutečné pozvánky a lidská přejímka NOT RUN. Dalším krokem je revize PR a potvrzení pilotní soupisky před provozním vydáním.
 
 ## Původní návrh
