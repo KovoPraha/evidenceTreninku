@@ -4,9 +4,13 @@
 
 KONCEPT k výběru vlastníkem. [Rozšířený prompt, mapa, pořadí 11 návrhů a dvě místní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, samostatné worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Doporučen první rodinný scénář. Vedení klubu rozhodne o výřezu podle četnosti a potřeb obsluhy.
 
+## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
+
+NASAZENA / PŘIHLÁŠENÉ UAT OTEVŘENÉ: vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree; [PR #570](https://github.com/KovoPraha/evidenceTreninku/pull/570) po 13/13 CI sloučen jako `1960c22f`, [deploy 46990103353](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46990103353) SUCCESS na stejném SHA. Syntetický počet coverage SQL pro 1/50/100: 3/150/300→3/3/3, živá odezva neznámá. Veřejný postcheck index 200, anonymní objednávky 302 na login. [Rozsah a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md#ci-produkční-vydání-a-postcheck-3-12-2026). Další krok: přihlášeně ověřit seznam a vybrat M3 až po profilu; bez skutečných finančních transakcí kvůli testu.
+
 ## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
 
-K OVĚŘENÍ: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov, M1 trenérské soupisky implementovány a místně ověřeny v commitu c889e4cc. CI, PR, merge, deploy a UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: Linux CI, PR a chráněné vydání M1; M2 obchod až po vydání M1, M3 autorizace jen po profilu. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
+ROZPRACOVÁNO / M1 A M2 NASAZENY: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov; M1 [PR #567](https://github.com/KovoPraha/evidenceTreninku/pull/567) po 11/11 CI sloučen jako e3bc3db0 a [deploy 46980472589](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46980472589) SUCCESS. Přihlášené UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: doložit přihlášené UAT M1/M2 a profil M3 před změnou autorizace. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
 
 ## UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
 

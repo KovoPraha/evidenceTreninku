@@ -180,6 +180,11 @@ jobs:
       - name: Ověřit souběžný idempotentní checkout na MariaDB
         run: php tests/Support/ShopCheckoutMariaDbSmoke.php
 
+      - name: Ověřit dávkové čtení vratek objednávek na MariaDB
+        env:
+          EVIDENCE_SHOP_REFUND_SYNTHETIC: '1'
+        run: php tests/Support/ShopRefundReadBatchMariaDbSmoke.php
+
       - name: Ověřit souběh externí platby s omluvou a rezervací náhrady
         run: php tests/Support/ClubExternalPaymentMariaDbSmoke.php
 
