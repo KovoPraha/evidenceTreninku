@@ -1,6 +1,6 @@
 # Katalog všech plánů a konceptů
 
-Aktualizováno 2. 12. 2026. Součást jediného [registru práce](WORK_PLAN_CURRENT.md),
+Aktualizováno 3. 12. 2026. Součást jediného [registru práce](WORK_PLAN_CURRENT.md),
 nikoli druhé pořadí realizace. Záznam identifikuje soubor, dispozici, položku
 registru, důkaz nebo meze ověření. Záměr v historickém auditu není schválený úkol.
 HOTOVO/DONE označuje pouze vymezený technický/dokumentační řez, ne všechny
@@ -19,6 +19,8 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 | --- | --- | --- | --- |
 | PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | PARTIAL / MODULAR-REFACTOR-01/M2 | M1 [nasazena](verification/modular-refactor-20261202/RESULTS.md), M2 [místně ověřena](verification/modular-refactor-m2-shop-20261202/RESULTS.md), Linux CI/produkce a přihlášené UAT otevřené. |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | NASAZENO / UI-UX-AUDIT-01, UAT otevřené | [Výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026), [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) → `94536963` po 20/20 CI, [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) SUCCESS; přihlášené UAT NOT RUN. |
+| PL-kis-rodina-20261203 | [Rodinný kalendář a externě placené kroužky](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) | K REVIZI / KIS-VAZBY-01 | Oba rodičovské pohledy ověřeny v místním Chromu. [Protokol](verification/family-calendar-programs-20261203/RESULTS.md) |
+| PL-kis-vazby-20261202 | [Propojení modulů KIS](KIS_PROPOJENI_MODULU_2026-12-02.md) | KONCEPT / KIS-VAZBY-01 | Dvě vybrané příležitosti rozpracovává [realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md). |
 | PL-makeup-external-20261201 | [Externí platby kroužků](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md) | K OVĚŘENÍ / MAKEUP-EXTERNAL-PAYMENT-01 | [Syntetické výsledky](verification/makeup-external-payments-20261201/RESULTS.md); PR/produkce/UAT otevřené. |
 | PL-server-storage-20261125 | [SERVER-STORAGE-01 — inventura kapacity hostingu](SERVER_STORAGE_AUDIT_2026-11-25.md) | PARTIAL / SERVER-STORAGE-01 | Čtecí inventura, [protokol](verification/server-storage-20261125/RESULTS.md); provozní úklid a ověření obnovy hostingových záloh otevřené. |
 | PL-kis-access-status-20261124 | [Aktivace účtů a stavy členství](ACCOUNT_ACTIVATION_AND_MEMBER_STATUS_2026-11-24.md) | NASAZENO / KIS-ACCESS-STATUS-01 částečně převzaté | [PR #527](https://github.com/KovoPraha/evidenceTreninku/pull/527) → `dabb1d71`, [deploy 45602767579](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45602767579) SUCCESS; [PR #528](https://github.com/KovoPraha/evidenceTreninku/pull/528) → `c6c6ea62`, [postcheck 45607501140](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45607501140) PASS. [Výsledky](verification/account-access-status-20261124/RESULTS.md); doručení pošty a přihlášené UAT otevřené. |

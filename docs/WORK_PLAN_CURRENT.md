@@ -1,5 +1,11 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-VAZBY-01 — produktový průzkum napříč moduly
+
+3. 12. · K REVIZI. Náhrada a storno v rodinném programu, externě hrazená účast a datované fyzické soupisky v přehledu kroužků prošly místním testem z rodičovských účtů. [Výsledky včetně výjimek a rozsahu přejímky](verification/family-calendar-programs-20261203/RESULTS.md).
+
+Vlastník zadal obě opravy podle [realizačního plánu](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) po [produktovém průzkumu](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Vývoj předává změny k revizi. Po vydání klub ověří porozumění rodičů a obnovu odběru v jejich telefonu.
+
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 
 NASAZENA / PŘIHLÁŠENÉ UAT OTEVŘENÉ: vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree; [PR #570](https://github.com/KovoPraha/evidenceTreninku/pull/570) po 13/13 CI sloučen jako `1960c22f`, [deploy 46990103353](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46990103353) SUCCESS na stejném SHA. Syntetický počet coverage SQL pro 1/50/100: 3/150/300→3/3/3, živá odezva neznámá. Veřejný postcheck index 200, anonymní objednávky 302 na login. [Rozsah a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md#ci-produkční-vydání-a-postcheck-3-12-2026). Další krok: přihlášeně ověřit seznam a vybrat M3 až po profilu; bez skutečných finančních transakcí kvůli testu.

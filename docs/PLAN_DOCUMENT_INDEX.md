@@ -1,6 +1,6 @@
 # Úplný index verzovaných podkladů
 
-Inventura založena 7. 11. 2026, aktualizována 2. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
+Inventura založena 7. 11. 2026, aktualizována 3. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
 plány, koncepty a vložené ověřovací plány; tento seznam eviduje i zbytek
 textové dokumentace i binární plány/přílohy, aby žádný soubor nezmizel jen kvůli názvu, formátu nebo složce.
 Historický protokol/fixture není nové schválení ani tvrzení o dnešním provozu.
@@ -8,6 +8,9 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-kis-rodina-20261203 | [Rodinný kalendář a externě placené kroužky](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) | plan / PARTIAL | KIS-VAZBY-01 |
+| PL-kis-rodina-result-20261203 | [Přihlášená zkouška kalendáře a přehledu kroužků](verification/family-calendar-programs-20261203/RESULTS.md) | verification / SUPPORT | KIS-VAZBY-01 |
+| PL-kis-vazby-20261202 | [Propojení modulů KIS](KIS_PROPOJENI_MODULU_2026-12-02.md) | plan / CONCEPT | KIS-VAZBY-01 |
 | PL-modular-refactor-m2-mariadb-smoke-20261202 | [M2 — syntetický MariaDB smoke](../tests/Support/ShopRefundReadBatchMariaDbSmoke.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
 | PL-modular-refactor-m2-baseline-script-20261202 | [M2 — syntetický reprodukční skript](../tests/Support/RefundCoverageBaseline.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
 | PL-modular-refactor-m2-result-20261202 | [M2 — baseline čtení vratek objednávek](verification/modular-refactor-m2-shop-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-M2 |

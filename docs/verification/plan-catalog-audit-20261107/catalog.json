@@ -4,6 +4,39 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-rodina-20261203",
+      "path": "docs/RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md",
+      "title": "Rodinný kalendář a externě placené kroužky",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Kód a přihlášené syntetické testy připraveny k revizi, přejímka rodinou otevřená.",
+      "evidence": ["docs/verification/family-calendar-programs-20261203/RESULTS.md"]
+    },
+    {
+      "id": "PL-kis-rodina-result-20261203",
+      "path": "docs/verification/family-calendar-programs-20261203/RESULTS.md",
+      "title": "Přihlášená zkouška rodinného kalendáře a účastí v kroužcích",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Místní rodičovský web, čerstvý ICS, hranice přístupu a další přejímka.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-vazby-20261202",
+      "path": "docs/KIS_PROPOJENI_MODULU_2026-12-02.md",
+      "title": "Kde mohou moduly KIS lépe spolupracovat",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Produktový průzkum. Pro první dvě vybrané příležitosti vznikl realizační plán.",
+      "evidence": []
+    },
+    {
       "id": "PL-modular-refactor-m2-mariadb-smoke-20261202",
       "path": "tests/Support/ShopRefundReadBatchMariaDbSmoke.php",
       "title": "M2 — syntetický MariaDB smoke čtení vratek",

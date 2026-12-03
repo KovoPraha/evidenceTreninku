@@ -138,7 +138,7 @@ function familyCalendarFeedResolveAccount(PDO $pdo, string $token): ?int
     return $accountId > 0 ? $accountId : null;
 }
 
-/** @return list<array{uid:string,start:string,end:string,all_day:bool,summary:string,location:string,description:string,category:string}> */
+/** @return list<array{uid:string,start:string,end:string,all_day:bool,summary:string,location:string,description:string,category:string,time_label?:string}> */
 function familyCalendarItems(PDO $pdo, int $accountId, string $from, string $to): array
 {
     $fromDate = publicCalendarDate($from);
@@ -146,33 +146,30 @@ function familyCalendarItems(PDO $pdo, int $accountId, string $from, string $to)
     if ($fromDate === null || $toDate === null || $toDate < $fromDate || $toDate->diff($fromDate)->days > 370) {
         throw new InvalidArgumentException('Neplatné období rodinného kalendáře.');
     }
-    $people = familyPortalAuthorizedPeople($pdo, $accountId);
-    $personIds = array_values(array_unique(array_map(static fn (array $person): int => (int)$person['sportovec_id'], $people)));
+    $personDetails = array_column(familyPortalAuthorizedPeople($pdo, $accountId), null, 'sportovec_id');
+    $personIds = array_keys($personDetails);
     if ($personIds === []) {
         return [];
     }
     $placeholders = implode(',', array_fill(0, count($personIds), '?'));
     $items = [];
 
-    $personDetails = [];
-    $peopleStatement = $pdo->prepare('SELECT id,jmeno,prijmeni FROM sportovci WHERE id IN (' . $placeholders . ')');
-    $peopleStatement->execute($personIds);
-    foreach ($peopleStatement->fetchAll(PDO::FETCH_ASSOC) as $person) {
-        $personDetails[(int)$person['id']] = $person;
-    }
     $membershipRead = new RosterMembershipReadProjection($pdo, $personIds, null, $to);
     $membersForTarget = $membershipRead->membersForTarget(...);
 
-    if (publicCalendarHasTables($pdo, ['training_roster_links', 'club_roster_members', 'planovane_treninky', 'sportovci', 'sportovist', 'skupiny'])) {
+    $hasTrainingPlans = publicCalendarTableExists($pdo, 'planovane_treninky');
+    $hasTrainingVenue = $hasTrainingPlans && publicCalendarColumnExists($pdo, 'planovane_treninky', 'sportoviste_id')
+        && publicCalendarColumnExists($pdo, 'sportovist', 'nazev');
+    $venueName = $hasTrainingVenue ? 's.nazev' : 'NULL';
+    $venueJoin = $hasTrainingVenue ? 'LEFT JOIN sportovist s ON s.id=p.sportoviste_id ' : '';
+    if ($hasTrainingPlans && publicCalendarHasTables($pdo, ['training_roster_links', 'club_roster_members'])) {
         $statement = $pdo->prepare(
-            'SELECT p.id,p.datum,p.cas_od,p.cas_do,p.nazev,p.kategorie,s.nazev AS sportoviste,g.nazev AS skupina,'
+            "SELECT p.id,p.datum,p.cas_od,p.cas_do,p.nazev,$venueName AS sportoviste,"
             . 'l.team_id,l.team_name_snapshot FROM training_roster_links l '
-            . 'JOIN planovane_treninky p ON p.id=l.plan_id LEFT JOIN sportovist s ON s.id=p.sportoviste_id '
-            . 'LEFT JOIN skupiny g ON g.id=p.skupina_id '
+            . 'JOIN planovane_treninky p ON p.id=l.plan_id ' . $venueJoin
             . "WHERE p.stav='planovany' AND p.datum BETWEEN ? AND ? ORDER BY p.datum,p.cas_od,p.id,l.team_id"
         );
         $statement->execute([$from, $to]);
-        $seen = [];
         foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $members = $membersForTarget((int)$row['team_id'], (string)$row['datum']);
             foreach ($personDetails as $sportovecId => $person) {
@@ -180,18 +177,39 @@ function familyCalendarItems(PDO $pdo, int $accountId, string $from, string $to)
                     continue;
                 }
                 $key = (int)$row['id'] . ':' . $sportovecId;
-                if (isset($seen[$key])) {
+                if (isset($items[$key])) {
                     continue;
                 }
-                $seen[$key] = true;
                 $item = familyCalendarTrainingItem($row + [
                     'sportovec_id' => $sportovecId,
                     'jmeno' => $person['jmeno'],
                     'prijmeni' => $person['prijmeni'],
                 ]);
                 if ($item !== null) {
-                    $items[] = $item;
+                    $items[$key] = $item;
                 }
+            }
+        }
+    }
+
+    if ($hasTrainingPlans && publicCalendarTableExists($pdo, 'club_makeup_reservations')) {
+        $statement = $pdo->prepare(
+            "SELECT r.sportovec_id,p.id,p.datum,p.cas_od,p.cas_do,p.nazev,$venueName AS sportoviste "
+            . 'FROM club_makeup_reservations r JOIN planovane_treninky p ON p.id=r.target_plan_id '
+            . $venueJoin
+            . "WHERE r.sportovec_id IN ($placeholders) AND r.status='booked' AND p.stav='planovany' AND p.datum BETWEEN ? AND ?"
+        );
+        $statement->execute([...$personIds, $from, $to]);
+        foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $key = (int)$row['id'] . ':' . (int)$row['sportovec_id'];
+            // A booked guest can subsequently join the roster. Both reasons identify the same calendar event.
+            $item = $items[$key] ?? familyCalendarTrainingItem($row + $personDetails[(int)$row['sportovec_id']]);
+            if ($item !== null) {
+                $item['summary'] = 'Náhrada · ' . $item['summary'];
+                if ($item['all_day']) {
+                    $item['time_label'] = 'čas zatím neurčen';
+                }
+                $items[$key] = $item;
             }
         }
     }
@@ -348,7 +366,7 @@ function familyCalendarAgenda(PDO $pdo, int $accountId, string $from, int $days 
             throw new FamilyCalendarFeedException('Kalendář obsahuje neplatné datum.');
         }
         $item['date_label'] = $date->format('d. m. Y');
-        $item['time_label'] = $item['all_day']
+        $item['time_label'] ??= $item['all_day']
             ? 'celý den'
             : substr($start, 11, 5) . '–' . substr((string)$item['end'], 11, 5);
     }

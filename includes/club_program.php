@@ -1329,7 +1329,7 @@ function clubProgramPendingOrderItems(PDO $pdo, int $accountId): array
 
          'EXISTS(SELECT 1 FROM club_program_enrollments other_enrollment WHERE other_enrollment.offer_id=co.id AND '
         . 'other_enrollment.sportovec_id=oi.beneficiary_sportovec_id AND other_enrollment.status=\'active\' AND '
-        . 'other_enrollment.source_order_item_id<>oi.id) AS duplicate_enrollment ' .
+        . '(other_enrollment.source_order_item_id IS NULL OR other_enrollment.source_order_item_id<>oi.id)) AS duplicate_enrollment ' .
          'FROM shop_order_items oi JOIN shop_orders o ON o.id=oi.order_id JOIN verejni_uzivatele vu ON vu.id=o.account_id '
     .
          'JOIN club_program_offers co ON co.variant_id=oi.variant_id AND co.product_id=oi.product_id JOIN club_programs cp ON '
@@ -1377,38 +1377,91 @@ function clubProgramOrderedSchedule(PDO $pdo, array $item): array
 /** @return list<array<string,mixed>> */
 function clubProgramEnrollmentsForAccount(PDO $pdo, int $accountId): array
 {
-    // Recheck the viewer, not the historical payer. A stale login session must
-    // not retain access after deactivation or withdrawal of email verification.
-    $viewer = $pdo->prepare('SELECT 1 FROM verejni_uzivatele WHERE id=? AND aktivni=1 AND email_overeno=1');
-    $viewer->execute([$accountId]);
-    if (!$viewer->fetchColumn()) {
+    $context = new ClubProgramReadContext($pdo);
+    $externalStatus = clubProgramColumnExists($pdo, 'club_program_enrollments', 'external_payment_status', $context)
+        ? 'CASE WHEN e.source_order_item_id IS NULL THEN e.external_payment_status END' : 'NULL';
+    $query = $pdo->prepare("SELECT e.id,e.offer_id,e.sportovec_id,e.status,e.valid_from,e.valid_to,
+            (e.source_order_item_id IS NULL) AS is_external,$externalStatus AS external_payment_status,
+            cp.id AS program_id,cp.name AS program_name,co.name AS offer_name,co.team_id,
+            s.jmeno,s.prijmeni,o.public_code
+        FROM verejni_uzivatele viewer
+        JOIN club_program_enrollments e ON EXISTS (
+            SELECT 1 FROM account_person_roles r
+            WHERE r.account_id=viewer.id AND r.sportovec_id=e.sportovec_id
+              AND r.relation_role IN ('self','guardian') AND r.status='approved'
+              AND r.valid_from<=CURRENT_TIMESTAMP AND (r.valid_to IS NULL OR r.valid_to>CURRENT_TIMESTAMP))
+        JOIN sportovci s ON s.id=e.sportovec_id
+        JOIN club_program_offers co ON co.id=e.offer_id
+        JOIN club_programs cp ON cp.id=co.program_id
+        LEFT JOIN shop_order_items oi ON oi.id=e.source_order_item_id
+        LEFT JOIN shop_orders o ON o.id=oi.order_id AND o.account_id=viewer.id
+        WHERE viewer.id=? AND viewer.aktivni=1 AND viewer.email_overeno=1
+        ORDER BY e.valid_from DESC,e.id DESC");
+    $query->execute([$accountId]);
+    $enrollments = $query->fetchAll(PDO::FETCH_ASSOC);
+    if (!$enrollments) {
         return [];
     }
-    $rosterJoin = clubProgramColumnExists(
-        $pdo,
-        'club_roster_members',
-        'source_ref'
-    ) ? "LEFT JOIN club_roster_members rm ON rm.team_id=co.team_id AND rm.sportovec_id=e.sportovec_id AND "
-        . "rm.source_ref=CONCAT('club_program_enrollment:',e.id)" : 'LEFT JOIN club_roster_members rm ON rm.team_id=co.team_id AND rm.sportovec_id=e.sportovec_id';
-    if ((string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
-        $rosterJoin = str_replace(
-            "CONCAT('club_program_enrollment:',e.id)",
-            "('club_program_enrollment:'||e.id)",
-            $rosterJoin
-        );
+
+    $personIds = array_values(array_unique(array_column($enrollments, 'sportovec_id')));
+    $marks = implode(',', array_fill(0, count($personIds), '?'));
+    $hasSourceRef = clubProgramColumnExists($pdo, 'club_roster_members', 'source_ref', $context);
+    $reference = $hasSourceRef ? 'rm.source_ref' : 'NULL';
+    $members = $pdo->prepare("SELECT rm.sportovec_id,rm.team_id,t.name AS team_name,rm.status,
+            rm.valid_from,rm.valid_to,$reference AS source_ref
+        FROM club_roster_members rm JOIN club_teams t ON t.id=rm.team_id
+        WHERE rm.sportovec_id IN ($marks) AND rm.valid_from<=? AND (rm.valid_to IS NULL OR rm.valid_to>=?)
+          AND (rm.status='active' OR (rm.status='removed' AND rm.valid_to IS NOT NULL))
+        ORDER BY rm.team_id,rm.valid_from,rm.valid_to");
+    $members->execute([...$personIds, max(array_column($enrollments, 'valid_to')), min(array_column($enrollments, 'valid_from'))]);
+    $byPerson = $members->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_ASSOC);
+    foreach ($enrollments as &$enrollment) {
+        $enrollment['is_external'] = (bool)$enrollment['is_external'];
+        $teams = $enrollment['is_external'] ? clubProgramPhysicalTeamIds($pdo, $enrollment, $context) : [(int)$enrollment['team_id']];
+        $sourceRef = !$enrollment['is_external'] && $hasSourceRef ? 'club_program_enrollment:' . $enrollment['id'] : null;
+        $enrollment += clubProgramFamilyRosterPeriods($enrollment, $byPerson[$enrollment['sportovec_id']] ?? [], $teams, $sourceRef);
+        unset($enrollment['team_id'], $enrollment['program_id']);
     }
-    $statement = $pdo->prepare('SELECT DISTINCT e.*,cp.name AS program_name,co.name AS offer_name,co.code AS offer_code,t.name AS '
-        . 'team_name,s.jmeno,s.prijmeni,o.public_code,rm.status AS roster_status,rm.valid_from AS roster_valid_from,rm.valid_to AS '
-        . 'roster_valid_to FROM club_program_enrollments e JOIN club_program_offers co ON co.id=e.offer_id JOIN club_programs cp '
-        . 'ON cp.id=co.program_id JOIN club_teams t ON t.id=co.team_id JOIN sportovci s ON s.id=e.sportovec_id JOIN '
-        . 'shop_order_items oi ON oi.id=e.source_order_item_id JOIN shop_orders o ON o.id=oi.order_id JOIN account_person_roles r '
-        . 'ON r.account_id=? AND r.sportovec_id=e.sportovec_id AND r.relation_role IN (\'self\',\'guardian\') AND '
-        . 'r.status=\'approved\' AND r.valid_from<=CURRENT_TIMESTAMP AND (r.valid_to IS NULL OR r.valid_to>CURRENT_TIMESTAMP) '
-    .
-         $rosterJoin .
-         ' ORDER BY e.valid_from DESC,e.id DESC');
-    $statement->execute([$accountId]);
-    return $statement->fetchAll(PDO::FETCH_ASSOC);
+    unset($enrollment);
+    return $enrollments;
+}
+
+/** Project only dated roster evidence relevant to this child and enrollment. */
+function clubProgramFamilyRosterPeriods(array $enrollment, array $members, array $teamIds, ?string $sourceRef): array
+{
+    $from = $enrollment['valid_from'];
+    $to = $enrollment['valid_to'];
+    $periods = [];
+    $matched = [];
+    foreach ($members as $member) {
+        if (!in_array((int)$member['team_id'], $teamIds, true)
+            || ($sourceRef !== null && $member['source_ref'] !== $sourceRef)
+            || $member['valid_from'] > $to || ($member['valid_to'] !== null && $member['valid_to'] < $from)) {
+            continue;
+        }
+        $start = max($from, $member['valid_from']);
+        $end = min($to, $member['valid_to'] ?? $to);
+        $last = array_key_last($periods);
+        if ($last !== null && $periods[$last]['team_id'] === (int)$member['team_id']
+            && (new DateTimeImmutable($start))->modify('-1 day')->format('Y-m-d') <= $periods[$last]['valid_to']) {
+            $periods[$last]['valid_to'] = max($periods[$last]['valid_to'], $end);
+        } else {
+            $periods[] = ['team_id' => (int)$member['team_id'], 'team_name' => $member['team_name'],
+                'valid_from' => $start, 'valid_to' => $end];
+        }
+        $matched[] = $member;
+    }
+    $single = count($periods) === 1;
+    $full = $single && $periods[0]['valid_from'] === $from && $periods[0]['valid_to'] === $to;
+    $ends = array_column($matched, 'valid_to');
+    return [
+        'roster_periods' => $periods,
+        'roster_coverage' => $full ? 'full' : 'review',
+        'team_name' => $single ? $periods[0]['team_name'] : null,
+        'roster_status' => $single ? (in_array('active', array_column($matched, 'status'), true) ? 'active' : 'removed') : null,
+        'roster_valid_from' => $single ? min(array_column($matched, 'valid_from')) : null,
+        'roster_valid_to' => $single && !in_array(null, $ends, true) ? max($ends) : null,
+    ];
 }
 /** @return array{id:int,created:bool,roster_created:bool} */
 function clubProgramActivateOrderItem(PDO $pdo, int $accountId, int $orderItemId): array

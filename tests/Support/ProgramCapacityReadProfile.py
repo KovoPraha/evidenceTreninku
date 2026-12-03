@@ -143,20 +143,28 @@ try:
     )
     baseline = {}
     sources = {}
-    # The account-facing order projection and its schedule preview live in this
-    # interval. Administrative capacity readers around it remain frozen.
+    # Only the family order, schedule and enrollment projections vary here.
+    # Keep the complete activation path and the administrative readers frozen.
     canonical = "includes/club_program.php"
     before_canonical = subprocess.check_output(["git", "show", base + ":" + canonical], cwd=root).decode()
     after_canonical = (root / canonical).read_text(encoding="utf-8")
     for marker, keep_before in [
         ("function clubProgramPendingOrderItems(", True),
-        ("function clubProgramEnrollmentsForAccount(", False),
+        ("function clubProgramActivateOrderItem(", False),
     ]:
         before_part = before_canonical.split(marker, 1)
         after_part = after_canonical.split(marker, 1)
         assert len(before_part) == len(after_part) == 2
         index = 0 if keep_before else 1
         assert before_part[index] == after_part[index], "Administrative program logic must remain unchanged"
+    for source, allowed in [
+        (before_canonical, ["clubProgramPendingOrderItems", "clubProgramEnrollmentsForAccount"]),
+        (after_canonical, ["clubProgramPendingOrderItems", "clubProgramOrderedSchedule",
+                           "clubProgramEnrollmentsForAccount", "clubProgramFamilyRosterPeriods"]),
+    ]:
+        section = source[source.index("function clubProgramPendingOrderItems("):source.index("function clubProgramActivateOrderItem(")]
+        functions = [line.split("(", 1)[0].split()[1] for line in section.splitlines() if line.startswith("function ")]
+        assert functions == allowed, "Unexpected function inside the family projection interval"
     for route in routes:
         before = subprocess.check_output(["git", "show", base + ":" + route], cwd=root)
         assert before == original[route], "Administrative page must remain byte-identical"
