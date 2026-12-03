@@ -2,13 +2,13 @@
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 
-TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a syntetické ověření v návrhu [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575). [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání), [Protokol](verification/tv-scheduling-20261203/RESULTS.md). Navazující [tisk PDF a správa obrazovek](TV-PROGRAMY.md#tisk-a-správa-obrazovek) K OVĚŘENÍ, [výsledky](verification/tv-print-20261203/RESULTS.md). Vlastník schválil merge a společné vydání s WA-ROSTER-01/02. Další krok CI nad aktuálním main a chráněný deploy.
+TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. Přihlášený tisk a fyzická TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
 
 Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produkční vydání a TV přejímka otevřené.
 
 ## WA-ROSTER-01
 
-WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).
+WA-ROSTER-01/02 · NASAZENO. [společné vydání 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) na `0edd9635`, migrace a anonymní ochrana obou pozvánek PASS. Čeká vydání opravy hlavičky pozvánky a klubová přejímka. [Ověření](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv). [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
 
 ## STAFF-CLAIM-MAIL-01
 

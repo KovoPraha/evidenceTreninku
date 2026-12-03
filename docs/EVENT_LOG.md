@@ -7,6 +7,10 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA06** · [společné vydání 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) úspěšně aktivovalo WhatsApp s TV. Odkaz a QR anonymně 403. Zjištěné přepsání politiky referreru opraveno a ověřeno na místním Apache. [Výsledek](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
+
+**E2026-12-03-WA05** · Vlastník schválil [společné vydání](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv) po sloučení PR #576. Produkční workflow spouští vlákno TV po začlenění #575.
+
 **E2026-12-03-WA04** · WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).
 
 **E2026-12-03-WA03** · [WA-ROSTER-02](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události) doplňuje do PR #574 pozvánky v detailu akce a cílení pouze na potvrzené účastníky. Přístup rodiče, sportovce, anonymního a cizího účtu po změně účasti místně ověřen.
@@ -17,6 +21,8 @@ uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
+| 3. 12. 2026 / E2026-12-03-TV10 | TV a WhatsApp společně vydány | [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS na `0edd9635`; záloha, migrace, VS a aktivace PASS. Přehrávač, písma a anonymní ochrany ověřeny. | [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md) |
+| 3. 12. 2026 / E2026-12-03-TV09 | TV-SCHEDULE-01 a WA-ROSTER-01/02 společné vydání | TV po 12/12 CI sloučeno jako `0edd9635`; zahájen jeden chráněný produkční běh. | [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV08 | TV-SCHEDULE-01 schválení společného vydání | Vlastník schválil merge a nasazení. Převzato aktuální main s WhatsApp, sjednocen katalog a přesná očekávání CI. | [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp) |
 | 3. 12. 2026 / E2026-12-03-TV07 | TV-SCHEDULE-01 předání tiskového PDF a správy obrazovek | Regrese PDF, rozměry listů a český text ověřeny, přihlášené filtrování a stažení PASS. | [Protokol](verification/tv-print-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV06 | TV-SCHEDULE-01 doplnění po upřesnění | Tiskové PDF a správa názvů a filtrů obrazovek. | [Tisk a správa obrazovek](TV-PROGRAMY.md#tisk-a-správa-obrazovek) |
