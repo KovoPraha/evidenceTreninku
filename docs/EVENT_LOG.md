@@ -7,6 +7,8 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA06** · [společné vydání 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) úspěšně aktivovalo WhatsApp s TV. Odkaz a QR anonymně 403. Zjištěné přepsání politiky referreru opraveno a ověřeno na místním Apache. [Výsledek](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
+
 **E2026-12-03-WA05** · Vlastník schválil [společné vydání](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv) po sloučení PR #576. Produkční workflow spouští vlákno TV po začlenění #575.
 
 **E2026-12-03-WA04** · WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).

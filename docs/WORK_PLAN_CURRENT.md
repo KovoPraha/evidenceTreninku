@@ -8,7 +8,7 @@ Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produ
 
 ## WA-ROSTER-01
 
-WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Vlastník schválil [společné vydání](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv) po začlenění TV změn. Klubová přejímka otevřená. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).
+WA-ROSTER-01/02 · NASAZENO. [společné vydání 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) na `0edd9635`, migrace a anonymní ochrana obou pozvánek PASS. Čeká vydání opravy hlavičky pozvánky a klubová přejímka. [Ověření](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
 
 ## STAFF-CLAIM-MAIL-01
 

@@ -41,6 +41,10 @@ Options -Indexes
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <Files "whatsapp_pozvanka.php">
+        Header onsuccess unset Referrer-Policy
+        Header always set Referrer-Policy "no-referrer"
+    </Files>
     # CSP for PHP pages is emitted with a per-response nonce by
     # includes/session_security.php. Static upload paths are restricted by the
     # active-extension deny rule above.
