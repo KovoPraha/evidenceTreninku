@@ -32,7 +32,7 @@ final class StaffNotificationsTest extends TestCase
                 (5,'LOCALHOST Neaktivní','inactive@example.test',0);
             INSERT INTO staff_user_positions VALUES(1,'registrar'),(2,'registrar'),(4,'coach'),(5,'registrar');
             INSERT INTO staff_superadmins VALUES(3);
-            INSERT INTO verejni_uzivatele VALUES(41,'LOCALHOST','Žadatel','family@example.test',1,1);");
+            INSERT INTO verejni_uzivatele VALUES(41,'Jana\r\nMarie','Žadatelová','family@example.test',1,1);");
         $migration = require dirname(__DIR__, 2) . '/migrations/20260802233000_account_person_claim_requests.php';
         $migration['up']($pdo);
         $migration = require dirname(__DIR__, 2) . '/migrations/20260816143000_athlete_registration_foundation.php';
@@ -48,7 +48,7 @@ final class StaffNotificationsTest extends TestCase
 
     private function submit(PDO $pdo): int
     {
-        return \accountPersonClaimSubmit($pdo, 41, 'guardian', 'LOCALHOST', 'NEPLATIT', '2014-01-01', 'Soukromá poznámka')['id'];
+        return \accountPersonClaimSubmit($pdo, 41, 'guardian', "Petr\tJan", 'Sportovec', '2014-01-01', 'Soukromá poznámka')['id'];
     }
 
     public function testAtomicEventFanOutAndRepeatDoesNotDuplicateMail(): void
@@ -71,6 +71,10 @@ final class StaffNotificationsTest extends TestCase
             return true;
         });
         self::assertSame(2, $drain['sent']);
+        foreach ($pdo->query('SELECT body_plain FROM club_event_notifications')->fetchAll(PDO::FETCH_COLUMN) as $storedBody) {
+            self::assertStringNotContainsString('Žadatelová', $storedBody);
+            self::assertStringNotContainsString('Petr', $storedBody);
+        }
         $expectedRecipients = [
             1 => ['registrar@example.test', 'LOCALHOST Registrář'],
             2 => ['second@example.test', 'LOCALHOST Druhý'],
@@ -85,7 +89,11 @@ final class StaffNotificationsTest extends TestCase
             self::assertStringContainsString('registrář', $body);
             self::assertStringContainsString('Účet žadatele: #41', $body);
             self::assertStringContainsString('staff_notifications.php?notice=' . $notice['id'], $body);
-            foreach (['2014-01-01', 'Soukromá poznámka', 'NEPLATIT', 'LOCALHOST Žadatel', 'family@example.test'] as $private) {
+            self::assertStringContainsString('Žadatel: Jana Marie Žadatelová', $body);
+            self::assertStringContainsString('Sportovec uvedený v žádosti: Petr Jan Sportovec', $body);
+            self::assertStringNotContainsString('Žadatelová', $subject);
+            self::assertStringNotContainsString('Petr', $subject);
+            foreach (['2014-01-01', 'Soukromá poznámka', 'family@example.test'] as $private) {
                 self::assertStringNotContainsString($private, $subject . "\n" . $body);
             }
         }
@@ -104,6 +112,50 @@ final class StaffNotificationsTest extends TestCase
         self::assertStringContainsString('Zkontrolujte neuhrazený předpis', $mail['body_plain']);
         self::assertStringNotContainsString('Účet žadatele', $mail['body_plain']);
         self::assertStringContainsString('staff_notifications.php?notice=' . $notice['id'], $mail['body_plain']);
+    }
+
+    public function testLegacyPendingMailAddsNamesOnlyForDirectDelivery(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec('CREATE TABLE password_reset_request_audit(id INTEGER PRIMARY KEY, created_at TEXT)');
+        $migration = require dirname(__DIR__, 2) . '/migrations/20261124120000_mail_admin_unified.php';
+        $migration['up']($pdo);
+        $this->submit($pdo);
+        \staffNotificationSync($pdo);
+        $legacy = "Dobrý den,\n\nZkontrolujte žádost a ověřte vztah účtu ke sportovci.";
+        $pdo->prepare('UPDATE club_event_notifications SET body_plain=?')->execute([$legacy]);
+        $pdo->exec("UPDATE mail_admin_bcc_settings SET enabled_until=datetime('now','+1 hour') WHERE id=1");
+        $pdo->exec("INSERT INTO mail_admin_bcc(source_type,source_id,bcc_email,actor_trainer_id,reason,expires_at)
+            SELECT 'club',id,'copy@example.test',3,'LOCALHOST test',datetime('now','+1 hour')
+            FROM club_event_notifications WHERE recipient_email='second@example.test'");
+        $messages = [];
+        $drain = \staffNotificationDrain($pdo, static function ($email, $subject, $body, $attachments, $bcc) use (&$messages): bool {
+            $messages[$email] = ['body' => $body, 'bcc' => $bcc];
+            return true;
+        });
+        self::assertSame(2, $drain['sent']);
+        self::assertNull($messages['registrar@example.test']['bcc']);
+        self::assertStringContainsString('Žadatel: Jana Marie Žadatelová', $messages['registrar@example.test']['body']);
+        self::assertStringContainsString('Sportovec uvedený v žádosti: Petr Jan Sportovec', $messages['registrar@example.test']['body']);
+        self::assertSame(['body' => $legacy, 'bcc' => 'copy@example.test'], $messages['second@example.test']);
+        self::assertSame([$legacy, $legacy], $pdo->query('SELECT body_plain FROM club_event_notifications')->fetchAll(PDO::FETCH_COLUMN));
+    }
+
+    public function testMissingAccountNameKeepsTheApplicantReferenceAndAthleteName(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec("UPDATE verejni_uzivatele SET jmeno='', prijmeni=' ' WHERE id=41");
+        $this->submit($pdo);
+        \staffNotificationSync($pdo);
+        $body = '';
+        self::assertTrue(\clubEventNotificationProcessOne($pdo, static function ($email, $subject, $message) use (&$body): bool {
+            $body = $message;
+            return true;
+        }));
+        self::assertStringContainsString('Účet žadatele: #41', $body);
+        self::assertStringContainsString('Žadatel: jméno neuvedeno', $body);
+        self::assertStringNotContainsString('family@example.test', $body);
+        self::assertStringContainsString('Sportovec uvedený v žádosti: Petr Jan Sportovec', $body);
     }
 
     public function testMissingEventSchemaRollsBackSourceSubmission(): void
@@ -211,6 +263,13 @@ final class StaffNotificationsTest extends TestCase
         self::assertStringContainsString('Pracovní účet: #3', $mail['body_plain']);
         self::assertStringContainsString('superadministrátor', $mail['body_plain']);
         self::assertStringContainsString('Účet žadatele: #41', $mail['body_plain']);
+        $sentBody = '';
+        self::assertTrue(\clubEventNotificationProcessOne($pdo, static function ($email, $subject, $body) use (&$sentBody): bool {
+            $sentBody = $body;
+            return true;
+        }));
+        self::assertStringContainsString('Žadatel: Jana Marie Žadatelová', $sentBody);
+        self::assertStringContainsString('Sportovec uvedený v žádosti: Petr Jan Sportovec', $sentBody);
         $pdo->exec("INSERT INTO staff_user_positions VALUES(1,'registrar'); UPDATE treneri SET technical_email=1 WHERE id=1");
         $result = \staffNotificationSync($pdo);
         self::assertSame(1, $result['recipients']);

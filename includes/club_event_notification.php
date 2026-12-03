@@ -186,6 +186,12 @@ function clubEventNotificationProcessOne(PDO $pdo, callable $sender, bool $staff
     .'; správce rezervací musí zkontrolovat případ.');
             return false;
         }
+        require_once __DIR__ . '/mail_admin_unified.php';
+        $bcc = mailAdminBccFor($pdo, 'club', (int)$notification['id']);
+        $body = (string)$notification['body_plain'];
+        if ($notification['notification_type'] === 'staff_action' && $bcc === null) {
+            $body = staffNotificationDirectMailBody($pdo, (int)$notification['id'], $body);
+        }
     } catch (Throwable $exception) {
         clubEventNotificationHold(
             $pdo,
@@ -195,13 +201,7 @@ function clubEventNotificationProcessOne(PDO $pdo, callable $sender, bool $staff
         return false;
     }
     try {
-        require_once __DIR__ . '/mail_admin_unified.php';
-        $bcc = mailAdminBccFor($pdo, 'club', (int)$notification['id']);
-        $arguments = [(string)$notification['recipient_email'], (string)$notification['subject_plain'], (string)$notification
-    ['body_plain']];
-        $arguments[] = $attachments;
-        $arguments[] = $bcc;
-        $sent = $sender(...$arguments);
+        $sent = $sender((string)$notification['recipient_email'], (string)$notification['subject_plain'], $body, $attachments, $bcc);
         if ($sent) {
             mailAdminBccAccepted($pdo, 'club', (int)$notification['id'], $bcc);
         }
