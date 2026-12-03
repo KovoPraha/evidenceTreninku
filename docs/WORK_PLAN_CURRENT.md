@@ -7,9 +7,8 @@ TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a syntetické ověření v návrhu [PR
 Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produkční vydání a TV přejímka otevřené.
 
 ## WA-ROSTER-01
-WA-ROSTER-02 · K OVĚŘENÍ v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574). [Pozvánka přímo u akce](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
 
-K OVĚŘENÍ. Vývoj KIS předává [schválenou první verzi](WHATSAPP_SKUPINY_2026-12-03.md) na větvi `codex/whatsapp-roster-plan-20261203`, PR #574.
+WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).
 
 ## STAFF-CLAIM-MAIL-01
 

@@ -7,6 +7,8 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA04** · WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).
+
 **E2026-12-03-WA03** · [WA-ROSTER-02](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události) doplňuje do PR #574 pozvánky v detailu akce a cílení pouze na potvrzené účastníky. Přístup rodiče, sportovce, anonymního a cizího účtu po změně účasti místně ověřen.
 
 **E2026-12-03-WA02** · Vlastník schválil realizaci. V [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) je správa skupin, rodinné a sportovní karty a čerstvě ověřovaná pozvánka včetně QR. [Rozsah, testy a další krok](WHATSAPP_SKUPINY_2026-12-03.md).

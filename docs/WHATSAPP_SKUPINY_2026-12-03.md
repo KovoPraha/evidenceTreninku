@@ -1,10 +1,10 @@
 # Skupiny WhatsApp pro sportovce a rodiče
 
-**WA-ROSTER-01 · K OVĚŘENÍ · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
+**WA-ROSTER-01 · IMPLEMENTACE V MAIN · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
 ## WA-ROSTER-02 · Skupina v detailu události
 
-K OVĚŘENÍ · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Vývoj KIS pokračuje ve větvi a PR uvedených výše. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. Implementace je na větvi `codex/whatsapp-roster-plan-20261203` v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574). Další krok je revize a přihlášená klubová přejímka.
+IMPLEMENTACE V MAIN · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [kontroly](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks). Další krok je schválení vydání a klubová přejímka.
 
 Registrář zvolí „Všichni potvrzení účastníci vybrané akce“ a ponechá soupisky prázdné, nebo omezí účastníky vybranými soupiskami. Dosavadní skupiny s vybranými soupiskami zachovávají svůj dosah. Pozvánky jsou přímo u příslušné události v kalendáři, na kartách bezplatných i placených akcí, v mých přihláškách a u osobních událostí obou profilů. Stejná autorizace chrání kliknutí i QR.
 
@@ -12,7 +12,7 @@ Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře na
 
 ## Implementace a ověření 3. 12. 2026
 
-**K OVĚŘENÍ v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574).** Registrář v nové agendě vybírá soupisky a publikum, případně omezí skupinu na potvrzené účastníky vybrané akce. Karta uvádí kontaktní údaj, který vyplnil správce. Sportovní a rodičovský profil načítají aktuální skupiny. Otevření i QR znovu ověří práva. Rodinný přehled umožňuje filtrovat podle osoby. Vstupem je odkaz. Import screenshotu zůstává volitelným námětem.
+**Začleněno do hlavní větve přes [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574).** Registrář v nové agendě vybírá soupisky a publikum, případně omezí skupinu na potvrzené účastníky vybrané akce. Karta uvádí kontaktní údaj, který vyplnil správce. Sportovní a rodičovský profil načítají aktuální skupiny. Otevření i QR znovu ověří práva. Rodinný přehled umožňuje filtrovat podle osoby. Vstupem je odkaz. Import screenshotu zůstává volitelným námětem.
 
 - Nová migrace přidává skupiny, vazby na soupisky a audit. Zálohovací kontrakt zahrnuje všechny tři tabulky. Zápis skupiny, výměna přiřazení a audit mají společnou transakci a kontrolu verze.
 - Potvrzená účast zahrnuje ručně potvrzeného účastníka i potvrzenou registraci. Při vazbě mezi oběma musí být potvrzené oba záznamy. Storno plánované účasti, zrušená či archivovaná akce vyloučí pozvánku. Uzavření přihlašování na stále platnou akci ji zachová.
@@ -20,7 +20,7 @@ Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře na
 - Izolovaný HTTP test na MariaDB načetl přímou pozvánku a QR jako rodič i sportovec. Nezávislý dekodér přečetl z obou SVG přesně adresu odpovídající přesměrování. Obě cesty odmítly anonymní a cizí účet, odpovědi nesly privátní cache a přesměrování zakázalo referrer. Anonymní sweep celého stromu prošel s 268 chráněnými trasami.
 - Registrář v izolovaném HTTP testu otevřel formulář, vybral soupisku, ověřil dosah, zveřejnil skupinu, otevřel uložený záznam a archivoval jej. Kontrola CSRF PASS. Cílené PHPUnit 7 testů / 133 tvrzení, PHPStan level 5, styl změněných PHP, Composer a kontrola dokumentace PASS. Linuxové kontroly implementace jsou u [commitu v PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks).
 - Na [běhu CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47122998196) prošlo plné PHPUnit a ověření záloh na MariaDB 10.3 i 11.4. Samostatný pokus o celý test zálohy na lokálním Windows skončil výpadkem testovacího serveru. CI odhalilo starou referenční podobu rodinného profilu a očekávaný počet migrací ve třech porovnáních výkonu. Reference nyní zahrnuje stejnou novou kartu a přesně tři tabulky v jedné migraci. Oba profily pro vykreslení využívají už ověřené osoby z právě načteného přehledu. Otevření pozvánky a QR nadále vyžaduje čerstvé ověření.
-- Produkční migrace, nasazení, skutečné pozvánky a lidská přejímka NOT RUN. Dalším krokem je revize PR a potvrzení pilotní soupisky před provozním vydáním.
+- Produkční migrace, nasazení, skutečné pozvánky a lidská přejímka NOT RUN. Dalším krokem je potvrzení pilotní soupisky a rozhodnutí o provozním vydání.
 
 ## Původní návrh
 
