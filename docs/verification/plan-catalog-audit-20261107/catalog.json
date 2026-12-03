@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-rodina-20261203",
+      "path": "docs/RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md",
+      "title": "Rodinný kalendář a externě placené kroužky",
+      "primary": true,
+      "role": "plan",
+      "status": "PLANNED",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Pořadí dvou vybraných oprav a rodičovská přejímka.",
+      "evidence": ["docs/KIS_PROPOJENI_MODULU_2026-12-02.md"]
+    },
+    {
       "id": "PL-kis-vazby-20261202",
       "path": "docs/KIS_PROPOJENI_MODULU_2026-12-02.md",
       "title": "Kde mohou moduly KIS lépe spolupracovat",
@@ -11,7 +22,7 @@
       "role": "plan",
       "status": "CONCEPT",
       "registry": "KIS-VAZBY-01",
-      "disposition": "Produktový průzkum a návrh pořadí k výběru vlastníkem.",
+      "disposition": "Produktový průzkum. Pro první dvě vybrané příležitosti vznikl realizační plán.",
       "evidence": []
     },
     {

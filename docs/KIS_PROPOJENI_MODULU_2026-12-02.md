@@ -1,6 +1,6 @@
 # Kde mohou moduly KIS lépe spolupracovat
 
-**KIS-VAZBY-01 · 2. prosince 2026 · KONCEPT k výběru vlastníkem.**
+**KIS-VAZBY-01 · produktový koncept z 2. prosince 2026.** Vlastník 3. prosince vybral příležitosti 1 a 2 k rozpracování. Jejich pořadí, hraniční případy a přejímku určuje navazující [realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md).
 Zadání pokrývá produktový průzkum, pracovní prompt, návrhy a jejich předání. Vlastníkem priorit je vedení klubu. Podklad připravil plánovač KIS nad verzí `e3bc3db0` z `origin/main`, ve větvi `codex/kis-vazby-20261202`, worktree `evidencePavel-vazby-20261202`. [Registr práce](WORK_PLAN_CURRENT.md)
 
 ## Pracovní prompt pro další průchody
@@ -152,8 +152,8 @@ Obsluha TV dnes publikuje konkrétní revizi snímků. Veřejné hodiny má klub
 
 Jde o výstupy skutečných služeb nad umělými údaji. Přihlášený produkční průchod, chování kalendářových aplikací a četnost případů v klubu zůstávají **NOT RUN**. U ostatních příležitostí je důkazem průchod zdroji, přínos a výsledky uvedených přejímek jsou hypotézy k ověření.
 
-**První rozhodnutí.** Doporučuji vybrat příležitost 1. Má reprodukovanou mezeru, existující zdroj a jeden společný bod pro web i ICS. Před vývojem nechat jednoho rodiče na syntetickém příkladu najít rezervovanou náhradu a zaznamenat cestu. Po změně zopakovat tutéž úlohu, zkontrolovat přesný počet a čas položek, storno, druhou rodinu, sourozence a obnovu jednoho skutečného kalendářového klienta. Úspěch znamená, že rodič správně řekne kam a kdy přijít bez přechodu na stránku náhrad.
+**Rozhodnutí vlastníka 3. 12.** Pro [realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) vybral nejdřív rezervovanou náhradu v rodinném kalendáři, potom externě hrazené kroužky. Pro každou z obou cest plán určuje zvlášť technickou a rodičovskou přejímku.
 
-**Co může pořadí změnit.** Jestli převažují dotazy nově přijatých rodin, má přednost příležitost 2. Pokud rodiny volají hlavně kvůli částečným výdejům nebo se blíží velké soustředění, má větší okamžitý přínos 3 nebo 4–5. Na jedné skutečné akci lze nejprve pozorovat pořadatele, registráře a hospodáře při běžné práci a zaznamenat jen druh nesrovnalosti, počet otevřených přehledů a čas. Odpovědi rozhodnou, zda další investici věnovat seznamu k odjezdu, organizaci směn nebo vyúčtování.
+**Podklad pro další výběr.** Po zpracování obou rodinných situací lze u dalšího rozhodnutí vyjít z dotazů kolem částečných výdejů nebo z nejbližšího soustředění. Na jedné skutečné akci lze pozorovat pořadatele, registráře a hospodáře při běžné práci a zaznamenat druh nesrovnalosti, počet otevřených přehledů a čas.
 
-**Předání.** Dokumentace byla commitnuta, pushnuta a předána v otevřeném [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569) z větve `codex/kis-vazby-20261202` do `main`. Místní `php tools/check-current-docs.php` a `git diff --cached --check` prošly. Aktuální výsledky CI a stav začlenění jsou přímo u PR. O výběru prvního výřezu rozhodne vedení klubu. [Registr](WORK_PLAN_CURRENT.md), [deník](EVENT_LOG.md).
+**Předání.** Dokumentace byla commitnuta, pushnuta a předána v otevřeném [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569) z větve `codex/kis-vazby-20261202` do `main`. Místní `php tools/check-current-docs.php` a `git diff --cached --check` prošly. Aktuální výsledky CI a stav začlenění jsou přímo u PR. [Registr](WORK_PLAN_CURRENT.md), [deník](EVENT_LOG.md).

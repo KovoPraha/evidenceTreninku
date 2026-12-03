@@ -2,7 +2,7 @@
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly
 
-KONCEPT k výběru vlastníkem. [Rozšířený prompt, mapa, pořadí 11 návrhů a dvě místní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, samostatné worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Doporučen první rodinný scénář. Vedení klubu rozhodne o výřezu podle četnosti a potřeb obsluhy.
+Vlastník 3. 12. vybral pro [realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) dvě mezery z [produktového konceptu](KIS_PROPOJENI_MODULU_2026-12-02.md). Pořadí je rezervovaná náhrada v rodinném kalendáři a následně účast bez e-shopové objednávky v přehledu kroužků. Vývoj KIS a klub mají popsané zkoušky i předání rodiči. Větev `codex/kis-vazby-20261202`, worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Další krok při zadání implementace je první regresní test.
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 

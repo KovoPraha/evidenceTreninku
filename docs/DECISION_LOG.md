@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-VAZ01 — pořadí dvou rodinných oprav
+
+Vlastník vybral k rozpracování nejprve rezervovanou náhradu v rodinném kalendáři a poté externě hrazenou účast v přehledu kroužků. Dosavadní služby již evidují obě skutečnosti. Plán proto rozšiřuje jejich čtení, určuje hraniční případy a samostatnou rodičovskou přejímku. [Plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md), [původní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md#ověření-a-doporučený-postup).
+
 ## D2026-12-02-VAZ01 — doporučený první výřez propojení KIS
 
 Plánovač navrhuje začít hostem na náhradě v rodinném kalendáři. Rezervace už existuje a společný zdroj obsluhuje web i ICS. Místní syntetický příklad ukázal chybějící cílovou lekci. Alternativní první výřez zpřístupní v přehledu programů oprávněné rodině platnou účast uhrazenou mimo e-shop. Její vynechání se podařilo také reprodukovat. Vlastník si vyžádal plánování a rozšířený prompt, výběr realizace zůstává otevřený. [Koncept, důkazy a varianty](KIS_PROPOJENI_MODULU_2026-12-02.md).
