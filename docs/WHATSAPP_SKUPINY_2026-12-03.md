@@ -1,6 +1,6 @@
 # Skupiny WhatsApp pro sportovce a rodiče
 
-**WA-ROSTER-01 · IMPLEMENTACE V MAIN · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
+**WA-ROSTER-01 · NASAZENO · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
 ## Společné vydání s TV
 
@@ -10,13 +10,15 @@ Vlastník 3. 12. 2026 schválil sloučení a produkční nasazení s druhým vl�
 
 **Oprava po produkční kontrole.** Produkční Apache přepsal aplikační hlavičku pozvánky na `strict-origin-when-cross-origin`. Výjimka v kořenovém `.htaccess` pro soubor `whatsapp_pozvanka.php` nastavuje jedinou hodnotu `no-referrer`. Lokální Apache se skutečným konfiguračním souborem, syntetickým PHP přesměrováním a odmítnutím přístupu: HTTP 302 a 403 nesou jedinou hlavičku `no-referrer`, kontrolní stránka 200 zachovává `strict-origin-when-cross-origin` (3/3 PASS). Přihlášené produkční UAT a potvrzení členství ve WhatsAppu jsou otevřené.
 
+**Ověření opravy na produkci.** [PR #578](https://github.com/KovoPraha/evidenceTreninku/pull/578) prošel 12/12 kontrolami včetně společné dokumentace TV a byl začleněn jako `40949e09`. [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) na tomto SHA úspěšně ověřilo zálohu, migrace, aktivaci a HTTP smoke. Opakované veřejné GET bez přihlášení potvrdily index 200, správu skupin 302 na `login.php` a pro rodinný i sportovní účet odkaz i QR 403. Všechny čtyři odpovědi nesly jedinou hodnotu `Referrer-Policy: no-referrer` a `Cache-Control: private, no-store`, bez přesměrování či pozvánky v těle. Veřejná TV `/tv/1` vrátila 200. Přihlášený klubový pilot NOT RUN.
+
 ## WA-ROSTER-02 · Skupina v detailu události
 
-IMPLEMENTACE V MAIN · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [kontroly](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks). Další krok je schválení vydání a klubová přejímka.
+NASAZENO · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [kontroly](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks). Dalším krokem je klubová přejímka.
 
 Registrář zvolí „Všichni potvrzení účastníci vybrané akce“ a ponechá soupisky prázdné, nebo omezí účastníky vybranými soupiskami. Dosavadní skupiny s vybranými soupiskami zachovávají svůj dosah. Pozvánky jsou přímo u příslušné události v kalendáři, na kartách bezplatných i placených akcí, v mých přihláškách a u osobních událostí obou profilů. Stejná autorizace chrání kliknutí i QR.
 
-Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře nad syntetickou SQLite se dvěma akcemi potvrdilo správnou skupinu u rodiče i účastníka mimo soupisku, žádný odkaz u druhé akce, u cizího účtu, anonymně a po stornu. Cílené PHPUnit 59 testů / 6270 tvrzení zahrnuje pokrytí čekací listiny, sourozenců a ochranu před nechtěným rozšířením skupiny vynecháním soupisek. Produkční nasazení a lidská přejímka NOT RUN.
+Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře nad syntetickou SQLite se dvěma akcemi potvrdilo správnou skupinu u rodiče i účastníka mimo soupisku, žádný odkaz u druhé akce, u cizího účtu, anonymně a po stornu. Cílené PHPUnit 59 testů / 6270 tvrzení zahrnuje pokrytí čekací listiny, sourozenců a ochranu před nechtěným rozšířením skupiny vynecháním soupisek. Produkční vydání je doložené výše. Lidská přejímka NOT RUN.
 
 ## Implementace a ověření 3. 12. 2026
 
@@ -28,7 +30,7 @@ Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře na
 - Izolovaný HTTP test na MariaDB načetl přímou pozvánku a QR jako rodič i sportovec. Nezávislý dekodér přečetl z obou SVG přesně adresu odpovídající přesměrování. Obě cesty odmítly anonymní a cizí účet, odpovědi nesly privátní cache a přesměrování zakázalo referrer. Anonymní sweep celého stromu prošel s 268 chráněnými trasami.
 - Registrář v izolovaném HTTP testu otevřel formulář, vybral soupisku, ověřil dosah, zveřejnil skupinu, otevřel uložený záznam a archivoval jej. Kontrola CSRF PASS. Cílené PHPUnit 7 testů / 133 tvrzení, PHPStan level 5, styl změněných PHP, Composer a kontrola dokumentace PASS. Linuxové kontroly implementace jsou u [commitu v PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks).
 - Na [běhu CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47122998196) prošlo plné PHPUnit a ověření záloh na MariaDB 10.3 i 11.4. Samostatný pokus o celý test zálohy na lokálním Windows skončil výpadkem testovacího serveru. CI odhalilo starou referenční podobu rodinného profilu a očekávaný počet migrací ve třech porovnáních výkonu. Reference nyní zahrnuje stejnou novou kartu a přesně tři tabulky v jedné migraci. Oba profily pro vykreslení využívají už ověřené osoby z právě načteného přehledu. Otevření pozvánky a QR nadále vyžaduje čerstvé ověření.
-- Produkční migrace, nasazení, skutečné pozvánky a lidská přejímka NOT RUN. Dalším krokem je potvrzení pilotní soupisky a rozhodnutí o provozním vydání.
+- Migrace a nasazení jsou doložené ve výsledku vydání výše. Dalším krokem je přihlášená klubová přejímka s pilotní skupinou.
 
 ## Původní návrh
 
