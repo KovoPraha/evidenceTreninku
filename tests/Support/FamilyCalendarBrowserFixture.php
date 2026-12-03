@@ -4,10 +4,23 @@ declare(strict_types=1);
 require __DIR__.'/FamilyBrowserSandbox.php';
 require_once $root.'/includes/club_makeup.php';
 require_once $root.'/includes/family_calendar_feed.php';
-if (($argv[1] ?? '') === '--revoke') {
+$action = $argv[1] ?? '';
+if (in_array($action, ['--revoke','--join-target'], true)) {
     $run = (string)($argv[2] ?? '');
     if (!preg_match('/^UAT[0-9a-f]{10}$/D', $run)) {
         throw new RuntimeException('An owned fixture identifier is required.');
+    }
+    if ($action === '--join-target') {
+        $join = $pdo->prepare("INSERT INTO club_roster_members(team_id,sportovec_id,status,source,valid_from,created_by_trainer_id) "
+            . "SELECT t.id,s.id,'active','manual',CURRENT_DATE,p.trener_id FROM club_makeup_reservations r "
+            . "JOIN sportovci s ON s.id=r.sportovec_id JOIN planovane_treninky p ON p.id=r.target_plan_id "
+            . "JOIN training_roster_links l ON l.plan_id=p.id JOIN club_teams t ON t.id=l.team_id "
+            . "WHERE r.status='booked' AND s.jmeno='Guest' AND s.prijmeni=? AND p.nazev=? AND t.code=?");
+        $join->execute([$run, $run.' Cil', $run.'target']);
+        if ($join->rowCount() !== 1) {
+            throw new RuntimeException('Expected one booked fixture guest to join the target team.');
+        }
+        exit;
     }
     $revoke = $pdo->prepare("UPDATE account_person_roles r JOIN sportovci s ON s.id=r.sportovec_id "
         . "JOIN verejni_uzivatele u ON u.id=r.account_id SET r.status='revoked' "

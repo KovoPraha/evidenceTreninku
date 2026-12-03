@@ -76,9 +76,15 @@ async function main() {
         fixture('--revoke', data.run);
         await calendar(firstPage, data, family, [sibling]);
         await calendar(otherParent, data, second, [guest]);
+        fixture('--join-target', data.run);
+        await calendar(otherParent, data, second, [guest]);
+        await changeReservation(otherParent, data, 'cancel');
+        await calendar(otherParent, data, second, [{child:'Guest', makeup:false}]);
+        await calendar(firstPage, data, family, [sibling]);
         console.log(JSON.stringify({status:'PASS', browser:browser.version(), views:['390x844','1280x800'],
             realLogins:3, assertions:['available credit only','reservation','two siblings','foreign family','cancellation',
-                'rebooking with stable UID','revoked guardian on existing session and token','independent second guardian'],
+                'rebooking with stable UID','revoked guardian on existing session and token','independent second guardian',
+                'one marked event after joining the target team','one unmarked regular event with the same UID after cancellation'],
             outputs:['family web agenda','weekly preview','fresh private ICS']}));
     } finally {
         await browser.close();
