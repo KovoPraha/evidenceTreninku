@@ -37,7 +37,7 @@ seznamů a filtrů. Vlastníkem je klub, přejímá obsluha. Volitelná tisková
 velikost A4/A5/A6, výchozí dvě A5 na A4 na šířku s linkou řezu. Samostatný
 název adresy neovlivní TV URL ani plánování. Místní ověření je v
 [protokolu tisku](verification/tv-print-20261203/RESULTS.md).
-Produkční změny podléhají chráněnému vydání.
+[Přihlášené produkční ověření exportu](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) ze 3. 12. 2026 prošlo pro všechny tři dostupné programy. Fyzický tisk a přejímka na TV zůstávají otevřené.
 
 ## Schválené produkční vydání
 
@@ -50,8 +50,7 @@ po ověření integrovaného CI, s vypnutou deklarací schválené UAT a importe
 kroužků. Převzatá změna WhatsApp přidává tři tabulky a jednu migraci,
 TV přidává dvě migrace bez nových tabulek. Stávající provoz TV se ověří
 čtecím veřejným postcheckem; konfiguraci kalendáře, pozvánky ani živé údaje
-obsluhy vydání ručně nenastavuje. Přihlášená přejímka, skutečná TV a tisk
-zůstávají otevřené. [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp).
+obsluhy vydání ručně nenastavuje. Navazující [přihlášený export](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) prošel. Fyzický tisk a přejímka na TV zůstávají otevřené. [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp).
 
 ## Příprava vysílání
 

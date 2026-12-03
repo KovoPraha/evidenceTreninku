@@ -24,4 +24,6 @@ Vlastník 3. 12. 2026 schválil merge a koordinované nasazení.
 | Veřejná TV a KIS | HTTP 200 na titulní stránce, `/tv/1` a jeho JSON. Revize 9 a 6 snímků odpovídají výchozí kontrole, JSON identifikuje přímé vysílání `direct:1`. |
 | TV písma a anonymní ochrana | CSS písem i ověřený soubor WOFF2 HTTP 200, SHA-256 shodné s vydaným kódem. Anonymní administrace i export PDF HTTP 302 na přihlášení. |
 | WhatsApp, nezávislá anonymní kontrola | Administrace HTTP 302 na přihlášení, přímá pozvánka HTTP 403. Ověření hlavičky pozvánky a přihlášenou přejímku vede samostatná agenda WhatsApp. |
-| Přihlášené produkční UAT | NOT RUN pro skutečný export PDF, fyzický tisk, fyzickou TV i WhatsApp pilot. Produkční TV harmonogram a skutečné pozvánky nebyly v rámci vydání měněny. |
+| Přihlášené produkční UAT při vydání | NOT RUN pro skutečný export PDF, fyzický tisk, fyzickou TV i WhatsApp pilot. Produkční TV harmonogram a skutečné pozvánky nebyly v rámci vydání měněny. |
+
+Následné [přihlášené ověření produkčního PDF](../../verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) prošlo 3. 12. 2026.

@@ -18,6 +18,7 @@ listu A4 na šířku, poměr obrazu 16 : 9 zachováváme při všech velikostech
 Názvy TV adres evidujeme zvlášť od názvů obsahových programů na stávajících
 adresách. [Návod a plán](TV-PROGRAMY.md#tisk-a-správa-obrazovek),
 [protokol](verification/tv-print-20261203/RESULTS.md).
+Doloženo při [přihlášeném ověření na produkci](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) ve třech programech s uloženými koncepty. Fyzický tisk je samostatná kontrola.
 
 
 ## D2026-12-03-TV01 — plánování na stávajících TV adresách

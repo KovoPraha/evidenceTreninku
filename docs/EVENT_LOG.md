@@ -23,6 +23,7 @@ uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
+| 3. 12. 2026 / E2026-12-03-TV11 | TV-SCHEDULE-01 přihlášené ověření produkčního PDF | Všechny tři programy, 10/10 panelů, 5 listů A4 na šířku, dva panely na každém s čárou řezu v 148,5 mm. Fyzický tisk a TV NOT RUN. | [Protokol](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) |
 | 3. 12. 2026 / E2026-12-03-TV10 | TV a WhatsApp společně vydány | [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS na `0edd9635`; záloha, migrace, VS a aktivace PASS. Přehrávač, písma a anonymní ochrany ověřeny. | [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV09 | TV-SCHEDULE-01 a WA-ROSTER-01/02 společné vydání | TV po 12/12 CI sloučeno jako `0edd9635`; zahájen jeden chráněný produkční běh. | [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV08 | TV-SCHEDULE-01 schválení společného vydání | Vlastník schválil merge a nasazení. Převzato aktuální main s WhatsApp, sjednocen katalog a přesná očekávání CI. | [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp) |
