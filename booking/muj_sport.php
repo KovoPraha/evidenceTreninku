@@ -206,7 +206,7 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-    <?php rosterWhatsappProfile($pdo ?? throw new LogicException('Databáze není dostupná.'), 'athlete', (int)$_SESSION['sportovec_pristup_id']); ?>
+    <?php rosterWhatsappProfile($pdo ?? throw new LogicException('Databáze není dostupná.'), 'athlete', [$person + ['relation_roles' => ['self']]]); ?>
 <?php
 if ($financeBalance !== null):
     ?><?php

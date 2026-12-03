@@ -96,10 +96,9 @@ function rosterWhatsappH(mixed $value): string
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function rosterWhatsappProfile(PDO $pdo, string $context, int $accountId): void
+function rosterWhatsappProfile(PDO $pdo, string $context, array $people): void
 {
     try {
-        $people = rosterWhatsappPeople($pdo, $context, $accountId);
         $selected = filter_input(INPUT_GET, 'wa_person', FILTER_VALIDATE_INT);
         $visible = $selected ? array_filter($people, static fn (array $p): bool => (int)$p['sportovec_id'] === $selected) : $people;
         $cards = rosterWhatsappCards($pdo, $visible, rosterWhatsappToday());

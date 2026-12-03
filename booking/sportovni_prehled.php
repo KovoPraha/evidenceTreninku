@@ -1391,7 +1391,7 @@ endif;
     </div>
 
     <div id="profily"></div>
-    <?php rosterWhatsappProfile($pdo, 'family', $accountId); ?>
+    <?php rosterWhatsappProfile($pdo, 'family', array_column($overview, 'person')); ?>
     <?php
 foreach ($overview as $profileIndex => $profile): $person = $profile['person'];
     $makeupSummary = $makeupProfileSummaries[(int)$person['sportovec_id']] ?? null;

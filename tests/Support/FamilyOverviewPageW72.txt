@@ -11,6 +11,7 @@ if (!isset($_SESSION['verejny_uzivatel_id'])) {
 
 require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
+require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/family_portal.php';
 require_once dirname(__DIR__) . '/includes/medical_clearance.php';
 require_once dirname(__DIR__) . '/includes/family_tasks.php';
@@ -1331,6 +1332,7 @@ endif;
     </div>
 
     <div id="profily"></div>
+    <?php rosterWhatsappProfile($pdo, 'family', array_column($overview, 'person')); ?>
     <?php
 foreach ($overview as $profileIndex => $profile): $person = $profile['person'];
     $makeupSummary = $makeupProfileSummaries[(int)$person['sportovec_id']] ?? null;

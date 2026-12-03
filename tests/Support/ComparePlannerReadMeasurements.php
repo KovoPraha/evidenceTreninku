@@ -20,8 +20,9 @@ $indexes = [1 => array_keys($oldCases), 2 => array_keys($newCases)];
 $oldCases = array_values($oldCases);
 $newCases = array_values($newCases);
 // Makeup, AUTH-MAIL-04/05, KIS-ACCESS-STATUS-01 and external payments add seven migration rows.
-$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 13
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 7;
+// WA-ROSTER-01 adds the groups, targets and audit tables in one migration.
+$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 16
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 8;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 6 || count($newCases) !== 6
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']
