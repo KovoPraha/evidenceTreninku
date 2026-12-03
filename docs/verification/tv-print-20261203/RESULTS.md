@@ -19,3 +19,28 @@ počítají s přesným přírůstkem jednoho dalšího ID.
 
 Všechny obrázky a přihlašovací údaje v testu byly syntetické. Provozní data
 nebyla použita. Render a ukázkový soubor jsou mimo Git.
+
+## Přihlášené produkční ověření exportu
+
+**PASS, 3. 12. 2026.** Návaznost na TV-SCHEDULE-01.
+Vlastník požádal o ověření běžného stažení a přihlásil se do produkčního KIS.
+Vývoj KIS použil existující pozici Obsluha TV a po kontrole vrátil původní pozici.
+Větev záznamu je codex/tv-pdf-production-uat-20261203.
+
+Ve všech třech programech dostupných ve výchozím seznamu zůstaly zvolené
+**Uložený koncept**, **Všechny snímky** a **A5 · 2 panely vedle sebe na A4**.
+Soubory byly staženy přímo tlačítkem **Stáhnout PDF**. Počet, názvy a pořadí
+panelů v editoru odpovídají popiskům a vykresleným panelům v PDF.
+
+| Program | Panely v PDF / editoru | Listy A4 |
+| --- | ---: | ---: |
+| č. 1, testovací | 6/6 | 3 |
+| č. 2, testovací pro fyzickou TV | 2/2 | 1 |
+| č. 3, Klubovna | 2/2 | 1 |
+
+Rozbor v PyMuPDF a vizuální kontrola všech pěti vykreslených listů potvrdily
+formát A4 na šířku (297 × 210 mm), v každé polovině právě jeden panel s
+poměrem obrazu 16 : 9 a svislou přerušovanou čáru v 148,5 mm od levého okraje.
+Ověření proběhlo stažením existujících konceptů. Žádný z vybraných konceptů
+neobsahoval vypnutý panel. Ověření vypnutého panelu je doložené výše v místním
+syntetickém scénáři. Fyzický tisk a skutečná TV zůstávají NOT RUN.
