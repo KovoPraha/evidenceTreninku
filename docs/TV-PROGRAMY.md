@@ -41,6 +41,8 @@ Produkční změny podléhají chráněnému vydání.
 
 ## Schválené produkční vydání
 
+[PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) sloučen po 12/12 kontrolách jako `0edd9635`. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) prošel zálohou, migracemi, aktivací a HTTP ověřením. [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
+
 3. 12. 2026 vlastník schválil sloučení a nasazení TV programu a samostatně
 také koordinované vydání již začleněného WhatsApp modulu. Vydání z main
 provede TV vlákno jedním chráněným během `Nasadit produkci`. Spustí jej
