@@ -2,6 +2,10 @@
 
 **WA-ROSTER-01 · IMPLEMENTACE V MAIN · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
+## Společné vydání s TV
+
+Vlastník 3. 12. 2026 schválil sloučení a produkční nasazení s druhým vláknem. [PR #576](https://github.com/KovoPraha/evidenceTreninku/pull/576) prošel 11 kontrolami a je v hlavní větvi jako `fe2d4509`. Po začlenění [TV změn #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) spustí správce TV vydání jeden společný chráněný deploy. Vlákno WhatsApp ověří dokončení migrace, dostupnost aplikace a anonymní přístup k administraci, odkazu a QR. Další krok klubu je přihlášená přejímka přes testovací skupinu.
+
 ## WA-ROSTER-02 · Skupina v detailu události
 
 IMPLEMENTACE V MAIN · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [kontroly](https://github.com/KovoPraha/evidenceTreninku/pull/574/checks). Další krok je schválení vydání a klubová přejímka.
