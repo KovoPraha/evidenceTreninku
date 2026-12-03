@@ -9,6 +9,7 @@ if (!isset($_SESSION['sportovec_pristup_id'])) {
 }
 require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
+require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
@@ -205,6 +206,12 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+    <?php
+    $whatsappPeople = [$person + ['relation_roles' => ['self']]];
+$whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
+$whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
+rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
+?>
 <?php
 if ($financeBalance !== null):
     ?><?php
@@ -506,7 +513,7 @@ endif;
         <?php
 foreach ($overview['events'] as $row):
     ?><tr><td><?=
-     childPageH($row['event_name'])
+     childPageH($row['event_name']) . rosterWhatsappEventLinks($whatsappEvents, (int)$row['event_id'], 'athlete')
     ?></td><td><?=
      childPageH(childPageEventTypeLabel((string)$row['event_type']))
 

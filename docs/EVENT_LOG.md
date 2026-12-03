@@ -7,8 +7,15 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA03** · [WA-ROSTER-02](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události) doplňuje do PR #574 pozvánky v detailu akce a cílení pouze na potvrzené účastníky. Přístup rodiče, sportovce, anonymního a cizího účtu po změně účasti místně ověřen.
+
+**E2026-12-03-WA02** · Vlastník schválil realizaci. V [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) je správa skupin, rodinné a sportovní karty a čerstvě ověřovaná pozvánka včetně QR. [Rozsah, testy a další krok](WHATSAPP_SKUPINY_2026-12-03.md).
+
+**E2026-12-03-WA01** · Na žádost vlastníka vznikl [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md). Vývoj zmapoval vazby rodiny, soupisky, účast na akcích a místní tvorbu QR. K připomínkám je rozsah první verze.
+
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
+| 3. 12. 2026 / E2026-12-03-TV08 | TV-SCHEDULE-01 schválení společného vydání | Vlastník schválil merge a nasazení. Převzato aktuální main s WhatsApp, sjednocen katalog a přesná očekávání CI. | [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp) |
 | 3. 12. 2026 / E2026-12-03-TV07 | TV-SCHEDULE-01 předání tiskového PDF a správy obrazovek | Regrese PDF, rozměry listů a český text ověřeny, přihlášené filtrování a stažení PASS. | [Protokol](verification/tv-print-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV06 | TV-SCHEDULE-01 doplnění po upřesnění | Tiskové PDF a správa názvů a filtrů obrazovek. | [Tisk a správa obrazovek](TV-PROGRAMY.md#tisk-a-správa-obrazovek) |
 | 3. 12. 2026 / E2026-12-03-TV05 | TV-SCHEDULE-01 přesný rozdíl migrací v CI profilech | TV přidává jednu migraci bez nové tabulky. Opakované zpracování šesti sad archivovaných měření z MariaDB 10.3/11.4 PASS. | [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |

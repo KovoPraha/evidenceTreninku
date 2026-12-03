@@ -39,6 +39,18 @@ název adresy neovlivní TV URL ani plánování. Místní ověření je v
 [protokolu tisku](verification/tv-print-20261203/RESULTS.md).
 Produkční změny podléhají chráněnému vydání.
 
+## Schválené produkční vydání
+
+3. 12. 2026 vlastník schválil sloučení a nasazení TV programu a samostatně
+také koordinované vydání již začleněného WhatsApp modulu. Vydání z main
+provede TV vlákno jedním chráněným během `Nasadit produkci`. Spustí jej
+po ověření integrovaného CI, s vypnutou deklarací schválené UAT a importem
+kroužků. Převzatá změna WhatsApp přidává tři tabulky a jednu migraci,
+TV přidává dvě migrace bez nových tabulek. Stávající provoz TV se ověří
+čtecím veřejným postcheckem; konfiguraci kalendáře, pozvánky ani živé údaje
+obsluhy vydání ručně nenastavuje. Přihlášená přejímka, skutečná TV a tisk
+zůstávají otevřené. [Rozhodnutí](DECISION_LOG.md#d2026-12-03-tv03--společné-vydání-tv-a-whatsapp).
+
 ## Příprava vysílání
 
 1. Přepněte pracovní pozici na **Obsluha TV** a otevřete **TV programy**.

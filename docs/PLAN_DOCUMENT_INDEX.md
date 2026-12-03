@@ -8,6 +8,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | plan / PARTIAL | WA-ROSTER-01 |
 | PL-modular-refactor-m2-mariadb-smoke-20261202 | [M2 — syntetický MariaDB smoke](../tests/Support/ShopRefundReadBatchMariaDbSmoke.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
 | PL-modular-refactor-m2-baseline-script-20261202 | [M2 — syntetický reprodukční skript](../tests/Support/RefundCoverageBaseline.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
 | PL-modular-refactor-m2-result-20261202 | [M2 — baseline čtení vratek objednávek](verification/modular-refactor-m2-shop-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-M2 |

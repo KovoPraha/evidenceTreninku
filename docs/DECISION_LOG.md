@@ -1,5 +1,15 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-TV03 — společné vydání TV a WhatsApp
+
+Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.
+TV PR přebírá aktuální main, který už obsahuje WhatsApp #574. Výsledný
+main vydá jediný chráněný běh, se zálohou a ověřením obou částí.
+Za dispatch a evidenci vydání odpovídá TV vlákno, ověření WhatsApp
+navazuje z jeho pracovního vlákna. Pilot a uživatelská přejímka zůstávají
+samostatné. [Plán TV](TV-PROGRAMY.md#schválené-produkční-vydání),
+[WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).
+
 ## D2026-12-03-TV02 — tiskový formát a stálý název obrazovky
 
 Na základě upřesnění vlastníka nahradil vývoj KIS archiv obrázků tiskem
@@ -19,6 +29,17 @@ Při výpadku zůstane poslední získaný obsah do známého konce platnosti.
 [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání).
 
 
+## D2026-12-03-WA03
+
+Na přání vlastníka může být samotná potvrzená účast zdrojem přístupu ke skupině. Správce tuto možnost volí výslovně. U skupin s konkrétní soupiskou dál platí průnik členství a účasti. Detail události používá stejný výběr skupin jako profil. [Rozsah a ověření](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
+
+## D2026-12-03-WA02
+
+Vlastník schválil první verzi. Vývoj využil existující soupisky i potvrzené přihlášky na akce, aby soustředění mohlo cílit na přihlášenou část týmu. Zobrazení přepočítává podmínky za každou osobu. Pozvánky spravuje registrář a QR vzniká místně z odkazu. [Rozhodnutí a ověření](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-WA01
+
+Vlastník zadal plánovací fázi. Vývoj navrhuje uložit jednu pozvánku a generovat z ní QR, aby správce při výměně odkazu upravil jen jednu hodnotu. Screenshot lze doplnit jako vstup. Rozsah dočasných skupin určuje vybraná soupiska, zúžení na potvrzené účastníky akce je návrh další etapy. Volby k potvrzení vlastníkem obsahuje [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).
 
 ## D2026-12-03-SM01
 

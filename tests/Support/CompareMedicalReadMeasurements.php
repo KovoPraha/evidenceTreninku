@@ -20,9 +20,10 @@ $caseIndexes = [1 => array_keys($oldCases), 2 => array_keys($newCases)];
 $oldCases = array_values($oldCases);
 $newCases = array_values($newCases);
 // Earlier releases added ten tables and three migrations; KIS-ACCESS-STATUS-01 adds three of each;
-// MAKEUP-EXTERNAL-PAYMENT-01 adds one migration and TV-SCHEDULE-01 adds two, with no new tables.
-$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 13
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 9;
+// MAKEUP-EXTERNAL-PAYMENT-01 adds one migration without a new table.
+// WA-ROSTER-01 adds three tables in one migration. TV-SCHEDULE-01 adds two migrations without new tables.
+$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 16
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 10;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']
