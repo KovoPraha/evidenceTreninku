@@ -7,6 +7,8 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA02** · Vlastník schválil realizaci. V [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) je správa skupin, rodinné a sportovní karty a čerstvě ověřovaná pozvánka včetně QR. [Rozsah, testy a další krok](WHATSAPP_SKUPINY_2026-12-03.md).
+
 **E2026-12-03-WA01** · Na žádost vlastníka vznikl [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md). Vývoj zmapoval vazby rodiny, soupisky, účast na akcích a místní tvorbu QR. K připomínkám je rozsah první verze.
 
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |

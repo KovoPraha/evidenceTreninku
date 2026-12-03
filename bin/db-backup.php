@@ -22,7 +22,7 @@ umask(0077);
 set_time_limit(0);
 
 const EVIDENCE_BACKUP_FORMAT_VERSION = 1;
-const EVIDENCE_OWNERSHIP_CONTRACT_VERSION = '2026-11-24.1';
+const EVIDENCE_OWNERSHIP_CONTRACT_VERSION = '2026-12-03.1';
 
 /**
  * Schema evolutions on already-owned tables that change their write contract.
@@ -288,6 +288,9 @@ const EVIDENCE_TABLES = [
     'club_programs',
     'club_roster_events',
     'club_roster_members',
+    'roster_whatsapp_groups',
+    'roster_whatsapp_targets',
+    'roster_whatsapp_audit',
     'club_team_edges',
     'club_roster_structure_events',
     'member_roster_operations',

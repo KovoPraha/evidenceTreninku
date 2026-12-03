@@ -2,7 +2,7 @@
 
 ## WA-ROSTER-01
 
-KONCEPT. [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) pro rodiče a sportovce. Vlastník produktu posoudí správu skupin a výběr účastníků soustředění. Vývoj KIS připravil dokumentaci na větvi `codex/whatsapp-roster-plan-20261203`. Rozsah zahrnuje pouze plánování.
+K OVĚŘENÍ. Vývoj KIS předává [schválenou první verzi](WHATSAPP_SKUPINY_2026-12-03.md) na větvi `codex/whatsapp-roster-plan-20261203`, PR #574.
 
 ## STAFF-CLAIM-MAIL-01
 

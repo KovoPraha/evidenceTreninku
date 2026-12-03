@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-WA02
+
+Vlastník schválil první verzi. Vývoj využil existující soupisky i potvrzené přihlášky na akce, aby soustředění mohlo cílit na přihlášenou část týmu. Zobrazení přepočítává podmínky za každou osobu. Pozvánky spravuje registrář a QR vzniká místně z odkazu. [Rozhodnutí a ověření](WHATSAPP_SKUPINY_2026-12-03.md).
+
 ## D2026-12-03-WA01
 
 Vlastník zadal plánovací fázi. Vývoj navrhuje uložit jednu pozvánku a generovat z ní QR, aby správce při výměně odkazu upravil jen jednu hodnotu. Screenshot lze doplnit jako vstup. Rozsah dočasných skupin určuje vybraná soupiska, zúžení na potvrzené účastníky akce je návrh další etapy. Volby k potvrzení vlastníkem obsahuje [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).

@@ -13,6 +13,7 @@ if (!isset($pdo) || !$pdo instanceof PDO) {
     throw new LogicException('Database bootstrap did not provide a PDO connection.');
 }
 require_once dirname(__DIR__) . '/csrf_helper.php';
+require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/family_portal.php';
 require_once dirname(__DIR__) . '/includes/family_roster_status.php';
 $rosterStatusDate = (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->format('Y-m-d');
@@ -1390,6 +1391,7 @@ endif;
     </div>
 
     <div id="profily"></div>
+    <?php rosterWhatsappProfile($pdo, 'family', $accountId); ?>
     <?php
 foreach ($overview as $profileIndex => $profile): $person = $profile['person'];
     $makeupSummary = $makeupProfileSummaries[(int)$person['sportovec_id']] ?? null;

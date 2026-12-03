@@ -1,8 +1,18 @@
 # Skupiny WhatsApp pro sportovce a rodiče
 
-**WA-ROSTER-01 · KONCEPT · 3. 12. 2026.** Vlastník produktu rozhodne o rozsahu, vývoj KIS připravil návrh. Zadání pokrývá plánování a dokumentační PR. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
+**WA-ROSTER-01 · K OVĚŘENÍ · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
-## Jak to použije klub a rodina
+## Implementace a ověření 3. 12. 2026
+
+**K OVĚŘENÍ v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574).** Registrář v nové agendě vybírá soupisky a publikum, případně omezí skupinu na potvrzené účastníky vybrané akce. Karta uvádí kontaktní údaj, který vyplnil správce. Sportovní a rodičovský profil načítají aktuální skupiny. Otevření i QR znovu ověří práva. Rodinný přehled umožňuje filtrovat podle osoby. Vstupem je odkaz. Import screenshotu zůstává volitelným námětem.
+
+- Nová migrace přidává skupiny, vazby na soupisky a audit. Zálohovací kontrakt zahrnuje všechny tři tabulky. Zápis skupiny, výměna přiřazení a audit mají společnou transakci a kontrolu verze.
+- Potvrzená účast zahrnuje ručně potvrzeného účastníka i potvrzenou registraci. Při vazbě mezi oběma musí být potvrzené oba záznamy. Storno plánované účasti, zrušená či archivovaná akce vyloučí pozvánku. Uzavření přihlašování na stále platnou akci ji zachová.
+- PASS na místní SQLite a MariaDB 10.4.32 se syntetickými daty. Ověřeno opakované spuštění migrace, zacílení v hierarchii, publikum za každou osobu a přepočet pozvánky. Automatizované scénáře jsou v [integračních testech](../tests/Integration/RosterWhatsappTest.php).
+- Izolovaný HTTP test na MariaDB načetl přímou pozvánku a QR jako rodič i sportovec. Nezávislý dekodér přečetl z obou SVG přesně adresu odpovídající přesměrování. Obě cesty odmítly anonymní a cizí účet, odpovědi nesly privátní cache a přesměrování zakázalo referrer. Anonymní sweep celého stromu prošel s 268 chráněnými trasami.
+- Produkční migrace, nasazení, skutečné pozvánky a lidská přejímka NOT RUN. Dalším krokem je revize PR a potvrzení pilotní soupisky před provozním vydáním.
+
+## Původní návrh
 
 Správce vytvoří skupinu ve WhatsAppu a zkopíruje pozvánku. V KIS otevře **Soupisky → Skupiny WhatsApp → Přidat skupinu**. Vyplní název a krátký účel (například „změny srazů při závodech“), vloží odkaz, zaškrtne jednu či více soupisek a příjemce **Sportovci**, **Rodiče** nebo obě volby. Určí, zda jde o týmovou skupinu, soustředění nebo jinou akci. Náhled ukáže výslednou kartu, zvolené soupisky včetně podskupin a počet různých oprávněných osob podle publika. Upozorní na prázdný výběr nebo nulový dosah. Zveřejnění vyžaduje platný odkaz, alespoň jednu soupisku a jedno publikum.
 
@@ -63,6 +73,6 @@ Další etapa může nabídnout přepínač **Jen potvrzení účastníci vybran
 | Účastník soustředění a jeho spoluhráč, který nejede | Při výběru soupisky účastníků vidí kartu pouze účastník a povolené publikum. Pro budoucí propojení s akcí tentýž test zopakovat po stornu. |
 | Správce a pracovník bez pověření | Správce zvládne celý postup. Jiná pracovní pozice nemůže pozvánku číst ani měnit. |
 
-**Stav ověření.** Čtecí mapování autorizace, soupisek, účasti a QR na uvedeném základu PASS. Implementace, migrace, nasazení, aktivace a uživatelská přejímka NOT RUN. Dalším krokem je připomínkování rozsahu vlastníkem.
+**Stav při předání konceptu.** Čtecí mapování autorizace, soupisek, účasti a QR na návrhovém základu PASS. Výsledek následné realizace je uveden nahoře.
 
 **Předání.** Dokumentace prošla místním `php tools/check-current-docs.php` a `git diff --cached --check` (PASS). Koncept je na GitHubu jako [pracovní PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) k připomínkám.

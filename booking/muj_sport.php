@@ -9,6 +9,7 @@ if (!isset($_SESSION['sportovec_pristup_id'])) {
 }
 require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
+require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
@@ -205,6 +206,7 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+    <?php rosterWhatsappProfile($pdo ?? throw new LogicException('Databáze není dostupná.'), 'athlete', (int)$_SESSION['sportovec_pristup_id']); ?>
 <?php
 if ($financeBalance !== null):
     ?><?php

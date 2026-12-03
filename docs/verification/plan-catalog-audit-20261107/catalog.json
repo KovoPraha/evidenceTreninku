@@ -8,10 +8,10 @@
       "path": "docs/WHATSAPP_SKUPINY_2026-12-03.md",
       "title": "Skupiny WhatsApp pro sportovce a rodiče",
       "primary": true,
-      "role": "concept",
-      "status": "CONCEPT",
+      "role": "plan",
+      "status": "PARTIAL",
       "registry": "WA-ROSTER-01",
-      "disposition": "Rozsah první verze k připomínkám vlastníka.",
+      "disposition": "Implementováno v PR #574, ověřeno na syntetických datech. Přihlášená klubová přejímka otevřená.",
       "evidence": []
     },
     {
