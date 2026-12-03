@@ -35,3 +35,12 @@ Merge, chráněný deploy a fyzická přejímka jsou samostatné kroky.
 Úplná místní sada PHP před poslední úpravou JavaScriptu dokončila 2581
 scénářů / 61014 kontrol, 8 přeskočených v prostředí Windows. GitHub CI se
 průběžně ověřuje na výsledném HEAD uvedeném v PR.
+
+Historické profily zdravotní agendy, plánovače a docházky vyžadují přesný
+rozdíl počtu schématových migrací. První běh CI s novou TV migrací se v této
+kontrole zastavil. TV nepřidává tabulku, takže přibylo právě jedno očekávané
+ID migrace. Opravené porovnání nad archivovanými syntetickými měřeními
+[CI 47120320971](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47120320971)
+prošlo na MariaDB 10.3 i 11.4. V každé verzi bylo 9 zdravotních, 6 plánovacích
+a 9 docházkových scénářů se shodnými doménovými výsledky. Kontroly vzorků,
+úklidu, oprávnění a HTML zůstaly ve vyhodnocení.

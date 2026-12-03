@@ -9,6 +9,7 @@ uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
+| 3. 12. 2026 / E2026-12-03-TV05 | TV-SCHEDULE-01 přesný rozdíl migrací v CI profilech | TV přidává jednu migraci bez nové tabulky. Opakované zpracování šesti sad archivovaných měření z MariaDB 10.3/11.4 PASS. | [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV04 | TV-SCHEDULE-01 sjednocení verze formulářů | Po uložení konceptu lze uložit platnost bez obnovení stránky. Cílená regrese v Chromium PASS. | [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV03 | TV-SCHEDULE-01 předání | Syntetická časová výměna ve dvou oknech, ZIP a anonymní inventura PASS. Merge a produkční přejímka otevřené. | [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575), [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV02 | TV-SCHEDULE-01 implementace a syntetické ověření | Kalendář, fonty a chráněný ZIP připraveny k review. Produkční vydání a přejímka otevřené. | [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
