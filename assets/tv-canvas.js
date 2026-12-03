@@ -3,6 +3,10 @@
     'use strict';
     const WIDTH = 1920;
     const HEIGHT = 1080;
+    const fonts = {
+        arimo: 'Arimo', roboto: 'Roboto', 'open-sans': 'Open Sans',
+        montserrat: 'Montserrat', poppins: 'Poppins', oswald: 'Oswald',
+    };
     function create(host, imageUrl) {
         const stage = document.createElement('div');
         stage.className = 'tv-stage';
@@ -43,6 +47,8 @@
                 const rgb = block.background.match(/[a-f0-9]{2}/gi).map(hex => parseInt(hex, 16));
                 Object.assign(el.style, {
                     left: `${block.x}px`, top: `${block.y}px`, width: `${block.width}px`,
+                    fontFamily: fonts[block.font_family] ? '"TV ' + fonts[block.font_family] + '", Arial, sans-serif' : '',
+                    fontStyle: block.italic ? 'italic' : 'normal',
                     fontSize: `${block.font_size}px`, color: block.color,
                     fontWeight: block.bold ? '700' : '400', textAlign: block.align,
                     backgroundColor: `rgba(${rgb.join(',')},${block.background_opacity})`,

@@ -27,6 +27,9 @@ try {
     if (!$migration['verify']($pdo)) {
         throw new RuntimeException('Migration verification failed.');
     }
+    $broadcast = require dirname(__DIR__, 2) . '/migrations/20261203120000_tv_broadcast.php';
+    $broadcast['up']($pdo);
+    $broadcast['up']($pdo);
     $id = tvCreateProgram($pdo, 'LOCALHOST TV smoke', 1);
     $document = ['name' => 'LOCALHOST TV smoke', 'slides' => [[
         'id' => 'test', 'title' => 'Zkouška', 'duration' => 3, 'enabled' => true,
@@ -45,6 +48,29 @@ try {
     tvMutateProgram($pdo, $id, 2, 1, 'archive');
     if (tvPublicProgram($pdo, $id) !== null) {
         throw new RuntimeException('Archive leaked public playback.');
+    }
+    $route = tvCreateProgram($pdo, 'LOCALHOST TV channel', 1);
+    $first = tvCreateProgram($pdo, 'First', 1);
+    $second = tvCreateProgram($pdo, 'Second', 1);
+    $window = ['channel_id' => $route, 'start_date' => '2027-01-31', 'end_date' => '2027-01-31'];
+    tvMutateProgram($pdo, $first, 1, 1, 'schedule', null, 0, $window);
+    try {
+        tvMutateProgram($pdo, $second, 1, 1, 'schedule', null, 0, $window);
+        throw new RuntimeException('Calendar overlap was accepted.');
+    } catch (TvConflictException $expected) {
+        // The rejected term leaves the second programme editable at its original version.
+    }
+    $window['start_date'] = $window['end_date'] = '2027-02-01';
+    tvMutateProgram($pdo, $second, 1, 1, 'schedule', null, 0, $window);
+    tvMutateProgram($pdo, $first, 2, 1, 'publish', $document);
+    tvMutateProgram($pdo, $second, 2, 1, 'publish', $document);
+    tvMutateProgram($pdo, $route, 1, 1, 'channel_auto');
+    $boundary = tvLocalTime('2027-02-01', '');
+    if (tvPublicProgram($pdo, $route, $boundary - 1)['playback_key'] !== 'auto:' . $first
+        || tvPublicProgram($pdo, $route, $boundary)['playback_key'] !== 'auto:' . $second
+        || tvPublicProgram($pdo, $route, $boundary + 86400) !== null
+    ) {
+        throw new RuntimeException('Calendar transition failed.');
     }
     echo 'MariaDB TV programmes smoke OK (' . $server->query('SELECT VERSION()')->fetchColumn() . ")\n";
 } finally {

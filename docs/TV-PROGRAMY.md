@@ -1,5 +1,28 @@
 # TV programy
 
+## TV-SCHEDULE-01 — termíny a správa vysílání
+
+**K OVĚŘENÍ 3. 12. 2026.** Vlastník produktu klub, realizace vývoj KIS,
+přejímka obsluha TV. Větev `codex/tv-scheduling-editor-20261203`, základ
+`504bbd4b`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-tv-20261203`.
+Rozsah ze zadání zahrnuje implementaci, místní ověření a PR. Vydání a zásah
+do živého vysílání se řídí schváleným provozním postupem.
+
+Původní přehrávač čte zveřejněnou revizi podle ID v adrese, přepíná verze
+pollingem a dovoluje sdílet adresu mezi televizemi. Doplníme kalendář,
+který může obsluha výslovně zapnout pro některou existující adresu. Jeden
+program má jeden termín a jednu společnou adresu vysílání. Více adres
+může mít různé kalendáře. Před publikací lze k programu uložit termín.
+Prázdno nebo konflikt znamená neutrální obrazovku, nouzový režim dovolí
+zastavit adresu nebo zvolit konkrétní zveřejněný program. Podrobnost
+rozhodnutí je v [logu](DECISION_LOG.md#d2026-12-03-tv01--plánování-na-stávajících-tv-adresách).
+
+Úplná migrace v syntetické DB a cílený test přehrávání běží samostatně od CI.
+[Protokol](verification/tv-scheduling-20261203/RESULTS.md) uvádí prostředí a meze. Závislosti
+jsou pozice Obsluha TV, privátní úložiště, PHP ZipArchive a schválený
+produkční postup. Následuje CI a přejímka na skutečné televizi.
+
+
 Modul spravuje veřejné informační carousely na televizích v areálu. Pracovní
 pozice **Obsluha TV** má přístup ke všem programům. Správce systému ji přiřazuje
 v administraci pracovních pozic; migrace ji běžným uživatelům sama nepřiděluje.
@@ -12,44 +35,87 @@ v administraci pracovních pozic; migrace ji běžným uživatelům sama nepřid
    délku jednotlivých snímků v sekundách (výchozí hodnota 10).
 4. Nahrajte obrázek, případně přidejte textové bloky. Vyberte zobrazení celého
    obrázku nebo vyplnění plochy ořezem. Text může být i bez obrázku.
-5. Každému textovému bloku nastavte velikost písma, barvu, zarovnání a podklad.
-   Blok přesunete myší nebo zadáním X/Y. Šířku upravíte modrým úchytem nebo
-   číselně. Vybraný blok lze posouvat šipkami (se Shiftem po deseti bodech).
+5. Klikněte na textový blok nebo ho vyberte v seznamu. Nastavte typ a
+   velikost písma, barvu, tučné písmo, kurzívu, zarovnání, barvu podkladu a
+   krytí. Enter vloží nový řádek, delší řádky se zalamují samy. Blok přesunete
+   myší nebo zadáním X/Y a šířku upravíte modrým úchytem nebo číselně. Vybraný
+   blok lze posouvat šipkami, se Shiftem po deseti bodech.
 6. **Uložit koncept** uloží práci bez změny veřejného programu.
    **Přehrát náhled** ukáže aktuálně rozepsaný carousel včetně neuložených změn.
 7. **Zveřejnit změny** současně uloží koncept a vydá jeho novou veřejnou verzi.
-   Vypnuté snímky se nezveřejní. Odkaz je veřejný bez přihlášení.
+   Vypnuté snímky se nezveřejní. Vysílaný obsah je veřejný bez přihlášení.
+8. Pro stažení zvolte **Stáhnout všechny obrázky (ZIP)**. Archiv obsahuje
+   snímky z uloženého konceptu, včetně vypnutých, a pouze v něm chybějící
+   obrázky z poslední zveřejněné verze. Číslo v názvu udává první použití,
+   soubory existující jen ve zveřejnění mají předponu `zverejneny-`.
+   Zopakovaný obrázek stačí stáhnout jednou. Obrázky si systém zachovává
+   v JPEG podobě používané na TV.
+
+## Naplánování několika programů
+
+1. V hlavním seznamu vytvořte postupně jednotlivé programy, například
+   **Zimní provoz**, **Jarní nábor** a **Letní soustředění**.
+2. V každém editoru nastavte **Platnost programu** a stejnou adresu
+   vysílání, například `/tv/1`. Zvolte počáteční a koncové datum a uložte
+   platnost. Koncové datum bez času zahrnuje i celý poslední den.
+3. Po kontrole náhledu každý program zvlášť zveřejněte. V seznamu uvidíte
+   platnost a stav. Uložení dalšího konceptu průběh vysílání nemění.
+4. V editoru programu, jehož číslo odpovídá adrese, zvolte v části
+   **Vysílání adresy** možnost **Zapnout kalendář**. Příklad pro `/tv/1`
+   znamená použít ovládání v programu č. 1. Pokud chcete navázat na dosavadní
+   vysílání, před zapnutím zahrňte současný program do aktuálního termínu.
+5. Na libovolném počtu TV otevřete tuto adresu. Pro samostatný obsah používejte
+   jinou existující adresu s vlastním kalendářem.
+
+Čas se vyhodnocuje na serveru podle Europe/Prague. Začátek je včetně, konec
+je výlučný. Přesný koncový čas tedy program okamžikem dosažení ukončí.
+Při změně hodin editor odmítne neexistující nebo dvojznačný čas a vyžádá
+jiný čas. Překryvy aktivních termínů na stejné adrese systém odmítne při
+uložení i při obnovení pozastaveného programu. Když není žádný platný a
+zveřejněný program nebo jsou data v konfliktu, TV ukáže neutrální obrazovku
+KOVO Praha a dál zkouší načíst aktuální program.
+
+V seznamu použijte **Pozastavit** pro jeden program. Uvolněný termín lze
+obsadit jiným programem. Pro celou adresu zvolte **Nouzově zastavit** nebo
+vyberte zveřejněný program a klikněte na **Vysílat ručně**. Ruční režim
+vysílá vybranou verzi i mimo její termín až do návratu ke kalendáři nebo
+zastavení. Pozastavené a archivované programy v něm nejsou dostupné.
 
 ## Odkazy na televizích
 
-Adresa `https://kis.kovopraha.cz/tv/1` přehrává program číslo 1. Čísla přiděluje
+Adresa `https://kis.kovopraha.cz/tv/1` ve výchozím přímém režimu přehrává program
+číslo 1. Po zapnutí kalendáře přehrává právě platný program z jeho seznamu.
+Čísla přiděluje
 aplikace a nemění se při přejmenování programu. Nejde o čísla fyzických TV:
 stejnou adresu lze otevřít na libovolném počtu televizí. Sdílí obsah a pořadí,
 ale začátek smyčky ani okamžiky přepnutí nejsou mezi zařízeními synchronizované.
 
 Obraz má poměr 16 : 9 a návrhové plátno 1920 × 1080. Všechny rozměry v editoru
 jsou body tohoto plátna. Celé plátno se proporcionálně přizpůsobí obrazovce;
-jiný poměr stran přidá černé okraje. Text přesahující spodní okraj editor označí.
+jiný poměr stran přidá černé okraje. Přesahující text se ořízne hranou plátna a editor na přesah upozorní. Fonty
+Arimo, Roboto, Open Sans, Montserrat, Poppins a Oswald se načítají ze stejného
+serveru jako KIS ve formátech WOFF2 a WOFF. Arimo je metrická náhrada Arialu.
+Oswald používá pro kurzívu sklon vytvářený prohlížečem.
 Pořadí textových bloků určuje jejich vrstvení: později přidaný blok je navrchu.
 
-Přehrávač kontroluje novou verzi každých 15 sekund a převezme ji na nejbližším
-konci právě zobrazeného snímku. Jeden snímek zůstává zobrazený bez opakovaného
-překreslování. Prázdný zveřejněný program zobrazuje neutrální obrazovku KOVO
-Praha. Chybějící, nezveřejněný nebo archivovaný program vrací HTTP 404, také
-zobrazuje neutrální obrazovku a dál kontroluje případné zveřejnění.
+Přehrávač kontroluje server každých 15 sekund. Novou revizi stejného
+vysílání přebírá na konci snímku. Přechod mezi programy nebo ukončení
+vysílání přebírá při nejbližší úspěšné kontrole bez čekání na konec snímku.
+Pokud při výpadku sítě doběhne známá platnost vysílaného programu, obrazovka
+se přepne na neutrální obsah a dál zkouší připojení. Po vydání nové verze
+přehrávače je třeba jednou načíst znovu již otevřené televizní stránky.
 
 Tlačítko **Celá obrazovka** se ukáže po pohybu ukazatele nebo stisku klávesy.
 Po třech sekundách nečinnosti se skryje. Prohlížeč musí fullscreen podporovat;
 automatický start do fullscreen či kiosku po zapnutí je nastavením konkrétní TV.
-Offline režim, video, externí stránky a kalendář vysílání nejsou součástí modulu.
 
 ## Historie a archivace
 
 Editor uchovává historii zveřejněných verzí a audit změn. Starší verzi lze
 načíst do konceptu a následně znovu zveřejnit. Archivace zastaví veřejnou
-dostupnost programu; již otevřený přehrávač přejde na neutrální obrazovku při
-další kontrole a konci snímku. Obnovení programu z archivu vyžaduje nové
-zveřejnění. Veřejné číslo se zachová.
+dostupnost programu při další úspěšné kontrole. Kalendář adresy může dál
+vysílat jiný program. Obnovení programu z archivu vyžaduje nové zveřejnění
+a u naplánovaného programu také obnovení vysílání. Veřejné číslo se zachová.
 
 Souběžné ukládání chrání číslovaná verze konceptu. Starší otevřený editor
 nepřepíše cizí novější práci a ukáže výzvu k obnovení stránky.
@@ -57,7 +123,11 @@ nepřepíše cizí novější práci a ukáže výzvu k obnovení stránky.
 ## Technické předání
 
 - Migrace `20261104180000_tv_programs` vytváří pět vlastněných tabulek a pozici
-  `tv_operator`. Stávající migrace zůstávají neměnné.
+  `tv_operator`. Migrace `20261203120000_tv_broadcast` přidává do
+  `tv_programs` sedm sloupců pro adresu, interval (UTC epoch v sekundách),
+  reprezentaci konce, pauzu a ruční řízení adresy a index termínů. Výchozí
+  nastavení existujících řádků zachovává dosavadní přímé vysílání.
+  Historické texty bez typografie dostanou výchozí Arial.
 - Administrace `tv_programs_admin.php` vyžaduje aktivní pozici Obsluha TV a
   CSRF pro všechny změny včetně nahrávání. Superadmin do této pozice přepíná.
 - Apache přepisuje `/tv/{kladné číslo}` na veřejný přehrávač `tv.php`. Koncové
@@ -65,7 +135,13 @@ nepřepíše cizí novější práci a ukáže výzvu k obnovení stránky.
 - `tv.php?id=1&format=json` vrací jen aktuální veřejnou verzi. Obsluha zařízení
   nepotřebuje zaměstnanecké přihlašovací údaje a přehrávač nezakládá session.
 - `tv_image.php?id=…` vydá obrázek pouze při použití v aktuální zveřejněné verzi
-  některého nearchivovaného programu. `preview=1` vyžaduje přihlášenou obsluhu.
+  některé právě vysílané adresy. `preview=1` a export ZIP vyžadují
+  přihlášenou pozici Obsluha TV. ZIP používá PHP ZipArchive a po přenosu
+  smaže dočasný archiv.
+- Fonty jsou převzaté z [Fontsource](https://fontsource.org/docs/getting-started/introduction),
+  balíčky `@fontsource/arimo`, `roboto`, `open-sans`, `montserrat`, `poppins`
+  a `oswald` verze 5.3.0. Součástí vydání jsou soubory Latin a Latin Extended
+  a příslušné licence ve složce `assets/vendor/tv-fonts/5.3.0/`.
 - JPG/PNG/WEBP/GIF (nejvýše 5 MB, rozměr nejvýše 6000 v každém směru a celkem
   24 milionů bodů) se dekódují a znovu ukládají jako JPEG bez metadat. Průhledné
   pozadí se převede na bílé; animace je statická. Obrázky leží mimo webroot v

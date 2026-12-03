@@ -34,7 +34,7 @@
             return item.y + el.offsetHeight > 1080;
         });
         $('tv-overflow').hidden = !outside;
-        $('tv-overflow').textContent = outside ? 'Text přesahuje spodní okraj. Posuňte jej výše, rozšiřte blok nebo zmenšete písmo.' : '';
+        $('tv-overflow').textContent = outside ? 'Část textu přesahuje plátno a bude oříznuta. Posuňte blok, zvětšete jeho šířku nebo zmenšete písmo.' : '';
     }
     function selectBlock(index, focus = false) {
         blockIndex = index;
@@ -76,6 +76,7 @@
             });
         });
         requestAnimationFrame(checkOverflow);
+        if (document.fonts) document.fonts.ready.then(checkOverflow);
     }
     function beginDrag(event, index) {
         if (event.button !== 0 || boot.archived || busy) return;
@@ -214,7 +215,7 @@
             // Canvas nodes carry data-block too; only controls have a value.
             if (!input.matches('input,textarea,select')) return;
             if (input.type === 'checkbox') input.checked = item[input.dataset.block];
-            else input.value = item[input.dataset.block];
+            else input.value = item[input.dataset.block] ?? 'legacy';
         });
     }
     function renderAll() { renderList(); renderProperties(); renderCanvas(); }
@@ -253,7 +254,7 @@
         if (slide().blocks.length >= 20) return status('Snímek smí obsahovat nejvýše 20 textových bloků.', true);
         slide().blocks.push({
             text: 'Nový text', x: 120, y: 120, width: 1200, font_size: 72,
-            color: '#ffffff', bold: false, align: 'left', background: '#000000', background_opacity: 0,
+            font_family: 'arimo', italic: false, color: '#ffffff', bold: false, align: 'left', background: '#000000', background_opacity: 0,
         });
         blockIndex = slide().blocks.length - 1; changed(); renderProperties(); renderCanvas();
         $('tv-text').focus(); $('tv-text').select();
@@ -298,7 +299,7 @@
         for (const input of inputs) {
             if (!input.disabled && !input.closest('[hidden]') && !input.reportValidity()) return;
         }
-        if (action === 'publish' && !confirm('Zveřejnit tento program? Obsah bude veřejně dostupný na jeho TV adrese.')) return;
+        if (action === 'publish' && !confirm('Zveřejnit tento program? Zveřejněná verze se použije při nejbližším vysílání programu.')) return;
         status(action === 'publish' ? 'Zveřejňuji…' : 'Ukládám koncept…');
         try {
             const result = await request(action, { document: JSON.stringify(doc) });
@@ -337,8 +338,23 @@
     $('tv-close-preview').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => clearTimeout(previewTimer));
     window.addEventListener('beforeunload', event => { if (dirty || busy) { event.preventDefault(); event.returnValue = ''; } });
+    document.querySelectorAll('main form').forEach(form => form.addEventListener('submit', event => {
+        if (dirty || busy) {
+            event.preventDefault();
+            status('Před změnou vysílání uložte koncept a dokončete nahrávání.', true);
+            return;
+        }
+        const action = event.submitter?.value;
+        const liveActions = ['channel_auto', 'channel_stop', 'channel_direct', 'channel_manual'];
+        if (liveActions.includes(action) && !confirm('Změnit vysílání této TV adresy? Změna se projeví na všech televizích s touto adresou.')) {
+            event.preventDefault();
+        }
+    }));
     document.querySelectorAll('input[type="number"],#tv-slide-title,#tv-program-name').forEach(input => { input.required = true; });
     renderAll();
-    if (boot.archived) document.querySelectorAll('main input,main select,main textarea,main button:not(#tv-preview):not(#tv-close-preview)')
+    if (boot.archived) document.querySelectorAll(
+        '.tv-editor-toolbar input,.tv-editor-toolbar button:not(#tv-preview),.tv-editor-layout input,'
+        + '.tv-editor-layout select,.tv-editor-layout textarea,.tv-editor-layout button,[data-restore]'
+    )
         .forEach(el => { el.disabled = true; });
 })();

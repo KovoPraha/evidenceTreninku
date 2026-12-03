@@ -1,5 +1,12 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## TV-SCHEDULE-01 — termíny a správa vysílání
+
+TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a cílené syntetické ověření dokončeny. [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání), [Protokol](verification/tv-scheduling-20261203/RESULTS.md). Další krok CI, schválené vydání a přejímka na TV.
+
+Vlastník klub / vývoj KIS. Větev \`codex/tv-scheduling-editor-20261203\`. Produkční vydání a TV přejímka otevřené.
+
+
 ## STAFF-CLAIM-MAIL-01
 
 K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. První úprava `19476c8e` je v otevřeném [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). Po upřesnění vlastníka doplní worker jména žadatele i sportovce při přímém odeslání. Cílené testy 13/122 a nativní MariaDB 10.4.32 PASS. Následuje dokončení Linux CI a provozní přejímka. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).

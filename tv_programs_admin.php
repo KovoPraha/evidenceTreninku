@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/tv_program.php';
+require_once __DIR__ . '/includes/tv_image_zip.php';
 if (!isset($pdo) || !$pdo instanceof PDO) {
     throw new RuntimeException('Databázové připojení není dostupné.');
 }
@@ -14,6 +15,20 @@ header('X-Robots-Tag: noindex, nofollow, noarchive');
 $actorId = (int)$_SESSION['trener_id'];
 $error = '';
 $jsonRequest = str_contains((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
+$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['download'] ?? '') === 'images' && $id !== false) {
+    try {
+        tvSendImageZip($pdo, $id);
+        exit;
+    } catch (InvalidArgumentException $exception) {
+        $error = $exception->getMessage();
+        http_response_code(400);
+    } catch (Throwable $exception) {
+        $error = 'Archiv se nepodařilo vytvořit. Zkuste to znovu.';
+        error_log('TV image ZIP failed: ' . get_class($exception));
+        http_response_code(500);
+    }
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         if (!is_string($_POST['csrf_token'] ?? null) || !csrf_verify($_POST['csrf_token'])) {
@@ -25,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ' . appUiUrl('tv_programs_admin.php?id=' . $id), true, 303);
             exit;
         }
+        $returnId = null;
         if ($action === 'upload') {
             $file = $_FILES['image'] ?? [];
             if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
@@ -46,14 +62,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $document = tvDecodeDocument($_POST['document']);
             }
             $revision = filter_var($_POST['revision_id'] ?? 0, FILTER_VALIDATE_INT);
-            $result = tvMutateProgram($pdo, $id, $version, $actorId, $action, $document, (int)$revision);
+            $result = tvMutateProgram($pdo, $id, $version, $actorId, $action, $document, (int)$revision, $_POST);
+            if ($action === 'schedule' || str_starts_with($action, 'channel_')) {
+                $returnId = $id;
+            }
         }
         if ($jsonRequest) {
             header('Content-Type: application/json; charset=utf-8');
             echo tvJson(['ok' => true, 'result' => $result]);
             exit;
         }
-        header('Location: ' . appUiUrl('tv_programs_admin.php'), true, 303);
+        header('Location: ' . appUiUrl('tv_programs_admin.php' . ($returnId === null ? '' : '?id=' . $returnId)), true, 303);
         exit;
     } catch (Throwable $exception) {
         $expected = $exception instanceof InvalidArgumentException || $exception instanceof SecureUploadException
@@ -76,8 +95,11 @@ if (isset($_GET['id']) && $program === null) {
     http_response_code(404);
     $error = 'Program nebyl nalezen.';
 }
-$programs = $pdo->query('SELECT id,name,archived,published_revision_id,lock_version,updated_at FROM tv_programs ORDER BY archived,id')
-    ->fetchAll(PDO::FETCH_ASSOC);
+$programs = $pdo->query('SELECT id,name,archived,published_revision_id,lock_version,'
+    . 'tv_channel_id,tv_starts_at,tv_ends_at,tv_end_date_only,tv_paused,tv_channel_mode,tv_override_id'
+    . ' FROM tv_programs ORDER BY archived,tv_channel_id,tv_starts_at,id')->fetchAll(PDO::FETCH_ASSOC);
+$now = time();
+$onAir = tvOnAirPrograms($pdo, $now);
 $revisions = [];
 $events = [];
 $boot = null;
@@ -98,4 +120,4 @@ if ($program !== null) {
     ];
 }
 require __DIR__ . '/includes/tv_admin_page.php';
-tvRenderAdminPage($pdo, $programs, $error, $program, $boot, $revisions, $events);
+tvRenderAdminPage($pdo, $programs, $error, $program, $boot, $revisions, $events, $onAir, $now);

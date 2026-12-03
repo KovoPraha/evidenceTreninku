@@ -1,5 +1,15 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-TV01 — plánování na stávajících TV adresách
+
+Vývoj KIS zvolil výslovný režim kalendáře na existující TV adrese ze zadání.
+Oddělené URL by vyžadovalo změnu každé TV a plán pro jednotlivý fyzický přístroj
+by duplikoval společnou obsluhu. Konce bez času zahrnují celý místní den.
+Při výpadku zůstane poslední získaný obsah do známého konce platnosti.
+[Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání).
+
+
+
 ## D2026-12-03-SM01
 
 Dne 3. 12. 2026 požádal vlastník o srozumitelnější e-mail při více správcích. Vývoj proto označil konkrétního adresáta pracovním jménem a číslem účtu a uvedl důvod jeho výběru. Vlastník následně výslovně vybral jméno žadatele i sportovce přímo v těle pracovního e-mailu, aby adresát poznal, koho se žádost týká. Tato volba mění dosavadní pravidlo pro e-maily při registraci a propojování. Zdrojem jména žadatele je jeho rodinný účet, u sportovce jméno uvedené v žádosti. Předmět obsahuje pouze druh a číslo žádosti. Vývoj zvolil doplnění obou jmen až do těla ověřené přímé zásilky. Sdílená fronta tak neukládá další osobní údaje. Ručně připojená aktivní BCC dostává společně s pracovníkem původní text bez těchto jmen. Datum narození, kontakty a soukromé poznámky zůstávají v přihlášené agendě. [Plán pracovních upozornění](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).

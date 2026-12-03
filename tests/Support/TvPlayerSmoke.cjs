@@ -4,20 +4,20 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function player(slides) {
+function player(slides, selection = {}) {
     const timeouts = new Map();
     const intervals = [];
     const rendered = [];
     let nextId = 0;
     let nextResponse;
     const nodes = {
-        'tv-boot': { textContent: JSON.stringify({ revision: 1, document: { name: 'Recepce', slides }, image_base: '/tv_image.php?id=', source: '/tv.php?id=1&format=json' }) },
+        'tv-boot': { textContent: JSON.stringify({ revision: 1, document: { name: 'Recepce', slides }, image_base: '/tv_image.php?id=', source: '/tv.php?id=1&format=json', ...selection }) },
         'tv-screen': {},
         'tv-fullscreen': { addEventListener() {} },
         'tv-fullscreen-message': {},
     };
     const context = {
-        window: { TvCanvas: { create: () => ({ render: item => rendered.push(item) }) } },
+        window: { addEventListener() {}, TvCanvas: { create: () => ({ render: item => rendered.push(item) }) } },
         document: {
             getElementById: id => nodes[id], addEventListener() {},
             body: { classList: { add() {}, remove() {} } },
@@ -79,4 +79,23 @@ test('empty publication renders a neutral screen and server errors preserve play
     await app.refresh({ message: 'unavailable' }, 503);
     app.boundary(1000);
     assert.equal(app.rendered.length, 1);
+});
+
+test('calendar switches long slides immediately and clears during a gap or emergency stop', async () => {
+    const app = player([slide('old', true, 3600)], { playback_key: 'auto:1' });
+    await app.refresh({ revision: 2, document: { name: 'Jaro', slides: [slide('next')] }, playback_key: 'auto:2' });
+    assert.equal(app.rendered.at(-1).id, 'next');
+    await app.refresh({ revision: 0, document: null, playback_key: null }, 404);
+    assert.equal(app.rendered.at(-1), null);
+});
+
+test('a disconnected player blanks at the known expiry and recovers at its next successful request', async () => {
+    const app = player([slide('old', true, 3600)], { playback_key: 'auto:1', valid_for_ms: 7321 });
+    await app.refresh(null, 503);
+    assert.equal(app.rendered.at(-1).id, 'old');
+    app.boundary(7321);
+    assert.equal(app.rendered.at(-1), null);
+    await new Promise(resolve => setImmediate(resolve));
+    await app.refresh({ revision: 2, document: { name: 'Jaro', slides: [slide('next')] }, playback_key: 'auto:2' });
+    assert.equal(app.rendered.at(-1).id, 'next');
 });

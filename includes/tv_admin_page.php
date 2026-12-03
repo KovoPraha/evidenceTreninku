@@ -2,8 +2,116 @@
 
 declare(strict_types=1);
 
-function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $program, ?array $boot, array $revisions, array $events): void
+function tvActionFields(array $program): void
 {
+    echo csrf_field();
+    ?>
+    <input type="hidden" name="id" value="<?=(int)$program['id']?>">
+    <input type="hidden" name="version" value="<?=(int)$program['lock_version']?>">
+    <?php
+}
+
+function tvRenderSchedule(array $program, array $programs, array $onAir, int $now): void
+{
+    $route = (int)$program['id'];
+    $start = tvScheduleDate($program['tv_starts_at']);
+    $dateOnly = (bool)$program['tv_end_date_only'];
+    $end = tvScheduleDate($program['tv_ends_at'], $dateOnly);
+    $modeLabel = match ($program['tv_channel_mode']) {
+        'auto' => 'Podle kalendáře',
+        'stop' => 'Nouzově zastaveno',
+        'manual' => 'Ruční vysílání programu č. ' . (int)$program['tv_override_id'],
+        default => 'Přímé vysílání',
+    };
+    ?>
+    <div class="row g-3 my-3">
+        <?php if (!$program['archived']): ?>
+            <section class="col-lg-7" aria-labelledby="tv-schedule-title">
+                <div class="card h-100"><div class="card-body">
+                    <h2 class="h5" id="tv-schedule-title">Platnost programu</h2>
+                    <p class="mb-2"><strong><?=publicShellH(tvProgramStatus($program, $onAir, $now))?></strong></p>
+                    <form method="post">
+                        <?php tvActionFields($program); ?>
+                        <label class="form-label" for="tv-channel-id">Adresa vysílání</label>
+                        <select id="tv-channel-id" class="form-select mb-2" name="channel_id" required>
+                            <?php foreach ($programs as $channel): ?>
+                                <option value="<?=(int)$channel['id']?>" <?=((int)$channel['id'] === (int)($program['tv_channel_id'] ?? $route)) ? 'selected' : ''?>>
+                                    /tv/<?=(int)$channel['id']?> · <?=publicShellH($channel['name'])?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="tv-start-date">Platnost od</label>
+                                <input class="form-control" id="tv-start-date" name="start_date" type="date" required value="<?=publicShellH($start?->format('Y-m-d') ?? '')?>">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="tv-start-time">Čas začátku</label>
+                                <input class="form-control" id="tv-start-time" name="start_time" type="time" value="<?=publicShellH($start?->format('H:i') ?? '')?>">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="tv-end-date">Platnost do</label>
+                                <input class="form-control" id="tv-end-date" name="end_date" type="date" required value="<?=publicShellH($end?->format('Y-m-d') ?? '')?>">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="tv-end-time">Čas konce</label>
+                                <input class="form-control" id="tv-end-time" name="end_time" type="time" value="<?=publicShellH($dateOnly ? '' : ($end?->format('H:i') ?? ''))?>">
+                            </div>
+                        </div>
+                        <p class="small text-body-secondary my-2">Pražský čas. Bez času se vysílá od půlnoci nebo do konce dne.
+                            Pro plánované vysílání program zveřejněte a na zvolené adrese zapněte kalendář.
+                            Přesun již zveřejněného programu na jinou adresu ukončí jeho přímé vysílání.</p>
+                        <button class="btn btn-outline-primary" name="action" value="schedule" type="submit">Uložit platnost</button>
+                    </form>
+                </div></div>
+            </section>
+        <?php endif; ?>
+        <section class="col-lg-5" aria-labelledby="tv-channel-title">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5" id="tv-channel-title">Vysílání adresy /tv/<?=$route?></h2>
+                <p><?=publicShellH($modeLabel)?></p>
+                <form method="post" class="d-flex gap-2 flex-wrap mb-3">
+                    <?php tvActionFields($program); ?>
+                    <button class="btn btn-outline-primary" name="action" value="channel_auto" type="submit">Zapnout kalendář</button>
+                    <button class="btn btn-outline-danger" name="action" value="channel_stop" type="submit">Nouzově zastavit</button>
+                    <?php if ($program['tv_channel_mode'] !== null): ?>
+                        <button class="btn btn-outline-secondary" name="action" value="channel_direct" type="submit">Vrátit přímý režim</button>
+                    <?php endif; ?>
+                </form>
+                <form method="post">
+                    <?php tvActionFields($program); ?>
+                    <label class="form-label" for="tv-override">Program pro ruční vysílání</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <select class="form-select w-auto mw-100" id="tv-override" name="override_id" required>
+                            <option value="">Vyberte program</option>
+                            <?php foreach ($programs as $candidate): ?>
+                                <?php if ($candidate['published_revision_id'] && !$candidate['archived'] && !$candidate['tv_paused']): ?>
+                                    <option value="<?=(int)$candidate['id']?>" <?=((int)$candidate['id'] === (int)$program['tv_override_id']) ? 'selected' : ''?>>
+                                        <?=publicShellH($candidate['name'])?> · č. <?=(int)$candidate['id']?>
+                                    </option>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </select>
+                        <button class="btn btn-outline-secondary" name="action" value="channel_manual" type="submit">Vysílat ručně</button>
+                    </div>
+                </form>
+            </div></div>
+        </section>
+    </div>
+    <?php
+}
+
+function tvRenderAdminPage(
+    PDO $pdo,
+    array $programs,
+    string $error,
+    ?array $program,
+    ?array $boot,
+    array $revisions,
+    array $events,
+    array $onAir,
+    int $now
+): void {
     ?>
 <!doctype html>
 <html lang="cs">
@@ -12,10 +120,11 @@ function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $pro
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>TV programy | Evidence</title>
     <?php appUiAssets(); ?>
-    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv.css'))?>?v=1">
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv.css'))?>?v=20261203">
     <?php if ($boot !== null): ?>
-        <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-canvas.js'))?>?v=1"></script>
-        <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-editor.js'))?>?v=1"></script>
+        <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv-fonts.css'))?>?v=20261203">
+        <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-canvas.js'))?>?v=20261203"></script>
+        <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-editor.js'))?>?v=20261203"></script>
     <?php endif; ?>
 </head>
 <body>
@@ -36,41 +145,57 @@ function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $pro
             </form>
         </div></section>
         <div class="table-responsive"><table class="table align-middle">
-            <thead><tr><th>Program</th><th>Veřejný odkaz</th><th>Stav</th><th>Akce</th></tr></thead><tbody>
+            <thead><tr><th>Program</th><th>Adresa vysílání</th><th>Platnost od</th><th>Platnost do</th><th>Stav</th><th>Akce</th></tr></thead><tbody>
             <?php foreach ($programs as $item): ?>
+                <?php
+                $route = (int)($item['tv_channel_id'] ?? $item['id']);
+                $dateOnly = (bool)$item['tv_end_date_only'];
+                $start = tvScheduleDate($item['tv_starts_at']);
+                $end = tvScheduleDate($item['tv_ends_at'], $dateOnly);
+                ?>
                 <tr>
                     <td><a href="<?=publicShellH(appUiUrl('tv_programs_admin.php?id=' . (int)$item['id']))?>"><?=publicShellH($item['name'])?></a></td>
                     <td class="tv-program-link">
-                        <a target="_blank" rel="noopener" href="<?=publicShellH(appUrl('tv/' . (int)$item['id']))?>">
-                            <?=publicShellH(appUrl('tv/' . (int)$item['id']))?>
-                        </a>
+                        <a target="_blank" rel="noopener" href="<?=publicShellH(appUrl('tv/' . $route))?>">/tv/<?=$route?></a>
                     </td>
-                    <td><?=(int)$item['archived'] ? 'Archivovaný' : ($item['published_revision_id'] ? 'Zveřejněný' : 'Koncept')?></td>
-                    <td><form method="post">
-                        <?=csrf_field()?><input type="hidden" name="id" value="<?=(int)$item['id']?>">
-                        <input type="hidden" name="version" value="<?=(int)$item['lock_version']?>">
-                        <input type="hidden" name="action" value="<?=(int)$item['archived'] ? 'unarchive' : 'archive'?>">
-                        <button class="btn btn-sm btn-outline-secondary" type="submit">
-                            <?=(int)$item['archived'] ? 'Obnovit jako koncept' : 'Archivovat a zastavit vysílání'?>
-                        </button>
-                    </form></td>
+                    <td><?=publicShellH($start?->format('j. n. Y H:i') ?? '—')?></td>
+                    <td><?=publicShellH($end?->format($dateOnly ? 'j. n. Y' : 'j. n. Y H:i') ?? '—')?></td>
+                    <td><?=publicShellH(tvProgramStatus($item, $onAir, $now))?></td>
+                    <td class="d-flex flex-wrap gap-2">
+                        <?php if (!$item['archived']): ?>
+                            <form method="post">
+                                <?php tvActionFields($item); ?>
+                                <button class="btn btn-sm btn-outline-secondary" type="submit" name="action"
+                                    value="<?=$item['tv_paused'] ? 'resume' : 'pause'?>"><?=$item['tv_paused'] ? 'Obnovit vysílání' : 'Pozastavit'?></button>
+                            </form>
+                        <?php endif; ?>
+                        <form method="post">
+                            <?php tvActionFields($item); ?>
+                            <input type="hidden" name="action" value="<?=(int)$item['archived'] ? 'unarchive' : 'archive'?>">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">
+                                <?=(int)$item['archived'] ? 'Obnovit jako koncept' : 'Archivovat a zastavit vysílání'?>
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if ($programs === []): ?><tr><td colspan="4">Zatím zde není žádný program. Vytvořte první program nahoře.</td></tr><?php endif; ?>
+            <?php if ($programs === []): ?><tr><td colspan="6">Zatím zde není žádný program. Vytvořte první program nahoře.</td></tr><?php endif; ?>
             </tbody>
         </table></div>
     <?php else: ?>
         <a href="<?=publicShellH(appUiUrl('tv_programs_admin.php'))?>">← Všechny TV programy</a>
         <h1 class="h3 mt-3">Editor TV programu č. <?=(int)$program['id']?></h1>
-        <p class="tv-program-link mb-2">Veřejná adresa:
-            <a target="_blank" rel="noopener" href="<?=publicShellH(appUrl('tv/' . (int)$program['id']))?>">
-                <?=publicShellH(appUrl('tv/' . (int)$program['id']))?>
+        <?php $displayRoute = (int)($program['tv_channel_id'] ?? $program['id']); ?>
+        <p class="tv-program-link mb-2">Adresa vysílání
+            <a target="_blank" rel="noopener" href="<?=publicShellH(appUrl('tv/' . $displayRoute))?>">
+                <?=publicShellH(appUrl('tv/' . $displayRoute))?>
             </a>
         </p>
         <p class="small text-body-secondary">Na TV je vidět pouze zveřejněná verze. Koncept můžete nejprve upravit a prohlédnout.</p>
         <?php if ((int)$program['archived']): ?>
             <div class="alert alert-warning">Program je archivovaný. Obnovte jej v seznamu programů a potom jej znovu zveřejněte.</div>
         <?php endif; ?>
+        <?php tvRenderSchedule($program, $programs, $onAir, $now); ?>
         <div class="tv-editor-toolbar">
             <div class="d-flex gap-2 flex-wrap align-items-end">
                 <div class="flex-grow-1"><label for="tv-program-name" class="form-label">Název programu</label>
@@ -80,6 +205,10 @@ function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $pro
                 <button id="tv-preview" class="btn btn-outline-primary" type="button">Přehrát náhled</button>
                 <button id="tv-publish" class="btn btn-success" type="button">Zveřejnit změny</button>
             </div>
+            <a class="btn btn-outline-secondary mt-2" href="<?=publicShellH(appUiUrl('tv_programs_admin.php?id=' . (int)$program['id'] . '&download=images'))?>">
+                Stáhnout všechny obrázky (ZIP)
+            </a>
+            <span class="small text-body-secondary ms-2">Z uloženého konceptu a posledního zveřejnění.</span>
             <div id="tv-status" class="tv-status small mt-2" role="status" aria-live="polite">
                 <?=$program['published_revision_id'] ? 'Program má zveřejněnou verzi.' : 'Program dosud není zveřejněný.'?>
             </div>
@@ -136,9 +265,16 @@ function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $pro
                                 <div><label for="tv-width">Šířka bloku</label><input id="tv-width" class="form-control" data-block="width" type="number" min="20" max="1920"></div>
                                 <div><label for="tv-font-size">Velikost písma</label><input id="tv-font-size" class="form-control" data-block="font_size" type="number" min="8" max="400"></div>
                             </div>
+                            <label for="tv-font-family">Typ písma</label>
+                            <select class="form-select" id="tv-font-family" data-block="font_family">
+                                <?php foreach (TV_FONTS as $key => $label): ?>
+                                    <option value="<?=publicShellH($key)?>"><?=publicShellH($label)?></option>
+                                <?php endforeach; ?>
+                            </select>
                             <label for="tv-text-color">Barva písma</label>
                             <input id="tv-text-color" class="form-control form-control-color" data-block="color" type="color">
                             <label class="mb-3"><input id="tv-bold" data-block="bold" type="checkbox"> Tučné písmo</label>
+                            <label class="mb-3"><input id="tv-italic" data-block="italic" type="checkbox"> Kurzíva</label>
                             <label for="tv-align">Zarovnání</label>
                             <select id="tv-align" class="form-select" data-block="align">
                                 <option value="left">Vlevo</option><option value="center">Na střed</option><option value="right">Vpravo</option>
@@ -163,9 +299,15 @@ function tvRenderAdminPage(PDO $pdo, array $programs, string $error, ?array $pro
             <?php if ($revisions === []): ?><p>Zatím není zveřejněna žádná verze.</p><?php endif; ?>
             <h3 class="h6 mt-4">Poslední změny</h3>
             <?php $labels = ['created' => 'Vytvoření', 'save' => 'Uložení konceptu', 'publish' => 'Zveřejnění',
+                    'schedule' => 'Změna termínu', 'pause' => 'Pozastavení', 'resume' => 'Obnovení vysílání',
+                    'channel_auto' => 'Zapnutí kalendáře', 'channel_stop' => 'Nouzové zastavení',
+                    'channel_manual' => 'Ruční vysílání', 'channel_direct' => 'Přímé vysílání',
                     'archive' => 'Archivace', 'unarchive' => 'Obnovení', 'restore_revision' => 'Načtení předchozí verze']; ?>
             <?php foreach ($events as $event): ?>
-                <p class="small mb-1"><?=publicShellH($event['created_at'])?> · <?=publicShellH($event['jmeno'])?> · <?=publicShellH($labels[$event['action']] ?? $event['action'])?></p>
+                <p class="small mb-1">
+                    <?=publicShellH($event['created_at'])?> · <?=publicShellH($event['jmeno'])?>
+                    · <?=publicShellH($labels[$event['action']] ?? $event['action'])?>
+                </p>
             <?php endforeach; ?>
         </div></details>
         <dialog id="tv-preview-dialog" class="tv-preview-dialog">

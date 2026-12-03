@@ -1,0 +1,25 @@
+# TV-SCHEDULE-01 — ověření rozšíření TV programů
+
+Ověření proběhlo 3. 12. 2026 na izolovaných syntetických datech. Nové
+nastavení vysílání vzniklo ve větvi `codex/tv-scheduling-editor-20261203`.
+Zadání, provozní návod a stav předání jsou v [TV programy](../../TV-PROGRAMY.md).
+
+| Scénář | Výsledek a důkaz |
+| --- | --- |
+| Vytvoření, koncept, publikace, historie, archivace a souběžný zápis | PASS, cílený PHPUnit. Nové změny sdílejí původní optimistickou verzi a audit. Starý editor dostává konflikt. |
+| Unicode, kurzíva, font, barvy a více řádků | PASS v normalizaci, uložení a publikované revizi. |
+| ZIP uloženého konceptu i poslední zveřejněné verze | PASS, PHPUnit čte oba JPEG soubory z archivu. Dvojice odlišných ID se stejnými obrazovými daty je v ZIP jednou. Vypnutý snímek z konceptu je zahrnut. |
+| Začátek, konec, návaznost, mezera a koncept v termínu | PASS, SQLite a MariaDB s řízeným časem. Koncept v termínu nic nevysílá. |
+| Překryv, pozastavení, nouzový stop, ruční režim | PASS, PHPUnit; při neočekávaném překryvu se vrátí neutrální obrazovka. Překryv běžných termínů ověřen také na MariaDB. |
+| Změna obsahu během termínu, jiné adresy, obrázky | PASS, PHPUnit. Pozdější koncept nezměnil zveřejněný obsah; obrázek je veřejný jen při vysílání některé revize, která jej obsahuje. |
+| Přechod mezi režimy, průběh snímku, mezera a obnovení načtení po výpadku | PASS, šest scénářů `node --test tests/Support/TvPlayerSmoke.cjs`. Při výpadku se po známém konci vysílání zobrazí neutrální obrazovka. |
+| Letní a zimní čas | PASS, PHPUnit. Den 28. 3. 2027 má 23 hodin, den 31. 10. 2027 má 25 hodin; neexistující a dvojznačná 02:30 jsou odmítnutá. |
+| Kompatibilní migrace | PASS, PHP 8.2.12 a MariaDB 10.4.32, čistá syntetická základna a úplné `bin/migrate.php --apply`, `--check` → `current`; cílená migrace TV také opakovaně v MariaDB smoke. SQLite v cíleném PHPUnit. |
+| Přihlášená administrace a dva přehrávače v Chromium | PASS, Playwright CLI a místní MariaDB. Skutečné přihlášení obsluhy, dva plánované programy, náhled před publikací a v obou přehrávačích. Načtených šest fontů včetně českých znaků. Překryv vrací HTTP 409, anonymní ZIP 302 a obrázek jen v konceptu 404. Stažení ZIP přes prohlížeč PASS. |
+| Produkční nasazení a aktivace kalendáře pro skutečnou adresu | NOT RUN. |
+| Fyzická TV, čitelnost na cílovém zařízení a fullscreen | NOT RUN. Po schváleném nasazení otevřít stejnou adresu na dvou televizích, ověřit české znaky, časově řízený přechod a obnovení po odpojení. |
+
+`php vendor/bin/phpunit --filter 'TvProgramsTest|TvProductionUatTest|AuthSecurityMigrationTest'`
+ověřuje integraci s katalogem migrací i s izolovaným testem obsluhy.
+`TV_SMOKE_DB_PORT=13497 php tests/Support/TvProgramsMariaDbSmoke.php`
+ověřuje původní a nový tok v samostatné místní MariaDB.
