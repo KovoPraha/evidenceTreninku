@@ -294,6 +294,14 @@
         } catch (error) { status(error.message, true); }
         event.target.value = '';
     });
+    function useSavedDraft(result) {
+        version = result.version;
+        doc = result.document;
+        dirty = false;
+        document.querySelectorAll('main form input[name="version"]').forEach(input => {
+            input.value = String(version);
+        });
+    }
     const save = async action => {
         const inputs = [...document.querySelectorAll('#tv-program-name,[data-slide],[data-block]')].filter(el => el.matches('input,textarea,select'));
         for (const input of inputs) {
@@ -303,7 +311,7 @@
         status(action === 'publish' ? 'Zveřejňuji…' : 'Ukládám koncept…');
         try {
             const result = await request(action, { document: JSON.stringify(doc) });
-            version = result.version; doc = result.document; dirty = false;
+            useSavedDraft(result);
             status(action === 'publish' ? 'Zveřejněno. Televize převezmou změnu automaticky mezi snímky.' : 'Koncept je uložený. Pro změnu na TV použijte Zveřejnit změny.');
             renderAll();
             if (action === 'publish') {
@@ -318,7 +326,8 @@
         if (!confirm('Načíst tuto verzi do konceptu? Nynější rozpracované změny budou nahrazeny.')) return;
         try {
             const result = await request('restore_revision', { revision_id: button.dataset.restore });
-            version = result.version; doc = result.document; dirty = false; selected = 0; blockIndex = -1;
+            useSavedDraft(result);
+            selected = 0; blockIndex = -1;
             $('tv-program-name').value = doc.name;
             renderAll(); status('Předchozí verze je načtená do konceptu. Na TV se projeví až po zveřejnění.');
         } catch (error) { status(error.message, true); }

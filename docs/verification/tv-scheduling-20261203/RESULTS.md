@@ -16,6 +16,7 @@ Zadání, provozní návod a stav předání jsou v [TV programy](../../TV-PROGR
 | Letní a zimní čas | PASS, PHPUnit. Den 28. 3. 2027 má 23 hodin, den 31. 10. 2027 má 25 hodin; neexistující a dvojznačná 02:30 jsou odmítnutá. |
 | Kompatibilní migrace | PASS, PHP 8.2.12 a MariaDB 10.4.32, čistá syntetická základna a úplné `bin/migrate.php --apply`, `--check` → `current`; cílená migrace TV také opakovaně v MariaDB smoke. SQLite v cíleném PHPUnit. |
 | Přihlášená administrace a dva přehrávače v Chromium | PASS, Playwright CLI a místní MariaDB. Skutečné přihlášení obsluhy, dva plánované programy, náhled před publikací a v obou přehrávačích. Načtených šest fontů včetně českých znaků. Překryv vrací HTTP 409, anonymní ZIP 302 a obrázek jen v konceptu 404. Stažení ZIP přes prohlížeč PASS. |
+| Uložení konceptu a termínu na jedné stránce | PASS v přihlášeném Chromium. Po uložení konceptu přebírají formuláře platnosti a ručního řízení stejnou optimistickou verzi. Termín uložen bez ručního obnovení. Kontrola verze přidaná i do budoucího produkčního UAT. |
 | Časová výměna ve dvou otevřených přehrávačích | PASS v Chromium. V místní testovací DB byly nastaveny blízké hranice termínů. Obě otevřené záložky přešly z hodinového snímku na druhý program bez otevřené administrace. Po konci zobrazily KOVO Praha i při blokovaném JSON požadavku jedné z nich. Obnovení druhé stránky během mezery vrátilo HTTP 404 s neutrální plochou. |
 | Ruční režim, pauza, obnovení a zastavení | PASS v PHPUnit a přes přihlášené ovládání v Chromium; v syntetické DB odpovídající audit a režim adresy. |
 | Anonymní inventura | PASS, 37 veřejných výjimek, 2 CLI trasy a 266 chráněných tras, 0 chyb. Chráněná administrace a ZIP anonymně přesměrovávají na přihlášení. |
@@ -30,3 +31,7 @@ ověřuje původní a nový tok v samostatné místní MariaDB.
 Na výsledné větvi prošel také rozšířený filtr PHPUnit s kontrolami oprávnění
 (43 testů a 2738 kontrol). Změny jsou předané jako návrh [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575).
 Merge, chráněný deploy a fyzická přejímka jsou samostatné kroky.
+
+Úplná místní sada PHP před poslední úpravou JavaScriptu dokončila 2581
+scénářů / 61014 kontrol, 8 přeskočených v prostředí Windows. GitHub CI se
+průběžně ověřuje na výsledném HEAD uvedeném v PR.
