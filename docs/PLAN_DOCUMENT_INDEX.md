@@ -8,7 +8,8 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
-| PL-kis-rodina-20261203 | [Rodinný kalendář a externě placené kroužky](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) | plan / PLANNED | KIS-VAZBY-01 |
+| PL-kis-rodina-20261203 | [Rodinný kalendář a externě placené kroužky](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) | plan / PARTIAL | KIS-VAZBY-01 |
+| PL-kis-rodina-result-20261203 | [Přihlášená zkouška kalendáře a přehledu kroužků](verification/family-calendar-programs-20261203/RESULTS.md) | verification / SUPPORT | KIS-VAZBY-01 |
 | PL-kis-vazby-20261202 | [Propojení modulů KIS](KIS_PROPOJENI_MODULU_2026-12-02.md) | plan / CONCEPT | KIS-VAZBY-01 |
 | PL-modular-refactor-m2-mariadb-smoke-20261202 | [M2 — syntetický MariaDB smoke](../tests/Support/ShopRefundReadBatchMariaDbSmoke.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
 | PL-modular-refactor-m2-baseline-script-20261202 | [M2 — syntetický reprodukční skript](../tests/Support/RefundCoverageBaseline.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |

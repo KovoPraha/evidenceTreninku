@@ -2,7 +2,9 @@
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly
 
-Vlastník 3. 12. vybral pro [realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) dvě mezery z [produktového konceptu](KIS_PROPOJENI_MODULU_2026-12-02.md). Pořadí je rezervovaná náhrada v rodinném kalendáři a následně účast bez e-shopové objednávky v přehledu kroužků. Vývoj KIS a klub mají popsané zkoušky i předání rodiči. Větev `codex/kis-vazby-20261202`, worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Další krok při zadání implementace je první regresní test.
+3. 12. · K REVIZI. Náhrada a storno v rodinném programu, externě hrazená účast a datované fyzické soupisky v přehledu kroužků prošly místním testem z rodičovských účtů. [Výsledky včetně výjimek a rozsahu přejímky](verification/family-calendar-programs-20261203/RESULTS.md).
+
+Vlastník zadal obě opravy podle [realizačního plánu](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) po [produktovém průzkumu](KIS_PROPOJENI_MODULU_2026-12-02.md). Větev `codex/kis-vazby-20261202`, worktree `evidencePavel-vazby-20261202`, [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Vývoj předává změny k revizi. Po vydání klub ověří porozumění rodičů a obnovu odběru v jejich telefonu.
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 

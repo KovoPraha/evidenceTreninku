@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-VAZ02 — totožnost lekce a zdroj účasti
+
+Rezervovaná náhrada sdílí identifikátor cílové lekce a dítěte s běžným členstvím. Díky tomu může storno odebrat jeho důvod zobrazení a zachovat lekci řádnému členovi. Rodičovský přehled bere účast z evidence kroužku, objednávku připojí jen jejímu majiteli. U účasti bez objednávkové položky se při určování skupiny uplatní skutečné fyzické soupisky a jejich datovaná platnost. Mezeru či nejednoznačné zařazení uvidí rodič jako věc k ověření klubem. [Realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md), [výsledky](verification/family-calendar-programs-20261203/RESULTS.md).
+
 ## D2026-12-03-VAZ01 — pořadí dvou rodinných oprav
 
 Vlastník vybral k rozpracování nejprve rezervovanou náhradu v rodinném kalendáři a poté externě hrazenou účast v přehledu kroužků. Dosavadní služby již evidují obě skutečnosti. Plán proto rozšiřuje jejich čtení, určuje hraniční případy a samostatnou rodičovskou přejímku. [Plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md), [původní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md#ověření-a-doporučený-postup).

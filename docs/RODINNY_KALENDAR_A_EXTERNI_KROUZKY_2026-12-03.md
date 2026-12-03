@@ -1,6 +1,6 @@
 # Rodinný kalendář a externě placené kroužky
 
-**KIS-VAZBY-01 · plán realizace · 3. prosince 2026.** Vlastník vybral dvě situace z [produktového průzkumu](KIS_PROPOJENI_MODULU_2026-12-02.md). První je rezervovaná náhrada v rodinném kalendáři, druhá je účast bez objednávky v přehledu *Moje kroužky*. Zadáním této etapy je vypracování plánu. Kód, nasazení a rodičovská přejímka mají vlastní stavy.
+**KIS-VAZBY-01 · obě opravy k revizi, 3. prosince 2026.** Vlastník schválil realizaci obou etap z [produktového průzkumu](KIS_PROPOJENI_MODULU_2026-12-02.md). Vývoj nejprve ověřil storno a sourozence v rodinném kalendáři, poté opravil čtení účastí v části *Moje kroužky*. [Protokol z přihlášených testů](verification/family-calendar-programs-20261203/RESULTS.md)
 
 Plán připravuje vývoj KIS, obsah přejímá vlastník klubu. Podkladem je `origin/main` na `504bbd4b`. Dokumentace pokračuje v samostatném worktree `evidencePavel-vazby-20261202` na větvi `codex/kis-vazby-20261202`, předání v [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). [Registr práce](WORK_PLAN_CURRENT.md)
 
@@ -15,7 +15,7 @@ Výchozí zkoušky jsou zaznamenané v [produktovém průzkumu](KIS_PROPOJENI_MO
 
 **Co má rodič zvládnout.** Ve *Sportovním přehledu → Rodinný program* najde například „Čt 16.00 · Dráha · Náhrada · dítě A“. Zjistí, s kterým dítětem, kam a kdy přijít, i když jde na jedinou návštěvu do jiné skupiny. Stejnou informaci uvidí v soukromém kalendáři v telefonu při příští synchronizaci. [Rodinný program na webu](../booking/sportovni_prehled.php), [soukromý odběr ICS](../booking/rodinny_kalendar.php)
 
-**Kde se údaj ztrácí.** Stránka *Náhrady* už umí dohledat rezervaci konkrétního dítěte. Funkce `familyCalendarItems()` při sestavení tréninků pro rodinu čte plány přes členství v cílové soupisce. Pro hosta chybí druhý důvod k zobrazení téhož plánu. Společný výsledek dnes odebírají webová agenda, ICS a přes agendu také sedmidenní náhled. [Rezervace](../includes/club_makeup.php), [společné čtení](../includes/family_calendar_feed.php), [týdenní náhled](../includes/family_weekly_summary.php)
+**Výchozí stav před opravou.** Stránka *Náhrady* už umí dohledat rezervaci konkrétního dítěte. Funkce `familyCalendarItems()` při sestavení tréninků pro rodinu čte plány přes členství v cílové soupisce. Pro hosta chybí druhý důvod k zobrazení téhož plánu. Společný výsledek dnes odebírají webová agenda, ICS a přes agendu také sedmidenní náhled. [Rezervace](../includes/club_makeup.php), [společné čtení](../includes/family_calendar_feed.php), [týdenní náhled](../includes/family_weekly_summary.php)
 
 ### Kroky vývoje
 
@@ -48,7 +48,7 @@ Na testovacím účtu s ověřenou vazbou připraví klub dvě děti a budoucí 
 
 **Co má rodič zvládnout.** Rodič zaplatil za jedno dítě přes e-shop, u druhého klub potvrdil úhradu mimo e-shop. V části *Moje kroužky → Účasti a zařazení do soupisek* najde obě děti, u každého program, období a doložené zařazení. Pozná, zda má vůbec něco dělat. Nemusí kvůli zobrazení již aktivní účasti zakládat další objednávku. [Stránka Moje kroužky](../booking/moje_programy.php)
 
-**Kde se údaj ztrácí.** `clubProgramEnrollmentsForAccount()` vyžaduje spojení přes objednávkovou položku i objednávku. Externí účast smí mít `source_order_item_id = NULL` a může vzniknout nad existujícím zařazením do soupisky. Současný přehled navíc hledá na soupisce odkaz vytvořený aktivací objednávkové položky. Samotné uvolnění vazby na e-shop by dítě zobrazilo, ale mohlo by zároveň neprávem hlásit chybějící zařazení. [Zdroj přehledu](../includes/club_program.php), [založení externí účasti](../includes/club_program_external_payment.php), [význam stavů externí úhrady](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md)
+**Výchozí stav před opravou.** `clubProgramEnrollmentsForAccount()` vyžaduje spojení přes objednávkovou položku i objednávku. Externí účast smí mít `source_order_item_id = NULL` a může vzniknout nad existujícím zařazením do soupisky. Současný přehled navíc hledá na soupisce odkaz vytvořený aktivací objednávkové položky. Samotné uvolnění vazby na e-shop by dítě zobrazilo, ale mohlo by zároveň neprávem hlásit chybějící zařazení. [Zdroj přehledu](../includes/club_program.php), [založení externí účasti](../includes/club_program_external_payment.php), [význam stavů externí úhrady](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md)
 
 ### Kroky vývoje
 
@@ -82,8 +82,7 @@ Na testovacím účtu s ověřenou vazbou připraví klub dvě děti a budoucí 
 | Co se předává | Kdo ověří a jak se zapíše výsledek |
 | --- | --- |
 | Výchozí stav · **PASS pro reprodukci obou mezer**, 3. 12. 2026 | Znovu spuštěné služby na syntetické SQLite 3.39.2 v paměti, PHP 8.2.12, proti kódu odpovídajícímu `504bbd4b`. Jeden host měl jednu rezervaci a 0 položek v agendě, ICS i týdenním náhledu. Řádný člen měl 1 událost v ICS. Ze dvou existujících účastí rodič viděl 1, cizí účet 0. [Základ a metoda](KIS_PROPOJENI_MODULU_2026-12-02.md#ověření-a-doporučený-postup) |
-| Implementace obou oprav · **PLÁNOVÁNO**, testy výsledného chování **NOT RUN** | Vývoj při zahájení vezme první scénář, převede reprodukci na test očekávaného chování, doplní čtení a přidá výsledek do tematického protokolu. Poté stejným postupem zpracuje druhý scénář. Změny lze předat v samostatných PR. Plán počítá se stávajícím schématem. |
-| Přihlášená přejímka rodinou, merge aplikačních změn a vydání · **NOT RUN** | Tester připraví účty a očekávané údaje. Rodič provede uvedené úlohy bez navádění. Pro každý scénář zapsat verzi, prostředí, očekávání, skutečnou odpověď, PASS/FAIL/NOT RUN a případnou potřebnou nápovědu. U kalendáře uvést zvlášť výsledek webu, čerstvého ICS a telefonu po obnově. Do Gitu patří anonymní výsledek bez tokenu, identit rodiny nebo dokladu. |
-| Po vydání jednotlivé změny | Vývoj ověří čtení zdrojové verze v nasazeném prostředí, klub potvrdí rodičovskou úlohu na určeném účtu. Při chybné viditelnosti nebo dvojím zobrazení je možné vrátit příslušnou čtecí změnu samostatně. Zápisy rezervací, plateb a docházky návrh nepotřebuje měnit. |
-
-**Stav plánovací práce.** Realizační plán obou etap je zpracován a předán v [dokumentačním PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569). Místní reprodukce, kontrola dokumentace a `git diff --check` prošly. Aktuální stav CI a začlenění větve je u PR.
+| Obě opravy a regrese · **PASS** | Ověřeno na SQLite a na místní MariaDB se syntetickými rodinami. Kalendář používá stejnou identitu dítěte a lekce pro běžný trénink i rezervovanou náhradu. Přehled účastí vyhodnocuje zvlášť zařazení, období a zdroj externího potvrzení. [Podrobné výsledky](verification/family-calendar-programs-20261203/RESULTS.md) |
+| Přihlášená zkouška z pohledu rodiče · **PASS** | V Chromu prošly rezervace, storno a opětovná rezervace, sourozenci, odebrání oprávnění, aktuální soukromý ICS a týdenní náhled. Ve druhé etapě prošly pohledy plátce, dalšího zástupce a cizího účtu i odvolání externího potvrzení. [Očekávání a skutečnost](verification/family-calendar-programs-20261203/RESULTS.md) |
+| Převzetí skutečnou rodinou a odběr na telefonu · **NOT RUN** | Po vydání rodič na vlastním zařízení provede úlohy obou etap výše. Klub zaznamená klienta, čas poslední synchronizace, rozpoznání dítěte a termínu i pochopení textu po odvolání platby. |
+| Předání k revizi | [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569) obsahuje kód, testy a dokumentaci. Vydání a produkční přejímka jsou otevřené. Každou čtecí změnu lze vrátit samostatně. |

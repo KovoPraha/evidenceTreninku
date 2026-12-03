@@ -9,10 +9,21 @@
       "title": "Rodinný kalendář a externě placené kroužky",
       "primary": true,
       "role": "plan",
-      "status": "PLANNED",
+      "status": "PARTIAL",
       "registry": "KIS-VAZBY-01",
-      "disposition": "Pořadí dvou vybraných oprav a rodičovská přejímka.",
-      "evidence": ["docs/KIS_PROPOJENI_MODULU_2026-12-02.md"]
+      "disposition": "Kód a přihlášené syntetické testy připraveny k revizi, přejímka rodinou otevřená.",
+      "evidence": ["docs/verification/family-calendar-programs-20261203/RESULTS.md"]
+    },
+    {
+      "id": "PL-kis-rodina-result-20261203",
+      "path": "docs/verification/family-calendar-programs-20261203/RESULTS.md",
+      "title": "Přihlášená zkouška rodinného kalendáře a účastí v kroužcích",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Místní rodičovský web, čerstvý ICS, hranice přístupu a další přejímka.",
+      "evidence": []
     },
     {
       "id": "PL-kis-vazby-20261202",

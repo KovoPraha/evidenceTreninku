@@ -172,31 +172,30 @@ foreach ($enrollments as $enrollment):
     ?></td>
             <td><?=
     clubProgramPageH($enrollment['program_name'].' / '.$enrollment['offer_name'])
-    ?><div class="small"><code><?=
+    ?><?php if ($enrollment['public_code'] !== null): ?><div class="small"><code><?=
     clubProgramPageH($enrollment['public_code'])
-    ?></code></div></td>
+        ?></code></div><?php endif; ?>
+            <?php if ($enrollment['is_external']): ?>
+                <div class="small"><?= clubProgramPageH(clubProgramAccountExternalPaymentLabel($enrollment)) ?></div>
+            <?php endif; ?></td>
             <td><?=
-    clubProgramPageH($enrollment['valid_from'].' – '.$enrollment['valid_to'])
+        clubProgramPageH($enrollment['valid_from'].' – '.$enrollment['valid_to'])
     ?></td>
-            <td><?=
-    clubProgramPageH($enrollment['team_name'])
-    ?><div class="small text-muted"><?php
-if ($enrollment['roster_status'] !== null):
-    ?><?=
-    clubProgramPageH(
-        $enrollment['roster_status'] === 'active' ? 'Aktivní členství' : 'Členství ukončeno'
-    )
-    ?> · <?=
-    clubProgramPageH($enrollment['roster_valid_from'].' – '.(
-        $enrollment['roster_valid_to'] ?? 'bez koncového data'
-    ))
-    ?><?php else:
-        ?>Členství nenalezeno<?php
-    endif;
-    ?></div></td>
+            <td>
+                <?php foreach ($enrollment['roster_periods'] as $period): ?>
+                    <div><?= clubProgramPageH($period['team_name']) ?>
+                        <small class="text-muted"><?= clubProgramPageH($period['valid_from'].' – '.$period['valid_to']) ?></small>
+                    </div>
+                <?php endforeach; ?>
+                <?php if ($enrollment['roster_coverage'] !== 'full'): ?>
+                    <div>Zařazení ověří klub.</div>
+                <?php endif; ?>
+            </td>
             <td><?=
     clubProgramPageH(clubProgramAccountEnrollmentLabel($enrollment))
-    ?></td>
+    ?><?php if ($enrollment['is_external'] && $enrollment['status'] === 'active' && $enrollment['valid_to'] >= date('Y-m-d')): ?>
+                <div class="small"><a href="sportovni_prehled.php#rodinny-program">Rodinný program</a></div>
+            <?php endif; ?></td>
         </tr>
         <?php
 endforeach;

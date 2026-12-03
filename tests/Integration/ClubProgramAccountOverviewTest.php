@@ -8,6 +8,7 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2).'/includes/club_program.php';
+require_once dirname(__DIR__, 2).'/includes/club_program_external_payment.php';
 
 final class ClubProgramAccountOverviewTest extends TestCase
 {
@@ -114,6 +115,127 @@ final class ClubProgramAccountOverviewTest extends TestCase
         }
     }
 
+    public function testGuardiansSeeTheirChildrensEnrollmentsAndOnlyTheirOwnOrderCode(): void
+    {
+        $pdo = $this->externalDatabase();
+        $rows = \clubProgramEnrollmentsForAccount($pdo, 10);
+        self::assertEqualsCanonicalizing([1, 2], array_column($rows, 'id'));
+        $children = array_column($rows, null, 'sportovec_id');
+        self::assertSame('LOCALHOST-NEPLATIT', $children[100]['public_code']);
+        self::assertNull($children[102]['public_code']);
+        self::assertSame('confirmed', $children[102]['external_payment_status']);
+        foreach (['account_id', 'external_payment_confirmed_by_trainer_id', 'external_payment_reference', 'external_payment_note'] as $private) {
+            self::assertArrayNotHasKey($private, $children[102]);
+        }
+        self::assertStringNotContainsString('SOUKROMY-DOKLAD', json_encode($rows, JSON_THROW_ON_ERROR));
+        self::assertSame([2], array_column(\clubProgramEnrollmentsForAccount($pdo, 11), 'id'));
+        self::assertSame([], \clubProgramEnrollmentsForAccount($pdo, 12));
+        $pdo->exec("INSERT INTO account_person_roles VALUES(11,100,'guardian','approved','2020-01-01',NULL)");
+        $guardianRows = \clubProgramEnrollmentsForAccount($pdo, 11);
+        self::assertEqualsCanonicalizing([1, 2], array_column($guardianRows, 'id'));
+        self::assertNull(array_column($guardianRows, null, 'id')[1]['public_code']);
+        self::assertSame([], \clubProgramPendingOrderItems($pdo, 11));
+        $pdo->exec("UPDATE account_person_roles SET status='revoked' WHERE account_id=10 AND sportovec_id=100");
+        self::assertSame([2], array_column(\clubProgramEnrollmentsForAccount($pdo, 10), 'id'));
+        $pdo->exec("UPDATE account_person_roles SET valid_to='2020-01-02' WHERE account_id=10 AND sportovec_id=102");
+        self::assertSame([], \clubProgramEnrollmentsForAccount($pdo, 10));
+        self::assertCount(2, \clubProgramEnrollmentsForAccount($pdo, 11));
+        $pdo->exec('UPDATE verejni_uzivatele SET email_overeno=0 WHERE id=11');
+        self::assertSame([], \clubProgramEnrollmentsForAccount($pdo, 11));
+    }
+
+    public function testOrderlessCoverageUsesOnlyPhysicalTeamsAndTheEnrollmentPeriod(): void
+    {
+        $pdo = $this->externalDatabase();
+        $external = static function () use ($pdo): array {
+            $rows = \clubProgramEnrollmentsForAccount($pdo, 11);
+            self::assertCount(1, $rows);
+            return $rows[0];
+        };
+        $row = $external();
+        self::assertTrue($row['is_external']);
+        self::assertSame('full', $row['roster_coverage']);
+        self::assertSame(['Dráha'], array_column($row['roster_periods'], 'team_name'));
+        self::assertSame('Aktivní účast', \clubProgramAccountEnrollmentLabel($row, '2026-10-20'));
+
+        $pdo->exec("UPDATE club_roster_members SET valid_to='2026-10-10' WHERE id=2");
+        $pdo->exec("INSERT INTO club_roster_members VALUES
+            (3,102,'active','manual','2026-10-15','2027-01-31',NULL,3),
+            (1,102,'active','manual','2020-01-01',NULL,NULL,4),
+            (2,102,'active','manual','2027-02-01',NULL,NULL,5)");
+        $row = $external();
+        self::assertSame('review', $row['roster_coverage'], 'Two intervals with a gap cannot cover the full enrollment.');
+        $periods = array_column($row['roster_periods'], null, 'team_name');
+        self::assertEqualsCanonicalizing(['Dráha','Hala'], array_keys($periods));
+        self::assertSame('2026-10-10', $periods['Dráha']['valid_to']);
+        self::assertSame('2026-10-15', $periods['Hala']['valid_from']);
+        $pdo->exec("UPDATE club_roster_members SET team_id=2,valid_from='2026-10-11' WHERE id=3");
+        $row = $external();
+        self::assertSame('full', $row['roster_coverage'], 'Consecutive intervals prove continuous coverage in the same team.');
+        self::assertSame(['Dráha'], array_column($row['roster_periods'], 'team_name'));
+        $pdo->exec("UPDATE club_roster_members SET valid_to=NULL WHERE id=2");
+        $pdo->exec("UPDATE club_roster_members SET team_id=3,valid_from='2026-09-01' WHERE id=3");
+        self::assertSame('review', $external()['roster_coverage'], 'Two concurrent physical teams require review.');
+        $pdo->exec('DELETE FROM club_roster_members WHERE id IN (2,3)');
+        $row = $external();
+        self::assertSame('review', $row['roster_coverage']);
+        self::assertSame([], $row['roster_periods'], 'Later membership and the nonphysical sales group do not prove this period.');
+    }
+
+    public function testPaymentRevocationAndPaperAdmissionPreserveTheirOwnMeaning(): void
+    {
+        $pdo = $this->externalDatabase();
+        $row = \clubProgramEnrollmentsForAccount($pdo, 11)[0];
+        self::assertStringContainsString('potvrdil klub', \clubProgramAccountExternalPaymentLabel($row));
+        \clubExternalPaymentSave($pdo, 7, 1, 102, 'revoke', '', '', '', 'Oprava pouze pro hospodáře');
+        $row = \clubProgramEnrollmentsForAccount($pdo, 11)[0];
+        self::assertSame('active', $row['status']);
+        self::assertSame('revoked', $row['external_payment_status']);
+        self::assertStringContainsString('neplatí', \clubProgramAccountExternalPaymentLabel($row));
+        $pdo->exec("UPDATE club_program_enrollments SET external_payment_status='unconfirmed' WHERE id=2");
+        $row = \clubProgramEnrollmentsForAccount($pdo, 11)[0];
+        self::assertTrue($row['is_external']);
+        self::assertSame('unconfirmed', $row['external_payment_status']);
+        self::assertSame('Aktivní účast', \clubProgramAccountEnrollmentLabel($row, '2026-10-20'));
+
+        $pdo->exec(<<<'SQL'
+            INSERT INTO club_program_offers(id,program_id,product_id,variant_id,team_id,name,code,status,starts_on,ends_on)
+                VALUES(2,1,1,2,1,'Další období','DALSI','active','2027-02-01','2027-06-30');
+            INSERT INTO shop_orders VALUES(2,NULL,'PAPER-PRIVATE-CODE','paid','processing','2027-01-10');
+            INSERT INTO shop_order_items VALUES(2,2,1,2,102,NULL,1,'Papírové přijetí',10000,'CZK');
+            INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,account_id,source_order_item_id,status,
+                valid_from,valid_to,external_payment_status)
+                VALUES(3,2,102,NULL,2,'active','2027-02-01','2027-06-30','revoked');
+            INSERT INTO club_roster_members VALUES(1,102,'active','shop','2027-02-01','2027-06-30','club_program_enrollment:3',3);
+            SQL);
+        $rows = \clubProgramEnrollmentsForAccount($pdo, 11);
+        self::assertEqualsCanonicalizing([2,3], array_column($rows, 'id'));
+        $paper = array_column($rows, null, 'id')[3];
+        self::assertFalse($paper['is_external'], 'An order item from a paper admission can have no payer account.');
+        self::assertNull($paper['public_code']);
+        self::assertNull($paper['external_payment_status']);
+        self::assertEmpty(\clubProgramAccountExternalPaymentLabel($paper));
+        self::assertSame('Aktivováno pro budoucí období', \clubProgramAccountEnrollmentLabel($paper, '2027-01-31'));
+        self::assertSame('Období skončilo', \clubProgramAccountEnrollmentLabel($paper, '2027-07-01'));
+        self::assertSame([], \clubProgramPendingOrderItems($pdo, 11));
+    }
+
+    public function testNewOrderForAnOrderlessActiveEnrollmentRequiresClubReview(): void
+    {
+        $pdo = $this->externalDatabase();
+        $pdo->exec("INSERT INTO shop_orders VALUES(2,10,'LOCALHOST-DUPLICATE','paid','processing','2026-10-25')");
+        $pdo->exec("INSERT INTO shop_order_items VALUES(2,2,1,1,102,NULL,1,'PROGRAM',10000,'CZK')");
+        $items = array_column(\clubProgramPendingOrderItems($pdo, 10), null, 'order_item_id');
+        self::assertSame(1, (int)$items[2]['duplicate_enrollment']);
+        self::assertSame('duplicate_enrollment', \clubProgramAccountItemState($items[2])['code']);
+        self::assertFalse(\clubProgramAccountItemState($items[2])['can_activate']);
+        self::assertSame(0, (int)$items[1]['duplicate_enrollment'], 'The linked order is not a duplicate of itself.');
+        self::assertCount(2, \clubProgramEnrollmentsForAccount($pdo, 10));
+        $pdo->exec("UPDATE club_program_enrollments SET status='cancelled' WHERE id=2");
+        $items = array_column(\clubProgramPendingOrderItems($pdo, 10), null, 'order_item_id');
+        self::assertSame(0, (int)$items[2]['duplicate_enrollment']);
+    }
+
     public function testActivationActionIsSuppressedForEveryKnownBlockingState(): void
     {
         $ready = [
@@ -162,6 +284,45 @@ final class ClubProgramAccountOverviewTest extends TestCase
         self::assertSame(0, (int)$pdo->query('SELECT COUNT(*) FROM club_program_enrollments')->fetchColumn());
         $item['order_status'] = 'cancelled';
         self::assertSame([], \clubProgramOrderedSchedule($pdo, $item));
+    }
+
+    private function externalDatabase(): PDO
+    {
+        $pdo = $this->database();
+        $pdo->exec(<<<'SQL'
+            ALTER TABLE club_roster_members ADD COLUMN source_ref TEXT;
+            ALTER TABLE club_roster_members ADD COLUMN id INTEGER;
+            ALTER TABLE club_program_offers ADD COLUMN capacity INTEGER;
+            ALTER TABLE club_program_enrollments ADD COLUMN active_token TEXT;
+            ALTER TABLE club_program_enrollments ADD COLUMN activated_at TEXT;
+            ALTER TABLE club_program_enrollments ADD COLUMN external_payment_status TEXT NOT NULL DEFAULT 'unconfirmed';
+            ALTER TABLE club_program_enrollments ADD COLUMN external_payment_confirmed_at TEXT;
+            ALTER TABLE club_program_enrollments ADD COLUMN external_payment_confirmed_by_trainer_id INTEGER;
+            ALTER TABLE club_program_enrollments ADD COLUMN external_payment_reference TEXT;
+            ALTER TABLE club_program_enrollments ADD COLUMN external_payment_note TEXT;
+            CREATE TABLE club_program_physical_teams(program_id INTEGER,team_id INTEGER);
+            CREATE TABLE club_program_enrollment_events(id INTEGER PRIMARY KEY,offer_id INTEGER,enrollment_id INTEGER,
+                actor_type TEXT,actor_id INTEGER,action TEXT,payload_json TEXT);
+            CREATE TABLE treneri(id INTEGER PRIMARY KEY,aktivni INTEGER);
+            CREATE TABLE staff_user_positions(trainer_id INTEGER,position_code TEXT);
+            INSERT INTO treneri VALUES(7,1);
+            INSERT INTO staff_user_positions VALUES(7,'finance_manager');
+            INSERT INTO club_teams VALUES(2,'Dráha'),(3,'Hala');
+            INSERT INTO club_program_physical_teams VALUES(1,2),(1,3);
+            INSERT INTO sportovci VALUES(102,'Druhé dítě','LOCALHOST');
+            INSERT INTO verejni_uzivatele VALUES(12,1,1);
+            INSERT INTO account_person_roles VALUES(10,100,'guardian','approved','2020-01-01',NULL),
+                (10,102,'guardian','approved','2020-01-01',NULL),(11,102,'guardian','approved','2020-01-01',NULL),
+                (12,102,'guardian','pending','2020-01-01',NULL);
+            UPDATE shop_order_items SET beneficiary_sportovec_id=100 WHERE id=1;
+            INSERT INTO club_program_enrollments(id,offer_id,sportovec_id,account_id,source_order_item_id,status,valid_from,valid_to)
+                VALUES(1,1,100,10,1,'active','2026-09-01','2027-01-31');
+            INSERT INTO club_roster_members VALUES(1,100,'active','shop','2026-09-01','2027-01-31','club_program_enrollment:1',1),
+                (2,102,'active','manual','2026-09-01',NULL,NULL,2);
+            SQL);
+        $created = \clubExternalPaymentSave($pdo, 7, 1, 102, 'confirm', '2026-09-01', '2027-01-31', 'SOUKROMY-DOKLAD', 'Interní ověření');
+        self::assertTrue($created['created']);
+        return $pdo;
     }
 
     private function database(): PDO
