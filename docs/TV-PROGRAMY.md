@@ -17,7 +17,8 @@ Prázdno nebo konflikt znamená neutrální obrazovku, nouzový režim dovolí
 zastavit adresu nebo zvolit konkrétní zveřejněný program. Podrobnost
 rozhodnutí je v [logu](DECISION_LOG.md#d2026-12-03-tv01--plánování-na-stávajících-tv-adresách).
 
-Úplná migrace v syntetické DB a cílený test přehrávání běží samostatně od CI.
+Úplná místní migrace, cílený PHPUnit, MariaDB smoke a Chromium PASS.
+Implementace je na GitHubu jako návrh [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575).
 [Protokol](verification/tv-scheduling-20261203/RESULTS.md) uvádí prostředí a meze. Závislosti
 jsou pozice Obsluha TV, privátní úložiště, PHP ZipArchive a schválený
 produkční postup. Následuje CI a přejímka na skutečné televizi.

@@ -9,6 +9,7 @@ uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
+| 3. 12. 2026 / E2026-12-03-TV03 | TV-SCHEDULE-01 předání | Syntetická časová výměna ve dvou oknech, ZIP a anonymní inventura PASS. Merge a produkční přejímka otevřené. | [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575), [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV02 | TV-SCHEDULE-01 implementace a syntetické ověření | Kalendář, fonty a chráněný ZIP připraveny k review. Produkční vydání a přejímka otevřené. | [Protokol](verification/tv-scheduling-20261203/RESULTS.md) |
 | 3. 12. 2026 / E2026-12-03-TV01 | TV-SCHEDULE-01 zahájen | Projít současný přehrávač, doplnit kompatibilní kalendář, fonty a ZIP. | [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání) |
 | 3. 12. 2026 / E2026-12-03-SM05 | STAFF-CLAIM-MAIL-01 doplnil při přímém doručení jméno žadatele a sportovce. | Cílené testy 13/122, se souvisejícími poštovními sadami 16/149, PHP styl a nativní MariaDB 10.4.32 PASS. Skutečné doručení upravené zprávy NOT RUN. | [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572), [výsledek](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01) |

@@ -16,6 +16,9 @@ Zadání, provozní návod a stav předání jsou v [TV programy](../../TV-PROGR
 | Letní a zimní čas | PASS, PHPUnit. Den 28. 3. 2027 má 23 hodin, den 31. 10. 2027 má 25 hodin; neexistující a dvojznačná 02:30 jsou odmítnutá. |
 | Kompatibilní migrace | PASS, PHP 8.2.12 a MariaDB 10.4.32, čistá syntetická základna a úplné `bin/migrate.php --apply`, `--check` → `current`; cílená migrace TV také opakovaně v MariaDB smoke. SQLite v cíleném PHPUnit. |
 | Přihlášená administrace a dva přehrávače v Chromium | PASS, Playwright CLI a místní MariaDB. Skutečné přihlášení obsluhy, dva plánované programy, náhled před publikací a v obou přehrávačích. Načtených šest fontů včetně českých znaků. Překryv vrací HTTP 409, anonymní ZIP 302 a obrázek jen v konceptu 404. Stažení ZIP přes prohlížeč PASS. |
+| Časová výměna ve dvou otevřených přehrávačích | PASS v Chromium. V místní testovací DB byly nastaveny blízké hranice termínů. Obě otevřené záložky přešly z hodinového snímku na druhý program bez otevřené administrace. Po konci zobrazily KOVO Praha i při blokovaném JSON požadavku jedné z nich. Obnovení druhé stránky během mezery vrátilo HTTP 404 s neutrální plochou. |
+| Ruční režim, pauza, obnovení a zastavení | PASS v PHPUnit a přes přihlášené ovládání v Chromium; v syntetické DB odpovídající audit a režim adresy. |
+| Anonymní inventura | PASS, 37 veřejných výjimek, 2 CLI trasy a 266 chráněných tras, 0 chyb. Chráněná administrace a ZIP anonymně přesměrovávají na přihlášení. |
 | Produkční nasazení a aktivace kalendáře pro skutečnou adresu | NOT RUN. |
 | Fyzická TV, čitelnost na cílovém zařízení a fullscreen | NOT RUN. Po schváleném nasazení otevřít stejnou adresu na dvou televizích, ověřit české znaky, časově řízený přechod a obnovení po odpojení. |
 
@@ -23,3 +26,7 @@ Zadání, provozní návod a stav předání jsou v [TV programy](../../TV-PROGR
 ověřuje integraci s katalogem migrací i s izolovaným testem obsluhy.
 `TV_SMOKE_DB_PORT=13497 php tests/Support/TvProgramsMariaDbSmoke.php`
 ověřuje původní a nový tok v samostatné místní MariaDB.
+
+Na výsledné větvi prošel také rozšířený filtr PHPUnit s kontrolami oprávnění
+(43 testů a 2738 kontrol). Změny jsou předané jako návrh [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575).
+Merge, chráněný deploy a fyzická přejímka jsou samostatné kroky.
