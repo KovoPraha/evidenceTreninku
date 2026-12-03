@@ -91,6 +91,24 @@ def median(values):
     return statistics.median(values)
 
 
+def program_css_baseline(historical_source, current_source):
+    # Replay the historical CSS request on the same enrollment view and data as "after".
+    url = b'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'
+    anchor = rb'<\?php\s+appUiAssets\(\);'
+    tags = re.findall(rb'(<link href="' + re.escape(url) + rb'"[^>\r\n]*>)\s*' + anchor, historical_source)
+    if historical_source.count(url) != 1 or len(tags) != 1 or url in current_source:
+        raise ValueError('Expected exactly one historical program CSS link before appUiAssets')
+    matches = list(re.finditer(anchor, current_source))
+    if len(matches) != 1:
+        raise ValueError('Expected exactly one current appUiAssets template anchor')
+    position = matches[0].start()
+    tag = tags[0]
+    paired = current_source[:position] + tag + current_source[position:]
+    if paired.count(tag) != 1 or paired.replace(tag, b'', 1) != current_source:
+        raise ValueError('Program profile must differ only by its historical CSS link')
+    return paired
+
+
 
 def browser_case(case,viewport,cache):
     session='family-assets'
@@ -135,13 +153,14 @@ try:
         else:(baseline_root/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())
     for name in ['booking','includes']:
         shutil.copytree(root/name,baseline_root/name)
+    program_route = 'booking/moje_programy.php'
     for route in routes:
-        (baseline_root/route).write_bytes(subprocess.check_output(['git','show',base+':'+route],cwd=root))
+        source = subprocess.check_output(['git','show',base+':'+route],cwd=root)
+        if route == program_route:
+            source = program_css_baseline(source, originals[route])
+        (baseline_root/route).write_bytes(source)
     (baseline_root/'config.php').symlink_to(root/'config.php')
-    # No application file outside the two explicitly selected routes may differ.
-    # Replay the two CSS deletions on the CURRENT shared bootstrap. Every other
-    # rendered PHP file must be byte-identical between the paired document roots.
-    # The two selected routes keep their original exact source-token contract.
+    # Both roots use the current shared PHP context outside the selected routes.
     shared_files=list(root.glob('*.php'))+list((root/'includes').rglob('*.php'))+list((root/'booking').rglob('*.php'))
     verified_shared=[]
     for path in shared_files:
@@ -149,7 +168,11 @@ try:
         if relative in routes or relative=='config.php' or path.name.startswith('.'):continue
         assert (baseline_root/relative).read_bytes()==path.read_bytes(),relative
         verified_shared.append(relative)
-    (safe/'shared-context.json').write_text(json.dumps(dict(shared_context_sha=head,exact_shared_php_files=verified_shared),indent=2))
+    program_pair = dict(route=program_route, method='current source plus historical CSS link before appUiAssets',
+                        before_sha256=hashlib.sha256((baseline_root/program_route).read_bytes()).hexdigest(),
+                        after_sha256=hashlib.sha256(originals[program_route]).hexdigest())
+    (safe/'shared-context.json').write_text(json.dumps(dict(shared_context_sha=head,exact_shared_php_files=verified_shared,
+                                                            program_css_pair=program_pair),indent=2))
     contract=json.loads(subprocess.check_output(['php','tests/Support/FamilyAssetsSourceContract.php'],cwd=root))
     (safe/'exact-source-contract.json').write_text(json.dumps(contract,indent=2))
     canonical=(root/'assets/vendor/bootstrap/bootstrap.min.css').read_bytes()

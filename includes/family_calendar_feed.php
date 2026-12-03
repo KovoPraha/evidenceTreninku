@@ -157,13 +157,16 @@ function familyCalendarItems(PDO $pdo, int $accountId, string $from, string $to)
     $membershipRead = new RosterMembershipReadProjection($pdo, $personIds, null, $to);
     $membersForTarget = $membershipRead->membersForTarget(...);
 
-    $hasTrainingPlans = publicCalendarHasTables($pdo, ['planovane_treninky', 'sportovist']);
-    if ($hasTrainingPlans && publicCalendarHasTables($pdo, ['training_roster_links', 'club_roster_members', 'skupiny'])) {
+    $hasTrainingPlans = publicCalendarTableExists($pdo, 'planovane_treninky');
+    $hasTrainingVenue = $hasTrainingPlans && publicCalendarColumnExists($pdo, 'planovane_treninky', 'sportoviste_id')
+        && publicCalendarColumnExists($pdo, 'sportovist', 'nazev');
+    $venueName = $hasTrainingVenue ? 's.nazev' : 'NULL';
+    $venueJoin = $hasTrainingVenue ? 'LEFT JOIN sportovist s ON s.id=p.sportoviste_id ' : '';
+    if ($hasTrainingPlans && publicCalendarHasTables($pdo, ['training_roster_links', 'club_roster_members'])) {
         $statement = $pdo->prepare(
-            'SELECT p.id,p.datum,p.cas_od,p.cas_do,p.nazev,p.kategorie,s.nazev AS sportoviste,g.nazev AS skupina,'
+            "SELECT p.id,p.datum,p.cas_od,p.cas_do,p.nazev,$venueName AS sportoviste,"
             . 'l.team_id,l.team_name_snapshot FROM training_roster_links l '
-            . 'JOIN planovane_treninky p ON p.id=l.plan_id LEFT JOIN sportovist s ON s.id=p.sportoviste_id '
-            . 'LEFT JOIN skupiny g ON g.id=p.skupina_id '
+            . 'JOIN planovane_treninky p ON p.id=l.plan_id ' . $venueJoin
             . "WHERE p.stav='planovany' AND p.datum BETWEEN ? AND ? ORDER BY p.datum,p.cas_od,p.id,l.team_id"
         );
         $statement->execute([$from, $to]);
@@ -191,9 +194,9 @@ function familyCalendarItems(PDO $pdo, int $accountId, string $from, string $to)
 
     if ($hasTrainingPlans && publicCalendarTableExists($pdo, 'club_makeup_reservations')) {
         $statement = $pdo->prepare(
-            'SELECT r.sportovec_id,p.id,p.datum,p.cas_od,p.cas_do,p.nazev,s.nazev AS sportoviste '
+            "SELECT r.sportovec_id,p.id,p.datum,p.cas_od,p.cas_do,p.nazev,$venueName AS sportoviste "
             . 'FROM club_makeup_reservations r JOIN planovane_treninky p ON p.id=r.target_plan_id '
-            . 'LEFT JOIN sportovist s ON s.id=p.sportoviste_id '
+            . $venueJoin
             . "WHERE r.sportovec_id IN ($placeholders) AND r.status='booked' AND p.stav='planovany' AND p.datum BETWEEN ? AND ?"
         );
         $statement->execute([...$personIds, $from, $to]);

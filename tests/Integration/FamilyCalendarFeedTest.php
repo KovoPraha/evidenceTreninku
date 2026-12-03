@@ -7,6 +7,7 @@ namespace Tests\Integration;
 use DateTimeImmutable;
 use DateTimeZone;
 use PDO;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/includes/family_calendar_feed.php';
@@ -135,6 +136,38 @@ final class FamilyCalendarFeedTest extends TestCase
         self::assertStringNotContainsString('Anna První', \familyWeeklySummaryPreview($pdo, 1, $day)['body']);
         self::assertSame([$guestUid], array_column(\familyCalendarItems($pdo, 3, $day, $day), 'uid'));
         self::assertSame(['family-training-2-person-11'], array_column(\familyCalendarItems($pdo, 2, $day, $day), 'uid'));
+    }
+
+    public static function missingTrainingVenueSchemas(): array
+    {
+        return [
+            'no venue column on plan' => ['ALTER TABLE planovane_treninky DROP COLUMN sportoviste_id'],
+            'no venue table' => ['DROP TABLE sportovist'],
+        ];
+    }
+
+    #[DataProvider('missingTrainingVenueSchemas')]
+    public function testBookedGuestAndRegularSiblingKeepTrainingWhenVenueLookupIsMissing(string $removeVenue): void
+    {
+        $day = ((int)date('Y') + 1) . '-07-08';
+        $pdo = $this->makeupDatabase($day);
+        \clubMakeupReserve($pdo, 10, 1, 2, 'account', 1);
+        $pdo->exec("INSERT INTO club_roster_members VALUES(3,200,12,'active','2020-01-01',NULL)");
+        $pdo->exec($removeVenue);
+        $pdo->exec('ALTER TABLE planovane_treninky DROP COLUMN skupina_id');
+        $pdo->exec('ALTER TABLE planovane_treninky DROP COLUMN kategorie');
+        $pdo->exec('DROP TABLE skupiny');
+
+        $agenda = \familyCalendarAgenda($pdo, 1, $day, 1);
+        self::assertEqualsCanonicalizing(['family-training-2-person-10', 'family-training-2-person-12'], array_column($agenda, 'uid'));
+        $rows = array_column($agenda, null, 'uid');
+        self::assertStringContainsString('Náhrada', $rows['family-training-2-person-10']['summary']);
+        self::assertStringNotContainsString('Náhrada', $rows['family-training-2-person-12']['summary']);
+        foreach ($agenda as $item) {
+            self::assertSame('18:00–19:00', $item['time_label']);
+            self::assertSame('', $item['location']);
+        }
+        self::assertStringNotContainsString('LOCATION:', \publicCalendarRender($agenda));
     }
 
     public function testGuestTrainingTracksTargetTimeAndIgnoresUnbookedOrCancelledTargets(): void
