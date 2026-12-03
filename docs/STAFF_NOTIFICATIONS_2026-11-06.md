@@ -66,3 +66,13 @@ P01 je v tomto rozsahu splněné, neznamená potvrzení všech příjemců. Prod
 schválení/zamítnutí žádosti se kvůli zkoušce neprovádělo; mobilní průchod
 je doložen synteticky, produkční prohlížeč byl desktopový.
 Tato dokumentační relace neopakuje instalaci, rozesílání ani produkční zápis.
+
+## STAFF-CLAIM-MAIL-01
+
+Dne 3. 12. 2026 vlastník požádal o upřesnění pracovního e-mailu k žádosti, protože klub má více správců. Původní zpráva uvádí jen číslo žádosti, obecný pokyn a odkaz. Samotná adresa schránky neurčuje pracovní účet ani jeho roli.
+
+Stav K OVĚŘENÍ. Vlastníkem je správce KIS, realizaci zajišťuje vývoj ve větvi `codex/staff-request-mail-20261203`, base `504bbd4b`, samostatné worktree `evidencePavel-staff-request-mail-20261203`. Rozsah zahrnuje úpravu obsahu pro `person_claim`, syntetické ověření a předání přes PR. [Registr práce](WORK_PLAN_CURRENT.md#staff-claim-mail-01) a [rozhodnutí](DECISION_LOG.md#d2026-12-03-sm01).
+
+Nově zařazený e-mail rozliší žádost o propojení existujícího sportovce a žádost o registraci. Uvede číslo žádosti i rodinného účtu žadatele, označí pracovní účet příjemce jeho jménem a číslem a vysvětlí skutečný důvod přidělení. Aktivní registráři dostávají každý vlastní odkaz. Pokud KIS žádného nenajde, vybírá aktivní superadministrátory. Příjemce přes odkaz po přihlášení zvolí „Otevřít k vyřízení“ a uvidí v KIS jméno žadatele i sportovce. O uvedení těchto jmen přímo v e-mailu vývoj požádal vlastníka o upřesnění. Dříve zařazené zprávy mají text uložený při původním zařazení.
+
+Přejímka nového textu prošla v místních integračních testech se syntetickou SQLite databází. Testy pokryly druh žádosti, pracovní i žadatelský účet, osobní odkaz, směrování registrářům i zastupujícímu superadministrátorovi a opakovaný běh. Výsledek PASS u 11 testů / 98 tvrzení. `php tools/check-current-docs.php` a `git diff --check` PASS. Produkční nasazení, skutečné odeslání a přejímka ve schránce NOT RUN. Dalším krokem je předání změny a ověření v CI.

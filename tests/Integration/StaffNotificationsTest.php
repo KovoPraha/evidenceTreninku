@@ -26,14 +26,16 @@ final class StaffNotificationsTest extends TestCase
             CREATE TABLE account_person_roles(id INTEGER PRIMARY KEY);
             INSERT INTO treneri(id,jmeno,email,aktivni) VALUES
                 (1,'LOCALHOST Registrář','registrar@example.test',1),
-                (2,'LOCALHOST Druhý','second@example.test',1),
+                (2,'LOCALHOST\nDruhý','second@example.test',1),
                 (3,'LOCALHOST Superadmin','super@example.test',1),
                 (4,'LOCALHOST Trenér','coach@example.test',1),
                 (5,'LOCALHOST Neaktivní','inactive@example.test',0);
             INSERT INTO staff_user_positions VALUES(1,'registrar'),(2,'registrar'),(4,'coach'),(5,'registrar');
             INSERT INTO staff_superadmins VALUES(3);
-            INSERT INTO verejni_uzivatele VALUES(1,'LOCALHOST','NEPLATIT','family@example.test',1,1);");
+            INSERT INTO verejni_uzivatele VALUES(41,'LOCALHOST','Žadatel','family@example.test',1,1);");
         $migration = require dirname(__DIR__, 2) . '/migrations/20260802233000_account_person_claim_requests.php';
+        $migration['up']($pdo);
+        $migration = require dirname(__DIR__, 2) . '/migrations/20260816143000_athlete_registration_foundation.php';
         $migration['up']($pdo);
         ParentJourneyNotificationFixture::install($pdo);
         $migration = require dirname(__DIR__, 2) . '/migrations/20261106090000_staff_notifications.php';
@@ -46,7 +48,7 @@ final class StaffNotificationsTest extends TestCase
 
     private function submit(PDO $pdo): int
     {
-        return \accountPersonClaimSubmit($pdo, 1, 'guardian', 'LOCALHOST', 'NEPLATIT', '2014-01-01', 'Soukromá poznámka')['id'];
+        return \accountPersonClaimSubmit($pdo, 41, 'guardian', 'LOCALHOST', 'NEPLATIT', '2014-01-01', 'Soukromá poznámka')['id'];
     }
 
     public function testAtomicEventFanOutAndRepeatDoesNotDuplicateMail(): void
@@ -63,17 +65,45 @@ final class StaffNotificationsTest extends TestCase
         self::assertSame(1, \staffNotificationInbox($pdo, 1)['unread']);
         self::assertSame(0, \staffNotificationInbox($pdo, 3)['unread']);
         self::assertSame(0, \staffNotificationInbox($pdo, 4)['unread']);
-        $mail = $pdo->query('SELECT * FROM club_event_notifications ORDER BY id LIMIT 1')->fetch();
-        self::assertStringNotContainsString('2014', $mail['body_plain']);
-        self::assertStringNotContainsString('Soukromá', $mail['body_plain']);
-        self::assertStringNotContainsString('NEPLATIT', $mail['body_plain']);
-        self::assertStringContainsString('staff_notifications.php?notice=', $mail['body_plain']);
         $sent = [];
-        self::assertTrue(\clubEventNotificationProcessOne($pdo, static function ($email, $subject, $body) use (&$sent) {
-            $sent[] = $email;
+        $drain = \staffNotificationDrain($pdo, static function ($email, $subject, $body) use (&$sent): bool {
+            $sent[$email] = [$subject, $body];
             return true;
-        }));
-        self::assertSame(['registrar@example.test'], $sent);
+        });
+        self::assertSame(2, $drain['sent']);
+        $expectedRecipients = [
+            1 => ['registrar@example.test', 'LOCALHOST Registrář'],
+            2 => ['second@example.test', 'LOCALHOST Druhý'],
+        ];
+        foreach ($expectedRecipients as $trainerId => [$address, $name]) {
+            $notice = \staffNotificationInbox($pdo, $trainerId)['items'][0];
+            self::assertArrayHasKey($address, $sent);
+            [$subject, $body] = $sent[$address];
+            self::assertStringContainsString('Žádost o propojení účtu se sportovcem #' . $id, $subject);
+            self::assertStringContainsString('Žádost o propojení účtu se sportovcem', $body);
+            self::assertStringContainsString("Pracovní účet: $name (#$trainerId)", $body);
+            self::assertStringContainsString('registrář', $body);
+            self::assertStringContainsString('Účet žadatele: #41', $body);
+            self::assertStringContainsString('staff_notifications.php?notice=' . $notice['id'], $body);
+            foreach (['2014-01-01', 'Soukromá poznámka', 'NEPLATIT', 'LOCALHOST Žadatel', 'family@example.test'] as $private) {
+                self::assertStringNotContainsString($private, $subject . "\n" . $body);
+            }
+        }
+    }
+
+    public function testFinanceNoticeKeepsItsOwnTextAndPersonalLink(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec("INSERT INTO staff_user_positions VALUES(4,'finance_manager')");
+        $pdo->exec("INSERT INTO monthly_membership_overdue_alerts VALUES(22,33,'pending')");
+        self::assertSame(1, \staffNotificationSync($pdo)['emails']);
+        $notice = \staffNotificationInbox($pdo, 4)['items'][0];
+        $mail = $pdo->query('SELECT * FROM club_event_notifications')->fetch();
+        self::assertSame('coach@example.test', $mail['recipient_email']);
+        self::assertSame('KOVO Praha: Členský příspěvek po toleranci splatnosti #22', $mail['subject_plain']);
+        self::assertStringContainsString('Zkontrolujte neuhrazený předpis', $mail['body_plain']);
+        self::assertStringNotContainsString('Účet žadatele', $mail['body_plain']);
+        self::assertStringContainsString('staff_notifications.php?notice=' . $notice['id'], $mail['body_plain']);
     }
 
     public function testMissingEventSchemaRollsBackSourceSubmission(): void
@@ -168,10 +198,19 @@ final class StaffNotificationsTest extends TestCase
     public function testFallbackAndLaterAssignedRegistrarAndInvalidEmailRecovery(): void
     {
         $pdo = $this->database();
-        $this->submit($pdo);
+        $id = $this->submit($pdo);
+        $pdo->prepare("UPDATE account_person_claim_requests SET request_kind='athlete_registration' WHERE id=?")->execute([$id]);
         $pdo->exec("DELETE FROM staff_user_positions WHERE position_code='registrar'");
+        $pdo->exec("UPDATE treneri SET jmeno='' WHERE id=3");
         self::assertSame(1, \staffNotificationSync($pdo)['emails']);
         self::assertSame(1, \staffNotificationInbox($pdo, 3)['unread']);
+        $mail = $pdo->query('SELECT * FROM club_event_notifications')->fetch();
+        self::assertSame('super@example.test', $mail['recipient_email']);
+        self::assertStringContainsString('Žádost o registraci sportovce #' . $id, $mail['subject_plain']);
+        self::assertStringContainsString('Žádost o registraci sportovce', $mail['body_plain']);
+        self::assertStringContainsString('Pracovní účet: #3', $mail['body_plain']);
+        self::assertStringContainsString('superadministrátor', $mail['body_plain']);
+        self::assertStringContainsString('Účet žadatele: #41', $mail['body_plain']);
         $pdo->exec("INSERT INTO staff_user_positions VALUES(1,'registrar'); UPDATE treneri SET technical_email=1 WHERE id=1");
         $result = \staffNotificationSync($pdo);
         self::assertSame(1, $result['recipients']);
@@ -216,7 +255,7 @@ final class StaffNotificationsTest extends TestCase
         for ($i = 1; $i <= 205; $i++) {
             $pdo->exec('INSERT INTO account_person_claim_requests'
                 . '(id,account_id,requested_role,claimed_jmeno,claimed_prijmeni,claimed_narozeni,requester_message) '
-                . "VALUES($i,1,'guardian','LOCALHOST','NEPLATIT','2014-01-01','')");
+                . "VALUES($i,41,'guardian','LOCALHOST','NEPLATIT','2014-01-01','')");
             \staffNotificationRecord($pdo, 'person_claim', $i);
         }
         $pdo->commit();
