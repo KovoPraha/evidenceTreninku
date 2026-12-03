@@ -1,0 +1,66 @@
+# Skupiny WhatsApp pro sportovce a rodiče
+
+**WA-ROSTER-01 · KONCEPT · 3. 12. 2026.** Vlastník produktu rozhodne o rozsahu, vývoj KIS připravil návrh. Zadání pokrývá plánování a dokumentační PR. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
+
+## Jak to použije klub a rodina
+
+Správce vytvoří skupinu ve WhatsAppu a zkopíruje pozvánku. V KIS otevře **Soupisky → Skupiny WhatsApp → Přidat skupinu**. Vyplní název a krátký účel (například „změny srazů při závodech“), vloží odkaz, zaškrtne jednu či více soupisek a příjemce **Sportovci**, **Rodiče** nebo obě volby. Určí, zda jde o týmovou skupinu, soustředění nebo jinou akci. Náhled ukáže výslednou kartu, zvolené soupisky včetně podskupin a počet různých oprávněných osob podle publika. Upozorní na prázdný výběr nebo nulový dosah. Zveřejnění vyžaduje platný odkaz, alespoň jednu soupisku a jedno publikum.
+
+| Příklad | Nastavení | Kdo ji na profilu uvidí |
+| --- | --- | --- |
+| Závodní tým – příjezdy na závody | Závodní tým, sportovci | Sportovec v týmu, včetně člena platné podskupiny |
+| Doprava na tréninky | Dvě soupisky, rodiče | Ověřený rodič dítěte alespoň v jedné z nich |
+| Soustředění – odjezd a návrat | Soupiska účastníků soustředění, obě publika, datum konce | Účastník i jeho ověřený rodič po dobu platnosti |
+
+V rodinném sportovním přehledu a v obrazovce **Můj sport** přibude oddíl **Moje skupiny WhatsApp**. Karta ukáže název, účel, koho se týká a u dočasné skupiny dokdy platí. Na telefonu vede **Otevřít ve WhatsAppu** na pozvánku, vedle je **Zobrazit QR kód** pro druhé zařízení. Přijetí pozvánky dokončí člověk ve WhatsAppu. U rodiny se dvěma dětmi ve stejné skupině stačí jedna karta s oběma jmény. Po přepnutí na jedno dítě se zobrazí jen jeho skupiny. Bez shody stačí „Momentálně pro vás není zveřejněna žádná skupina.“ Rodina nemusí mít WhatsApp, aby v KIS našla platný čas a místo. Změnu srazu má pořadatel aktualizovat také v detailu tréninku či akce.
+
+## Kdo získá pozvánku
+
+Všechny podmínky se musí sejít u **téže osoby**. Příklad: dospělý závodí za A a je rodičem dítěte v B. Vidí sportovní skupinu A a rodičovskou B. Rodičovské oprávnění k dítěti mu neotevře rodičovskou A ani sportovní B.
+
+1. Aktivní ověřený veřejný účet s aktuálně schválenou vazbou `self` získá nabídku sportovce za sebe. Vazba `guardian` přidává rodičovské skupiny za konkrétní dítě. Samostatný sportovní přístup používá po kontrole platnosti pouze vlastní osobu a sportovní publikum.
+2. Osoba musí dnes patřit alespoň do jedné z vybraných aktivních soupisek. Navrhujeme převzít klubové pravidlo včetně aktuálních potomků, platnosti hierarchie a posledního dne členství včetně. V administraci je tento dosah viditelný ještě před zveřejněním. Shody přes více týmů se sloučí.
+3. Skupina musí být zveřejněná a v období zobrazení podle Europe/Prague. Začátek i konec jsou včetně. U celoroční skupiny lze konec vynechat, u soustředění či akce ho správce zadá. Archivace ji skryje ihned, konec intervalu automaticky při příštím načtení.
+4. Odvolání rodinné vazby či sportovního účtu, přestup nebo konec platnosti se promítne i při novém otevření odkazu či QR v KIS. Již získanou pozvánku lze přeposlat. Při úniku ji správce obnoví ve WhatsAppu a v KIS vymění. Odebrání člověka ze samotného chatu provádí správce skupiny ve WhatsAppu. [Nápověda WhatsApp k pozvánkám a jejich obnově](https://faq.whatsapp.com/3242937609289432/)
+
+## Pozvánka, QR a správa v čase
+
+- **Jeden zdroj.** QR kóduje text odkazu a kdokoli jej může přečíst. KIS uloží jeden aktuální odkaz na pozvánku. Tlačítko i QR vždy použijí tutéž hodnotu. Existující lokální knihovna umožní vytvořit QR na požádání bez předání pozvánky jiné službě. Při nedostupnosti obrázku zůstane funkční textové tlačítko.
+- **Screenshot jako volitelný vstup.** První verzi pokryje vložení odkazu. Pokud správci v praxi dostávají jen screenshoty, lze doplnit výběr obrázku, místní přečtení QR v prohlížeči a potvrzení nalezeného odkazu stejným formulářem. Obrázek může obsahovat jména, notifikace nebo více kódů. Po výběru jedné platné pozvánky se zahodí. Při nečitelném kódu formulář vyžádá odkaz. Tím odpadá galerie screenshotů i ruční výměna obrázků.
+- **Správa.** Seznam podle soupisky, publika a stavu. U skupiny lze upravit přiřazení, nahradit pozvánku, předčasně skrýt či archivovat záznam. Stavy koncept, zveřejněná a archivovaná doplní odvozené štítky „naplánovaná“ a „po skončení“. Po výměně odkazu se QR obnoví ze stejného záznamu. Správce eviduje odpovědnou osobu pro vyřešení nefunkční pozvánky. Rodina uvidí kontakt přes KIS.
+- **Rozsah klubové komunikace.** Před otevřením zobrazit krátkou informaci, že jde o externí skupinu a účast je dobrovolná. Před pilotem klub určí, pro které dětské kategorie zveřejní skupiny sportovcům a kdo moderuje. U mladších kategorií může zvolit jen rodiče. V KIS se evidují pozvánky, jejich publikum a platnost. Kliknutí nevypovídá o členství v chatu.
+
+## Jak odlišit tým od účastníků akce
+
+V první verzi určuje publikum soupiska. Kategorie „Soustředění“ pomáhá orientaci. Jede-li jen část týmu, správce vybere samostatnou soupisku účastníků. Dokud taková soupiska neexistuje, pozvánka pro účastníky zůstane konceptem. Jde-li naopak o informace před přihlášením určené celému týmu, lze výslovně vybrat týmovou soupisku.
+
+Další etapa může nabídnout přepínač **Jen potvrzení účastníci vybrané akce** a odkaz na detail akce. Když je přepínač zapnutý, viditelnost vyžaduje současně vhodnou soupisku **a** potvrzenou účast téže osoby. Zrušení přihlášky přístup odebere. Před realizací ověřit význam potvrzené plánované účasti, registrace, čekání na platbu a storna napříč bezplatnými i placenými akcemi. Samotné zobrazení akce ani rezervace kapacity nepotvrzuje účast. Rozhodnutí, zda klub potřebuje tento filtr hned v pilotu, závisí na tom, zda už vede samostatné soupisky soustředění.
+
+## Technický rozsah pro implementaci
+
+| Oblast | Návrh a návaznost na současný KIS |
+| --- | --- |
+| Rodinné a sportovní rozhraní | Napojit [rodinný přehled](../booking/sportovni_prehled.php) a [Můj sport](../booking/muj_sport.php) na společný výběr karet. U rodiny zachovat role každé osoby z `familyPortalAuthorizedPeople()`. U sportovního účtu převzít ověřenou identitu z `childAccessOverview()`. [Rodinné vazby](../includes/family_portal.php) |
+| Soupisky | Opřít průnik o `kisRosterPersonTargetIds()` a stejná pravidla časových hranic jako `kisRosterEffectiveMemberIds()`. Vybrané cíle ověřovat vůči aktivním soupiskám i po archivaci týmu. Použít stávající výběr soupisek, jeho pracovní oprávnění ověřit v kontextu registráře. [Hierarchie](../includes/roster_hierarchy.php), [výběr](../includes/roster_target_selector.php), [časové členství](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md#roster-history-01--výchozí-soupiska-a-historie-členství-21-11-2026) |
+| Správa | Nová stránka ve správě soupisek s výslovným oprávněním v aktivní pracovní pozici. Pro první verzi navrhujeme registráře podle již existující správy komunikace. Vývoj registruje trasu i menu, ověří oprávnění při čtení i před zápisem, použije POST a CSRF. [Pracovní pozice](../includes/staff_workspaces.php), [současná komunikace se soupiskami](../roster_messages_admin.php) |
+| Data | Nová tabulka skupin s názvem, účelem, typem, pozvánkou, dvěma příznaky publika, stavem, obdobím, odpovědným pracovníkem a verzí změny. Spojovací tabulka skupina–soupiska s cizími klíči, unikátní dvojicí a indexem podle soupisky. Uložení skupiny, přiřazení a auditu proběhne společně. Při souběžné editaci novější verzi zachovat a ukázat konflikt. Migraci zahrnout do zálohovacího kontraktu. |
+| Ochrana pozvánky | Přijímat HTTPS skupinovou pozvánku na přesný host `chat.whatsapp.com`. Při vývoji ověřit běžný formát sdílení z telefonu, normalizovat jen doložené varianty. Bez načítání externího náhledu. Odkaz a QR vydávat po čerstvém vyhodnocení přístupu přes interní ID, soukromé odpovědi s `no-store`, externí přechod bez referreru. Audit nese aktéra, čas, ID a typ změny. Pozvánky vynechat z logů, analytiky, veřejného kalendáře, e-mailu a push notifikací. |
+| QR a akce | V repozitáři již je `endroid/qr-code` a vzor lokálního vykreslení SVG. Použít knihovnu s textem pozvánky. Pro etapu automatických účastníků posoudit stávající zdroje účasti a storna. [Generování QR](../includes/shop_checkout.php), [registrace na akce](../includes/club_event_registration.php) |
+
+## Etapy a přejímka
+
+1. **Potvrdit rozsah pilotu.** Vlastník rozhodne o správci agendy, pravidlech pro mladší sportovce a potřebě automatického filtru účastníků od prvního dne. Výchozí návrh je registrář, ruční přiřazení soupisek, zadání odkazu a QR na profilu.
+2. **Implementovat první verzi po schválení.** Migrace a audit, společná služba pro rozhodnutí o přístupu, administrace s náhledem a oba přihlášené profily. Ověřit více dětí i týmů v jednom účtu a počet databázových dotazů při běžné velikosti rodiny.
+3. **Ověřit se syntetickou soupiskou a TEST skupinou.** Lidská přejímka pokryje správce, rodiče, sportovní účet, mobilní odkaz a načtení QR telefonem z monitoru. Pilotní zveřejnění pro skutečný tým je samostatné provozní rozhodnutí.
+4. **Podle zkušeností klubu** přidat import QR ze screenshotu nebo automatické účastníky. Jako první rozšíření administrace nabízí smysl vstup „Skupiny WhatsApp“ přímo z detailu soupisky s předvyplněným cílem.
+
+| Přejímací scénář | Očekávaný výsledek |
+| --- | --- |
+| Rodič, sportovec, obě publika, cizí osoba a účet v obou rolích | Každý dostane jen skupiny odpovídající jeho roli za konkrétní osobu, včetně přímého otevření karty a QR. |
+| Dvě děti, dvě soupisky nebo dvě cesty hierarchií | Jedna karta za skupinu, správné vysvětlení pro rodinu i jednotlivé dítě. |
+| Přestup, poslední den členství, začátek nové soupisky, odvolaná vazba a deaktivovaný účet | Viditelnost odpovídá skutečnému datu a živé autorizaci. Anonymní ani cizí požadavek nemá přístup k URL nebo QR. |
+| Upravit, souběžně uložit, vyměnit pozvánku, archivovat, přejít přes konec období | Žádná částečná změna, odkaz a dekódovaný QR souhlasí po výměně, archivovaná i vypršelá skupina zmizí. |
+| Účastník soustředění a jeho spoluhráč, který nejede | Při výběru soupisky účastníků vidí kartu pouze účastník a povolené publikum. Pro budoucí propojení s akcí tentýž test zopakovat po stornu. |
+| Správce a pracovník bez pověření | Správce zvládne celý postup. Jiná pracovní pozice nemůže pozvánku číst ani měnit. |
+
+**Stav ověření.** Čtecí mapování autorizace, soupisek, účasti a QR na uvedeném základu PASS. Implementace, migrace, nasazení, aktivace a uživatelská přejímka NOT RUN. Dalším krokem je připomínkování rozsahu vlastníkem.

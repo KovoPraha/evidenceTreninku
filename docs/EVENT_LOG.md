@@ -7,6 +7,8 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA01** · Na žádost vlastníka vznikl [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md). Vývoj zmapoval vazby rodiny, soupisky, účast na akcích a místní tvorbu QR. K připomínkám je rozsah první verze.
+
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
 | 3. 12. 2026 / E2026-12-03-SM05 | STAFF-CLAIM-MAIL-01 doplnil při přímém doručení jméno žadatele a sportovce. | Cílené testy 13/122, se souvisejícími poštovními sadami 16/149, PHP styl a nativní MariaDB 10.4.32 PASS. Skutečné doručení upravené zprávy NOT RUN. | [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572), [výsledek](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01) |

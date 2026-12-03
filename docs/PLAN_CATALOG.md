@@ -17,6 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
+| PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | CONCEPT / WA-ROSTER-01 | Soukromé skupiny podle soupisky a publika. Vlastník posoudí rozsah pilotu. |
 | PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | PARTIAL / MODULAR-REFACTOR-01/M2 | M1 [nasazena](verification/modular-refactor-20261202/RESULTS.md), M2 [místně ověřena](verification/modular-refactor-m2-shop-20261202/RESULTS.md), Linux CI/produkce a přihlášené UAT otevřené. |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | NASAZENO / UI-UX-AUDIT-01, UAT otevřené | [Výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026), [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) → `94536963` po 20/20 CI, [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) SUCCESS; přihlášené UAT NOT RUN. |
 | PL-makeup-external-20261201 | [Externí platby kroužků](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md) | K OVĚŘENÍ / MAKEUP-EXTERNAL-PAYMENT-01 | [Syntetické výsledky](verification/makeup-external-payments-20261201/RESULTS.md); PR/produkce/UAT otevřené. |

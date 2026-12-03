@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-whatsapp-roster-20261203",
+      "path": "docs/WHATSAPP_SKUPINY_2026-12-03.md",
+      "title": "Skupiny WhatsApp pro sportovce a rodiče",
+      "primary": true,
+      "role": "concept",
+      "status": "CONCEPT",
+      "registry": "WA-ROSTER-01",
+      "disposition": "Rozsah první verze k připomínkám vlastníka.",
+      "evidence": []
+    },
+    {
       "id": "PL-modular-refactor-m2-mariadb-smoke-20261202",
       "path": "tests/Support/ShopRefundReadBatchMariaDbSmoke.php",
       "title": "M2 — syntetický MariaDB smoke čtení vratek",
