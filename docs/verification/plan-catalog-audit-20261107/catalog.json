@@ -11,7 +11,7 @@
       "role": "plan",
       "status": "PARTIAL",
       "registry": "WA-ROSTER-01",
-      "disposition": "Implementováno v PR #574, ověřeno na syntetických datech. Přihlášená klubová přejímka otevřená.",
+      "disposition": "Implementace v main přes PR #574, 11 kontrol PASS. Přihlášená klubová přejímka otevřená.",
       "evidence": []
     },
     {
