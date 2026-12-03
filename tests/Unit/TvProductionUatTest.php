@@ -33,6 +33,10 @@ final class TvProductionUatTest extends TestCase
         $this->pdo->exec('CREATE TABLE verejni_uzivatele(id INTEGER PRIMARY KEY,trener_id INTEGER,aktivni INTEGER,session_version INTEGER)');
         $migration = require dirname(__DIR__, 2) . '/migrations/20261104180000_tv_programs.php';
         $migration['up']($this->pdo);
+        $broadcast = require dirname(__DIR__, 2) . '/migrations/20261203120000_tv_broadcast.php';
+        $broadcast['up']($this->pdo);
+        $screen = require dirname(__DIR__, 2) . '/migrations/20261203123000_tv_screen_name.php';
+        $screen['up']($this->pdo);
     }
 
     protected function tearDown(): void

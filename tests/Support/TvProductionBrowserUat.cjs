@@ -143,7 +143,13 @@ async function main() {
         await page.getByRole('textbox', {name: 'Text', exact: true}).fill('Samostatný testovací program – produkční ověření');
         await page.getByRole('spinbutton', {name: 'Velikost písma', exact: true}).fill('40');
         await page.getByRole('spinbutton', {name: 'Pozice Y', exact: true}).fill('300');
-        await save();
+        const savedDraft = await save();
+        await page.getByText('Koncept je uložený.', {exact: false}).waitFor();
+        const scheduleVersions = await page.locator('main form input[name="version"]').evaluateAll(
+            fields => fields.map(field => Number(field.value))
+        );
+        check(scheduleVersions.length > 0 && scheduleVersions.every(version => version === savedDraft.version),
+            'schedule and channel controls use the saved draft version without a reload');
         await page.reload();
         let draft = await boot();
         const initialBlock = draft.document.slides[0].blocks[0];

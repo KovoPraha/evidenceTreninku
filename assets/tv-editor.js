@@ -34,7 +34,7 @@
             return item.y + el.offsetHeight > 1080;
         });
         $('tv-overflow').hidden = !outside;
-        $('tv-overflow').textContent = outside ? 'Text přesahuje spodní okraj. Posuňte jej výše, rozšiřte blok nebo zmenšete písmo.' : '';
+        $('tv-overflow').textContent = outside ? 'Část textu přesahuje plátno a bude oříznuta. Posuňte blok, zvětšete jeho šířku nebo zmenšete písmo.' : '';
     }
     function selectBlock(index, focus = false) {
         blockIndex = index;
@@ -76,6 +76,7 @@
             });
         });
         requestAnimationFrame(checkOverflow);
+        if (document.fonts) document.fonts.ready.then(checkOverflow);
     }
     function beginDrag(event, index) {
         if (event.button !== 0 || boot.archived || busy) return;
@@ -133,16 +134,39 @@
         changed();
         renderAll();
     }
+    const searchKey = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('cs');
+    function visibleSlides() {
+        const name = searchKey($('tv-slide-search').value.trim());
+        const filter = $('tv-slide-filter').value;
+        return doc.slides.map((item, index) => ({ item, index })).filter(({ item }) =>
+            searchKey(item.title).includes(name) && (!filter || item.enabled === (filter === 'enabled'))
+        );
+    }
+    function selectSlide(index) {
+        selected = index;
+        blockIndex = -1;
+        renderAll();
+    }
+    function clearSlideFilters() {
+        $('tv-slide-search').value = '';
+        $('tv-slide-filter').value = '';
+    }
     function renderList() {
         const list = $('tv-slide-list');
         list.replaceChildren();
-        doc.slides.forEach((item, index) => {
+        const visible = visibleSlides();
+        const position = visible.findIndex(entry => entry.index === selected);
+        $('tv-slide-count').textContent = visible.length === doc.slides.length
+            ? `${visible.length} snímků` : `${visible.length} z ${doc.slides.length} snímků`;
+        $('tv-slide-prev').disabled = position <= 0;
+        $('tv-slide-next').disabled = !visible.length || position === visible.length - 1;
+        visible.forEach(({ item, index }) => {
             const row = document.createElement('div');
             row.className = 'tv-slide-row';
             row.setAttribute('aria-current', String(index === selected));
             row.draggable = !boot.archived && !busy;
             const select = button(`${index + 1}. ${item.title}`, `Vybrat snímek ${index + 1}`, () => {
-                selected = index; blockIndex = -1; renderAll();
+                selectSlide(index);
             });
             select.className = 'tv-slide-select';
             const meta = document.createElement('div');
@@ -160,11 +184,14 @@
                 copy.id = defaultSlide().id;
                 copy.title = `${copy.title.slice(0, 110)} – kopie`;
                 doc.slides.splice(index + 1, 0, copy);
+                clearSlideFilters();
                 selected = index + 1; blockIndex = -1; changed(); renderAll();
             }), button('Smazat', `Smazat snímek ${index + 1}`, () => {
                 if (!confirm(`Smazat snímek „${item.title}“ z konceptu?`)) return;
                 doc.slides.splice(index, 1);
-                selected = Math.max(0, Math.min(selected, doc.slides.length - 1));
+                const matches = visibleSlides();
+                const after = matches.find(entry => entry.index >= index);
+                selected = (after ?? matches.at(-1))?.index ?? -1;
                 blockIndex = -1; changed(); renderAll();
             }));
             row.append(select, meta, actions);
@@ -179,16 +206,17 @@
             row.addEventListener('dragend', () => { draggedSlide = null; list.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over')); });
             list.append(row);
         });
-        if (!doc.slides.length) {
+        if (!visible.length) {
             const empty = document.createElement('p');
             empty.className = 'tv-editor-empty';
-            empty.textContent = 'Program zatím nemá snímky.';
+            empty.textContent = doc.slides.length ? 'Žádný snímek neodpovídá filtru.' : 'Program zatím nemá snímky.';
             list.append(empty);
         }
     }
     function renderProperties() {
         const current = slide();
         $('tv-no-slide').hidden = Boolean(current);
+        $('tv-no-slide').textContent = doc.slides.length ? 'Vyberte snímek v seznamu.' : 'Přidejte první snímek.';
         $('tv-properties').hidden = !current;
         if (!current) { $('tv-overflow').hidden = true; return; }
         document.querySelectorAll('[data-slide]').forEach(input => {
@@ -214,12 +242,27 @@
             // Canvas nodes carry data-block too; only controls have a value.
             if (!input.matches('input,textarea,select')) return;
             if (input.type === 'checkbox') input.checked = item[input.dataset.block];
-            else input.value = item[input.dataset.block];
+            else input.value = item[input.dataset.block] ?? 'legacy';
         });
     }
     function renderAll() { renderList(); renderProperties(); renderCanvas(); }
+    function changeSlideFilter() {
+        const matches = visibleSlides();
+        if (matches.some(({ index }) => index === selected)) renderList();
+        else selectSlide(matches[0]?.index ?? -1);
+    }
+    $('tv-slide-search').addEventListener('input', changeSlideFilter);
+    $('tv-slide-filter').addEventListener('change', changeSlideFilter);
+    for (const [id, offset] of [['tv-slide-prev', -1], ['tv-slide-next', 1]]) {
+        $(id).addEventListener('click', () => {
+            const matches = visibleSlides();
+            const next = matches[matches.findIndex(entry => entry.index === selected) + offset];
+            if (next) selectSlide(next.index);
+        });
+    }
     $('tv-add-slide').addEventListener('click', () => {
         if (doc.slides.length >= 100) return status('Program smí obsahovat nejvýše 100 snímků.', true);
+        clearSlideFilters();
         doc.slides.push(defaultSlide());
         selected = doc.slides.length - 1; blockIndex = -1; changed(); renderAll();
     });
@@ -253,7 +296,7 @@
         if (slide().blocks.length >= 20) return status('Snímek smí obsahovat nejvýše 20 textových bloků.', true);
         slide().blocks.push({
             text: 'Nový text', x: 120, y: 120, width: 1200, font_size: 72,
-            color: '#ffffff', bold: false, align: 'left', background: '#000000', background_opacity: 0,
+            font_family: 'arimo', italic: false, color: '#ffffff', bold: false, align: 'left', background: '#000000', background_opacity: 0,
         });
         blockIndex = slide().blocks.length - 1; changed(); renderProperties(); renderCanvas();
         $('tv-text').focus(); $('tv-text').select();
@@ -293,16 +336,24 @@
         } catch (error) { status(error.message, true); }
         event.target.value = '';
     });
+    function useSavedDraft(result) {
+        version = result.version;
+        doc = result.document;
+        dirty = false;
+        document.querySelectorAll('main form input[name="version"]').forEach(input => {
+            input.value = String(version);
+        });
+    }
     const save = async action => {
         const inputs = [...document.querySelectorAll('#tv-program-name,[data-slide],[data-block]')].filter(el => el.matches('input,textarea,select'));
         for (const input of inputs) {
             if (!input.disabled && !input.closest('[hidden]') && !input.reportValidity()) return;
         }
-        if (action === 'publish' && !confirm('Zveřejnit tento program? Obsah bude veřejně dostupný na jeho TV adrese.')) return;
+        if (action === 'publish' && !confirm('Zveřejnit tento program? Zveřejněná verze se použije při nejbližším vysílání programu.')) return;
         status(action === 'publish' ? 'Zveřejňuji…' : 'Ukládám koncept…');
         try {
             const result = await request(action, { document: JSON.stringify(doc) });
-            version = result.version; doc = result.document; dirty = false;
+            useSavedDraft(result);
             status(action === 'publish' ? 'Zveřejněno. Televize převezmou změnu automaticky mezi snímky.' : 'Koncept je uložený. Pro změnu na TV použijte Zveřejnit změny.');
             renderAll();
             if (action === 'publish') {
@@ -317,7 +368,9 @@
         if (!confirm('Načíst tuto verzi do konceptu? Nynější rozpracované změny budou nahrazeny.')) return;
         try {
             const result = await request('restore_revision', { revision_id: button.dataset.restore });
-            version = result.version; doc = result.document; dirty = false; selected = 0; blockIndex = -1;
+            useSavedDraft(result);
+            clearSlideFilters();
+            selected = 0; blockIndex = -1;
             $('tv-program-name').value = doc.name;
             renderAll(); status('Předchozí verze je načtená do konceptu. Na TV se projeví až po zveřejnění.');
         } catch (error) { status(error.message, true); }
@@ -337,8 +390,26 @@
     $('tv-close-preview').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => clearTimeout(previewTimer));
     window.addEventListener('beforeunload', event => { if (dirty || busy) { event.preventDefault(); event.returnValue = ''; } });
+    document.querySelectorAll('main form').forEach(form => form.addEventListener('submit', event => {
+        const exporting = form.id === 'tv-pdf-form';
+        if (busy || (dirty && (!exporting || $('tv-pdf-source').value === 'draft'))) {
+            event.preventDefault();
+            status(exporting
+                ? 'Před tiskem uložte koncept a dokončete nahrávání.'
+                : 'Před změnou vysílání uložte koncept a dokončete nahrávání.', true);
+            return;
+        }
+        const action = event.submitter?.value;
+        const liveActions = ['channel_auto', 'channel_stop', 'channel_direct', 'channel_manual'];
+        if (liveActions.includes(action) && !confirm('Změnit vysílání této TV adresy? Změna se projeví na všech televizích s touto adresou.')) {
+            event.preventDefault();
+        }
+    }));
     document.querySelectorAll('input[type="number"],#tv-slide-title,#tv-program-name').forEach(input => { input.required = true; });
     renderAll();
-    if (boot.archived) document.querySelectorAll('main input,main select,main textarea,main button:not(#tv-preview):not(#tv-close-preview)')
+    if (boot.archived) document.querySelectorAll(
+        '#tv-program-name,#tv-save,#tv-publish,#tv-add-slide,.tv-properties input,'
+        + '.tv-properties select,.tv-properties textarea,.tv-properties button,[data-restore]'
+    )
         .forEach(el => { el.disabled = true; });
 })();

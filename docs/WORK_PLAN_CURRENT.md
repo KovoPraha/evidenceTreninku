@@ -1,5 +1,11 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## TV-SCHEDULE-01 — termíny a správa vysílání
+
+TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a syntetické ověření v návrhu [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575). [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání), [Protokol](verification/tv-scheduling-20261203/RESULTS.md). Navazující [tisk PDF a správa obrazovek](TV-PROGRAMY.md#tisk-a-správa-obrazovek) K OVĚŘENÍ, [výsledky](verification/tv-print-20261203/RESULTS.md). Vlastník schválil merge a společné vydání s WA-ROSTER-01/02. Další krok CI nad aktuálním main a chráněný deploy.
+
+Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produkční vydání a TV přejímka otevřené.
+
 ## WA-ROSTER-01
 
 WA-ROSTER-01/02 · IMPLEMENTACE V MAIN. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. Produkční vydání a klubová přejímka otevřené. [Skupiny WhatsApp a detail akce](WHATSAPP_SKUPINY_2026-12-03.md).

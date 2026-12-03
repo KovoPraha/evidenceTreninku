@@ -1,5 +1,33 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-TV03 — společné vydání TV a WhatsApp
+
+Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.
+TV PR přebírá aktuální main, který už obsahuje WhatsApp #574. Výsledný
+main vydá jediný chráněný běh, se zálohou a ověřením obou částí.
+Za dispatch a evidenci vydání odpovídá TV vlákno, ověření WhatsApp
+navazuje z jeho pracovního vlákna. Pilot a uživatelská přejímka zůstávají
+samostatné. [Plán TV](TV-PROGRAMY.md#schválené-produkční-vydání),
+[WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-TV02 — tiskový formát a stálý název obrazovky
+
+Na základě upřesnění vlastníka nahradil vývoj KIS archiv obrázků tiskem
+vybrané celé uložené verze. Výchozí dva panely A5 zůstávají na jednom
+listu A4 na šířku, poměr obrazu 16 : 9 zachováváme při všech velikostech.
+Názvy TV adres evidujeme zvlášť od názvů obsahových programů na stávajících
+adresách. [Návod a plán](TV-PROGRAMY.md#tisk-a-správa-obrazovek),
+[protokol](verification/tv-print-20261203/RESULTS.md).
+
+
+## D2026-12-03-TV01 — plánování na stávajících TV adresách
+
+Vývoj KIS zvolil výslovný režim kalendáře na existující TV adrese ze zadání.
+Oddělené URL by vyžadovalo změnu každé TV a plán pro jednotlivý fyzický přístroj
+by duplikoval společnou obsluhu. Konce bez času zahrnují celý místní den.
+Při výpadku zůstane poslední získaný obsah do známého konce platnosti.
+[Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání).
+
 ## D2026-12-03-WA04
 
 Po potvrzení vlastníka bylo do hlavní větve převzato ověřené řešení. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [Ověření a otevřená přejímka](WHATSAPP_SKUPINY_2026-12-03.md).
