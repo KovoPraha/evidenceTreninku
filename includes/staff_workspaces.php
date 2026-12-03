@@ -167,6 +167,8 @@ function staffPositionDefinitions(): array
      'description' => 'Nastavení trvalých skupin a soupisek', 'icon' => 'pencil-square'],
                     ['route' => 'kis_child_access_admin.php', 'label' => 'Přístupy sportovců', 'description'
     => 'Samostatné účty dětí', 'icon' => 'key'],
+                    ['route' => 'roster_whatsapp_admin.php', 'label' => 'Skupiny WhatsApp',
+                        'description' => 'Pozvánky pro sportovce a rodiče podle soupisek', 'icon' => 'whatsapp'],
                     ['route' => 'roster_messages_admin.php', 'label' => 'Komunikace se soupiskami', 'description'
     => 'Auditované zprávy členům a rodičům', 'icon' => 'envelope-paper'],
                 ]],

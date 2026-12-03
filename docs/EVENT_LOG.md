@@ -7,6 +7,12 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-03-WA03** · [WA-ROSTER-02](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události) doplňuje do PR #574 pozvánky v detailu akce a cílení pouze na potvrzené účastníky. Přístup rodiče, sportovce, anonymního a cizího účtu po změně účasti místně ověřen.
+
+**E2026-12-03-WA02** · Vlastník schválil realizaci. V [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) je správa skupin, rodinné a sportovní karty a čerstvě ověřovaná pozvánka včetně QR. [Rozsah, testy a další krok](WHATSAPP_SKUPINY_2026-12-03.md).
+
+**E2026-12-03-WA01** · Na žádost vlastníka vznikl [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md). Vývoj zmapoval vazby rodiny, soupisky, účast na akcích a místní tvorbu QR. K připomínkám je rozsah první verze.
+
 | Datum / ID | Práce a událost | Výsledek / následující krok | Trvalé podklady |
 | --- | --- | --- | --- |
 | 3. 12. 2026 / E2026-12-03-SM05 | STAFF-CLAIM-MAIL-01 doplnil při přímém doručení jméno žadatele a sportovce. | Cílené testy 13/122, se souvisejícími poštovními sadami 16/149, PHP styl a nativní MariaDB 10.4.32 PASS. Skutečné doručení upravené zprávy NOT RUN. | [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572), [výsledek](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01) |
