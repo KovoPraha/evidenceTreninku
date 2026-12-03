@@ -21,7 +21,7 @@ $oldCases = array_values($oldCases);
 $newCases = array_values($newCases);
 // Makeup, AUTH-MAIL-04/05, KIS-ACCESS-STATUS-01 and external payments add seven migration rows.
 $knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 13
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 8;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 9;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 6 || count($newCases) !== 6
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

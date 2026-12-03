@@ -1,5 +1,15 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-TV02 — tiskový formát a stálý název obrazovky
+
+Na základě upřesnění vlastníka nahradil vývoj KIS archiv obrázků tiskem
+vybrané celé uložené verze. Výchozí dva panely A5 zůstávají na jednom
+listu A4 na šířku, poměr obrazu 16 : 9 zachováváme při všech velikostech.
+Názvy TV adres evidujeme zvlášť od názvů obsahových programů na stávajících
+adresách. [Návod a plán](TV-PROGRAMY.md#tisk-a-správa-obrazovek),
+[protokol](verification/tv-print-20261203/RESULTS.md).
+
+
 ## D2026-12-03-TV01 — plánování na stávajících TV adresách
 
 Vývoj KIS zvolil výslovný režim kalendáře na existující TV adrese ze zadání.

@@ -1,5 +1,8 @@
 # TV-SCHEDULE-01 — ověření rozšíření TV programů
 
+Tento dobový protokol zachycuje i původní ZIP. Zadání ho následně nahradilo
+[tiskem PDF](../tv-print-20261203/RESULTS.md).
+
 Ověření proběhlo 3. 12. 2026 na izolovaných syntetických datech. Nové
 nastavení vysílání vzniklo ve větvi `codex/tv-scheduling-editor-20261203`.
 Zadání, provozní návod a stav předání jsou v [TV programy](../../TV-PROGRAMY.md).

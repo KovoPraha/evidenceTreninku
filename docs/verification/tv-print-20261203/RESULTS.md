@@ -1,0 +1,20 @@
+# Tisk TV panelů a správa obrazovek — 3. 12. 2026
+
+Navazuje na TV-SCHEDULE-01 a [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575).
+Rozsah a návod jsou v [TV programy](../../TV-PROGRAMY.md#tisk-a-správa-obrazovek).
+Nová migrace `20261203123000_tv_screen_name` přidává volitelný název do
+`tv_programs`, bez nové tabulky. Porovnání historických profilů čtení
+počítají s přesným přírůstkem jednoho dalšího ID.
+
+| Kontrola | Výsledek |
+| --- | --- |
+| Cílené PHPUnit | PASS, 25 testů a 242 kontrol, včetně českých názvů, samostatného názvu obrazovky, kombinovaných filtrů, volby uložené verze a A4 MediaBox. |
+| Místní MariaDB 10.4.32 | PASS, celý katalog `bin/migrate.php --apply`, `--check` na syntetické základně a TV smoke. |
+| Přehrávač | PASS, 6 scénářů `node --test tests/Support/TvPlayerSmoke.cjs`. |
+| Prohlížeč Chromium | PASS, syntetický účet Obsluha TV, založení a přejmenování obrazovky, vyhledání bez diakritiky, filtr názvu/stavu/adresy, předchozí/další snímek v omezeném seznamu a stažení PDF pro A5 a A6. Anonymní PDF vrací 302 na přihlášení. |
+| Skutečný formát a obsah PDF | PASS, Poppler vizuálně na všech sedmi stranách vzorků A4, A5, A6 a publikované verze. Stránky mají 841,89 × 595,28 pt, A4 na šířku. A5 má dva rámy vedle sebe a při lichém počtu prázdnou polovinu. Obrázek, český text, pozadí, několik fontů a popisky jsou viditelné. |
+| Extrakce textu | PASS, šest PDF souborů včetně dvou HTTP stažení z prohlížeče, české znaky, pořadí, správný počet stran a vypnutý panel z uloženého konceptu i při aktivním filtru. |
+| Fyzický tisk, nasazení a kontrola na skutečné TV | NOT RUN. Produkční vydání a praktická přejímka čekají na schválený provozní postup. |
+
+Všechny obrázky a přihlašovací údaje v testu byly syntetické. Provozní data
+nebyla použita. Render a ukázkový soubor jsou mimo Git.

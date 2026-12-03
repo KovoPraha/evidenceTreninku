@@ -20,13 +20,24 @@ rozhodnutí je v [logu](DECISION_LOG.md#d2026-12-03-tv01--plánování-na-stáva
 Úplná místní migrace, cílený PHPUnit, MariaDB smoke a Chromium PASS.
 Implementace je na GitHubu jako návrh [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575).
 [Protokol](verification/tv-scheduling-20261203/RESULTS.md) uvádí prostředí a meze. Závislosti
-jsou pozice Obsluha TV, privátní úložiště, PHP ZipArchive a schválený
+jsou pozice Obsluha TV, privátní úložiště, Dompdf a schválený
 produkční postup. Následuje CI a přejímka na skutečné televizi.
 
 
 Modul spravuje veřejné informační carousely na televizích v areálu. Pracovní
 pozice **Obsluha TV** má přístup ke všem programům. Správce systému ji přiřazuje
 v administraci pracovních pozic; migrace ji běžným uživatelům sama nepřiděluje.
+
+## Tisk a správa obrazovek
+
+**K OVĚŘENÍ, 3. 12. 2026.** Navázání na TV-SCHEDULE-01 v návrhu PR #575,
+větev `codex/tv-scheduling-editor-20261203`, výchozí head `8134affe`.
+Vývoj KIS připraví PDF všech snímků uložené verze a administraci názvů adres,
+seznamů a filtrů. Vlastníkem je klub, přejímá obsluha. Volitelná tisková
+velikost A4/A5/A6, výchozí dvě A5 na A4 na šířku s linkou řezu. Samostatný
+název adresy neovlivní TV URL ani plánování. Místní ověření je v
+[protokolu tisku](verification/tv-print-20261203/RESULTS.md).
+Produkční změny podléhají chráněnému vydání.
 
 ## Příprava vysílání
 
@@ -45,12 +56,22 @@ v administraci pracovních pozic; migrace ji běžným uživatelům sama nepřid
    **Přehrát náhled** ukáže aktuálně rozepsaný carousel včetně neuložených změn.
 7. **Zveřejnit změny** současně uloží koncept a vydá jeho novou veřejnou verzi.
    Vypnuté snímky se nezveřejní. Vysílaný obsah je veřejný bez přihlášení.
-8. Pro stažení zvolte **Stáhnout všechny obrázky (ZIP)**. Archiv obsahuje
-   snímky z uloženého konceptu, včetně vypnutých, a pouze v něm chybějící
-   obrázky z poslední zveřejněné verze. Číslo v názvu udává první použití,
-   soubory existující jen ve zveřejnění mají předponu `zverejneny-`.
-   Zopakovaný obrázek stačí stáhnout jednou. Obrázky si systém zachovává
-   v JPEG podobě používané na TV.
+8. V části **Export do PDF** zvolte **Velikost panelu** a **Verzi pro tisk**.
+   **Uložený koncept** zahrnuje i vypnuté snímky. **Zveřejněná verze** tiskne
+   poslední zveřejněný obsah. Export v pořadí snímků zachová 16 : 9,
+   obrázky, text, barvy a typografii. Název a pořadí jsou uvedené pod každým panelem.
+   U formátu A5 jsou dva panely vedle sebe na listu A4 na šířku, uprostřed
+   je čára pro rozříznutí. A4 tiskne jeden panel, A6 tiskne čtyři panely na list.
+   V tiskovém dialogu zvolte A4 a skutečnou velikost 100 %.
+
+V záložce **Obrazovky** založíte pojmenovanou adresu nebo otevřete její
+správu. Název obrazovky má vlastní pole, takže přejmenování programu
+nemění pojmenování již nastavené obrazovky. Přehled ukazuje adresu, režim,
+aktuálně vysílaný program a odkaz na příslušné programy. Oba přehledy
+lze procházet po stránkách a hledat názvem nebo adresou. V programech lze
+kombinovat stav a obrazovku, v obrazovkách filtrovat režim. Uvnitř editoru
+slouží **Hledat snímek**, filtr stavu a tlačítka **Předchozí** a **Další**.
+Obsah PDF se vždy řídí vybranou uloženou verzí.
 
 ## Naplánování několika programů
 
@@ -128,6 +149,9 @@ nepřepíše cizí novější práci a ukáže výzvu k obnovení stránky.
   `tv_programs` sedm sloupců pro adresu, interval (UTC epoch v sekundách),
   reprezentaci konce, pauzu a ruční řízení adresy a index termínů. Výchozí
   nastavení existujících řádků zachovává dosavadní přímé vysílání.
+  Migrace `20261203123000_tv_screen_name` přidává volitelný název obrazovky
+  k existující adrese. Pokud není vyplněný, použije se název původního programu.
+  Již nastavené TV adresy se při pojmenování nemění.
   Historické texty bez typografie dostanou výchozí Arial.
 - Administrace `tv_programs_admin.php` vyžaduje aktivní pozici Obsluha TV a
   CSRF pro všechny změny včetně nahrávání. Superadmin do této pozice přepíná.
@@ -136,13 +160,16 @@ nepřepíše cizí novější práci a ukáže výzvu k obnovení stránky.
 - `tv.php?id=1&format=json` vrací jen aktuální veřejnou verzi. Obsluha zařízení
   nepotřebuje zaměstnanecké přihlašovací údaje a přehrávač nezakládá session.
 - `tv_image.php?id=…` vydá obrázek pouze při použití v aktuální zveřejněné verzi
-  některé právě vysílané adresy. `preview=1` a export ZIP vyžadují
-  přihlášenou pozici Obsluha TV. ZIP používá PHP ZipArchive a po přenosu
-  smaže dočasný archiv.
+  některé právě vysílané adresy. `preview=1` a export PDF vyžadují
+  přihlášenou pozici Obsluha TV. PDF vzniká na serveru z privátních dat,
+  používá Dompdf a po renderu uklidí dočasné soubory.
 - Fonty jsou převzaté z [Fontsource](https://fontsource.org/docs/getting-started/introduction),
   balíčky `@fontsource/arimo`, `roboto`, `open-sans`, `montserrat`, `poppins`
   a `oswald` verze 5.3.0. Součástí vydání jsou soubory Latin a Latin Extended
   a příslušné licence ve složce `assets/vendor/tv-fonts/5.3.0/`.
+  Tiskové TTF v `includes/tv_pdf_fonts/` vznikly z týchž statických
+  WOFF souborů sloučením Latin a Latin Extended nástrojem FontTools 4.69.1.
+  Pro původní Arial používá PDF přiložené Arimo.
 - JPG/PNG/WEBP/GIF (nejvýše 5 MB, rozměr nejvýše 6000 v každém směru a celkem
   24 milionů bodů) se dekódují a znovu ukládají jako JPEG bez metadat. Průhledné
   pozadí se převede na bílé; animace je statická. Obrázky leží mimo webroot v

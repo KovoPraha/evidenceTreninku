@@ -2,7 +2,7 @@
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 
-TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a syntetické ověření v návrhu [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575). [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání), [Protokol](verification/tv-scheduling-20261203/RESULTS.md). Další krok CI, schválené vydání a přejímka na TV.
+TV-SCHEDULE-01 K OVĚŘENÍ. Implementace a syntetické ověření v návrhu [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575). [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání), [Protokol](verification/tv-scheduling-20261203/RESULTS.md). Navazující [tisk PDF a správa obrazovek](TV-PROGRAMY.md#tisk-a-správa-obrazovek) K OVĚŘENÍ, [výsledky](verification/tv-print-20261203/RESULTS.md). Vydání a TV přejímka otevřené.
 
 Vlastník klub / vývoj KIS. Větev \`codex/tv-scheduling-editor-20261203\`. Produkční vydání a TV přejímka otevřené.
 

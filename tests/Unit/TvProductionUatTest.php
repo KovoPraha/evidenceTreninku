@@ -35,6 +35,8 @@ final class TvProductionUatTest extends TestCase
         $migration['up']($this->pdo);
         $broadcast = require dirname(__DIR__, 2) . '/migrations/20261203120000_tv_broadcast.php';
         $broadcast['up']($this->pdo);
+        $screen = require dirname(__DIR__, 2) . '/migrations/20261203123000_tv_screen_name.php';
+        $screen['up']($this->pdo);
     }
 
     protected function tearDown(): void

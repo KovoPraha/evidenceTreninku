@@ -8,7 +8,8 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/includes/tv_program.php';
-require_once dirname(__DIR__, 2) . '/includes/tv_image_zip.php';
+require_once dirname(__DIR__, 2) . '/includes/tv_program_pdf.php';
+require_once dirname(__DIR__, 2) . '/includes/tv_admin_overview.php';
 require_once dirname(__DIR__, 2) . '/includes/staff_workspaces.php';
 
 final class TvProgramsTest extends TestCase
@@ -31,6 +32,8 @@ final class TvProgramsTest extends TestCase
         $migration['up']($this->pdo);
         $broadcast = require dirname(__DIR__, 2) . '/migrations/20261203120000_tv_broadcast.php';
         $broadcast['up']($this->pdo);
+        $screen = require dirname(__DIR__, 2) . '/migrations/20261203123000_tv_screen_name.php';
+        $screen['up']($this->pdo);
         $migration['up']($this->pdo);
         self::assertTrue($migration['verify']($this->pdo));
     }
@@ -174,29 +177,61 @@ final class TvProgramsTest extends TestCase
         self::assertSame(strtotime('2027-10-31T02:15:00Z'), \tvLocalTime('2027-10-31', '03:15', true));
     }
 
-    public function testZipIncludesSavedDraftAndPublishedImagesInSlideOrderWithoutDuplicates(): void
+    public function testPdfPacksEverySavedSlideOnA4SheetsAndChoosesThePublishedVersion(): void
     {
         $id = \tvCreateProgram($this->pdo, 'Recepce', 1);
-        $old = $this->document();
-        $old['slides'][0]['asset_id'] = $this->image(10);
-        \tvMutateProgram($this->pdo, $id, 1, 1, 'publish', $old);
-        $draft = $old;
-        $draft['slides'][0]['asset_id'] = $this->image(230);
-        $draft['slides'][0]['enabled'] = false;
-        $draft['slides'][1] = array_replace($draft['slides'][0], ['id' => 'same', 'asset_id' => $this->image(230)]);
-        \tvMutateProgram($this->pdo, $id, 2, 1, 'save', $draft);
-        $file = \tvBuildImageZip($this->pdo, $id);
-        try {
-            $zip = new \ZipArchive();
-            self::assertTrue($zip->open($file));
-            self::assertSame(2, $zip->numFiles);
-            self::assertSame('001-uvod.jpg', $zip->getNameIndex(0));
-            self::assertSame('zverejneny-001-uvod.jpg', $zip->getNameIndex(1));
-            self::assertStringStartsWith("\xff\xd8", $zip->getFromIndex(0));
-            $zip->close();
-        } finally {
-            unlink($file);
+        $draft = $this->document("Příliš žluťoučký kůň\nDruhý řádek");
+        $draft['slides'][0]['asset_id'] = $this->image();
+        $draft['slides'][0]['fit'] = 'cover';
+        $draft['slides'][0]['blocks'][0]['font_family'] = 'open-sans';
+        $draft['slides'][0]['blocks'][0]['italic'] = true;
+        $draft['slides'][1] = array_replace($draft['slides'][0], ['id' => 'same', 'title' => 'Druhý panel']);
+        $draft['slides'][2] = array_replace($draft['slides'][0], [
+            'id' => 'off', 'title' => 'Třetí panel', 'enabled' => false, 'asset_id' => null,
+        ]);
+        \tvMutateProgram($this->pdo, $id, 1, 1, 'publish', $draft);
+        foreach ([
+            ['a4', 'draft', 3], ['a5', 'draft', 2], ['a6', 'draft', 1], ['a5', 'published', 1],
+        ] as [$format, $source, $pages]) {
+            $pdf = \tvBuildProgramPdf($this->pdo, $id, $format, $source);
+            self::assertStringStartsWith('%PDF-', $pdf);
+            self::assertSame($pages, preg_match_all('~/Type\s*/Page\b~', $pdf));
+            self::assertMatchesRegularExpression('~/MediaBox\s*\[\s*0(?:\.0+)?\s+0(?:\.0+)?\s+841\.89\d*\s+595\.28\d*\s*\]~', $pdf);
+            self::assertStringContainsString('/Subtype /Image', $pdf);
         }
+        self::assertSame(2, preg_match_all('~/Type\s*/Page\b~', \tvBuildProgramPdf($this->pdo, $id)));
+    }
+
+    public function testScreenNamesAndFiltersRemainSeparateFromProgrammeNamesAndAddresses(): void
+    {
+        $route = \tvCreateProgram($this->pdo, 'Původní program', 1, 'Foyer');
+        $item = \tvCreateProgram($this->pdo, 'Jarní nábor', 1);
+        $this->schedule($item, 1, $route, '2027-02-01');
+        \tvMutateProgram($this->pdo, $route, 1, 1, 'screen_rename', null, 0, ['screen_name' => 'Dolní recepce']);
+        $programs = $this->pdo->query('SELECT * FROM tv_programs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+        $screen = \tvOverview($programs, [], [], time(), \tvOverviewFilters(['view' => 'screens', 'q' => 'dolni']));
+        self::assertSame(1, $screen['count']);
+        self::assertSame($route, $screen['rows'][0]['route_id']);
+        self::assertSame('Dolní recepce', $screen['rows'][0]['screen_label']);
+        self::assertSame('Původní program', $screen['rows'][0]['name']);
+        $filtered = \tvOverview($programs, [], [], time(), \tvOverviewFilters(['screen' => $route, 'q' => 'jarni']));
+        self::assertSame([$item], array_column($filtered['rows'], 'id'));
+        self::assertSame('Koncept', $filtered['rows'][0]['status']);
+        self::assertSame('screen_rename', $this->pdo->query('SELECT action FROM tv_program_events ORDER BY id DESC')->fetchColumn());
+    }
+
+    public function testOverviewPagesHaveStableProgrammeCountsAndClampOutOfRangePages(): void
+    {
+        for ($number = 1; $number <= 23; $number++) {
+            \tvCreateProgram($this->pdo, sprintf('Program %02d', $number), 1);
+        }
+        $programs = $this->pdo->query('SELECT * FROM tv_programs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+        $firstPage = \tvOverview($programs, [], [], time(), \tvOverviewFilters([]));
+        $lastPage = \tvOverview($programs, [], [], time(), \tvOverviewFilters(['page' => '99']));
+        self::assertCount(20, $firstPage['rows']);
+        self::assertSame(23, $firstPage['count']);
+        self::assertSame(2, $lastPage['filters']['page']);
+        self::assertSame(['Program 21', 'Program 22', 'Program 23'], array_column($lastPage['rows'], 'name'));
     }
 
     public function testDraftPublicationAndSubsequentEditsHaveSeparateVisibility(): void

@@ -30,6 +30,8 @@ try {
     $broadcast = require dirname(__DIR__, 2) . '/migrations/20261203120000_tv_broadcast.php';
     $broadcast['up']($pdo);
     $broadcast['up']($pdo);
+    $screen = require dirname(__DIR__, 2) . '/migrations/20261203123000_tv_screen_name.php';
+    $screen['up']($pdo);
     $id = tvCreateProgram($pdo, 'LOCALHOST TV smoke', 1);
     $document = ['name' => 'LOCALHOST TV smoke', 'slides' => [[
         'id' => 'test', 'title' => 'Zkouška', 'duration' => 3, 'enabled' => true,

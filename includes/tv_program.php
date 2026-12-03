@@ -174,14 +174,15 @@ function tvProgramEvent(PDO $pdo, int $programId, int $actorId, string $action, 
         ->execute([$programId, $actorId, $action, tvJson($detail)]);
 }
 
-function tvCreateProgram(PDO $pdo, string $name, int $actorId): int
+function tvCreateProgram(PDO $pdo, string $name, int $actorId, ?string $screenName = null): int
 {
     $document = tvNormalizeDocument(['name' => $name, 'slides' => []]);
     $pdo->beginTransaction();
     try {
-        $pdo->prepare('INSERT INTO tv_programs(name,draft_json) VALUES(?,?)')->execute([$document['name'], tvJson($document)]);
+        $pdo->prepare('INSERT INTO tv_programs(name,draft_json,tv_screen_name) VALUES(?,?,?)')
+            ->execute([$document['name'], tvJson($document), $screenName]);
         $id = (int)$pdo->lastInsertId();
-        tvProgramEvent($pdo, $id, $actorId, 'created');
+        tvProgramEvent($pdo, $id, $actorId, 'created', ['screen_name' => $screenName]);
         $pdo->commit();
         return $id;
     } catch (Throwable $e) {
@@ -241,7 +242,11 @@ function tvMutateProgram(
         $paused = (int)$program['tv_paused'];
         $mode = $program['tv_channel_mode'];
         $override = $program['tv_override_id'];
-        if (in_array($action, ['schedule', 'pause', 'resume'], true)) {
+        $screenName = $program['tv_screen_name'];
+        if ($action === 'screen_rename') {
+            $screenName = trim(tvText($broadcastInput['screen_name'] ?? '', 120));
+            $screenName = $screenName === '' ? null : $screenName;
+        } elseif (in_array($action, ['schedule', 'pause', 'resume'], true)) {
             if ($archived) {
                 throw new InvalidArgumentException('Nejprve obnovte archivovaný program.');
             }
@@ -316,10 +321,10 @@ function tvMutateProgram(
         }
         $update = $pdo->prepare('UPDATE tv_programs SET name=?,draft_json=?,lock_version=lock_version+1,'
             . 'published_revision_id=?,archived=?,tv_channel_id=?,tv_starts_at=?,tv_ends_at=?,tv_end_date_only=?,tv_paused=?,'
-            . 'tv_channel_mode=?,tv_override_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND lock_version=?');
+            . 'tv_channel_mode=?,tv_override_id=?,tv_screen_name=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND lock_version=?');
         $update->execute([
             $next['name'], tvJson($next), $published, $archived, $channel, $start, $end, $dateOnly, $paused,
-            $mode, $override, $id, $version,
+            $mode, $override, $screenName, $id, $version,
         ]);
         if ($update->rowCount() !== 1) {
             throw new TvConflictException('Program mezitím změnil jiný uživatel. Obnovte stránku.');
@@ -327,7 +332,7 @@ function tvMutateProgram(
         tvProgramEvent($pdo, $id, $actorId, $action, [
             'version' => $version + 1, 'revision_id' => $published, 'source_revision_id' => $revisionId,
             'channel_id' => $channel, 'starts_at' => $start, 'ends_at' => $end, 'end_date_only' => $dateOnly,
-            'paused' => $paused, 'channel_mode' => $mode, 'override_id' => $override,
+            'paused' => $paused, 'channel_mode' => $mode, 'override_id' => $override, 'screen_name' => $screenName,
         ]);
         $pdo->commit();
         return ['version' => $version + 1, 'published_revision_id' => $published, 'archived' => $archived, 'document' => $next];
@@ -355,11 +360,11 @@ function tvPublicProgram(PDO $pdo, int $id, ?int $now = null): ?array
     ];
 }
 
-function tvOnAirPrograms(PDO $pdo, int $now): array
+function tvOnAirByChannel(PDO $pdo, int $now): array
 {
-    $query = $pdo->prepare(tvPlaybackCte() . ' SELECT DISTINCT program_id FROM playback WHERE revision_id IS NOT NULL');
+    $query = $pdo->prepare(tvPlaybackCte() . ' SELECT channel_id,program_id FROM playback WHERE revision_id IS NOT NULL');
     $query->execute([$now, $now]);
-    return array_fill_keys($query->fetchAll(PDO::FETCH_COLUMN), true);
+    return $query->fetchAll(PDO::FETCH_KEY_PAIR);
 }
 
 function tvAsset(PDO $pdo, int $id, bool $preview = false, ?int $now = null): ?array
