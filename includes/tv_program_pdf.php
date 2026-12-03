@@ -29,7 +29,7 @@ function tvPdfFont(FontMetrics $fonts, string $family, bool $bold, bool $italic)
         throw new RuntimeException('Nepodařilo se načíst tiskové písmo.');
     }
     // getFont() has a process-local cache and our font files live only for this export.
-    return $fonts->getFamily($name)['normal'] ?? throw new RuntimeException('Nepodařilo se načíst tiskové písmo.');
+    return $fonts->getFontFamilies()[$name]['normal'] ?? throw new RuntimeException('Nepodařilo se načíst tiskové písmo.');
 }
 
 /** Match the canvas's hard line breaks and break unspaced text inside the block. */

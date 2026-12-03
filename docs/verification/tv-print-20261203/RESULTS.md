@@ -14,6 +14,7 @@ počítají s přesným přírůstkem jednoho dalšího ID.
 | Prohlížeč Chromium | PASS, syntetický účet Obsluha TV, založení a přejmenování obrazovky, vyhledání bez diakritiky, filtr názvu/stavu/adresy, předchozí/další snímek v omezeném seznamu a stažení PDF pro A5 a A6. Anonymní PDF vrací 302 na přihlášení. |
 | Skutečný formát a obsah PDF | PASS, Poppler vizuálně na všech sedmi stranách vzorků A4, A5, A6 a publikované verze. Stránky mají 841,89 × 595,28 pt, A4 na šířku. A5 má dva rámy vedle sebe a při lichém počtu prázdnou polovinu. Obrázek, český text, pozadí, několik fontů a popisky jsou viditelné. |
 | Extrakce textu | PASS, šest PDF souborů včetně dvou HTTP stažení z prohlížeče, české znaky, pořadí, správný počet stran a vypnutý panel z uloženého konceptu i při aktivním filtru. |
+| Celý povolený rozsah 100 snímků | PASS, místní syntetický koncept s opakovaným obrázkem a více fonty. Výchozí A5 má 50 stran A4 na šířku, PHP 8.2 zaznamenalo špičku 18 MiB přidělené paměti. |
 | Fyzický tisk, nasazení a kontrola na skutečné TV | NOT RUN. Produkční vydání a praktická přejímka čekají na schválený provozní postup. |
 
 Všechny obrázky a přihlašovací údaje v testu byly syntetické. Provozní data
