@@ -2,7 +2,7 @@
 
 ## STAFF-CLAIM-MAIL-01
 
-K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. Místní testy 11/98 PASS. Následuje CI a odpověď vlastníka k rozsahu jmen v poště. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
+K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. Implementační commit `19476c8e` je v otevřeném [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). SQLite 11/98 a MariaDB 10.4.32 PASS. Následuje dokončení Linux CI a odpověď vlastníka k rozsahu jmen v poště. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 
