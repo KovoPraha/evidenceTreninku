@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-SM02
+
+Vlastník 3. 12. výslovně schválil sloučení [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572) a nasazení společného `main` chráněným postupem. Vstupy `uat_schvaleno=false` a `importovat_krouzky=false` zachovávají otevřenou lidskou přejímku a vypnutý import kroužků. Skutečné doručení nové podoby e-mailu potvrdí až příjemce. [Vydání a důkazy](STAFF_NOTIFICATIONS_2026-11-06.md#vydání-3-12-2026).
+
 ## D2026-12-03-SM01
 
 Dne 3. 12. 2026 požádal vlastník o srozumitelnější e-mail při více správcích. Vývoj proto označil konkrétního adresáta pracovním jménem a číslem účtu a uvedl důvod jeho výběru. Vlastník následně výslovně vybral jméno žadatele i sportovce přímo v těle pracovního e-mailu, aby adresát poznal, koho se žádost týká. Tato volba mění dosavadní pravidlo pro e-maily při registraci a propojování. Zdrojem jména žadatele je jeho rodinný účet, u sportovce jméno uvedené v žádosti. Předmět obsahuje pouze druh a číslo žádosti. Vývoj zvolil doplnění obou jmen až do těla ověřené přímé zásilky. Sdílená fronta tak neukládá další osobní údaje. Ručně připojená aktivní BCC dostává společně s pracovníkem původní text bez těchto jmen. Datum narození, kontakty a soukromé poznámky zůstávají v přihlášené agendě. [Plán pracovních upozornění](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).

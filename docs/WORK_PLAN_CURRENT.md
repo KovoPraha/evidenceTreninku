@@ -2,7 +2,7 @@
 
 ## STAFF-CLAIM-MAIL-01
 
-K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. První úprava `19476c8e` je v otevřeném [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). Po upřesnění vlastníka doplní worker jména žadatele i sportovce při přímém odeslání. Cílené testy 13/122 a nativní MariaDB 10.4.32 PASS. Následuje dokončení Linux CI a provozní přejímka. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
+NASAZENO 3. 12. 2026. Vlastník správce KIS / vývoj. K žádostem o registraci či propojení doplňuje worker při přímém doručení jméno žadatele a sportovce, pracovní účet i důvod přidělení. Cílené testy 13/122 a MariaDB 10.4.32 PASS. Vlastník schválil merge [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572) a nasazení. 11/11 kontrol na `df927e5a` PASS, merge `b22bdf35`. Chráněný [deploy 47114470191](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47114470191) SUCCESS, následné anonymní HTTP 200/302 PASS. Následný [čtecí status workeru 47115511518](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47115511518) potvrdil skutečný běh po vydání. Čeká se na potvrzení příjemce příštího přirozeného upozornění. Větev předání `codex/staff-claim-mail-release-20261203`. [Rozsah práce](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01), [vydání](STAFF_NOTIFICATIONS_2026-11-06.md#vydání-3-12-2026).
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 
