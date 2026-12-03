@@ -64,3 +64,5 @@ Další etapa může nabídnout přepínač **Jen potvrzení účastníci vybran
 | Správce a pracovník bez pověření | Správce zvládne celý postup. Jiná pracovní pozice nemůže pozvánku číst ani měnit. |
 
 **Stav ověření.** Čtecí mapování autorizace, soupisek, účasti a QR na uvedeném základu PASS. Implementace, migrace, nasazení, aktivace a uživatelská přejímka NOT RUN. Dalším krokem je připomínkování rozsahu vlastníkem.
+
+**Předání.** Dokumentace prošla místním `php tools/check-current-docs.php` a `git diff --cached --check` (PASS). Koncept je na GitHubu jako [pracovní PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) k připomínkám.
