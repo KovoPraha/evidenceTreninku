@@ -206,7 +206,12 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-    <?php rosterWhatsappProfile($pdo ?? throw new LogicException('Databáze není dostupná.'), 'athlete', [$person + ['relation_roles' => ['self']]]); ?>
+    <?php
+    $whatsappPeople = [$person + ['relation_roles' => ['self']]];
+$whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
+$whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
+rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
+?>
 <?php
 if ($financeBalance !== null):
     ?><?php
@@ -508,7 +513,7 @@ endif;
         <?php
 foreach ($overview['events'] as $row):
     ?><tr><td><?=
-     childPageH($row['event_name'])
+     childPageH($row['event_name']) . rosterWhatsappEventLinks($whatsappEvents, (int)$row['event_id'], 'athlete')
     ?></td><td><?=
      childPageH(childPageEventTypeLabel((string)$row['event_type']))
 

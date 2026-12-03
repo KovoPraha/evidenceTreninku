@@ -50,16 +50,21 @@ function rosterWhatsappCards(PDO $pdo, array $people, string $date, ?int $groupI
         AND (m.status<>'removed' OR m.valid_to IS NOT NULL)
         UNION SELECT m.person_id,e.parent_team_id FROM memberships m JOIN club_team_edges e ON e.child_team_id=m.team_id
         WHERE e.valid_from<=? AND (e.valid_to IS NULL OR e.valid_to>=?)
-    ) SELECT DISTINCT g.id,g.name,g.purpose,g.kind,g.contact,g.ends_on,g.athletes,g.guardians,m.person_id"
-        . ($groupId === null ? '' : ',g.invite_url') . " FROM memberships m
-        JOIN club_teams t ON t.id=m.team_id AND t.status='active'
-        JOIN roster_whatsapp_targets target ON target.team_id=t.id JOIN roster_whatsapp_groups g ON g.id=target.group_id
+    ), event_members AS (" . rosterWhatsappEventMembersSql() . "),
+    candidates(person_id,group_id) AS (
+        SELECT m.person_id,target.group_id FROM memberships m JOIN club_teams t ON t.id=m.team_id AND t.status='active'
+        JOIN roster_whatsapp_targets target ON target.team_id=t.id
+        UNION SELECT em.sportovec_id,g.id FROM event_members em JOIN roster_whatsapp_groups g ON g.event_id=em.event_id
+        WHERE em.sportovec_id IN ($marks) AND NOT EXISTS (SELECT 1 FROM roster_whatsapp_targets t WHERE t.group_id=g.id)
+    ) SELECT DISTINCT g.id,g.event_id,g.name,g.purpose,g.kind,g.contact,g.ends_on,g.athletes,g.guardians,m.person_id"
+        . ($groupId === null ? '' : ',g.invite_url') . ' FROM candidates m JOIN roster_whatsapp_groups g ON g.id=m.group_id'
+        . "
         WHERE g.status='published' AND g.invite_url IS NOT NULL AND (g.starts_on IS NULL OR g.starts_on<=?)
         AND (g.ends_on IS NULL OR g.ends_on>=?)
-        AND (g.event_id IS NULL OR EXISTS (SELECT 1 FROM club_events ev JOIN (" . rosterWhatsappEventMembersSql() . ")
-        em ON em.event_id=ev.id WHERE ev.id=g.event_id AND ev.status NOT IN ('cancelled','archived') AND ev.planning_status<>'cancelled' AND em.sportovec_id=m.person_id))"
+        AND (g.event_id IS NULL OR EXISTS (SELECT 1 FROM club_events ev JOIN event_members em
+        ON em.event_id=ev.id WHERE ev.id=g.event_id AND ev.status NOT IN ('cancelled','archived') AND ev.planning_status<>'cancelled' AND em.sportovec_id=m.person_id))"
         . ($groupId === null ? '' : ' AND g.id=?') . ' ORDER BY g.name,g.id,m.person_id';
-    $args = [...$keys, $date, $date, $date, $date, $date, $date];
+    $args = [...$keys, $date, $date, $date, $date, ...$keys, $date, $date];
     if ($groupId !== null) {
         $args[] = $groupId;
     }
@@ -96,16 +101,71 @@ function rosterWhatsappH(mixed $value): string
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function rosterWhatsappProfile(PDO $pdo, string $context, array $people): void
+/** Optional display data must not prevent registration or access to the rest of the profile. */
+function rosterWhatsappDisplayCards(PDO $pdo, array $people): ?array
 {
     try {
-        $selected = filter_input(INPUT_GET, 'wa_person', FILTER_VALIDATE_INT);
-        $visible = $selected ? array_filter($people, static fn (array $p): bool => (int)$p['sportovec_id'] === $selected) : $people;
-        $cards = rosterWhatsappCards($pdo, $visible, rosterWhatsappToday());
-    } catch (Throwable $exception) {
-        error_log('WhatsApp profile read failed: ' . get_class($exception));
+        return rosterWhatsappCards($pdo, $people, rosterWhatsappToday());
+    } catch (PDOException $error) {
+        error_log('WhatsApp group lookup failed (' . $error->getCode() . ')');
+        return null;
+    }
+}
+
+function rosterWhatsappByEvent(array $cards): array
+{
+    $byEvent = [];
+    foreach ($cards as $card) {
+        if ($card['event_id'] !== null) {
+            $byEvent[(int)$card['event_id']][] = $card;
+        }
+    }
+    return $byEvent;
+}
+
+/** Public pages remain public. Only a signed-in viewer can receive a personal event link. */
+function rosterWhatsappSessionEvents(PDO $pdo): array
+{
+    $context = isset($_SESSION['sportovec_pristup_id']) ? 'athlete' : 'family';
+    $account = (int)($_SESSION[$context === 'athlete' ? 'sportovec_pristup_id' : 'verejny_uzivatel_id'] ?? 0);
+    if (!$account) {
+        return [$context, []];
+    }
+    header('Cache-Control: private, no-store');
+    try {
+        $people = rosterWhatsappPeople($pdo, $context, $account);
+        return [$context, rosterWhatsappByEvent(rosterWhatsappCards($pdo, $people, rosterWhatsappToday()))];
+    } catch (PDOException $error) {
+        error_log('WhatsApp event lookup failed (' . $error->getCode() . ')');
+        return [$context, []];
+    }
+}
+
+function rosterWhatsappEventLinks(array $byEvent, int $eventId, string $context, ?int $personId = null): string
+{
+    $links = [];
+    foreach ($byEvent[$eventId] ?? [] as $card) {
+        if ($personId !== null && !isset($card['people'][$personId])) {
+            continue;
+        }
+        $path = 'whatsapp_pozvanka.php?' . http_build_query(['context' => $context, 'id' => $card['id']]);
+        $links[] = '<a class="btn btn-outline-success btn-sm" rel="noreferrer" href="' . rosterWhatsappH($path) . '">WhatsApp · ' . rosterWhatsappH($card['name']) . '</a>';
+    }
+    return $links ? '<div class="d-flex flex-wrap gap-2 my-2">' . implode(' ', $links) . '</div>' : '';
+}
+
+function rosterWhatsappProfile(?array $cards, string $context, array $people): void
+{
+    if ($cards === null) {
         echo '<p class="alert alert-warning">Skupiny WhatsApp se teď nepodařilo načíst.</p>';
         return;
+    }
+    $selected = filter_input(INPUT_GET, 'wa_person', FILTER_VALIDATE_INT);
+    if ($selected && $context === 'family') {
+        $cards = array_filter($cards, static fn (array $card): bool => isset($card['people'][$selected]));
+        foreach ($cards as $key => $card) {
+            $cards[$key]['people'] = [$selected => $card['people'][$selected]];
+        }
     }
     ?>
     <section class="card card-body mb-4" id="whatsapp">

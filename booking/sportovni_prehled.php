@@ -1391,7 +1391,12 @@ endif;
     </div>
 
     <div id="profily"></div>
-    <?php rosterWhatsappProfile($pdo, 'family', array_column($overview, 'person')); ?>
+    <?php
+    $whatsappPeople = array_column($overview, 'person');
+    $whatsappCards = rosterWhatsappDisplayCards($pdo, $whatsappPeople);
+    $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
+    rosterWhatsappProfile($whatsappCards, 'family', $whatsappPeople);
+    ?>
     <?php
 foreach ($overview as $profileIndex => $profile): $person = $profile['person'];
     $makeupSummary = $makeupProfileSummaries[(int)$person['sportovec_id']] ?? null;
@@ -1623,7 +1628,7 @@ foreach ($profile['events'] as $event):
 
     ?><tr><td><?=
 
-         familyPageH($event['event_name'])
+         familyPageH($event['event_name']) . rosterWhatsappEventLinks($whatsappEvents, (int)$event['event_id'], 'family', (int)$person['sportovec_id'])
 
     ?></td><td><?=
 

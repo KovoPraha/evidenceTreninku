@@ -50,9 +50,13 @@ function rosterWhatsappForm(array $input): array
     $group['event_id'] = $eventId ?: null;
     $teams = array_values(array_unique(array_map('intval', (array)($input['team_ids'] ?? []))));
     sort($teams, SORT_NUMERIC);
-    if ($group['status'] === 'published' && (!$group['invite_url'] || !$teams || !($group['athletes'] || $group['guardians'])
+    $eventOnly = ($input['event_only'] ?? '') === '1';
+    if ($eventOnly && (!$eventId || $teams)) {
+        throw new InvalidArgumentException('Pro všechny účastníky vyberte akci a ponechte soupisky prázdné.');
+    }
+    if ($group['status'] === 'published' && (!$group['invite_url'] || (!$teams && !$eventOnly) || !($group['athletes'] || $group['guardians'])
         || $group['contact'] === '' || $group['purpose'] === '' || ($group['kind'] !== 'team' && !$group['ends_on']))) {
-        throw new InvalidArgumentException('Pro zveřejnění doplňte účel, kontakt, odkaz, soupisky, publikum a u akce datum konce.');
+        throw new InvalidArgumentException('Pro zveřejnění doplňte účel, kontakt, odkaz, cílovou soupisku nebo účastníky akce, publikum a u akce datum konce.');
     }
     return [$group, $teams];
 }
@@ -88,10 +92,11 @@ function rosterWhatsappPreview(PDO $pdo, array $group, array $teams): array
             $members[$personId] = true;
         }
     }
-    if ($group['event_id'] && $members) {
+    if ($group['event_id']) {
         $check = $pdo->prepare('SELECT sportovec_id FROM (' . rosterWhatsappEventMembersSql() . ') em WHERE em.event_id=?');
         $check->execute([$group['event_id']]);
-        $members = array_intersect_key($members, array_flip($check->fetchAll(PDO::FETCH_COLUMN)));
+        $confirmed = array_fill_keys($check->fetchAll(PDO::FETCH_COLUMN), true);
+        $members = $teams ? array_intersect_key($members, $confirmed) : $confirmed;
     }
     $athletes = [];
     $guardians = [];

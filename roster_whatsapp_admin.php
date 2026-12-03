@@ -27,7 +27,7 @@ try {
 
 $defaults = ['id' => 0, 'version' => 0, 'name' => '', 'purpose' => '', 'contact' => '', 'invite_url' => '',
     'kind' => 'team', 'status' => 'draft', 'athletes' => 0, 'guardians' => 0, 'team_ids' => [],
-    'starts_on' => '', 'ends_on' => '', 'event_id' => 0];
+    'starts_on' => '', 'ends_on' => '', 'event_id' => 0, 'event_only' => 0];
 $form = $defaults;
 $error = '';
 $preview = null;
@@ -73,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $query = $pdo->prepare('SELECT team_id FROM roster_whatsapp_targets WHERE group_id=?');
     $query->execute([$record['id']]);
     $form = $record + ['team_ids' => array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN))];
+    $form['event_only'] = $record['event_id'] && !$form['team_ids'];
 }
 
 $today = rosterWhatsappToday();
@@ -163,10 +164,13 @@ function whatsappOptions(array $options, mixed $selected): void
 </fieldset>
 <label>Omezit na potvrzené účastníky akce<select name="event_id" class="form-select">
 <?php whatsappOptions([0 => 'Všichni z vybraných soupisek'] + $events, $form['event_id']); ?></select></label>
+<label><input type="checkbox" name="event_only" value="1" <?= $form['event_only'] ? 'checked' : '' ?>>
+Všichni potvrzení účastníci vybrané akce (ponechte soupisky prázdné)</label>
 <?php if ($preview): ?>
 <div class="alert alert-info" role="status"><h3 class="h6">Náhled · <?= rosterWhatsappH($form['name']) ?></h3>
 <p><?= rosterWhatsappH($form['purpose']) ?> · Kontakt: <?= rosterWhatsappH($form['contact']) ?></p>
-<p>Soupisky: <?= rosterWhatsappH(implode(', ', array_intersect_key($teamNames, array_flip($teams)))) ?></p>
+<?php if ($form['event_id']): ?><p>Potvrzení účastníci: <?= rosterWhatsappH($events[$form['event_id']]) ?></p><?php endif; ?>
+<?php if ($teams): ?><p>Soupisky: <?= rosterWhatsappH(implode(', ', array_intersect_key($teamNames, array_flip($teams)))) ?></p><?php endif; ?>
 <p class="mb-0">Dosah k <?= rosterWhatsappH($preview['date']) ?> podle dnes ověřených účtů:
 <?= $preview['athletes'] ?> sportovců, <?= $preview['guardians'] ?> rodičovských účtů.</p>
 <?php if (!$preview['athletes'] && !$preview['guardians']): ?><strong>Skupinu podle tohoto výběru nikdo neuvidí.</strong><?php endif; ?>

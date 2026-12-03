@@ -2,6 +2,14 @@
 
 **WA-ROSTER-01 · K OVĚŘENÍ · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
+## WA-ROSTER-02 · Skupina v detailu události
+
+K OVĚŘENÍ · 3. 12. 2026. Vlastník požaduje automatickou dostupnost skupiny po přihlášení a odkaz přímo u akce. Vývoj KIS pokračuje ve větvi a PR uvedených výše. Skupina může cílit přímo na potvrzené účastníky akce, volitelně jen na vybrané soupisky. Veřejná registrace dnes může proběhnout i bez soupisky. Při zobrazení odkazu se nadále kontroluje publikum za konkrétní osobu, účast, zrušení a platnost pozvánky. Akceptace zahrnuje dvě souběžné akce, oba typy účtů a vymizení odkazu po stornu. Implementace je na větvi `codex/whatsapp-roster-plan-20261203` v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574). Další krok je revize a přihlášená klubová přejímka.
+
+Registrář zvolí „Všichni potvrzení účastníci vybrané akce“ a ponechá soupisky prázdné, nebo omezí účastníky vybranými soupiskami. Dosavadní skupiny s vybranými soupiskami zachovávají svůj dosah. Pozvánky jsou přímo u příslušné události v kalendáři, na kartách bezplatných i placených akcí, v mých přihláškách a u osobních událostí obou profilů. Stejná autorizace chrání kliknutí i QR.
+
+Místní ověření PASS. Vykreslení skutečné šablony detailu kalendáře nad syntetickou SQLite se dvěma akcemi potvrdilo správnou skupinu u rodiče i účastníka mimo soupisku, žádný odkaz u druhé akce, u cizího účtu, anonymně a po stornu. Cílené PHPUnit 59 testů / 6270 tvrzení zahrnuje pokrytí čekací listiny, sourozenců a ochranu před nechtěným rozšířením skupiny vynecháním soupisek. Produkční nasazení a lidská přejímka NOT RUN.
+
 ## Implementace a ověření 3. 12. 2026
 
 **K OVĚŘENÍ v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574).** Registrář v nové agendě vybírá soupisky a publikum, případně omezí skupinu na potvrzené účastníky vybrané akce. Karta uvádí kontaktní údaj, který vyplnil správce. Sportovní a rodičovský profil načítají aktuální skupiny. Otevření i QR znovu ověří práva. Rodinný přehled umožňuje filtrovat podle osoby. Vstupem je odkaz. Import screenshotu zůstává volitelným námětem.

@@ -1,6 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
 ## WA-ROSTER-01
+WA-ROSTER-02 · K OVĚŘENÍ v [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574). [Pozvánka přímo u akce](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
 
 K OVĚŘENÍ. Vývoj KIS předává [schválenou první verzi](WHATSAPP_SKUPINY_2026-12-03.md) na větvi `codex/whatsapp-roster-plan-20261203`, PR #574.
 

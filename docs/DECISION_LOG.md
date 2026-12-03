@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-WA03
+
+Na přání vlastníka může být samotná potvrzená účast zdrojem přístupu ke skupině. Správce tuto možnost volí výslovně. U skupin s konkrétní soupiskou dál platí průnik členství a účasti. Detail události používá stejný výběr skupin jako profil. [Rozsah a ověření](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
+
 ## D2026-12-03-WA02
 
 Vlastník schválil první verzi. Vývoj využil existující soupisky i potvrzené přihlášky na akce, aby soustředění mohlo cílit na přihlášenou část týmu. Zobrazení přepočítává podmínky za každou osobu. Pozvánky spravuje registrář a QR vzniká místně z odkazu. [Rozhodnutí a ověření](WHATSAPP_SKUPINY_2026-12-03.md).

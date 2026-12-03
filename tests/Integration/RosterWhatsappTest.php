@@ -99,6 +99,39 @@ final class RosterWhatsappTest extends TestCase
         self::assertSame([], $this->cards($id));
     }
 
+    public function testConfirmedEntryShowsTheRightLinkWithoutRosterMembership(): void
+    {
+        $this->db->exec("DELETE FROM club_roster_members WHERE sportovec_id=20;
+            INSERT INTO club_events VALUES (2,'open','confirmed');
+            INSERT INTO club_event_registrations VALUES (1,1,20,'waitlisted'),(2,2,21,'confirmed')");
+        $form = $this->form('CampOne', ['event_only' => '1', 'team_ids' => [], 'event_id' => 1, 'guardians' => '1']);
+        $group = \rosterWhatsappSave($this->db, $form);
+        $other = \rosterWhatsappSave($this->db, $this->form('CampTwo', ['event_only' => '1', 'event_id' => 2, 'team_ids' => [], 'guardians' => '1']));
+        self::assertSame([], $this->cards($group));
+        $this->db->exec("UPDATE club_event_registrations SET status='confirmed' WHERE id=1");
+        $preview = \rosterWhatsappPreview($this->db, ...\rosterWhatsappForm($form));
+        self::assertSame(1, $preview['guardians']);
+        self::assertSame(1, $preview['athletes']);
+        $events = \rosterWhatsappByEvent($this->cards());
+        $links = \rosterWhatsappEventLinks($events, 1, 'family', 20);
+        self::assertStringContainsString('whatsapp_pozvanka.php?context=family&amp;id=' . $group . '"', $links);
+        self::assertStringNotContainsString('CampTwo', $links);
+        self::assertStringNotContainsString('chat.whatsapp.com', $links);
+        self::assertSame('', \rosterWhatsappEventLinks($events, 1, 'family', 21));
+        self::assertSame('', \rosterWhatsappEventLinks($events, 99, 'family'));
+        self::assertSame([$group], array_keys($this->cards(null, 'athlete', 9)));
+        self::assertSame([$other], array_column($events[2], 'id'));
+        $this->db->exec("UPDATE club_event_registrations SET status='cancelled' WHERE id=1");
+        self::assertSame([], $this->cards($group, 'athlete', 9));
+        self::assertSame('', \rosterWhatsappEventLinks(\rosterWhatsappByEvent($this->cards()), 1, 'family'));
+    }
+
+    public function testMissingTargetsCannotPublishAnEventToEveryoneByAccident(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        \rosterWhatsappSave($this->db, $this->form('Empty', ['team_ids' => [], 'event_id' => 1]));
+    }
+
     public function testRotationArchiveDateBoundariesAndAtomicEdits(): void
     {
         $form = $this->form('Old', ['starts_on' => '2026-12-03', 'ends_on' => '2026-12-04']);
