@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-03-WA04
+
+Po potvrzení vlastníka bylo do hlavní větve převzato ověřené řešení. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [Ověření a otevřená přejímka](WHATSAPP_SKUPINY_2026-12-03.md).
+
 ## D2026-12-03-WA03
 
 Na přání vlastníka může být samotná potvrzená účast zdrojem přístupu ke skupině. Správce tuto možnost volí výslovně. U skupin s konkrétní soupiskou dál platí průnik členství a účasti. Detail události používá stejný výběr skupin jako profil. [Rozsah a ověření](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
