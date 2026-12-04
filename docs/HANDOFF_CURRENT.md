@@ -1,8 +1,8 @@
 # Aktuální session handoff
 
-TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
-Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
-[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563). Provoz dosud NOT RUN.
+TRAINING-TELEGRAM-01 API NASAZENO / PÁROVÁNÍ OTEVŘENÉ: [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563) → c1c9e945 po 14/14 CI PASS.
+[Deploy 47415308056](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47415308056) SUCCESS; záloha/migrace/VS/HTTP PASS. Čtecí probe ověřil přesný aktivní trenérský účet.
+API neaktivní, binding_count=0; bot připravený a vypnutý, čeká párovací Telegram zpráva. [Protokol](verification/training-bot-release-20261204/RESULTS.md), [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#vydání-a-předaktivační-kontrola-4-12-2026).
 TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
 WA-ROSTER-01/02 · NASAZENO. [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) na `40949e09` SUCCESS. Přímý odkaz i QR pro rodiče a sportovce anonymně 403 s `no-referrer` (4/4 PASS). Přihlášená klubová přejímka otevřená. [Skupiny WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
 STAFF-CLAIM-MAIL-01 K OVĚŘENÍ v [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). Přímé doručení s oběma jmény prošlo na SQLite i MariaDB. Při ručně přidané BCC obdrží pracovník a kopie jedinou zprávu bez obou jmen. Sledujte Linux CI, produkční přejímka je otevřená. [Plán a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).

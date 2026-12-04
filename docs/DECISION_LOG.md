@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+4. 12. TRAINING-TELEGRAM-01: API nasazeno jako c1c9e945, čtecí kontrola přesného aktivního trenéra PASS. Aktivace jediné vazby čeká pouze Telegram párování, ne další provozní souhlas. [Výsledky](verification/training-bot-release-20261204/RESULTS.md).
+
 ## TRAINING-TELEGRAM-01 — 4. 12. 2026
 
 První pilot omezen na jediný již existující aktivní pracovní účet vlastníka. Žádné odhadování ID ani přidávání trenérských rolí; Telegram identitu doloží párovací zpráva. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).

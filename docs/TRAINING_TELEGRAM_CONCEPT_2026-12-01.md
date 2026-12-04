@@ -256,3 +256,15 @@ závislost na opravnou 4.2.10; ostatní balíčky a audit pravidla beze změny.
 [Upstream vydání](https://github.com/web-token/jwt-framework/releases/tag/4.2.10)
 a [advisory](https://github.com/web-token/jwt-framework/security/advisories/GHSA-p254-mv9f-8qjr).
 Composer audit --locked PASS bez nálezů. Nové integrační CI bude ověřeno.
+
+### Vydání a předaktivační kontrola 4. 12. 2026
+
+PR #563 sloučen jako c1c9e945 po 14/14 CI PASS. Chráněný deploy 47415308056
+SUCCESS se zálohou, migracemi current/pending [], zachovanými VS a HTTP 200.
+Čtecí probe 47416375939 potvrdil přesný existující aktivní trenérský účet,
+API neaktivní, 0 vazeb a 0 doménových změn/zpráv. Dočasný secret odstraněn.
+Bot instalován a izolace/hlas pod systemd ověřeny; služby po zkoušce zastavené.
+Další krok je párovací Telegram zpráva vlastníka a aktivace jediné vazby.
+Tato aktivace byla vlastníkem autorizována, chybí pouze doložení Telegram ID.
+[Úplný protokol](verification/training-bot-release-20261204/RESULTS.md).
+Předání důkazů: větev codex/training-bot-release-20261204; samostatný docs PR.

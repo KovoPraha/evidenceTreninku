@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+4. 12. TRAINING-TELEGRAM-01: API nasazeno jako c1c9e945, čtecí kontrola přesného aktivního trenéra PASS. Aktivace jediné vazby čeká pouze Telegram párování, ne další provozní souhlas. [Výsledky](verification/training-bot-release-20261204/RESULTS.md).
+
 4. 12. TRAINING-TELEGRAM-01: audit zastavil vydání na staré JWT závislosti; pouze jwt-library aktualizována na 4.2.10, audit PASS. [Důkaz](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#opravná-závislost-před-nasazením).
 
 TRAINING-TELEGRAM-01 v7 integrační PASS: 2612/61588, PHPStan a dokumentace; chráněná konfigurace pro jediný účet připravena. [Výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#integrační-ověření-v7).
