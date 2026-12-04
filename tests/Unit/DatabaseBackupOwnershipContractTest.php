@@ -22,6 +22,7 @@ final class DatabaseBackupOwnershipContractTest extends TestCase
         self::assertSame(['title_plain', 'custom_consent_id', 'custom_required', 'custom_visible'], $contract['athlete_registration_text_drafts']);
         self::assertContains('club_registration_consents', EVIDENCE_TABLES);
         self::assertContains('trainer_password_reset_tokens', EVIDENCE_TABLES);
+        self::assertContains('training_bot_submissions', EVIDENCE_TABLES);
         self::assertContains('club_registration_consent_acceptances', EVIDENCE_TABLES);
         self::assertSame(
             ['account_id', 'terms_snapshot_json', 'terms_accepted_at', 'terms_accepted_by_account_id'],

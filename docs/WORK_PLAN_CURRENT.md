@@ -1,5 +1,17 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok zelené CI po opravě JWT auditu a chráněná konfigurace. Provoz NOT RUN.
+
+## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
+
+Stav IMPLEMENTACE: vlastník povolil rovnou platné zápisy, pouze původ přes bota.
+[Plán, rozsah, oprávnění a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
+Revize v5: API plans/plan/submit/read, vlastní plán, skutečná docházka a hlasový průvodce.
+Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a oddělený Whisper.
+V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
+produkční nasazení, aktivace a pilot NOT RUN.
+
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 
 TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).

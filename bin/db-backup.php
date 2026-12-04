@@ -22,7 +22,7 @@ umask(0077);
 set_time_limit(0);
 
 const EVIDENCE_BACKUP_FORMAT_VERSION = 1;
-const EVIDENCE_OWNERSHIP_CONTRACT_VERSION = '2026-12-03.1';
+const EVIDENCE_OWNERSHIP_CONTRACT_VERSION = '2026-12-04.1';
 
 /**
  * Schema evolutions on already-owned tables that change their write contract.
@@ -557,6 +557,7 @@ const EVIDENCE_TABLES = [
     'trenink_trener',
     'training_roster_expected',
     'training_roster_links',
+    'training_bot_submissions',
     'training_rsvp_events',
     'training_rsvps',
     'ucto_audit_log',

@@ -1,4 +1,8 @@
 # Aktuální stav projektu
+
+TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
+Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
+[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563). Provoz dosud NOT RUN.
 TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
 WA-MENU-01 · Oprava viditelnosti správy skupin v hlavním menu registráře. [Odkaz v hlavním menu](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
 
