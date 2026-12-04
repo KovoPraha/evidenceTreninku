@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+KLUB-ROZVOJ-01 · 5. 12. 2026 · Vývoj doporučuje interní rozpis služeb jako první pilot kvůli existujícím rolím u akce a možnosti ověřit výsledek na jednom závodě. Výběr přísluší vedení. [Rozbor klubových agend](AUDIT-PRILEZITOSTI-A-NAPADY.md#klub-rozvoj-01).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## D2026-12-04-TRAINER72

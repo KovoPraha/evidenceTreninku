@@ -1,5 +1,7 @@
 # Aktuální session handoff
 
+KLUB-ROZVOJ-01 · 5. 12. 2026 · [Rozbor klubových agend](AUDIT-PRILEZITOSTI-A-NAPADY.md#klub-rozvoj-01) předán v [PR #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Vedení s pořadatelem posoudí první pilot podle rozpisu minulého závodu.
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).

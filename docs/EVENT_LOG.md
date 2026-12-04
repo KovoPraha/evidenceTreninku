@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+KLUB-ROZVOJ-01 · 5. 12. 2026 · Dokončena revize srpnových námětů, mapa devíti agend a devět návrhů s podmínkami přijetí. [Rozbor klubových agend](AUDIT-PRILEZITOSTI-A-NAPADY.md#klub-rozvoj-01).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## E2026-12-04-TRAINER72
