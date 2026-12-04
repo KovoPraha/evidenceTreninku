@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## E2026-12-04-OWNER-RELEASE
+
+KIS-OWNER-CHECK · NASAZENO. [PR #590](https://github.com/KovoPraha/evidenceTreninku/pull/590), [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47436811334). Čtecí detail ověřen v produkci. [Výsledek](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## E2026-12-04-TRAINER72
