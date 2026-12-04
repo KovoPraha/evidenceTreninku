@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+KLUB-ROZVOJ-01 · 5. 12. 2026 · KONCEPT. Vývoj dokončil analýzu ve větvi `codex/klub-analyza-20261205`. Vedení ověří přínos navrženého pilotu s pořadatelem. [Rozbor klubových agend](AUDIT-PRILEZITOSTI-A-NAPADY.md#klub-rozvoj-01).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
