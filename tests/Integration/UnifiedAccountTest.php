@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Integration;
@@ -26,16 +27,17 @@ final class UnifiedAccountTest extends TestCase
         self::assertSame(1, (int)$pdo->query("SELECT COUNT(*) FROM verejni_uzivatele WHERE email='coach@example.test'")->fetchColumn());
     }
 
-    public function testExistingCustomerIsLinkedWithoutDuplicateAndTrainerCanUseShopLogin(): void
+    public function testUnreviewedCollisionKeepsBothStaffAndPublicIdentitiesSeparate(): void
     {
         $pdo = $this->migratedDatabase();
         $pdo->exec("INSERT INTO verejni_uzivatele(id,jmeno,prijmeni,email,heslo_hash,email_overeno,aktivni,session_version) VALUES(4,'Coach','Customer','coach@example.test','old',1,1,1)");
 
         $identity = \unifiedAccountAuthenticate($pdo, 'COACH@example.test', 'TrainerPassword123!');
-        self::assertNotNull($identity);
-        self::assertSame(7, (int)$identity['trainer']['id']);
-        self::assertSame(4, (int)$identity['public']['id']);
-        self::assertSame(7, (int)$identity['public']['trener_id']);
+        self::assertNull($identity);
+        $staff = $pdo->query('SELECT * FROM treneri WHERE id=7')->fetch(PDO::FETCH_ASSOC);
+        self::assertNull(\unifiedAccountEnsureTrainerCustomer($pdo, $staff));
+        self::assertNull($pdo->query('SELECT trener_id FROM verejni_uzivatele WHERE id=4')->fetchColumn());
+        self::assertSame('old', $pdo->query('SELECT heslo_hash FROM verejni_uzivatele WHERE id=4')->fetchColumn());
         self::assertSame(1, (int)$pdo->query("SELECT COUNT(*) FROM verejni_uzivatele WHERE email='coach@example.test'")->fetchColumn());
     }
 
@@ -65,7 +67,8 @@ final class UnifiedAccountTest extends TestCase
         $hash = password_hash('TrainerPassword123!', PASSWORD_DEFAULT);
         $statement = $pdo->prepare("INSERT INTO treneri VALUES(7,'Coach','coach@example.test',?,'admin',1,1)");
         $statement->execute([$hash]);
-        $pdo->exec('CREATE TABLE verejni_uzivatele(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,email TEXT NOT NULL UNIQUE,heslo_hash TEXT NOT NULL,email_overeno INTEGER NOT NULL DEFAULT 0,aktivni INTEGER NOT NULL DEFAULT 1,session_version INTEGER NOT NULL DEFAULT 1)');
+        $pdo->exec('CREATE TABLE verejni_uzivatele(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,email TEXT NOT NULL UNIQUE,'
+            . 'heslo_hash TEXT NOT NULL,email_overeno INTEGER NOT NULL DEFAULT 0,aktivni INTEGER NOT NULL DEFAULT 1,session_version INTEGER NOT NULL DEFAULT 1)');
         $pdo->exec("CREATE TABLE planovane_treninky(id INTEGER PRIMARY KEY,datum TEXT NOT NULL,stav TEXT NOT NULL DEFAULT 'planovany')");
         return $pdo;
     }
