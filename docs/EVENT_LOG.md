@@ -49,6 +49,8 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-04-WA06** · Opravy viditelnosti soustředění a QR v detailu nasazeny jako `4f619b8b`. [produkční nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47434142677) a čtecí kontroly PASS. [Výsledky přejímky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění).
+
 **E2026-12-04-WA05** · Vlastník schválil obě opravy po přejímce a nasazení. [oprava detailu soustředění](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění).
 
 **E2026-12-04-WA04** · [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) odkryla dvě odchylky v detailu, přesměrování a dekódování profilového QR prošlo pro obě role.
