@@ -8,6 +8,8 @@ Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produ
 
 ## WA-ROSTER-01
 
+WA-MENU-01 · Oprava viditelnosti správy skupin v hlavním menu registráře. [Odkaz v hlavním menu](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
+
 WA-ROSTER-01/02 · NASAZENO. [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) na `40949e09` SUCCESS. Přímý odkaz i QR pro rodiče a sportovce anonymně 403 s `no-referrer` (4/4 PASS). Přihlášená klubová přejímka otevřená. [Skupiny WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
 
 ## STAFF-CLAIM-MAIL-01

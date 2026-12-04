@@ -175,7 +175,8 @@ final class StaffWorkspaceRegistryTest extends TestCase
                     $all[] = $item['route'];
                 }
             }
-            self::assertLessThanOrEqual($position === 'registrar' ? 4 : 3, count($primary), $position);
+            self::assertSame($position === 'registrar', in_array('roster_whatsapp_admin.php', $primary, true), $position);
+            self::assertLessThanOrEqual($position === 'registrar' ? 5 : 3, count($primary), $position);
             self::assertSame([], array_intersect($primary, $advanced), $position);
             self::assertEqualsCanonicalizing($all, array_merge($primary, $advanced), $position);
         }

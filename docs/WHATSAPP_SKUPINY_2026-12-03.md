@@ -2,6 +2,12 @@
 
 **WA-ROSTER-01 · NASAZENO · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
+## Odkaz v hlavním menu
+
+WA-MENU-01, 4. 12. 2026. Vlastník nahlásil chybějící odkaz po přihlášení na pracovní pozici. Odkaz je registrovaný u registráře, hlavní menu i rozcestník ho ale filtrují do pokročilých agend. Vývoj KIS na větvi `codex/whatsapp-admin-menu-20261204` doplní pozvánky mezi hlavní trasy registráře. Akceptace vyžaduje viditelný odkaz ve skupině KIS a soupisky, jediný výskyt v menu a dosavadní omezení přístupu. Závislostí je sdílený registr pracovních pozic. Další krok je ověření horní navigace a cílové stránky.
+
+Před úpravou regresní test ověřil chybějící trasu registráře (FAIL). Po doplnění hlavní trasy prošly testy pracovních pozic a skupin WhatsApp, 20 testů a 2412 tvrzení.
+
 ## Společné vydání s TV
 
 Vlastník 3. 12. 2026 schválil sloučení a produkční nasazení s druhým vláknem. [PR #576](https://github.com/KovoPraha/evidenceTreninku/pull/576) prošel 11 kontrolami a je v hlavní větvi jako `fe2d4509`. Po začlenění [TV změn #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) spustí správce TV vydání jeden společný chráněný deploy. Vlákno WhatsApp ověří dokončení migrace, dostupnost aplikace a anonymní přístup k administraci, odkazu a QR. Další krok klubu je přihlášená přejímka přes testovací skupinu.

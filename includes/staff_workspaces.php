@@ -499,9 +499,10 @@ function staffPositionPrimaryRoutes(): array
         'sports_lead' => ['sprava_vsech_treninku.php','sprava_zavodu.php','prehled_vsech_vykazu.php'],
 
 
-        'registrar' => ['sprava_sportovcu.php','kis_roster_hierarchy_admin.php','eshop_identity_admin.php',
-
-    'registration_texts_admin.php'],
+        'registrar' => [
+            'sprava_sportovcu.php', 'kis_roster_hierarchy_admin.php', 'roster_whatsapp_admin.php',
+            'eshop_identity_admin.php', 'registration_texts_admin.php',
+        ],
         'program_coordinator' => ['club_program_offers_admin.php','eshop_events_admin.php','verejny_velodrom_admin.php'],
 
 

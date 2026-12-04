@@ -29,6 +29,10 @@ by duplikoval společnou obsluhu. Konce bez času zahrnují celý místní den.
 Při výpadku zůstane poslední získaný obsah do známého konce platnosti.
 [Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání).
 
+## D2026-12-04-WA01
+
+Správa skupin patří do běžné navigace registráře v oddílu KIS a soupisky, vedle čtyř dosavadních hlavních agend. Obě navigace používají stejný výběr tras a dosavadní oprávnění. [Odkaz v hlavním menu](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
+
 ## D2026-12-03-WA05
 
 Obě vlákna se dohodla na jednom vydání z výsledného main, aby nevznikla dvě postupná přepnutí produkce. Vlákno TV spravuje dispatch a kontrolu TV, vlákno WhatsApp kontroluje pozvánky. [Rozsah a výsledek](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
