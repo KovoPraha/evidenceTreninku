@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-04-TRAINER72
+
+Vlastník schválil obecnou platnost 72 hodin pro novou obnovu trenérského hesla, aby ji trenér mohl vyřídit během tří dnů. Uložená expirace stávajících odkazů a kontrola vazeb při použití zůstávají v platnosti. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 ## D2026-12-03-TV03 — společné vydání TV a WhatsApp
 
 Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.

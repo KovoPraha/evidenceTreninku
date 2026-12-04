@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 
 TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).

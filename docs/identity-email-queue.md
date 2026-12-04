@@ -1,5 +1,15 @@
 # Ověřovací a obnovovací e-maily
 
+## AUTH-TRAINER-72H
+
+Vlastník Marek dne 4. 12. 2026 schválil 72 hodin pro nově vydané trenérské odkazy, testy, chráněné nasazení a jedno adresné odeslání po vydání. Větev `codex/trainer-reset-72h-20261204`, samostatný worktree `kis-trainer-reset-72h-20261204`.
+Původní žádost i administrativní vystavení měly každé vlastní hodinový limit a text. Obě cesty používají společnou dobu a zprávu. Dříve vydaným tokenům zůstane uložená expirace. Změna nevyžaduje migraci.
+Akceptace zahrnuje hranici 72 hodin, jednorázovost, administrativní vystavení, CI, chráněné vydání a přijetí nové zprávy transportem v interním auditu. Nastavení hesla a přihlášení potvrzuje příjemce.
+Předpokladem vydání je průchod auditu Composeru. Zámek bezpečnostní opravy JWT se posouvá z 4.2.8 na 4.2.10 v téže řadě.
+
+
+Lokální integrační ověření PASS, 13 testů a 122 kontrol. Pokrývá obě cesty, hranici expirace, zachování starší expirace a jednorázovost. Audit závislostí PASS. Další krok je CI, produkční vydání a kontrola konkrétní nové zprávy v soukromém auditu.
+
 ## AUTH-MAIL-05 — společný přehled pošty, kontrolní kopie a bezpečné opakování (24. 11. 2026)
 
 **Stav: NASAZENO; přihlášené UAT a doručení do schránky otevřené.**

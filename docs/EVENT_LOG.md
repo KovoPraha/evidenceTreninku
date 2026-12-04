@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## E2026-12-04-TRAINER72
+
+Zahájena schválená úprava platnosti trenérské obnovy a ověření obou cest vydání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 Průběžná evidence významných změn stavu, plánů, implementací, ověření a předání.
 Časy/dny jsou Europe/Prague, pokud zdroj neuvádí UTC. Nové záznamy přidávej
 nahoru s jedinečným ID `EYYYY-MM-DD-NN`, vazbou na práci a odkazy.
