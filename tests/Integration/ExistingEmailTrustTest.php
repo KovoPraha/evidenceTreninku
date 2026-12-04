@@ -73,10 +73,28 @@ final class ExistingEmailTrustTest extends TestCase
         self::assertSame(0, (int)$pdo->query('SELECT aktivni FROM verejni_uzivatele WHERE id=1')->fetchColumn());
     }
 
+    public function testStaffEmailCollisionBlocksFirstPasswordAndInvalidatesEarlierLink(): void
+    {
+        $pdo = $this->database();
+        (require dirname(__DIR__, 2) . '/migrations/20261124160000_existing_email_trust.php')['up']($pdo);
+        $keys = ['keys' => ['v1' => random_bytes(32)], 'active_version' => 'v1', 'index_key' => random_bytes(32)];
+        (require dirname(__DIR__, 2) . '/migrations/20261019100000_auth_mail_outbox.php')['up']($pdo);
+        $queued = \passwordResetQueueRequest($pdo, 'import@example.test', 'https://example.test/reset.php', $keys);
+        self::assertTrue($queued['issued']);
+        $pdo->exec("INSERT INTO treneri VALUES (7,' IMPORT@example.test ')");
+        self::assertNull(\passwordResetResolveTarget($pdo, 'import@example.test'));
+        $mail = $pdo->query('SELECT * FROM auth_mail_outbox')->fetch();
+        self::assertFalse(\authMailTokenIsCurrent($pdo, $mail));
+        self::assertNull(\passwordResetConsume($pdo, $queued['token'], 'First import password 123!'));
+        self::assertSame(0, (int)$pdo->query('SELECT aktivni FROM verejni_uzivatele WHERE id=1')->fetchColumn());
+        self::assertSame(0, (int)$pdo->query('SELECT COUNT(*) FROM public_account_activation_events')->fetchColumn());
+    }
+
     private function database(): PDO
     {
         $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
         $pdo->exec('PRAGMA foreign_keys=ON');
+        $pdo->exec('CREATE TABLE treneri(id INTEGER PRIMARY KEY,email TEXT)');
         $pdo->exec('CREATE TABLE verejni_uzivatele('
             . 'id INTEGER PRIMARY KEY,email TEXT,heslo_hash TEXT,aktivni INTEGER,email_overeno INTEGER,'
             . 'session_version INTEGER,trener_id INTEGER,registrovan TEXT,verifikacni_token TEXT,'

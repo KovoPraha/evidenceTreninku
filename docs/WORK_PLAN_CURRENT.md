@@ -1,4 +1,5 @@
 # Průběžný plán, registr rozpracované a plánované práce
+KIS-ACT-KOLIZE · K REVIZI. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize). Místní testy prošly. Produkční výpis a rozhodnutí o vlastníkovi adresy čekají na soukromý přístup správce.
 
 TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok zelené CI po opravě JWT auditu a chráněná konfigurace. Provoz NOT RUN.
 

@@ -83,6 +83,20 @@ final class ImportedAccountActivationTest extends TestCase
         self::assertSame(0, (int)$pdo->query('SELECT aktivni FROM verejni_uzivatele WHERE id=1')->fetchColumn());
     }
 
+    public function testAdminCanDistinguishStaffAndPublicMatchesIncludingPaddedEmails(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec("UPDATE account_person_roles SET status='approved'");
+        $pdo->exec("UPDATE treneri SET email=' PARENT@example.test ' WHERE id=7");
+        $decision = \importedAccountInviteEligibility($pdo, 1);
+        self::assertSame('blocked', $decision['mode']);
+        self::assertStringContainsString('veřejné účty #1; pracovní účty #7.', $decision['reason']);
+        $pdo->exec("UPDATE verejni_uzivatele SET email=' PARENT@example.test ' WHERE id=2");
+        $decision = \importedAccountInviteEligibility($pdo, 1);
+        self::assertStringContainsString('veřejné účty #1, #2; pracovní účty #7.', $decision['reason']);
+        $this->expectInviteBlocked($pdo);
+    }
+
     public function testVerifiedExistingAccountReceivesResetAndKeepsApprovedChildren(): void
     {
         $pdo = $this->database();

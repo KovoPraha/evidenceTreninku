@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-04-KOLIZE
+
+Správce rozhodne o příjemci až po kontrole všech účtů a jejich vazeb. Na žádost vlastníka ze 4. 12. je přípustná čtecí diagnostika. Shoda adresy, schválené `self` ani neaktivní pracovní účet samy nepovolují přepsat kontakt, propojit identity nebo vydat první heslo. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize).
+
 ## TRAINING-TELEGRAM-01 — 4. 12. 2026
 
 První pilot omezen na jediný již existující aktivní pracovní účet vlastníka. Žádné odhadování ID ani přidávání trenérských rolí; Telegram identitu doloží párovací zpráva. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).

@@ -1,4 +1,5 @@
 # Deník událostí projektu
+KIS-ACT-KOLIZE · K REVIZI. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize). Místní testy prošly. Produkční výpis a rozhodnutí o vlastníkovi adresy čekají na soukromý přístup správce.
 
 4. 12. TRAINING-TELEGRAM-01: audit zastavil vydání na staré JWT závislosti; pouze jwt-library aktualizována na 4.2.10, audit PASS. [Důkaz](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#opravná-závislost-před-nasazením).
 

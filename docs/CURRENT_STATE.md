@@ -1,4 +1,5 @@
 # Aktuální stav projektu
+KIS-ACT-KOLIZE · K REVIZI. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize). Místní testy prošly. Produkční výpis a rozhodnutí o vlastníkovi adresy čekají na soukromý přístup správce.
 
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
 Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
