@@ -1,5 +1,31 @@
 # KIS: aktivace importovaných účtů rodičů
 
+## KIS-ACT-AUDIT
+
+Vlastník Marek, 4. 12. 2026. Schválena diagnostika dalších případů. Větev `codex/identity-diagnosis-20261204`, samostatný worktree `kis-identity-diagnosis-20261204`. Čtecí přehled importovaných účtů a chráněný stav trenérských obnov, následně kontrola pravidel v nasazené aplikaci. Akceptace zahrnuje počet unikátních účtů, vysvětlení rozdílů mezi cestami a odlišení očekávaných blokací od závad. Provozní data zůstanou v KIS, do Gitu patří pouze souhrny.
+
+### Výsledek produkčního čtení 4. 12. 2026
+
+Registrářský přehled bez filtru měl 10 stran, 1 878 řádků kontaktů a vazeb a 1 083 různých veřejných účtů. Počítáno jednou podle ID účtu. Každý účet je zařazen podle první překážky, kterou aplikace zobrazila.
+
+| Další krok podle produkčního přehledu | Účty |
+| --- | ---: |
+| Kontrola importovaných vazeb | 1 061 |
+| Nejednoznačná adresa | 13 |
+| Existující přístup s možností obnovy | 7 |
+| Lze nabídnout aktivaci | 1 |
+| Nevhodná kontaktní adresa nebo už propojený účet | 1 |
+
+Všech 13 účtů s kolizí bylo neaktivních s ověřeným e-mailem. Ve výběru všech 1 146 veřejných účtů se každá z těchto adres vyskytovala právě jednou. V pracovním seznamu měla každá jednu aktivní shodu. U jednoho případu měla stejnou adresu také čtveřice deaktivovaných pracovních účtů. U dvou veřejných účtů byla zobrazena schválená vazba na sebe, u jedenácti pouze čekající vazby. Shoda adres nedokládá totožnost držitelů.
+
+[Chráněný produkční stav trenérských obnov](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47426451608) použil databázovou transakci pouze pro čtení. Z 31 aktivních pracovních účtů bylo 30 způsobilých pro obnovu, z toho 12 už má veřejnou vazbu. Agregovaný výstup konkrétní důvod u jediného blokovaného účtu neuvádí. Tyto počty měří jiné pravidlo než 13 blokovaných pozvánek.
+
+### Příčina a navržená oprava
+
+V nasazené verzi `2657c855` kontroluje `importedAccountInviteEligibility` shodu veřejné adresy se všemi pracovními účty ještě před stavem importovaných vazeb. Veřejná obnova používá vlastní pravidla pro aktivitu a důvěryhodnost importu. Úspěšné pracovní přihlášení může prostřednictvím `unifiedAccountEnsureTrainerCustomer` automaticky připojit dosud nepropojený veřejný účet podle stejné adresy. V tomto místě chybí potvrzení totožnosti pro kolidující importované účty. Kontrola skutečného přihlášení by mohla změnit data, proto se ověřovala pravidla v kódu a na syntetických datech. Diagnostika nedoložila žádné chybné skutečné propojení. Šest lokálních integračních sad na syntetických datech prošlo (31 testů, 230 kontrol). Produkční změna, odeslání a přihlášení za vlastníka nebyly součástí tohoto auditu.
+
+Doporučení pro registráře je přednostně ověřit vlastníka u zbývající schválené vazby na sebe, u čekajících vazeb ověřit i vztah k osobě a případ s více historickými účty posoudit samostatně. Pro aplikaci navrhujeme sjednotit posouzení kolize při aktivaci, prvním hesle i propojení při přihlášení. U sporného importu může pracovník pokračovat v oprávněné pracovní části a propojení veřejné části má vyžadovat doložené rozhodnutí. [Otevřený PR #581](https://github.com/KovoPraha/evidenceTreninku/pull/581) řeší diagnostiku a první heslo. Kontrola připojení při pracovním přihlášení vyžaduje samostatnou úpravu.
+
 ## KIS-PARENT-LINK-01 — oprávnění při propojení rodiče (21. 11. 2026)
 
 Stav: KÓD NASAZEN, přihlášené UAT otevřené; [PR #507](https://github.com/KovoPraha/evidenceTreninku/pull/507) sloučený. Vlastník: vývoj KIS. Větev `codex/parent-link-permissions-20261121`, samostatný worktree z `origin/main` v `C:\Users\Marek\Documents\Codex\evidencePavel-parent-link-20261121`. Zadání vlastníka pokrývá opravu a syntetické ověření správy vazeb; neautorizuje zápis do produkčních účtů ani lidskou přejímku.
