@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
+
 ## D2026-12-04-TRAINER72
 
 Vlastník schválil obecnou platnost 72 hodin pro novou obnovu trenérského hesla, aby ji trenér mohl vyřídit během tří dnů. Uložená expirace stávajících odkazů a kontrola vazeb při použití zůstávají v platnosti. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).

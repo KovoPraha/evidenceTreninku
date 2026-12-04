@@ -22,13 +22,28 @@ function importedAccountInviteEligibility(PDO $pdo, int $accountId): array
         return ['account' => $account ?: [], 'mode' => 'blocked', 'reason' => 'Účet nemá vhodnou kontaktní adresu.'];
     }
     $email = mb_strtolower(trim((string)$account['email']), 'UTF-8');
-    $duplicates = $pdo->prepare('SELECT COUNT(*) FROM verejni_uzivatele WHERE LOWER(email)=?');
-    $duplicates->execute([$email]);
-    $trainer = $pdo->prepare('SELECT COUNT(*) FROM treneri WHERE LOWER(email)=?');
-    $trainer->execute([$email]);
-    if ((int)$duplicates->fetchColumn() !== 1 || (int)$trainer->fetchColumn() !== 0) {
-        return ['account' => $account, 'mode' => 'blocked', 'reason' => 'E-mail není jednoznačný mezi účty.'];
+    ['public' => $publicIds, 'staff' => $staffIds] = importedAccountEmailMatches($pdo, $email);
+    if ($publicIds !== [$accountId] || $staffIds !== []) {
+        $matches = [];
+        if ($publicIds !== []) {
+            $matches[] = 'veřejné účty #' . implode(', #', $publicIds);
+        }
+        if ($staffIds !== []) {
+            $matches[] = 'pracovní účty #' . implode(', #', $staffIds);
+        }
+        $detail = $matches === [] ? 'Žádný odpovídající účet.' : 'Shody: ' . implode('; ', $matches) . '.';
+        return ['account' => $account, 'mode' => 'blocked',
+            'reason' => 'E-mail není jednoznačný mezi účty. ' . $detail . ' Ověřte vlastníka adresy a vazby.'];
     }
+    if (!importedAccountRolesReady($pdo, $accountId)) {
+        return ['account' => $account, 'mode' => 'blocked', 'reason' => 'Nejprve ověřte a schvalte všechny importované vazby.'];
+    }
+    $mode = (int)$account['aktivni'] === 1 && (int)$account['email_overeno'] === 1 ? 'reset' : 'activate';
+    return ['account' => $account, 'mode' => $mode, 'reason' => ''];
+}
+
+function importedAccountRolesReady(PDO $pdo, int $accountId): bool
+{
     $roleSql = 'SELECT r.status,r.relation_role,r.source,'
         . '(r.valid_from<=CURRENT_TIMESTAMP AND (r.valid_to IS NULL OR r.valid_to>CURRENT_TIMESTAMP)) AS is_current '
         . 'FROM account_person_roles r '
@@ -51,11 +66,7 @@ function importedAccountInviteEligibility(PDO $pdo, int $accountId): array
             $approved++;
         }
     }
-    if ($approved < 1 || $pending > 0) {
-        return ['account' => $account, 'mode' => 'blocked', 'reason' => 'Nejprve ověřte a schvalte všechny importované vazby.'];
-    }
-    $mode = (int)$account['aktivni'] === 1 && (int)$account['email_overeno'] === 1 ? 'reset' : 'activate';
-    return ['account' => $account, 'mode' => $mode, 'reason' => ''];
+    return $approved > 0 && $pending === 0;
 }
 
 /** Admin reviewed invitation. Each account is committed independently for safe bulk processing. */

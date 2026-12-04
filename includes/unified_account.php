@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/password_security.php';
 require_once __DIR__ . '/staff_email_policy.php';
+require_once __DIR__ . '/existing_email_trust.php';
 
 final class UnifiedAccountException extends RuntimeException
 {
 }
 
-/** @return array<string,mixed> */
-function unifiedAccountEnsureTrainerCustomer(PDO $pdo, array $trainer): array
+/** @return array<string,mixed>|null A collision leaves the authenticated staff identity separate. */
+function unifiedAccountEnsureTrainerCustomer(PDO $pdo, array $trainer): ?array
 {
     $trainerId = (int)($trainer['id'] ?? 0);
     $email = strtolower(trim((string)($trainer['email'] ?? '')));
@@ -30,28 +31,32 @@ function unifiedAccountEnsureTrainerCustomer(PDO $pdo, array $trainer): array
         if (staffAccountHasTechnicalEmail($pdo, $trainerId, true)) {
             throw new UnifiedAccountException('Technická adresa se nepoužívá pro zákaznický účet.');
         }
-        $byTrainer = $pdo->prepare('SELECT * FROM verejni_uzivatele WHERE trener_id=? LIMIT 1');
+        $lock = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
+        $current = $pdo->prepare('SELECT email,heslo,aktivni FROM treneri WHERE id=?' . $lock);
+        $current->execute([$trainerId]);
+        $fresh = $current->fetch(PDO::FETCH_ASSOC);
+        if (!$fresh || !(int)$fresh['aktivni'] || strtolower(trim((string)$fresh['email'])) !== $email
+            || !hash_equals((string)$fresh['heslo'], $passwordHash)) {
+            throw new UnifiedAccountException('Pracovní účet se změnil. Přihlaste se znovu.');
+        }
+        $byTrainer = $pdo->prepare('SELECT * FROM verejni_uzivatele WHERE trener_id=?' . $lock);
         $byTrainer->execute([$trainerId]);
         $account = $byTrainer->fetch(PDO::FETCH_ASSOC);
+        if (!$account || strtolower(trim((string)$account['email'])) !== $email) {
+            $matches = importedAccountEmailMatches($pdo, $email);
+            if ($matches['public'] !== [] || $matches['staff'] !== [$trainerId]) {
+                if ($ownTransaction) {
+                    $pdo->commit();
+                }
+                return null;
+            }
+        }
         if (!$account) {
-            $byEmail = $pdo->prepare('SELECT * FROM verejni_uzivatele WHERE LOWER(email)=? LIMIT 1');
-            $byEmail->execute([$email]);
-            $account = $byEmail->fetch(PDO::FETCH_ASSOC);
-            if ($account && $account['trener_id'] !== null && (int)$account['trener_id'] !== $trainerId) {
-                throw new UnifiedAccountException('E-mail je už propojen s jiným trenérským účtem.');
-            }
-            if ($account) {
-                $pdo->prepare(
-                    'UPDATE verejni_uzivatele SET trener_id=?,heslo_hash=?,email_overeno=1,aktivni=1 '
-                    . 'WHERE id=? AND (trener_id IS NULL OR trener_id=?)'
-                )->execute([$trainerId, $passwordHash, (int)$account['id'], $trainerId]);
-            } else {
-                $pdo->prepare(
-                    'INSERT INTO verejni_uzivatele '
-                    . '(jmeno,prijmeni,email,heslo_hash,email_overeno,aktivni,trener_id) '
-                    . 'VALUES (?,?,?,?,1,1,?)'
-                )->execute([$name, '', $email, $passwordHash, $trainerId]);
-            }
+            $pdo->prepare(
+                'INSERT INTO verejni_uzivatele '
+                . '(jmeno,prijmeni,email,heslo_hash,email_overeno,aktivni,trener_id) '
+                . 'VALUES (?,?,?,?,1,1,?)'
+            )->execute([$name, '', $email, $passwordHash, $trainerId]);
         } else {
             $pdo->prepare(
                 'UPDATE verejni_uzivatele SET email=?,heslo_hash=?,email_overeno=1,aktivni=1 WHERE id=?'
@@ -92,8 +97,6 @@ function unifiedAccountAuthenticate(PDO $pdo, string $email, string $password): 
         if (password_verify($password, (string)$public['heslo_hash'])) {
             return ['public' => $public, 'trainer' => null];
         }
-        // Stejný e-mail mohl historicky vzniknout zvlášť u trenéra a zákazníka.
-        // Při shodě s trenérským heslem účty bezpečně spojíme místo vytvoření duplicity.
     }
 
     $trainerStatement = $pdo->prepare(
@@ -115,5 +118,5 @@ function unifiedAccountAuthenticate(PDO $pdo, string $email, string $password): 
         $trainer['heslo'] = $newHash;
     }
     $public = unifiedAccountEnsureTrainerCustomer($pdo, $trainer);
-    return ['public' => $public, 'trainer' => $trainer];
+    return $public === null ? null : ['public' => $public, 'trainer' => $trainer];
 }

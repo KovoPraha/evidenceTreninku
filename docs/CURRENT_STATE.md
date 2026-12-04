@@ -1,5 +1,7 @@
 # Aktuální stav projektu
 
+KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
+
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.

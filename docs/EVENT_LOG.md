@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
+
 ## E2026-12-04-TRAINER72
 
 Zahájena schválená úprava platnosti trenérské obnovy a ověření obou cest vydání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).

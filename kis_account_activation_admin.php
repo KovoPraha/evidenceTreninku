@@ -5,7 +5,7 @@ if (!isset($pdo) || !$pdo instanceof PDO) {
     throw new RuntimeException('Database bootstrap unavailable.');
 }
 require_once __DIR__ . '/csrf_helper.php';
-require_once __DIR__ . '/includes/imported_account_activation.php';
+require_once __DIR__ . '/includes/account_owner_review.php';
 require_once __DIR__ . '/includes/app_url.php';
 if (!isset($_SESSION['trener_id']) || !roleAtLeast('admin')) {
     http_response_code(403);
@@ -27,6 +27,25 @@ $notice = '';
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_verify((string)($_POST['csrf_token'] ?? ''))) {
         $errors[] = 'Formulář vypršel. Obnovte stránku.';
+    } elseif (($_POST['action'] ?? '') === 'verify_owner') {
+        try {
+            if (($_POST['owner_checked'] ?? '') !== '1') {
+                throw new ImportedAccountActivationException('Potvrďte nezávislé ověření vlastníka obou účtů.');
+            }
+            accountOwnerVerifyAndLink(
+                $pdo,
+                (int)($_POST['public_id'] ?? 0),
+                (int)($_POST['staff_id'] ?? 0),
+                (string)($_POST['verified_email'] ?? ''),
+                (int)$_SESSION['trener_id'],
+                (string)($_POST['reason'] ?? '')
+            );
+            $notice = 'Ověření vlastníka a propojení účtů bylo zapsáno do auditu.';
+        } catch (ImportedAccountActivationException $exception) {
+            $errors[] = $exception->getMessage();
+        } catch (Throwable $exception) {
+            $errors[] = 'Propojení se nepodařilo. Obnovte přehled.';
+        }
     } elseif (($_POST['reviewed'] ?? '') !== '1') {
         $errors[] = 'Před odesláním potvrďte individuální kontrolu vybraných účtů a adres.';
     } else {
@@ -57,6 +76,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
     }
 }
+$review = null;
+if (isset($_GET['review_id'])) {
+    try {
+        $review = accountOwnerReview($pdo, (int)$_GET['review_id']);
+    } catch (ImportedAccountActivationException $exception) {
+        $errors[] = $exception->getMessage();
+    }
+}
 $search = mb_substr(trim((string)($_GET['q'] ?? '')), 0, 100, 'UTF-8');
 $filter = (string)($_GET['status'] ?? 'all');
 if (!in_array($filter, ['all','no_account','pending_role','inactive','unverified','ready','active'], true)) {
@@ -65,9 +92,13 @@ if (!in_array($filter, ['all','no_account','pending_role','inactive','unverified
 $page = max(1, min(10000, (int)($_GET['page'] ?? 1)));
 $where = [];
 $params = [];
+if (isset($_GET['review_id'])) {
+    $where[] = 'u.id=?';
+    $params[] = (int)$_GET['review_id'];
+}
 if ($search !== '') {
     $where[] = '(s.jmeno LIKE ? OR s.prijmeni LIKE ? OR c.display_name LIKE ? OR u.email LIKE ? OR c.emails_json LIKE ?)';
-    $params = array_fill(0, 5, '%' . $search . '%');
+    array_push($params, ...array_fill(0, 5, '%' . $search . '%'));
 }
 $where[] = match ($filter) {
     'no_account' => 'u.id IS NULL',
@@ -147,6 +178,38 @@ foreach ($rows as $row) {
 <div class="alert alert-info"><?= kisActivationH($notice) ?>
 </div><?php endif; ?>
 
+<section class="card card-body mb-3">
+<h2 class="h5">Ověření vlastníka dvou účtů</h2>
+<form method="get">
+<label for="review-id">ID veřejného účtu</label>
+<input id="review-id" type="number" min="1" name="review_id" required>
+<button class="btn btn-outline-primary" type="submit">Zobrazit vazby</button>
+</form>
+<?php if ($review !== null): ?>
+<p>Veřejný účet #<?= (int)$review['public']['id'] ?> · <?= kisActivationH($review['email']) ?> · <?= (int)$review['public']['aktivni'] ? 'aktivní' : 'neaktivní' ?> · <?= (int)$review['public']['email_overeno'] ? 'ověřený e-mail' : 'neověřený e-mail' ?> ·
+pracovní vazba <?= $review['public']['trener_id'] === null ? 'žádná' : '#' . (int)$review['public']['trener_id'] ?>.</p>
+<ul><?php foreach ($review['staff'] as $candidate): ?>
+<li>Pracovní účet #<?= (int)$candidate['id'] ?> <?= kisActivationH($candidate['jmeno']) ?> · <?= (int)$candidate['aktivni'] ? 'aktivní' : 'deaktivovaný' ?> ·
+veřejná vazba <?= $candidate['linked_id'] === null ? 'žádná' : '#' . (int)$candidate['linked_id'] ?>.</li>
+<?php endforeach; ?>
+<?php foreach ($review['roles'] as $relation): ?>
+<li>Sportovec #<?= (int)$relation['sportovec_id'] ?> · <?= kisActivationH($relation['relation_role']) ?> · <?= kisActivationH($relation['status']) ?></li>
+<?php endforeach; ?></ul>
+<?php if ($review['reason'] !== ''): ?><p><?= kisActivationH($review['reason']) ?></p>
+<?php else: ?>
+<form method="post">
+<?= csrf_field() ?>
+<input type="hidden" name="action" value="verify_owner">
+<input type="hidden" name="public_id" value="<?= (int)$review['public']['id'] ?>">
+<input type="hidden" name="staff_id" value="<?= (int)$review['staff'][0]['id'] ?>">
+<label class="form-label">Ověřená kontaktní adresa <input class="form-control" type="email" name="verified_email" required></label>
+<label class="form-label">Způsob ověření totožnosti a vazeb <input class="form-control" name="reason" minlength="10" maxlength="800" required></label>
+<label class="form-check"><input class="form-check-input" type="checkbox" name="owner_checked" value="1" required>
+Nezávisle jsem ověřil/a, že obě uvedená ID patří téže osobě a vazby jsou správné.</label>
+<button class="btn btn-primary" type="submit">Potvrdit vlastníka a propojit účty</button>
+</form>
+<?php endif; ?><?php endif; ?>
+</section>
 <form method="get" class="row g-2 mb-3">
 <div class="col-md-6">
 <input class="form-control" name="q" value="<?= kisActivationH($search) ?>" placeholder="Jméno, příjmení nebo e-mail">
@@ -230,6 +293,9 @@ foreach ($rows as $row) {
 <td><?= kisActivationH($row['invite_status'] ?: '—') ?>
 </td>
 <td><?= kisActivationH($step) ?>
+<?php if ($id > 0 && $decision['mode'] === 'blocked'): ?>
+<a href="?review_id=<?= $id ?>">Prověřit vlastníka a vazby</a>
+<?php endif; ?>
 </td>
 </tr><?php endforeach; ?>
 <?php if ($rows === []): ?>

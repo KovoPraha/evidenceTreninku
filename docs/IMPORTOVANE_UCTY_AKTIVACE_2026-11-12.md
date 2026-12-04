@@ -1,5 +1,11 @@
 # KIS: aktivace importovaných účtů rodičů
 
+## KIS-OWNER-CHECK
+
+Vlastník Marek schválil obecnou opravu, syntetické testy a chráněné vydání. Větev `codex/kis-owner-check-20261204`, samostatný worktree `kis-owner-check-20261204`. Při kolizi zůstává pracovní přihlášení dostupné bez zákaznické identity. Spojení smí správce provést až po nezávislém ověření obou účtů a jejich vazeb v jednotlivém auditovaném kroku. Případová kontrola pouze čtecí. Akceptace zahrnuje staré odkazy, pracovní a zákaznické přihlášení, ochranu při změně údajů a zachování historie.
+
+Implementace využívá stávající administrační oprávnění, ochranu CSRF a audit aktivačních událostí. Nový čtecí detail zobrazí obě strany vazby. Samostatné potvrzení znovu kontroluje vybrané účty, ověřenou adresu, stav importu a vztahy v jedné transakci. Při propojení se zneplatní původní relace a obnovy. Kolize s více pracovními účty včetně historických vyžaduje samostatné posouzení. Existující výslovná propojení se zachovávají. Lokální cílené integrační a smluvní testy pokryly 53 scénářů a 332 kontrol, včetně selhání auditu, starého odkazu a kolize s historickým účtem.
+
 ## KIS-PARENT-LINK-01 — oprávnění při propojení rodiče (21. 11. 2026)
 
 Stav: KÓD NASAZEN, přihlášené UAT otevřené; [PR #507](https://github.com/KovoPraha/evidenceTreninku/pull/507) sloučený. Vlastník: vývoj KIS. Větev `codex/parent-link-permissions-20261121`, samostatný worktree z `origin/main` v `C:\Users\Marek\Documents\Codex\evidencePavel-parent-link-20261121`. Zadání vlastníka pokrývá opravu a syntetické ověření správy vazeb; neautorizuje zápis do produkčních účtů ani lidskou přejímku.

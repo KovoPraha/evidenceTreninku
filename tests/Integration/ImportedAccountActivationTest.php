@@ -83,6 +83,20 @@ final class ImportedAccountActivationTest extends TestCase
         self::assertSame(0, (int)$pdo->query('SELECT aktivni FROM verejni_uzivatele WHERE id=1')->fetchColumn());
     }
 
+    public function testAdminCanDistinguishStaffAndPublicMatchesIncludingPaddedEmails(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec("UPDATE account_person_roles SET status='approved'");
+        $pdo->exec("UPDATE treneri SET email=' PARENT@example.test ' WHERE id=7");
+        $decision = \importedAccountInviteEligibility($pdo, 1);
+        self::assertSame('blocked', $decision['mode']);
+        self::assertStringContainsString('veřejné účty #1; pracovní účty #7.', $decision['reason']);
+        $pdo->exec("UPDATE verejni_uzivatele SET email=' PARENT@example.test ' WHERE id=2");
+        $decision = \importedAccountInviteEligibility($pdo, 1);
+        self::assertStringContainsString('veřejné účty #1, #2; pracovní účty #7.', $decision['reason']);
+        $this->expectInviteBlocked($pdo);
+    }
+
     public function testVerifiedExistingAccountReceivesResetAndKeepsApprovedChildren(): void
     {
         $pdo = $this->database();
@@ -176,6 +190,57 @@ final class ImportedAccountActivationTest extends TestCase
             'https://example.test/activate.php',
             $this->keys
         ));
+    }
+
+    public function testOwnerReviewRequiresEvidenceAndCommitsOnlyTheExactUnlinkedPair(): void
+    {
+        require_once dirname(__DIR__, 2) . '/includes/account_owner_review.php';
+        $pdo = $this->database();
+        $pdo->exec("ALTER TABLE kis_person_contacts ADD COLUMN account_state TEXT DEFAULT 'disabled_reset_required'");
+        $pdo->exec("INSERT INTO treneri VALUES(8,'PARENT@example.test')");
+        foreach (['jmeno TEXT', 'aktivni INTEGER DEFAULT 1', 'heslo TEXT', 'session_version INTEGER DEFAULT 1'] as $column) {
+            $pdo->exec('ALTER TABLE treneri ADD COLUMN ' . $column);
+        }
+        $hash = password_hash('Trainer password 123!', PASSWORD_DEFAULT);
+        $pdo->prepare('UPDATE treneri SET heslo=? WHERE id=8')->execute([$hash]);
+        $pdo->exec('UPDATE verejni_uzivatele SET email_overeno=1 WHERE id=1');
+        self::assertNotSame('', \accountOwnerReview($pdo, 1)['reason']);
+        $pdo->exec("UPDATE account_person_roles SET status='approved'");
+        self::assertSame('', \accountOwnerReview($pdo, 1)['reason']);
+        $reason = 'Osobní kontrola vlastníka a obou účtů.';
+        foreach ([[7, 7, 'parent@example.test'], [8, 8, 'parent@example.test'], [8, 7, 'changed@example.test']] as [$staff, $actor, $address]) {
+            try {
+                \accountOwnerVerifyAndLink($pdo, 1, $staff, $address, $actor, $reason);
+                self::fail('Unverified pair accepted.');
+            } catch (\ImportedAccountActivationException) {
+                self::assertNull($pdo->query('SELECT trener_id FROM verejni_uzivatele WHERE id=1')->fetchColumn());
+            }
+        }
+        $pdo->exec('UPDATE verejni_uzivatele SET trener_id=8 WHERE id=2');
+        self::assertNotSame('', \accountOwnerReview($pdo, 1)['reason']);
+        $pdo->exec('UPDATE verejni_uzivatele SET trener_id=NULL WHERE id=2');
+        $pdo->exec("INSERT INTO treneri(id,email,aktivni) VALUES(9,' parent@example.test ',0)");
+        self::assertNotSame('', \accountOwnerReview($pdo, 1)['reason']);
+        $pdo->exec("UPDATE treneri SET email='former@example.test' WHERE id=9");
+        $pdo->exec("INSERT INTO password_reset_tokens(target_type,target_id,delivery_account_id) VALUES('public',1,1)");
+        $pdo->exec("CREATE TRIGGER reject_review BEFORE INSERT ON public_account_activation_events BEGIN SELECT RAISE(ABORT,'audit failure'); END");
+        try {
+            \accountOwnerVerifyAndLink($pdo, 1, 8, 'parent@example.test', 7, $reason);
+            self::fail('Audit failure must roll back link.');
+        } catch (\PDOException) {
+            self::assertNull($pdo->query('SELECT trener_id FROM verejni_uzivatele WHERE id=1')->fetchColumn());
+            self::assertNull($pdo->query('SELECT consumed_at FROM password_reset_tokens')->fetchColumn());
+        }
+        $pdo->exec('DROP TRIGGER reject_review');
+        \accountOwnerVerifyAndLink($pdo, 1, 8, 'parent@example.test', 7, $reason);
+        $linked = $pdo->query('SELECT * FROM verejni_uzivatele WHERE id=1')->fetch();
+        self::assertSame([8, 1, 2], [(int)$linked['trener_id'], (int)$linked['aktivni'], (int)$linked['session_version']]);
+        self::assertSame($hash, $linked['heslo_hash']);
+        self::assertSame(2, (int)$pdo->query('SELECT session_version FROM treneri WHERE id=8')->fetchColumn());
+        self::assertNotNull($pdo->query('SELECT consumed_at FROM password_reset_tokens')->fetchColumn());
+        self::assertSame(1, (int)$pdo->query("SELECT COUNT(*) FROM public_account_activation_events WHERE action='owner_verified_link' AND actor_trainer_id=7 AND account_id=1")->fetchColumn());
+        self::assertNotSame('', \accountOwnerReview($pdo, 1)['reason']);
+        self::assertSame(0, (int)$pdo->query('SELECT COUNT(*) FROM auth_mail_outbox')->fetchColumn());
     }
 
     private function expectInviteBlocked(PDO $pdo): void
