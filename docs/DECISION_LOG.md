@@ -4,6 +4,45 @@
 
 Vlastník schválil obecnou platnost 72 hodin pro novou obnovu trenérského hesla, aby ji trenér mohl vyřídit během tří dnů. Uložená expirace stávajících odkazů a kontrola vazeb při použití zůstávají v platnosti. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
+## TRAINING-TELEGRAM-01 — 4. 12. 2026
+
+První pilot omezen na jediný již existující aktivní pracovní účet vlastníka. Žádné odhadování ID ani přidávání trenérských rolí; Telegram identitu doloží párovací zpráva. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).
+
+## D2026-12-01-CLUB-REPO — samostatný projekt a první Telegram zápis
+
+Vlastník potvrdil soukromý KovoPraha/klubovy-asistent a prioritu postupovat
+po krocích: běžné zápisy přes klubový bot, Ricky čte a učí se z evidence.
+Nové repo vlastní architekturu/runtime asistenta, KIS vlastní databázi/doménu/API.
+Čtecí inventura potvrdila Ubuntu 26.04 pod WSL2 a aktivní NanoClaw službu;
+Windows/Hyper-V není blokátor již existujícího Linux prostředí.
+Pro MVP navržen lehký samostatný bot, místo předčasné kopie celé NanoClaw
+instalace s osobními moduly; model zůstává nezávislý a vyměnitelný.
+Samostatná NanoClaw instance zůstává alternativou. [Plán a návazné ADR](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+Politika přijetí a provozní implementace tím nejsou rozhodnuté ani provedené.
+
+## D2026-12-01-CLUB-AI — místní klubová instance a širší schopnosti
+
+Vlastník upřesnil běh na této stanici s Rickym a rozsah téměř samostatného
+AI asistenta: evidence, paměť/učení, vybrané trenérské zdroje/Dropbox,
+minulé plány, web a topení BMR HC64. Nahrazuje se původní preferovaný
+server/formulářový bot; osobní cesta zůstává. Návrh je samostatná modulová
+instance s OS izolací, novou pamětí a identitami. Sdílet lze kód a určené
+klubové zdroje, ne osobní runtime. Veřejné publikum nedostává automaticky
+interní data. Zachováno výslovné HC64 pravidlo vlastníka: změny až po potvrzení
+konkrétní karty; budoucí dva klienti vyžadují společnou řízenou službu.
+[Koncept v2](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md); instalace/aktivace NOT RUN.
+
+## D2026-12-01-TRAINING-TELEGRAM — oddělení veřejného vstupu od Rickyho
+
+Požadavek vlastníka: osobní ovládání přes Rickyho a veřejný Telegram pro trenéry
+prakticky bez ověřování, bez přístupu k čemukoli Rickyho. Návrh Codexu:
+samostatný bot/služba/klíč a omezený příjem hlášení v KIS; osobní cesta používá
+vlastní servisní identitu. Veřejný účet není ověřený trenér. Doporučené hlášení
+ke kontrole, přímé neověřené přijetí a jednorázové propojení jsou dosud varianty,
+nikoli schválená politika. Stanice není nutnost; host se vybere po ověření možností.
+[Koncept a důvody](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md). Implementace/provoz NOT RUN.
+
+
 ## D2026-12-03-TV03 — společné vydání TV a WhatsApp
 
 Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.
@@ -1111,3 +1150,29 @@ shodné; authUAT kvůlibrowserAPI NOTRUN. HJSprototypy a původníWIP zachované
 19. 11. 2026 — CATSORT finální sloupce/mapa původních klíčů39testů/4869kontrol,12lokálních profilů, plný PHPStan/styl/source contract PASS. Nadbytečné list kontroly nahrazeny přesnou mapou bez potlačení pravidel nebo rozšíření typů; asociativní klíče i velká int ID/ceny mají diferenciální pokrytí. Původní brány/případy stejné, finální CI čekají.
 
 19. 11. 2026 — CATSORT přijaty jednorázové tuple klíče: přesná shoda i původní fallback, všechny pevné order/name cíle≥20% na obou DB, původní SQL/transakční sekvence a všechny tolerance zachované. **P11-CATSORT NASAZENO:** [plán](CATALOG_READ_PERFORMANCE_2026-11-07.md#p11-catsort--řazení-katalogu-19-11-2026), [výsledky](verification/catalog-sort-20261119/RESULTS.md). #500/62c00649, [deploy44473829467](https://github.com/KovoPraha/evidenceTreninku/actions/runs/44473829467) SUCCESS,13CI. 10000/1000 přehledHTTP 318.8→237.3ms / 232.7→164.0ms;30native/82HTTP scénářů naDB/4pixelpáry PASS. SQL3outside/6insideTX stejné. Přihlášené produkční UAT NOT RUN; WIP zachovaný.
+
+
+## 1. 12. 2026 — Telegram MVP implementace
+
+Vlastník výslovně zadal přímé platné zápisy bez schvalování, původ přes bota.
+Implementace ve vlastní větvi codex/telegram-training-api-20261201.
+Technický aktér jen audituje vazbu soupisky; uvedené jméno není přihlášení trenéra.
+Veřejný write token a osobní Ricky read token jsou oddělené.
+Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymous sweep. Deploy/aktivace NOT RUN.
+[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+
+## 1. 12. 2026 — TRAINING-TELEGRAM-01 v5 hlasový zápis plánu
+
+Nové zadání vlastníka nahrazuje standalone textovou šablonu: výběr vlastního
+existujícího plánu, hlasová délka, jmenná účast a náplň, bez schvalování.
+Implementace ve stejných PR #563 a klubovy-asistent #1; produkce NOT RUN.
+[Plán, rozhodnutí a průběžné výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#revize-v5--hlasový-zápis-existujícího-plánu-rozpracováno).
+Lokální Whisper byl ověřen českým syntetickým hlasem v odděleném kontejneru.
+KIS používá serverové vazby Telegram účtů na trenéry; konkrétní vazby dosud
+nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověření PASS:
+2586 PHP testů / 61021 tvrzení, MariaDB 11.4 souběh, PHPStan, PSR-12,
+15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.
+
+Volba: deterministický průvodce místo odhadu účasti; revision plánu proti
+změně během diktování, atomický zápis docházky a původu. Model není autorita
+pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už existují.

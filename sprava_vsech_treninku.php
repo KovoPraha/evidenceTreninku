@@ -83,8 +83,8 @@ $sql    = "
     SELECT t.id, t.datum, t.napln, t.poznamka, t.obrazky, t.kategorie, t.delka,
            GROUP_CONCAT(DISTINCT tr.jmeno ORDER BY tr.jmeno SEPARATOR ', ') AS trenere
     FROM treninky t
-    JOIN trenink_trener tt ON t.id = tt.trenink_id
-    JOIN treneri tr ON tt.trener_id = tr.id
+    LEFT JOIN trenink_trener tt ON t.id = tt.trenink_id
+    LEFT JOIN treneri tr ON tt.trener_id = tr.id
     LEFT JOIN trenink_skupina  tg ON t.id = tg.trenink_id
     LEFT JOIN trenink_podskupina tp ON t.id = tp.trenink_id
     WHERE 1=1
@@ -125,6 +125,8 @@ try {
     $flashError = 'Chyba při načítání tréninků.';
 }
 $canonicalLabels = trainingRosterBridgeTrainingLabels($pdo, $treninky);
+require_once __DIR__ . '/includes/training_bot.php';
+$botSources = isset($pdo) && $pdo instanceof PDO ? trainingBotSources($pdo, $treninky) : [];
 
 // Batch načtení účastníků – 1 dotaz místo N (oprava N+1)
 $ucastniciByTrenink = [];
@@ -335,7 +337,11 @@ $csrfToken = csrf_token();
                             <i class="bi bi-chevron-down"></i>
                         </button>
                     </td>
-                    <td class="fw-semibold"><?= h($t['datum']) ?></td>
+                    <td class="fw-semibold"><?= h($t['datum']) ?>
+                        <?php if (isset($botSources[(int) $t['id']])): ?>
+                            <span class="badge bg-secondary">Přes bota</span>
+                        <?php endif; ?>
+                    </td>
                     <td class="text-muted"><?= h($dayCz) ?></td>
                     <td>
                         <?php if ($km): ?>
