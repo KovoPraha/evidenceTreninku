@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-04-ACTAUDIT
+
+KIS-ACT-AUDIT. Během diagnostiky zůstaly produkční kontroly pouze čtecí. Přihlášení za vlastníka by mohlo samo změnit vazbu. Rozhodnutí o jednotlivých účtech vyžaduje ověření vlastníka a vztahu ke sportovci. [Výsledky](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-audit).
+
 ## D2026-12-04-TRAINER72
 
 Vlastník schválil obecnou platnost 72 hodin pro novou obnovu trenérského hesla, aby ji trenér mohl vyřídit během tří dnů. Uložená expirace stávajících odkazů a kontrola vazeb při použití zůstávají v platnosti. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).

@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## E2026-12-04-ACTAUDIT
+
+Dokončena čtecí kontrola aktivací a trenérských obnov. Potvrzeno 13 kolizí, produkční účty a pošta bez zásahu. [Diagnostika dalších účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-audit).
+
 ## E2026-12-04-TRAINER72
 
 Zahájena schválená úprava platnosti trenérské obnovy a ověření obou cest vydání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
