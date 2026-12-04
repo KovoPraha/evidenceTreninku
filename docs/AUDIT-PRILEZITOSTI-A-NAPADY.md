@@ -54,6 +54,8 @@ Analýza dokončena, devět rozšíření má stav **KONCEPT**. Výběr pilotu p
 
 Místní ověření dokumentace ve Windows prošlo. `php tools/check-current-docs.php` a `git diff --check` mají výsledek **PASS**. Samostatná kontrola potvrdila všech 45 různých místních cílů odkazů v prosincovém rozboru.
 
+Dokumentace byla commitována a větev odeslána k revizi. Stav při předání je otevřený [PR #593](https://github.com/KovoPraha/evidenceTreninku/pull/593).
+
 ## Historický podklad ze srpna 2026
 
 > **Status v projektu (4. 8. 2026):** Informační produktový podklad, nikoli
