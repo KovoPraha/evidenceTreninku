@@ -22,6 +22,8 @@ Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produ
 
 ## WA-ROSTER-01
 
+WA-CAMP-UAT-01 · [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
+
 WA-MENU-01 · NASAZENO / PŘIHLÁŠENÝ REGISTRÁŘ PASS. [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583) → `2657c855`; [nasazení 47421125382](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47421125382) SUCCESS. Po obnovení produkčního rozcestníku je „Skupiny WhatsApp“ přímo pod „KIS a soupisky“ a volba otevře správu. [Ověření](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
 
 WA-ROSTER-01/02 · NASAZENO. [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) na `40949e09` SUCCESS. Přímý odkaz i QR pro rodiče a sportovce anonymně 403 s `no-referrer` (4/4 PASS). Přihlášená klubová přejímka otevřená. [Skupiny WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
