@@ -1,5 +1,7 @@
 # Aktuální session handoff
 
+AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
 Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
 [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563). Provoz dosud NOT RUN.

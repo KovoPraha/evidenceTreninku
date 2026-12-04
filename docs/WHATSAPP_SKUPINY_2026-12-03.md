@@ -8,6 +8,8 @@ WA-MENU-01, 4. 12. 2026. Vlastník nahlásil chybějící odkaz po přihlášen�
 
 Před úpravou regresní test ověřil chybějící trasu registráře (FAIL). Po doplnění hlavní trasy prošly testy pracovních pozic a skupin WhatsApp, 20 testů a 2412 tvrzení.
 
+Přihlášený syntetický registrář na místní MariaDB otevřel skutečný pracovní rozcestník. Odkaz byl jednou v horním menu, jednou přímo v boční nabídce a jednou v hlavní části rozcestníku, vždy mimo sbalené nástroje. Přechod z menu na formulář správy vrátil HTTP 200. [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583).
+
 ## Společné vydání s TV
 
 Vlastník 3. 12. 2026 schválil sloučení a produkční nasazení s druhým vláknem. [PR #576](https://github.com/KovoPraha/evidenceTreninku/pull/576) prošel 11 kontrolami a je v hlavní větvi jako `fe2d4509`. Po začlenění [TV změn #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) spustí správce TV vydání jeden společný chráněný deploy. Vlákno WhatsApp ověří dokončení migrace, dostupnost aplikace a anonymní přístup k administraci, odkazu a QR. Další krok klubu je přihlášená přejímka přes testovací skupinu.

@@ -9,7 +9,7 @@ Nová funkce je v produkci po [PR #524](https://github.com/KovoPraha/evidenceTre
 - Filtrovat lze podle oblasti, stavu, přesné e-mailové adresy a reference žádosti. U zprávy je vidět počet pokusů, čas dalšího pokusu nebo přijetí a důvod chyby. Bezpečnostní odkaz ani celé tělo zprávy se v přehledu nezobrazuje.
 - `pending` čeká na worker, `processing` se zpracovává, `failed` vyžaduje kontrolu důvodu, `cancelled` se již nemá odeslat. `sent` je na stránce označeno **přijato transportem**: PHP `mail()` zprávu přijalo, ale samo to nedokazuje doručení do schránky.
 - Administrátor může u jednotlivé vhodné zprávy zadat důvod, potvrdit opakování a podle potřeby připojit skutečnou skrytou kopii (BCC). BCC je výchozně vypnutá, po zapnutí nejvýše na 7 dní a platí jen pro výslovně vybranou dosud neodeslanou zprávu. Kopie obsahuje i jednorázový odkaz.
-- Nový ověřovací odkaz a rodičovský či dětský odkaz pro obnovu platí 3 dny. Odkaz pro trenérský reset platí 60 minut. Opakování starého nebo již přijatého autentizačního e-mailu vydá nový odkaz; starý se nemá dále používat.
+- Nový ověřovací odkaz a rodičovský či dětský odkaz pro obnovu platí 3 dny. Nově vydaný odkaz pro trenérský reset platí 72 hodin. Opakování starého nebo již přijatého autentizačního e-mailu vydá nový odkaz; starý se nemá dále používat.
 
 ## Před testem
 

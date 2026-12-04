@@ -7,8 +7,10 @@ namespace Tests\Integration;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
+require_once dirname(__DIR__, 2) . '/includes/funkce.php';
 require_once dirname(__DIR__, 2) . '/includes/trainer_password_reset.php';
 require_once dirname(__DIR__, 2) . '/includes/trainer_access_readiness.php';
+require_once dirname(__DIR__, 2) . '/includes/mail_admin_unified.php';
 
 final class TrainerPasswordResetTest extends TestCase
 {
@@ -35,6 +37,7 @@ final class TrainerPasswordResetTest extends TestCase
             return true;
         }, $this->keys));
         self::assertSame('coach@example.test', $sent[0][0]);
+        self::assertStringContainsString('Odkaz je platný 72 hodin.', $sent[0][1]);
         self::assertNotNull(\trainerPasswordResetConsume($pdo, $first['token'], 'New coach password 123!'));
         self::assertTrue(password_verify('New coach password 123!', $pdo->query('SELECT heslo FROM treneri WHERE id=1')->fetchColumn()));
         self::assertSame(2, (int)$pdo->query('SELECT session_version FROM treneri WHERE id=1')->fetchColumn());
@@ -158,7 +161,10 @@ final class TrainerPasswordResetTest extends TestCase
     {
         $pdo = $this->database();
         $request = \trainerPasswordResetQueueRequest($pdo, 'coach@example.test', 'https://example.test/reset', $this->keys, 1700000000);
-        self::assertNull(\trainerPasswordResetConsume($pdo, $request['token'], 'Expired password 123!', 1700003601));
+        $expiry = 1700000000 + 72 * 3600;
+        self::assertNotNull(\trainerPasswordResetLookup($pdo, $request['token'], $expiry - 1));
+        self::assertNotNull(\trainerPasswordResetLookup($pdo, $request['token'], $expiry));
+        self::assertNull(\trainerPasswordResetConsume($pdo, $request['token'], 'Expired password 123!', $expiry + 1));
         self::assertNotSame(\one_time_token_hash(\ONE_TIME_TOKEN_PASSWORD_RESET, $request['token']), $pdo->query('SELECT token_hash FROM trainer_password_reset_tokens')->fetchColumn());
         $pdo->exec("CREATE TRIGGER reject_mail BEFORE INSERT ON auth_mail_outbox BEGIN SELECT RAISE(ABORT,'test'); END");
         try {
@@ -168,6 +174,38 @@ final class TrainerPasswordResetTest extends TestCase
             self::assertSame(1, (int)$pdo->query('SELECT COUNT(*) FROM trainer_password_reset_tokens')->fetchColumn());
             self::assertFalse($pdo->inTransaction());
         }
+    }
+
+    public function testAdminIssuesNewThreeDayLinkAndPreservesEarlierExpiry(): void
+    {
+        $pdo = $this->database();
+        $audit = require dirname(__DIR__, 2) . '/migrations/20261122120000_password_reset_request_audit.php';
+        $audit['up']($pdo);
+        $migration = require dirname(__DIR__, 2) . '/migrations/20261124120000_mail_admin_unified.php';
+        $migration['up']($pdo);
+        $old = $this->request($pdo);
+        $oldExpiry = time() + 3600;
+        $pdo->prepare('UPDATE trainer_password_reset_tokens SET expires_at=?')->execute([gmdate('Y-m-d H:i:s', $oldExpiry)]);
+        self::assertSame('sent', \authMailProcessOne($pdo, static fn (): bool => true, $this->keys));
+
+        $start = time();
+        $session = $_SESSION ?? [];
+        $_SESSION['trener_id'] = 7;
+        $_SESSION['role'] = 'admin';
+        try {
+            \mailAdminAuthResend($pdo, 1, 7, 'Nový odkaz na žádost trenéra', true, $this->keys, null, 'https://example.test/reset?pro=trener');
+        } finally {
+            $_SESSION = $session;
+        }
+        $end = time();
+        $mail = $pdo->query('SELECT * FROM auth_mail_outbox WHERE id=2')->fetch();
+        $body = \authMailDecrypt($mail, $this->keys);
+        self::assertStringContainsString('Odkaz je platný 72 hodin.', $body);
+        self::assertSame(1, preg_match('/#token=([^\s]+)/', $body, $matches));
+        self::assertNotNull(\trainerPasswordResetLookup($pdo, $matches[1], $start + 72 * 3600));
+        self::assertNull(\trainerPasswordResetLookup($pdo, $matches[1], $end + 72 * 3600 + 1));
+        self::assertNotNull(\trainerPasswordResetLookup($pdo, $old['token'], $oldExpiry));
+        self::assertNull(\trainerPasswordResetLookup($pdo, $old['token'], $oldExpiry + 1));
     }
 
     private function request(PDO $pdo): array

@@ -7,6 +7,12 @@ require_once __DIR__ . '/auth_mail_outbox.php';
 require_once __DIR__ . '/staff_email_policy.php';
 
 const TRAINER_PASSWORD_RESET_PURPOSE = 'trainer-password-reset-v1';
+const TRAINER_PASSWORD_RESET_TTL_HOURS = 72;
+
+function trainerPasswordResetMailBody(string $link): string
+{
+    return "Pro nastavení nového hesla k trenérskému účtu otevřete odkaz:\n{$link}\n\nOdkaz je platný " . TRAINER_PASSWORD_RESET_TTL_HOURS . " hodin. Pokud jste o změnu nežádali, zprávu ignorujte.";
+}
 
 /** Admin-maintained address, proved by possession of the emailed token. Never link accounts by email. */
 function trainerPasswordResetTarget(PDO $pdo, string $email, bool $lock = false): ?array
@@ -57,7 +63,7 @@ function trainerPasswordResetQueueRequest(PDO $pdo, string $email, string $reset
             return ['accepted' => true, 'issued' => false, 'token' => null];
         }
         $stage = 'token_insert_error';
-        $issued = one_time_token_issue(TRAINER_PASSWORD_RESET_PURPOSE, 3600, $now);
+        $issued = one_time_token_issue(TRAINER_PASSWORD_RESET_PURPOSE, TRAINER_PASSWORD_RESET_TTL_HOURS * 3600, $now);
         $insert = $pdo->prepare(
             'INSERT INTO trainer_password_reset_tokens(trainer_id,recipient_email,session_version,public_account_id,public_session_version,token_hash,expires_at) VALUES(?,?,?,?,?,?,?)'
         );
@@ -72,7 +78,7 @@ function trainerPasswordResetQueueRequest(PDO $pdo, string $email, string $reset
             $issued['hash'],
             $target['recipient_email'],
             'Obnova trenérského hesla — Kovopraha',
-            "Pro nastavení nového hesla k trenérskému účtu otevřete odkaz:\n{$link}\n\nOdkaz je platný 60 minut. Pokud jste o změnu nežádali, zprávu ignorujte.",
+            trainerPasswordResetMailBody($link),
             $keys
         );
         if ($auditRequestId !== null) {
