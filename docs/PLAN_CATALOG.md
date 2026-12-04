@@ -17,6 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
+| PL-training-telegram-20261201 | [KIS integrace klubového asistenta a Rickyho](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) | IN_PROGRESS / TRAINING-TELEGRAM-01 | Přímý platný zápis a oddělené Ricky read implementovány; probíhají testy, provoz NOT RUN. |
 | PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | PARTIAL / WA-ROSTER-01 | Nasazeno přes #574 a #578, produkční odkaz a QR anonymně 4/4 PASS. Přihlášená klubová přejímka otevřená. |
 | PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | PARTIAL / MODULAR-REFACTOR-01/M2 | M1 [nasazena](verification/modular-refactor-20261202/RESULTS.md), M2 [místně ověřena](verification/modular-refactor-m2-shop-20261202/RESULTS.md), Linux CI/produkce a přihlášené UAT otevřené. |
 | PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | NASAZENO / UI-UX-AUDIT-01, UAT otevřené | [Výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026), [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) → `94536963` po 20/20 CI, [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) SUCCESS; přihlášené UAT NOT RUN. |

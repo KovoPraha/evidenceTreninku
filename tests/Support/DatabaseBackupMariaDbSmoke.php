@@ -211,7 +211,7 @@ try {
 
     $manifestPath = $backupRoot . DIRECTORY_SEPARATOR . basename((string)$payload['manifest']);
     $manifest = json_decode((string)file_get_contents($manifestPath), true, 512, JSON_THROW_ON_ERROR);
-    if (($manifest['ownership_contract'] ?? '') !== '2026-12-03.1') {
+    if (($manifest['ownership_contract'] ?? '') !== '2026-12-04.1') {
         throw new RuntimeException('Database backup smoke used an unexpected ownership contract.');
     }
     $expectedColumnContract = [
@@ -351,7 +351,7 @@ try {
 
 
         'member_fee_agreements', 'member_fee_period_decisions', 'club_program_admissions',
-        'training_closures', 'training_closure_revisions', 'training_closure_reviews',
+        'training_closures', 'training_closure_revisions', 'training_closure_reviews', 'training_bot_submissions',
         'training_schedule_mutex', 'training_schedule_events', 'training_personal_excuses',
         'sports_event_participation', 'sports_event_revisions', 'sports_activity_statements',
         'medical_clearance_policies', 'medical_clearance_watches', 'medical_clearance_records',
