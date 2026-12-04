@@ -115,6 +115,13 @@ final class RosterWhatsappTest extends TestCase
         $events = \rosterWhatsappByEvent($this->cards());
         $links = \rosterWhatsappEventLinks($events, 1, 'family', 20);
         self::assertStringContainsString('whatsapp_pozvanka.php?context=family&amp;id=' . $group . '"', $links);
+        foreach (['family', 'athlete'] as $context) {
+            $html = \rosterWhatsappEventLinks($events, 1, $context, 20);
+            $path = 'whatsapp_pozvanka.php?context=' . $context . '&amp;id=' . $group;
+            self::assertStringContainsString('href="' . $path . '"', $html);
+            self::assertStringContainsString('<summary>Zobrazit QR kód</summary>', $html);
+            self::assertStringContainsString('src="' . $path . '&amp;qr=1"', $html);
+        }
         self::assertStringNotContainsString('CampTwo', $links);
         self::assertStringNotContainsString('chat.whatsapp.com', $links);
         self::assertSame('', \rosterWhatsappEventLinks($events, 1, 'family', 21));

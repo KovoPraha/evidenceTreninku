@@ -6,7 +6,9 @@ TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze 
 Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
 [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563). Provoz dosud NOT RUN.
 TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
-WA-CAMP-UAT-01 · [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
+WA-CAMP-FIX-01 · [Oprava detailu a výsledky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění). Obě role, obě soustředění, odkaz a dekódovaný QR v detailu 4/4 PASS. Vydání schváleno.
+
+WA-CAMP-UAT-01 · Před opravou [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
 
 WA-MENU-01 · NASAZENO / PŘIHLÁŠENÝ REGISTRÁŘ PASS. [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583) → `2657c855`; [nasazení 47421125382](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47421125382) SUCCESS. Po obnovení produkčního rozcestníku je „Skupiny WhatsApp“ přímo pod „KIS a soupisky“ a volba otevře správu. [Ověření](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
 

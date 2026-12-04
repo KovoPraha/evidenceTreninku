@@ -2,6 +2,12 @@
 
 **WA-ROSTER-01 · NASAZENO · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
+## Oprava detailu soustředění
+
+WA-CAMP-FIX-01 · Vlastník schválil opravu obou odchylek, opakování přejímky a vydání. Vývoj KIS, větev `codex/whatsapp-camp-detail-fix-20261204`, worktree evidencePavel-whatsapp-roster-plan. Sportovní účet smí vidět akci své soupisky podle identity ze session a členství k datu akce. Detail musí nabídnout odkaz i rozbalitelný QR ke konkrétní autorizované skupině. Přejímka zopakuje veřejné i soupiskové soustředění před a po potvrzení účasti a kontrolu cizí osoby.
+
+**Opakovaná přejímka před vydáním PASS.** Ve stejné izolované instalaci PHP/SQLite jako při reprodukci rodič přes skutečný formulář přihlásil dítě na veřejné i soupiskové soustředění. Obě účasti byly potvrzeny. Sportovec způsobilý k účasti viděl cílený detail už před přihlášením, pozvánku až po potvrzení. Pro obě role a obě akce byl odkaz i rozbalitelný QR přímo na kartě dané akce. Kontrola následovala HTML cesty z detailu, ověřila přesný cíl přesměrování 302 a dekódovala SVG pomocí ZXing. Všechny čtyři dvojice vedly na shodnou testovací adresu. Rodina bez účasti a sportovec z jiné soupisky žádnou pozvánku nezískali. Soupiskové soustředění se cizímu sportovci nezobrazilo. Cílené PHPUnit 28 testů / 195 tvrzení PASS. Testovací adresa byla syntetická, vstup do živé skupiny WhatsApp nebyl předmětem tohoto běhu.
+
 ## Přejímka skupiny soustředění
 
 WA-CAMP-UAT-01, 4. 12. 2026. Vlastník požaduje ověřit účast, zobrazení skupiny přímo v detailu a obě cesty do WhatsAppu. Vývoj KIS ověří nasazený kód na izolované skupině s rodičovskou vazbou a sportovním účtem, před a po potvrzení účasti. Kontrola zahrne skutečný cíl přesměrování a dekódování obrázku QR. V produkční administraci zatím není evidovaná skupina. Pro ověření platnosti pozvánky v samotném WhatsAppu je potřeba pozvánka testovací skupiny. Větev `codex/whatsapp-camp-acceptance-20261204`, worktree evidencePavel-whatsapp-roster-plan.

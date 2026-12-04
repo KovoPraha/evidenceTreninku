@@ -81,7 +81,19 @@ unset($_SESSION['member_calendar_charge_id']);
 $today = new DateTimeImmutable('today');
 $from = $view === 'calendar' ? $month : $today;
 $to = $view === 'calendar' ? $month->modify('last day of this month') : $today->modify('+1 year');
-$events = clubCalendarEvents($pdo, $from->format('Y-m-d'), $to->format('Y-m-d'), $accountId, false);
+$athlete = isset($_SESSION['sportovec_pristup_id'])
+    ? childAccessIdentity($pdo, (int)$_SESSION['sportovec_pristup_id'])
+    : null;
+if ($athlete !== null) {
+    header('Cache-Control: private, no-store');
+}
+$events = clubCalendarEvents(
+    $pdo,
+    $from->format('Y-m-d'),
+    $to->format('Y-m-d'),
+    $accountId,
+    athletePersonId: $athlete !== null ? (int)$athlete['sportovec_id'] : null
+);
 $participants = $accountId === null ? [] : accountPersonEligibleParticipants($pdo, $accountId);
 $eligible = [];
 foreach ($events as $event) {
@@ -144,7 +156,7 @@ appUiAssets(); ?></head>
   <?php if ($success !== ''): ?><div class="alert alert-success"><?=memberCalendarH($success)?>
   <?php if ($chargeLinkId > 0):?> <a class="alert-link" href="platba_predpisu.php?id=<?=$chargeLinkId?>">Zobrazit částku, VS a QR platbu</a><?php endif;?></div>
   <?php endif; ?>
-  <?php if ($accountId === null): ?>
+  <?php if ($accountId === null && $athlete === null): ?>
   <div class="alert alert-info">Bez přihlášení vidíte veřejné akce.
       <a href="prihlaseni.php?redirect=<?=rawurlencode('klubovy_kalendar.php?zobrazeni='.$view)?>">Přihlaste se</a> pro klubový a soupiskový plán.</div>
   <?php endif; ?>
@@ -236,7 +248,7 @@ appUiAssets(); ?></head>
       </div></article></div>
     <?php endforeach; ?>
     <?php if ($events === []): ?><div class="col-12"><div class="alert alert-light border">
-    <p class="mb-2">V příštím roce nejsou žádné klubové akce, které můžete vidět.</p><?php if ($accountId === null): ?>
+    <p class="mb-2">V příštím roce nejsou žádné klubové akce, které můžete vidět.</p><?php if ($accountId === null && $athlete === null): ?>
     <a class="btn btn-primary" href="prihlaseni.php?redirect=<?=rawurlencode('klubovy_kalendar.php?zobrazeni=register')?>">Přihlásit se pro klubové akce</a>
     <?php endif; ?></div></div><?php endif; ?>
     </div>

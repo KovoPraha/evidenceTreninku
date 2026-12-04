@@ -224,7 +224,14 @@ function clubCalendarReplaceTargetsInTransaction(PDO $pdo, int $eventId, array $
 }
 
 /** @return list<array<string,mixed>> */
-function clubCalendarEvents(PDO $pdo, string $from, string $to, ?int $accountId = null, bool $staff = false): array
+function clubCalendarEvents(
+    PDO $pdo,
+    string $from,
+    string $to,
+    ?int $accountId = null,
+    bool $staff = false,
+    ?int $athletePersonId = null
+): array
 {
     $fromDate = DateTimeImmutable::createFromFormat('!Y-m-d', $from);
     $toDate = DateTimeImmutable::createFromFormat('!Y-m-d', $to);
@@ -239,7 +246,7 @@ function clubCalendarEvents(PDO $pdo, string $from, string $to, ?int $accountId 
     $statement->execute([$toDate->modify('+1 day')->format('Y-m-d 00:00:00'),$fromDate->format('Y-m-d 00:00:00')]);
     $rows = [];
     foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        if (!$staff && !clubCalendarAccountCanSee($pdo, (int)$row['id'], $accountId, (string)$row['visibility'])) {
+        if (!$staff && !clubCalendarAccountCanSee($pdo, (int)$row['id'], $accountId, (string)$row['visibility'], $athletePersonId)) {
             continue;
         }
         $rows[] = $row;
@@ -247,10 +254,20 @@ function clubCalendarEvents(PDO $pdo, string $from, string $to, ?int $accountId 
     return ClubCalendarRead::hydrate($pdo, $rows, $staff);
 }
 
-function clubCalendarAccountCanSee(PDO $pdo, int $eventId, ?int $accountId, string $visibility): bool
+function clubCalendarAccountCanSee(
+    PDO $pdo,
+    int $eventId,
+    ?int $accountId,
+    string $visibility,
+    ?int $athletePersonId = null
+): bool
 {
     if ($visibility === 'public') {
         return true;
+    }
+    if ($visibility === 'rosters' && $athletePersonId !== null) {
+        $eligibility = clubEventRosterEligibility($pdo, $eventId, $athletePersonId);
+        return $eligibility !== false && $eligibility['mode'] === 'roster_targeted';
     }
     if ($accountId === null || $accountId < 1 || $visibility === 'staff') {
         return false;

@@ -20,6 +20,20 @@ final class ClubCalendarTest extends TestCase
         $detail=\clubCalendarDetail($pdo,$event['id']);self::assertSame('planned',$detail['planning_status']);self::assertSame('rosters',$detail['visibility']);
     }
 
+    public function testAthleteSeesOnlyEventsForTheirOwnRosterAndPublicEvents(): void
+    {
+        $pdo = $this->database();
+        $camp = $this->event($pdo, ['activity_kind' => 'camp', 'visibility' => 'rosters', 'team_ids' => [10]]);
+        $this->event($pdo, ['visibility' => 'staff', 'team_ids' => [10]]);
+        $this->event($pdo, ['visibility' => 'rosters', 'team_ids' => [11]]);
+        $public = $this->event($pdo, ['visibility' => 'public']);
+        $events = \clubCalendarEvents($pdo, '2026-09-01', '2026-09-30', athletePersonId: 200);
+        self::assertEqualsCanonicalizing([$camp['id'], $public['id']], array_column($events, 'id'));
+        self::assertFalse(\clubCalendarAccountCanSee($pdo, $camp['id'], null, 'rosters', 201));
+        $pdo->prepare('DELETE FROM club_event_roster_targets WHERE event_id=?')->execute([$camp['id']]);
+        self::assertFalse(\clubCalendarAccountCanSee($pdo, $camp['id'], null, 'rosters', 200));
+    }
+
     public function testPublicVisibilityIsIndependentFromRegistration(): void
     {
         $pdo=$this->database();$event=$this->event($pdo,['visibility'=>'public','planning_status'=>'confirmed','team_ids'=>[]]);
