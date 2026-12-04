@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## E2026-12-04-TRAINER72-REL
+
+[PR #582](https://github.com/KovoPraha/evidenceTreninku/pull/582) byl sloučen a prošel produkčním vydáním. Interní audit potvrdil přijetí nové trenérské obnovy poštovním transportem na první pokus. Přijetí do schránky, nastavení hesla a přihlášení čekají na potvrzení příjemce. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 ## E2026-12-04-TRAINER72
 
 Zahájena schválená úprava platnosti trenérské obnovy a ověření obou cest vydání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).

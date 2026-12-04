@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+AUTH-TRAINER-72H · NASAZENO. Nové trenérské odkazy platí 72 hodin. [chráněné nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47418485051) prošlo. Transport přijal zprávu, přihlášení čeká na příjemce. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
 Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.

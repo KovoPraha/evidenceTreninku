@@ -8,7 +8,7 @@ Akceptace zahrnuje hranici 72 hodin, jednorázovost, administrativní vystavení
 Předpokladem vydání je průchod auditu Composeru. Souběžně sloučený PR #563 přinesl tutéž bezpečnostní opravu JWT na 4.2.10. Vydání přebírá jeho zámek.
 
 
-Lokální integrační ověření PASS, 13 testů a 122 kontrol. Pokrývá obě cesty, hranici expirace, zachování starší expirace a jednorázovost. Audit závislostí PASS. Další krok je CI, produkční vydání a kontrola konkrétní nové zprávy v soukromém auditu.
+Lokální integrační ověření PASS, 13 testů a 122 kontrol. Pokrývá obě cesty, hranici expirace, zachování starší expirace a jednorázovost. Audit závislostí PASS. Všech 11 kontrol na GitHubu prošlo včetně 2 613 testů PHPUnit (61 599 kontrol) a MariaDB 10.3/11.4. [PR #582](https://github.com/KovoPraha/evidenceTreninku/pull/582) sloučen do main jako `1d2b2786`. [chráněné nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47418485051) ověřilo zálohu, aktivaci nové verze a HTTP kontrolu. Interní audit potvrdil přijetí nové trenérské obnovy poštovním transportem na první pokus. Přijetí do schránky, nastavení hesla a přihlášení čekají na potvrzení příjemce.
 
 ## AUTH-MAIL-05 — společný přehled pošty, kontrolní kopie a bezpečné opakování (24. 11. 2026)
 
