@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-04-TRAINER72
+
+Vlastník schválil obecnou platnost 72 hodin pro novou obnovu trenérského hesla, aby ji trenér mohl vyřídit během tří dnů. Uložená expirace stávajících odkazů a kontrola vazeb při použití zůstávají v platnosti. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+
 ## TRAINING-TELEGRAM-01 — 4. 12. 2026
 
 První pilot omezen na jediný již existující aktivní pracovní účet vlastníka. Žádné odhadování ID ani přidávání trenérských rolí; Telegram identitu doloží párovací zpráva. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).

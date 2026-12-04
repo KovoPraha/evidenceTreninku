@@ -301,7 +301,7 @@ function mailAdminAuthResend(PDO $pdo, int $id, int $actorId, string $reason, bo
                 || strcasecmp((string)$trainer['recipient_email'], (string)$old['recipient_email']) !== 0) {
                 throw new MailAdminException('Trenérský účet nebo adresa se změnily; nový odkaz nelze vydat.');
             }
-            $issued = one_time_token_issue(TRAINER_PASSWORD_RESET_PURPOSE, 3600);
+            $issued = one_time_token_issue(TRAINER_PASSWORD_RESET_PURPOSE, TRAINER_PASSWORD_RESET_TTL_HOURS * 3600);
             $pdo->prepare('INSERT INTO trainer_password_reset_tokens(trainer_id,recipient_email,session_version,public_account_id,public_session_version,token_hash,expires_at) VALUES(?,?,?,?,?,?,?)')
                 ->execute([
                     $trainer['trainer_id'], $trainer['recipient_email'], $trainer['session_version'],
@@ -318,7 +318,7 @@ function mailAdminAuthResend(PDO $pdo, int $id, int $actorId, string $reason, bo
                 $issued['hash'],
                 (string)$trainer['recipient_email'],
                 'Obnova trenérského hesla — Kovopraha',
-                "Pro nastavení nového hesla k trenérskému účtu otevřete odkaz:\n{$link}\n\nOdkaz je platný 60 minut. Pokud jste o změnu nežádali, zprávu ignorujte.",
+                trainerPasswordResetMailBody($link),
                 $keyConfig
             );
         } elseif ($old['target_type'] === 'child' && $old['kind'] === 'reset') {
