@@ -1,4 +1,5 @@
 # Deník událostí projektu
+KIS-ACT-KOLIZE · K REVIZI. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize). Místní testy prošly. Produkční výpis a rozhodnutí o vlastníkovi adresy čekají na soukromý přístup správce.
 
 Průběžná evidence významných změn stavu, plánů, implementací, ověření a předání.
 Časy/dny jsou Europe/Prague, pokud zdroj neuvádí UTC. Nové záznamy přidávej

@@ -1,4 +1,5 @@
 # Průběžný plán, registr rozpracované a plánované práce
+KIS-ACT-KOLIZE · K REVIZI. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize). Místní testy prošly. Produkční výpis a rozhodnutí o vlastníkovi adresy čekají na soukromý přístup správce.
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 

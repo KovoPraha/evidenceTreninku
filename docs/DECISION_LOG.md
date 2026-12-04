@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-04-KOLIZE
+
+Správce rozhodne o příjemci až po kontrole všech účtů a jejich vazeb. Na žádost vlastníka ze 4. 12. je přípustná čtecí diagnostika. Shoda adresy, schválené `self` ani neaktivní pracovní účet samy nepovolují přepsat kontakt, propojit identity nebo vydat první heslo. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize).
+
 ## D2026-12-03-TV03 — společné vydání TV a WhatsApp
 
 Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.

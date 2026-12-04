@@ -40,6 +40,18 @@ function existingEmailTrustHasColumn(PDO $pdo, string $table, string $column): b
     return false;
 }
 
+/** @return array{public:list<int>,staff:list<int>} */
+function importedAccountEmailMatches(PDO $pdo, string $normalizedEmail): array
+{
+    $public = $pdo->prepare('SELECT id FROM verejni_uzivatele WHERE LOWER(TRIM(email))=? ORDER BY id');
+    $public->execute([$normalizedEmail]);
+    $publicIds = array_map('intval', $public->fetchAll(PDO::FETCH_COLUMN));
+    $staff = $pdo->prepare('SELECT id FROM treneri WHERE LOWER(TRIM(email))=? ORDER BY id');
+    $staff->execute([$normalizedEmail]);
+    $staffIds = array_map('intval', $staff->fetchAll(PDO::FETCH_COLUMN));
+    return ['public' => $publicIds, 'staff' => $staffIds];
+}
+
 /** Only the original disabled KIS import may self-activate by its trusted address. */
 function existingEmailTrustCanActivate(PDO $pdo, array $account): bool
 {
@@ -64,7 +76,11 @@ function existingEmailTrustCanActivate(PDO $pdo, array $account): bool
     }
     $consumed = $pdo->prepare("SELECT 1 FROM public_account_activation_events WHERE account_id=? AND action IN ('email_verified_password_set','legacy_first_password','password_reset') LIMIT 1");
     $consumed->execute([$id]);
-    return !$consumed->fetchColumn();
+    if ($consumed->fetchColumn()) {
+        return false;
+    }
+    $matches = importedAccountEmailMatches($pdo, $email);
+    return $matches['public'] === [$id] && $matches['staff'] === [];
 }
 
 /** Direct athlete reset is bound to one current profile, access account and original address. */
