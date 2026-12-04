@@ -19,12 +19,14 @@ if ($program === null) {
 $boot = [
     'revision' => $program['revision'] ?? 0,
     'document' => $program['document'] ?? null,
+    'playback_key' => $program['playback_key'] ?? null,
+    'valid_for_ms' => isset($program['ends_at']) ? max(0, (int)floor(($program['ends_at'] - microtime(true)) * 1000)) : null,
     'source' => appUiUrl('tv.php?id=' . (int)$id . '&format=json'),
     'image_base' => appUiUrl('tv_image.php?id='),
 ];
 if (($_GET['format'] ?? '') === 'json') {
     header('Content-Type: application/json; charset=utf-8');
-    echo tvJson(['revision' => $boot['revision'], 'document' => $boot['document']]);
+    echo tvJson(array_intersect_key($boot, array_flip(['revision', 'document', 'playback_key', 'valid_for_ms'])));
     exit;
 }
 header('Content-Type: text/html; charset=utf-8');
@@ -35,9 +37,10 @@ header('Content-Type: text/html; charset=utf-8');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>TV program</title>
-    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv.css'))?>?v=1">
-    <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-canvas.js'))?>?v=1"></script>
-    <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-player.js'))?>?v=1"></script>
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv.css'))?>?v=20261203">
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/tv-fonts.css'))?>?v=20261203">
+    <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-canvas.js'))?>?v=20261203"></script>
+    <script nonce="<?=publicShellH(app_csp_nonce())?>" defer src="<?=publicShellH(appUiUrl('assets/tv-player.js'))?>?v=20261203"></script>
 </head>
 <body class="tv-player">
     <main id="tv-screen" class="tv-viewport" aria-label="TV vysílání"></main>

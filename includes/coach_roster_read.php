@@ -28,14 +28,23 @@ function coachRosterAssignedTeams(PDO $pdo, string $date): array
     );
     $statement->execute([$date, $date]);
     $teams = $statement->fetchAll(PDO::FETCH_ASSOC);
-    $count = $pdo->prepare(
-        'SELECT COUNT(DISTINCT m.sportovec_id) FROM club_roster_members m '
-        . "WHERE m.team_id=? AND m.status='active' AND m.valid_from<=? "
-        . 'AND (m.valid_to IS NULL OR m.valid_to>=?)'
-    );
+    $memberCounts = [];
+    $authorizedIds = array_map(static fn (array $team): int => (int)$team['id'], $teams);
+    // Keep batches below SQLite's parameter limit while using only authorized team IDs.
+    foreach (array_chunk($authorizedIds, 500) as $teamIds) {
+        $placeholders = implode(',', array_fill(0, count($teamIds), '?'));
+        $count = $pdo->prepare(
+            'SELECT m.team_id,COUNT(DISTINCT m.sportovec_id) AS member_count FROM club_roster_members m '
+            . "WHERE m.team_id IN ($placeholders) AND m.status='active' AND m.valid_from<=? "
+            . 'AND (m.valid_to IS NULL OR m.valid_to>=?) GROUP BY m.team_id'
+        );
+        $count->execute([...$teamIds, $date, $date]);
+        foreach ($count->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $memberCounts[(int)$row['team_id']] = (int)$row['member_count'];
+        }
+    }
     foreach ($teams as &$team) {
-        $count->execute([(int)$team['id'], $date, $date]);
-        $team['member_count'] = (int)$count->fetchColumn();
+        $team['member_count'] = $memberCounts[(int)$team['id']] ?? 0;
         $team['offer'] = coachRosterOfferSummary($pdo, (int)$team['id'], $date);
     }
     unset($team);

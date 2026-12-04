@@ -65,11 +65,11 @@ foreach (['prihlaseni.php', 'registrace.php', 'sportovec_prihlaseni.php', 'zapom
     }
     if ($name === 'registrace.php') {
         // AUTH-MAIL-05 adds the registration request audit and a three-day link.
-        $approvedHash = '085ad6550c0250cf95a7b20cf0a4e35ce6d1b05d544c71cb7524f1a198a63679';
+        $approvedHash = '126dd6505194d8a0bb6fe9a5f83250bf456394cadfb65bc580c0f64ab34627f4';
         if (hash('sha256', $after) !== $approvedHash) {
-            throw new RuntimeException('Registration route differs from approved AUTH-MAIL-05 source.');
+            throw new RuntimeException('Registration route differs from reviewed UI-UX-AUDIT-01 source.');
         }
-        $report[$path] = ['source_sha256' => $approvedHash, 'approved_registration_audit_revision' => true,
+        $report[$path] = ['source_sha256' => $approvedHash, 'reviewed_registration_ui_revision' => true,
             'literal_html_except_one_tag_equal' => false, 'php_tokens_except_listed_guard_braces_equal' => false,
             'guard_braces_count' => 0];
         continue;
@@ -85,6 +85,14 @@ foreach (['prihlaseni.php', 'registrace.php', 'sportovec_prihlaseni.php', 'zapom
             'literal_html_except_one_tag_equal' => false, 'php_tokens_except_listed_guard_braces_equal' => false,
             'guard_braces_count' => 0];
         continue;
+    }
+    if ($name === 'prihlaseni.php') {
+        foreach ([' autocomplete="username"', ' autocomplete="current-password"'] as $attribute) {
+            if (substr_count($after, $attribute) !== 1) {
+                throw new RuntimeException('Expected exactly one reviewed login autocomplete attribute.');
+            }
+            $after = str_replace($attribute, '', $after);
+        }
     }
     if ($signature($expected) !== $signature($after)) {
         throw new RuntimeException('PHP tokens or literal HTML changed beyond exact CSS deletion/guard braces: ' . $path);

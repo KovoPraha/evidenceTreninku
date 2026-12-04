@@ -364,7 +364,7 @@ function childAccessScopedRows(PDO $pdo, int $accessAccountId, string $section):
         if (!childAccessHasTables($pdo, ['club_event_registrations', 'club_events'])) {
             return [];
         }
-        $sql = 'SELECT e.name AS event_name,e.event_type,e.status AS event_status,'
+        $sql = 'SELECT e.id AS event_id,e.name AS event_name,e.event_type,e.status AS event_status,'
             . 'r.status,r.registered_at,r.cancelled_at FROM child_access_accounts a '
             . 'JOIN club_event_registrations r ON r.sportovec_id=a.sportovec_id '
             . 'JOIN club_events e ON e.id=r.event_id '

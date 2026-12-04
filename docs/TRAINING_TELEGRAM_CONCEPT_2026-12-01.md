@@ -194,3 +194,56 @@ GitHub [dokumentace PASS](https://github.com/KovoPraha/evidenceTreninku/actions/
 [PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728376654)
 a [parity](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46728376465) při předání běží.
 Pracovní větve čisté; lokální výsledky výše PASS. Merge/produkce/pilot NOT RUN.
+
+## Aktivace pro jediného trenéra (4. 12. 2026)
+
+TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO. Vlastník výslovně požádal o napojení
+a omezení pilotu na svůj potvrzený pracovní účet. Bot token je uložen v
+soukromém souboru 0600; Telegram getMe potvrdilo správného bota, webhook není.
+Osobní identifikátory a credentials zůstávají mimo Git.
+
+Rozsah oprávnění: integrace a nasazení API, jedna serverová vazba na stávajícího
+aktivního trenéra, místní oddělené služby, čtecí ověření připojení. Žádné
+rozšíření pracovních rolí ani doménové zápisy za účelem zkoušky.
+Vlastník sám zadá první skutečný trénink přes Telegram.
+
+Postup: sjednotit PR #563 s aktuálním main a znovu ověřit změny; přidat
+chráněnou provozní konfiguraci API s přesnou identitou trenéra a oddělenými
+service tokeny; nasadit se zálohou/migracemi; ověřit lokální OS/síťovou izolaci;
+párovací zprávou získat Telegram ID vlastníka; povolit pouze tento účet.
+Rozsah bota v PR #1: celý diktát, jen cílené doplnění, 29 testů a skutečné
+syntetické audio 93,235 s PASS (3. 12.). API v2 se nemění.
+
+Větev codex/telegram-training-api-20261201, worktree pod /home/riki/worktrees/.
+Vlastník: zadavatel. Akceptace: přesná aktivní trenérská identita, odmítnutí
+cizího Telegram ID, vlastní plány čitelné, žádný přístup do Rickyho, žádný
+testovací trénink v produkci. Merge, deploy, aktivace a pilot evidovat odděleně.
+
+### Integrační ověření v7
+
+Main 18b6349d převzat do vlastní větve; zachována novější TV/WhatsApp práce.
+Sjednocen migrační ledger a ownership kontrakt 2026-12-04.1, receipt tabulka
+se přičítá k aktuální parity fixture. Žádné vypuštění kontrol nebo potlačení chyb.
+
+PASS: PHP 8.3, plná sada 2612 testů / 61588 tvrzení; cílené TrainingBot
+20 / 147 včetně přesného aktivního trenéra, odmítnutí chybné role/identity,
+nezávislých hashů, idempotentní konfigurace, privátní zálohy a vypnutí API.
+PHPStan bez chyb; dokumentace 0 chyb, diff check PASS.
+První běh měl chybu místního Docker testovacího prostředí (nepřipojená
+Git metadata a příliš malý memory_limit); opravené prostředí prošlo celé.
+
+Přidán chráněný configure-training-bot-production workflow (main + production).
+Vstup je jednorázový secret s loginem, Telegram ID a pouze SHA-256 service
+tokenů. Server kontroluje přesný existující aktivní účet s coach/sports_lead,
+zapíše jedinou vazbu a zachová legacy API vypnuté. Config mění atomicky po
+ověřené privátní záloze; ostatní flags ani doménová data nemění.
+Probe je pouze čtecí; disable funguje i po odebrání trenérské role.
+
+Lokální Ubuntu instalace zatím BOT_ENABLED=false. Modely mají vlastní
+neprivilegované kontejnery s veřejnými váhami, bez osobních mountů.
+Efektivní síťový a souborový probe PASS: home/mnt/socket nepřístupné,
+loopback i cizí internetový cíl zakázané, potřebné endpointy dostupné,
+nové spojení z modelového kontejneru na hosta zablokované.
+Ve WSL služba používá vlastní /etc/hosts shodný s IP allowlistem; osobní
+Windows resolver pod /mnt se nezpřístupňuje. Změna IP vyžaduje obnovu obou.
+Produkční merge/deploy/config a párovací Telegram zpráva v této fázi otevřené.

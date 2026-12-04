@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## TRAINING-TELEGRAM-01 — 4. 12. 2026
+
+První pilot omezen na jediný již existující aktivní pracovní účet vlastníka. Žádné odhadování ID ani přidávání trenérských rolí; Telegram identitu doloží párovací zpráva. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).
+
 ## D2026-12-01-CLUB-REPO — samostatný projekt a první Telegram zápis
 
 Vlastník potvrdil soukromý KovoPraha/klubovy-asistent a prioritu postupovat
@@ -34,6 +38,73 @@ ke kontrole, přímé neověřené přijetí a jednorázové propojení jsou dos
 nikoli schválená politika. Stanice není nutnost; host se vybere po ověření možností.
 [Koncept a důvody](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md). Implementace/provoz NOT RUN.
 
+
+## D2026-12-03-TV03 — společné vydání TV a WhatsApp
+
+Vlastník schválil sloučení a produkční vydání obou změn a jejich koordinaci.
+TV PR přebírá aktuální main, který už obsahuje WhatsApp #574. Výsledný
+main vydá jediný chráněný běh, se zálohou a ověřením obou částí.
+Za dispatch a evidenci vydání odpovídá TV vlákno, ověření WhatsApp
+navazuje z jeho pracovního vlákna. Pilot a uživatelská přejímka zůstávají
+samostatné. [Plán TV](TV-PROGRAMY.md#schválené-produkční-vydání),
+[WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-TV02 — tiskový formát a stálý název obrazovky
+
+Na základě upřesnění vlastníka nahradil vývoj KIS archiv obrázků tiskem
+vybrané celé uložené verze. Výchozí dva panely A5 zůstávají na jednom
+listu A4 na šířku, poměr obrazu 16 : 9 zachováváme při všech velikostech.
+Názvy TV adres evidujeme zvlášť od názvů obsahových programů na stávajících
+adresách. [Návod a plán](TV-PROGRAMY.md#tisk-a-správa-obrazovek),
+[protokol](verification/tv-print-20261203/RESULTS.md).
+Doloženo při [přihlášeném ověření na produkci](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) ve třech programech s uloženými koncepty. Fyzický tisk je samostatná kontrola.
+
+
+## D2026-12-03-TV01 — plánování na stávajících TV adresách
+
+Vývoj KIS zvolil výslovný režim kalendáře na existující TV adrese ze zadání.
+Oddělené URL by vyžadovalo změnu každé TV a plán pro jednotlivý fyzický přístroj
+by duplikoval společnou obsluhu. Konce bez času zahrnují celý místní den.
+Při výpadku zůstane poslední získaný obsah do známého konce platnosti.
+[Plán](TV-PROGRAMY.md#tv-schedule-01--termíny-a-správa-vysílání).
+
+## D2026-12-03-WA05
+
+Obě vlákna se dohodla na jednom vydání z výsledného main, aby nevznikla dvě postupná přepnutí produkce. Vlákno TV spravuje dispatch a kontrolu TV, vlákno WhatsApp kontroluje pozvánky. [Rozsah a výsledek](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
+
+## D2026-12-03-WA04
+
+Po potvrzení vlastníka bylo do hlavní větve převzato ověřené řešení. [PR #574](https://github.com/KovoPraha/evidenceTreninku/pull/574) byl sloučen do `main` jako `619cda9b`. Všech 11 kontrol prošlo na `4d74e377`. [Ověření a otevřená přejímka](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-WA03
+
+Na přání vlastníka může být samotná potvrzená účast zdrojem přístupu ke skupině. Správce tuto možnost volí výslovně. U skupin s konkrétní soupiskou dál platí průnik členství a účasti. Detail události používá stejný výběr skupin jako profil. [Rozsah a ověření](WHATSAPP_SKUPINY_2026-12-03.md#wa-roster-02--skupina-v-detailu-události).
+
+## D2026-12-03-WA02
+
+Vlastník schválil první verzi. Vývoj využil existující soupisky i potvrzené přihlášky na akce, aby soustředění mohlo cílit na přihlášenou část týmu. Zobrazení přepočítává podmínky za každou osobu. Pozvánky spravuje registrář a QR vzniká místně z odkazu. [Rozhodnutí a ověření](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-WA01
+
+Vlastník zadal plánovací fázi. Vývoj navrhuje uložit jednu pozvánku a generovat z ní QR, aby správce při výměně odkazu upravil jen jednu hodnotu. Screenshot lze doplnit jako vstup. Rozsah dočasných skupin určuje vybraná soupiska, zúžení na potvrzené účastníky akce je návrh další etapy. Volby k potvrzení vlastníkem obsahuje [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md).
+
+## D2026-12-03-SM01
+
+Dne 3. 12. 2026 požádal vlastník o srozumitelnější e-mail při více správcích. Vývoj proto označil konkrétního adresáta pracovním jménem a číslem účtu a uvedl důvod jeho výběru. Vlastník následně výslovně vybral jméno žadatele i sportovce přímo v těle pracovního e-mailu, aby adresát poznal, koho se žádost týká. Tato volba mění dosavadní pravidlo pro e-maily při registraci a propojování. Zdrojem jména žadatele je jeho rodinný účet, u sportovce jméno uvedené v žádosti. Předmět obsahuje pouze druh a číslo žádosti. Vývoj zvolil doplnění obou jmen až do těla ověřené přímé zásilky. Sdílená fronta tak neukládá další osobní údaje. Ručně připojená aktivní BCC dostává společně s pracovníkem původní text bez těchto jmen. Datum narození, kontakty a soukromé poznámky zůstávají v přihlášené agendě. [Plán pracovních upozornění](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
+
+## D2026-12-01-UI02 — společné vydání UI a bezpečnostní opravy
+
+Vlastník 1. 12. 2026 výslovně schválil merge a deploy UI-UX-AUDIT-01. Souběžný schválený SEC02 [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) je již v `main` jako `b7d8bc94`. Po převzetí těchto změn, zeleném CI a merge [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) poběží jeden chráněný produkční deploy výsledného `main`; dvě rychle po sobě jdoucí produkční vydání by zbytečně opakovala zálohování a měnila aktivní SHA mezi kontrolami. Vstupy `uat_schvaleno=false`, `importovat_krouzky=false` nevyjadřují lidskou přejímku ani povolení importu. [Plán](UI_UX_AUDIT_2026-12-01.md#schválené-vydání-1-12-2026), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).
+
+Výsledek: kombinovaný PR #565 po 20/20 CI sloučen jako `94536963`; jediný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) skončil SUCCESS na stejném SHA. Čtecí postcheck UI a anonymního AJAX přístupu PASS, přihlášené/lidské UAT `NOT RUN`. [Společný protokol](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026).
+
+## D2026-12-01-UI01 — omezené stránkování katalogu
+
+Na základě reprodukovaného mobilního přesahu veřejného e-shopu 1. 12. 2026 zvolil vývoj KIS okno pěti čísel s dostupnou první/poslední stranou, výpustkami a předchozí/další stranou. Zalamování drží ovládání v šířce mobilu. Pouhé `overflow: hidden` by skrylo odkazy, horizontální rolování by ponechalo obtížné ovládání a výpis všech stran by rostl s katalogem. Parametry filtru a řazení se zachovávají v každém odkazu. [Plán](UI_UX_AUDIT_2026-12-01.md), [protokol](verification/ui-ux-audit-20261201/RESULTS.md).
+
+## D2026-12-01-SEC02
+
+AJAX čtení rozvrhu a obsazenosti sportovišť musí mít stejnou kontrolu legacy oprávnění jako nadřazené stránky; samotná přihlášená trenérská session a vlastnictví trasy pracovní pozicí nestačí, pokud je příslušné oprávnění v DB odebráno nebo zpřísněno. Koordinátor programu má mít explicitní delegaci obou AJAX tras, protože používá podporovanou stránku rezervací. Oprava zachovává stávající role a neprovádí změnu produkčních práv. [Plán](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md).
 
 ## D2026-12-01-07 — vydat podporu externích plateb bez označení účastí
 
@@ -105,6 +176,26 @@ Společný vstup pro rozhodnutí napříč projektem. Aktuální stav je v
 časová posloupnost v [deníku](EVENT_LOG.md). Nová rozhodnutí přidávej s ID
 `DYYYY-MM-DD-NN`; ID neměň. Starší doménová rozhodnutí nepřečíslovávej.
 Při nahrazení doplň stav a odkaz na nástupce; zachovej původní důvody.
+
+## D2026-12-02-01 — pořadí navazujícího modulového refaktoringu
+
+Vlastník 2. 12. zadal autonomní refaktoring a optimalizaci modul po modulu se subagenty, dokumentací a produkčním vydáním po testech. Po třech čtecích auditech je první M1 trenérský čtecí přehled soupisek: samostatné počty členů vykazují N+1 dotazů a lze je změnit bez zásahu do writerů. M2 odstraní dvojí schema probe v seznamu objednávek až po M1; auth M3 vyžaduje profil, protože jeho potenciální přínos zatím není prokázaný a riziko oprávnění je vyšší. Varianta znovu provést uzavřené W6–W15 by duplikovala hotovou práci; paralelní změny do stejného release by ztížily dohledání regrese. Chráněný produkční workflow a oddělení technického výsledku od lidského UAT zůstávají závazné. [Plán](MODULAR_REFACTORING_2026-12-02.md), [výsledky](verification/modular-refactor-20261202/RESULTS.md).
+
+## D2026-12-02-02 — malé metadata čtení e-shopu není samostatný release
+
+Čtecí audit M2 potvrdil, že `shopOrderListForAccount()` provádí dvě stejné kontroly schématu na každém zobrazení seznamu objednávek. Odstranění duplicity ušetří jeden metadata dotaz, ale samo o sobě má malý dopad. M2 se proto nezačne jako samostatný produkční balík; po vydání M1 se hledá další změřené úzké místo čtecí cesty e-shopu a tato drobná oprava se případně spojí s ním. Varianta vydat ihned jediný metadata dotaz by vyžadovala celý chráněný release bez doloženého uživatelského zisku. Oprávnění, platby, částky a účetní writer zůstávají mimo tento návrh. [Plán](MODULAR_REFACTORING_2026-12-02.md).
+
+## D2026-12-02-03 — dávková čtecí projekce vratek objednávek
+
+Po vydání M1 byl nalezen konkrétní N+1 v seznamu objednávek: pro každou způsobilou objednávku tři SQL dotazy ke coverage vratek, synteticky 3/150/300 pro 1/50/100 položek. Zvolena kandidátní dávková read-only projekce pouze přes autorizovaný seznam a měnu; jednotlivý detail ponechává stávající funkci. Původní alternativa vydat jen ušetřený metadata probe z [D2026-12-02-02](#d2026-12-02-02--malé-metadata-čtení-e-shopu-není-samostatný-release) nepokrývá hlavní N+1. Přijetí změny podmiňuje parita obou účetních větví, stavů, částek, dat, chybějících tabulek a izolace účtů plus párové měření a čisté CI. Vlastník dal obecné oprávnění k autonomnímu refaktoringu a vydávání po testech; tato volba nedává oprávnění k finančním zápisům ani skutečné refundaci. [Plán](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [baseline](verification/modular-refactor-m2-shop-20261202/RESULTS.md).
+
+## D2026-12-02-04 — samostatný čtecí helper M2 místo přepisu ledgeru
+
+První cílené testy M2 prošly, ale změna velkého historického `includes/accounting_ledger.php` by vynutila rozsáhlé nesouvisející formátování kvůli stylové bráně. Dávkovou read-only projekci proto umístit do nového úzce vymezeného `includes/accounting_refund_read_batch.php` a použít ji pouze v seznamové prezentaci. Původní single helper a ledger writer zůstanou nedotčené. Alternativa přeformátovat celý ledger by rozšířila revizi a riziko bez funkčního přínosu. Nový helper musí projít syntaxí, stylem, PHPStan, paritním testem a nesmí být veřejným endpointem. [Plán](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek).
+
+## D2026-12-02-05 — měnovou kolaci M2 vyhodnocuje databáze
+
+Nezávislá revize odhalila, že původní single SQL filtruje `d.currency` i `m.currency` požadovanou měnou podle databázové kolace, zatímco první dávkový návrh po agregaci použil přísné PHP porovnání. Historické `czk` a `CZK` by se na MariaDB s necitlivou kolací rozcházely. Zvolená oprava váže obě měnové hodnoty pro každé autorizované ID přímo v SQL; čtení tak následuje stejné porovnání jako původní funkce. Alternativa normalizovat řetězce v PHP by nemusela odpovídat databázové kolaci a ignorování měny by přimíchalo cizí částky. Testy SQLite BINARY/NOCASE prošly, syntetický MariaDB 10.3/11.4 smoke s variantou `czk`/`CZK` je před PR povinný. [Plán](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [výsledky](verification/modular-refactor-m2-shop-20261202/RESULTS.md).
 
 ## D2026-11-24-07 — samostatný přístup sportovce pro všechny profily
 

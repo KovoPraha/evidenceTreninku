@@ -7,6 +7,23 @@
     let index = 0;
     let timer;
     let fetching = false;
+    let expiryTimer;
+    const blank = { revision: 0, document: null, playback_key: null };
+    function replace(data) {
+        current = data;
+        pending = null;
+        index = 0;
+        show();
+    }
+    function setExpiry(data, elapsed = 0) {
+        clearTimeout(expiryTimer);
+        if (!Number.isFinite(data.valid_for_ms)) return;
+        const remaining = Math.max(0, data.valid_for_ms - elapsed);
+        expiryTimer = setTimeout(() => {
+            if (remaining <= 2147483647) replace(blank);
+            refresh();
+        }, Math.min(remaining, 2147483647));
+    }
     const activeSlides = () => current.document ? current.document.slides.filter(slide => slide.enabled) : [];
     function show() {
         const slides = activeSlides();
@@ -18,10 +35,7 @@
     }
     function boundary() {
         if (pending !== null) {
-            current = pending;
-            pending = null;
-            index = 0;
-            show();
+            replace(pending);
         } else {
             const count = activeSlides().length;
             if (count > 1) {
@@ -46,13 +60,21 @@
         if (fetching) return;
         fetching = true;
         try {
+            const started = Date.now();
             const response = await fetch(boot.source, { cache: 'no-store', credentials: 'omit' });
             if (!response.ok && response.status !== 404) return;
             const data = await response.json();
             if (!Number.isInteger(data.revision) || !('document' in data)) return;
+            if (data.playback_key !== current.playback_key) {
+                replace(data);
+                setExpiry(data, Date.now() - started);
+                return;
+            }
+            setExpiry(data, Date.now() - started);
             if (data.revision !== current.revision) {
                 await preload(data);
-                pending = data;
+                // The known window may have expired while assets were loading.
+                if (data.playback_key === current.playback_key) pending = data;
             } else {
                 pending = null;
             }
@@ -86,5 +108,7 @@
     ['pointermove', 'pointerdown', 'keydown'].forEach(event => document.addEventListener(event, wakeControls));
     wakeControls();
     show();
+    setExpiry(current);
+    window.addEventListener('online', refresh);
     setInterval(refresh, 15000);
 })();

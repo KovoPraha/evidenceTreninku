@@ -191,6 +191,17 @@ $page = $catalogPage['page'];
 $totalPages = $catalogPage['totalPages'];
 $topCategories = $catalogPage['topCategories'];
 unset($catalogPage);
+$catalogPageUrl = static function (int $number) use ($selectedCategory, $catalogSearch, $catalogSort): string {
+    $query = http_build_query(array_filter([
+        'kategorie' => $selectedCategory,
+        'q' => $catalogSearch,
+        'razeni' => $catalogSort,
+        'strana' => $number,
+    ], static fn ($value): bool => $value !== ''));
+    return '?' . shopPublicH($query);
+};
+$paginationStart = max(1, min($page - 2, $totalPages - 4));
+$paginationEnd = min($totalPages, $paginationStart + 4);
 $cart = $isLoggedIn ? shopCartDetail($pdo, $accountId) : ['items' => [],'event_items' => [],'velodrome_items' => []
     ,
 'coupon' => null,'subtotal_minor' => 0,'discount_minor' => 0,'total_minor' => 0,'currency' => 'CZK','fingerprint'
@@ -684,34 +695,30 @@ endif;
 ?></div
 ><?php
 if ($totalPages > 1):
-    ?><nav
- class="mt-4" aria-label="Stránky produktů">
-<ul
- class="pagination justify-content-center"><?php
-for ($pageNumber = 1;$pageNumber <= $totalPages;$pageNumber++):$pageQuery = http_build_query(array_filter(['kategorie'
-    => $selectedCategory,
-    'q' => $catalogSearch,'razeni' => $catalogSort,'strana' => $pageNumber], static fn ($value): bool => $value !== ''));
-
-    ?><li
- class="page-item<?=
-    $pageNumber === $page ? ' active' : ''
-    ?>">
-<a
- class="page-link" href="?<?=
-    shopPublicH($pageQuery)
-    ?>"<?=
-    $pageNumber === $page ? ' aria-current="page"' : ''
-    ?>><?=
-    $pageNumber
-    ?></a
->
-</li
-><?php
-endfor;
-    ?></ul
->
-</nav
-><?php
+    ?><nav class="mt-4" aria-label="Stránky produktů">
+<ul class="pagination app-catalog-pagination justify-content-center">
+<?php if ($page > 1): ?>
+<li class="page-item"><a class="page-link" href="<?= $catalogPageUrl($page - 1) ?>" aria-label="Předchozí stránka">&laquo;</a></li>
+<?php endif; ?>
+<?php if ($paginationStart > 1): ?>
+<li class="page-item"><a class="page-link" href="<?= $catalogPageUrl(1) ?>" aria-label="Stránka 1">1</a></li>
+<?php if ($paginationStart > 2): ?><li class="page-item disabled"><span class="page-link" aria-hidden="true">…</span></li><?php endif; ?>
+<?php endif; ?>
+<?php for ($pageNumber = $paginationStart; $pageNumber <= $paginationEnd; $pageNumber++): ?>
+<li class="page-item<?= $pageNumber === $page ? ' active' : '' ?>">
+<a class="page-link" href="<?= $catalogPageUrl($pageNumber) ?>" aria-label="Stránka <?= $pageNumber ?>"
+    <?= $pageNumber === $page ? 'aria-current="page"' : '' ?>><?= $pageNumber ?></a>
+</li>
+<?php endfor; ?>
+<?php if ($paginationEnd < $totalPages): ?>
+<?php if ($paginationEnd < $totalPages - 1): ?><li class="page-item disabled"><span class="page-link" aria-hidden="true">…</span></li><?php endif; ?>
+<li class="page-item"><a class="page-link" href="<?= $catalogPageUrl($totalPages) ?>" aria-label="Stránka <?= $totalPages ?>"><?= $totalPages ?></a></li>
+<?php endif; ?>
+<?php if ($page < $totalPages): ?>
+<li class="page-item"><a class="page-link" href="<?= $catalogPageUrl($page + 1) ?>" aria-label="Další stránka">&raquo;</a></li>
+<?php endif; ?>
+</ul>
+</nav><?php
 endif;
 ?></section
 >

@@ -117,11 +117,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="mb-3">
                     <label class="form-label" for="login-email">Email</label>
                     <input type="email" name="email" id="login-email" class="form-control"
-                           value="<?= h($_POST['email'] ?? '') ?>" required autofocus>
+                           value="<?= h($_POST['email'] ?? '') ?>" autocomplete="username" required autofocus>
                 </div>
                 <div class="mb-4">
                     <label class="form-label" for="login-password">Heslo</label>
-                    <input type="password" name="heslo" id="login-password" class="form-control" required>
+                    <input type="password" name="heslo" id="login-password" class="form-control" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Přihlásit se</button>
             </form>

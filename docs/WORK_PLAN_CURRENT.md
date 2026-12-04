@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok ověření hlavní větve a chráněná konfigurace. Provoz NOT RUN.
+
 ## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
 Stav IMPLEMENTACE: vlastník povolil rovnou platné zápisy, pouze původ přes bota.
@@ -10,6 +12,35 @@ Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a od
 V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
 produkční nasazení, aktivace a pilot NOT RUN.
 
+## TV-SCHEDULE-01 — termíny a správa vysílání
+
+TV-SCHEDULE-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ. [PR #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) → `0edd9635`, integrované CI 12/12 PASS. Společný [deploy 47143231226](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47143231226) SUCCESS. `/tv/1` revize 9, 6 snímků, nové fonty a ochrana administrace/PDF PASS. [Přihlášený export PDF](verification/tv-print-20261203/RESULTS.md#přihlášené-produkční-ověření-exportu) PASS, 10/10 panelů na pěti listech A4 se středovou čárou. Fyzický tisk a TV otevřené. [Plán](TV-PROGRAMY.md#schválené-produkční-vydání), [Společný protokol](verification/kis-tv-whatsapp-release-20261203/RESULTS.md).
+
+Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produkční vydání a TV přejímka otevřené.
+
+## WA-ROSTER-01
+
+WA-ROSTER-01/02 · NASAZENO. [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) na `40949e09` SUCCESS. Přímý odkaz i QR pro rodiče a sportovce anonymně 403 s `no-referrer` (4/4 PASS). Přihlášená klubová přejímka otevřená. [Skupiny WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv).
+
+## STAFF-CLAIM-MAIL-01
+
+K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. První úprava `19476c8e` je v otevřeném [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). Po upřesnění vlastníka doplní worker jména žadatele i sportovce při přímém odeslání. Cílené testy 13/122 a nativní MariaDB 10.4.32 PASS. Následuje dokončení Linux CI a provozní přejímka. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
+
+## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
+
+NASAZENA / PŘIHLÁŠENÉ UAT OTEVŘENÉ: vlastník Marek / vývoj e-shopu, oprávnění z pokynu k autonomnímu refaktoringu. Větev `codex/modular-refactor-m2-shop-20261202`, izolované worktree; [PR #570](https://github.com/KovoPraha/evidenceTreninku/pull/570) po 13/13 CI sloučen jako `1960c22f`, [deploy 46990103353](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46990103353) SUCCESS na stejném SHA. Syntetický počet coverage SQL pro 1/50/100: 3/150/300→3/3/3, živá odezva neznámá. Veřejný postcheck index 200, anonymní objednávky 302 na login. [Rozsah a brány](MODULAR_REFACTORING_2026-12-02.md#m2--dávkové-zobrazení-vratek-v-seznamu-objednávek), [protokol](verification/modular-refactor-m2-shop-20261202/RESULTS.md#ci-produkční-vydání-a-postcheck-3-12-2026). Další krok: přihlášeně ověřit seznam a vybrat M3 až po profilu; bez skutečných finančních transakcí kvůli testu.
+
+## MODULAR-REFACTOR-01 — navazující refaktoring po modulech (2. 12. 2026)
+
+ROZPRACOVÁNO / M1 A M2 NASAZENY: vlastník Marek zadal autonomní postup po modulech, kooperaci subagentů a vydání po testech. Větev `codex/modular-refactor-20261202` v izolovaném worktree z `ba39394c`; čtecí audit tří oblastí hotov; M1 [PR #567](https://github.com/KovoPraha/evidenceTreninku/pull/567) po 11/11 CI sloučen jako e3bc3db0 a [deploy 46980472589](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46980472589) SUCCESS. Přihlášené UAT NOT RUN. [Rozsah, role, pořadí a brány](MODULAR_REFACTORING_2026-12-02.md), [průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md). Další krok: doložit přihlášené UAT M1/M2 a profil M3 před změnou autorizace. Závislosti: zachovat otevřené PR a cizí WIP, chráněné workflow a čisté Linux CI.
+
+## UI-UX-AUDIT-01 — hloubková kontrola rozhraní (1. 12. 2026)
+
+NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. Vlastník vývoj KIS; pokyn „sloučit a nasadit“ 1. 12. 2026. Větev `codex/uiux-audit-20261201` v odděleném worktree, [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) po 20/20 CI sloučený jako `94536963`. Společný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) SUCCESS na stejném SHA; veřejný mobilní katalog, formuláře a favicon ověřeny čtecím postcheckem. [Plán](UI_UX_AUDIT_2026-12-01.md#výsledek-společného-vydání-1-12-2026), [výsledky UI01–UI03](verification/ui-ux-audit-20261201/RESULTS.md#produkční-vydání-a-čtecí-postcheck-1-12-2026). Navazující evidenční větev `codex/uiux-audit-release-20261201`; další krok přihlášené UAT rodiče, sportovce a pracovních pozic na skutečných účtech, bez zápisu plateb kvůli testu.
+
+## SEC02 — hloubková bezpečnostní kontrola (1. 12. 2026)
+
+NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) → `b7d8bc94`; 11/11 CI PASS. Společný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) na `94536963` SUCCESS; anonymní čtení dvou opravených AJAX tras vrací 403. [Rozsah a akceptace](SECURITY_AUDIT_2026-11-08.md#sec02--hloubková-kontrola-současného-kódu-1-12-2026), [výsledky](verification/security-deep-audit-20261201/RESULTS.md#společné-produkční-vydání-1-12-2026). Větev `codex/security-deep-audit-20261201`, oddělený worktree; další krok přihlášené UAT trenéra po odebrání práva a podporované cesty koordinátora.
 
 ## MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků (1. 12. 2026)
 

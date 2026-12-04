@@ -71,12 +71,79 @@ function staffNotificationSourcePending(PDO $pdo, array $event): bool
 /** Active role holders, or superadmins when nobody holds the role. */
 function staffNotificationRecipients(PDO $pdo, string $position): array
 {
-    $q = $pdo->prepare('SELECT t.* FROM treneri t WHERE t.aktivni=1 AND EXISTS '
+    $q = $pdo->prepare('SELECT t.*, 0 AS superadmin_fallback FROM treneri t WHERE t.aktivni=1 AND EXISTS '
         . '(SELECT 1 FROM staff_user_positions p WHERE p.trainer_id=t.id AND p.position_code=?) ORDER BY t.id');
     $q->execute([$position]);
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);
-    return $rows ?: $pdo->query('SELECT t.* FROM treneri t WHERE t.aktivni=1 AND EXISTS '
+    return $rows ?: $pdo->query('SELECT t.*, 1 AS superadmin_fallback FROM treneri t WHERE t.aktivni=1 AND EXISTS '
         . '(SELECT 1 FROM staff_superadmins a WHERE a.trainer_id=t.id) ORDER BY t.id')->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/** The shared outbox stores case references. Family names are rendered for direct delivery. */
+function staffNotificationClaimMailContext(PDO $pdo, int $claimId): array
+{
+    $q = $pdo->prepare('SELECT request_kind, account_id FROM account_person_claim_requests WHERE id=?');
+    $q->execute([$claimId]);
+    $claim = $q->fetch(PDO::FETCH_ASSOC);
+    if (!$claim) {
+        throw new LogicException('Chybí žádost pro pracovní upozornění.');
+    }
+    return $claim;
+}
+
+function staffNotificationDisplayName(string ...$parts): string
+{
+    return trim((string)preg_replace('/[\p{C}\s]+/u', ' ', implode(' ', $parts)));
+}
+
+function staffNotificationMailText(array $event, array $recipient, int $noticeId, ?array $claim): array
+{
+    $def = staffNotificationType($event['event_type']);
+    $title = $def['title'];
+    $reference = ' #' . $event['source_id'];
+    $details = $def['text'] . "\nŽádost" . $reference;
+    if ($claim !== null) {
+        $title = match ($claim['request_kind']) {
+            'person_link' => 'Žádost o propojení účtu se sportovcem',
+            'athlete_registration' => 'Žádost o registraci sportovce',
+            default => $title,
+        };
+        $name = staffNotificationDisplayName((string)($recipient['jmeno'] ?? ''));
+        $account = '#' . $recipient['id'];
+        $reason = (int)$recipient['superadmin_fallback'] === 1
+            ? 'Žádost dostáváte jako superadministrátor, protože při jejím přidělení nebyl aktivní žádný registrář.'
+            : 'Žádost dostáváte jako registrář. Upozornění chodí všem aktivním registrářům, žádost stačí vyřídit jednou.';
+        $details = $title . $reference . "\nÚčet žadatele: #" . $claim['account_id'] . "\n"
+            . "\nPracovní účet: " . ($name === '' ? $account : $name . ' (' . $account . ')')
+            . "\n" . $reason . "\n\nV KIS zvolte „Otevřít k vyřízení“ a zkontrolujte údaje v žádosti.";
+    }
+    $subject = 'KOVO Praha: ' . $title . $reference;
+    $body = "Dobrý den,\n\n" . $details
+        . "\n\nOtevřít pracovní upozornění: " . appUrl('staff_notifications.php?notice=' . $noticeId)
+        . "\n\nPro vyřízení se přihlaste svým pracovním účtem.\nKOVO Praha";
+    return [$subject, $body];
+}
+
+/** Personalize only the validated direct delivery, including notices already waiting in the outbox. */
+function staffNotificationDirectMailBody(PDO $pdo, int $mailId, string $body): string
+{
+    $q = $pdo->prepare('SELECT a.jmeno, a.prijmeni, c.claimed_jmeno, c.claimed_prijmeni FROM staff_notifications n '
+        . "JOIN staff_notification_events e ON e.id=n.event_id AND e.event_type='person_claim' "
+        . "JOIN account_person_claim_requests c ON c.id=e.source_id AND c.status='pending' "
+        . 'JOIN verejni_uzivatele a ON a.id=c.account_id WHERE n.mail_id=?');
+    $q->execute([$mailId]);
+    $claim = $q->fetch(PDO::FETCH_ASSOC);
+    if (!$claim) {
+        return $body;
+    }
+
+    $applicant = staffNotificationDisplayName((string)$claim['jmeno'], (string)$claim['prijmeni']);
+    $athlete = staffNotificationDisplayName((string)$claim['claimed_jmeno'], (string)$claim['claimed_prijmeni']);
+    $names = 'Žadatel: ' . ($applicant === '' ? 'jméno neuvedeno' : $applicant)
+        . "\nSportovec uvedený v žádosti: " . ($athlete === '' ? 'jméno neuvedeno' : $athlete);
+    $greeting = "Dobrý den,\n\n";
+    $offset = str_starts_with($body, $greeting) ? strlen($greeting) : 0;
+    return substr_replace($body, $names . "\n\n", $offset, 0);
 }
 
 /** CLI worker only. Backfill pending source records and recover recipients without HTTP writes. */
@@ -128,6 +195,7 @@ function staffNotificationSync(PDO $pdo): array
                 if (!$recipients) {
                     $result['without_recipient']++;
                 }
+                $claim = null;
                 foreach ($recipients as $person) {
                     $q = $pdo->prepare('SELECT * FROM staff_notifications WHERE event_id=? AND trainer_id=?');
                     $q->execute([$id, $person['id']]);
@@ -145,10 +213,10 @@ function staffNotificationSync(PDO $pdo): array
                         $result['invalid_email']++;
                         continue;
                     }
-                    $subject = 'KOVO Praha: ' . $def['title'] . ' #' . $event['source_id'];
-                    $body = "Dobrý den,\n\n" . $def['text'] . "\nŽádost #" . $event['source_id']
-                        . "\n\nOtevřít pracovní upozornění: " . appUrl('staff_notifications.php?notice=' . $notice['id'])
-                        . "\n\nPro vyřízení se přihlaste svým pracovním účtem.\nKOVO Praha";
+                    if ($event['event_type'] === 'person_claim') {
+                        $claim ??= staffNotificationClaimMailContext($pdo, (int)$event['source_id']);
+                    }
+                    [$subject, $body] = staffNotificationMailText($event, $person, (int)$notice['id'], $claim);
                     $pdo->prepare('INSERT INTO club_event_notifications(dedupe_key,notification_type,recipient_email,recipient_name,subject_plain,body_plain) VALUES (?,?,?,?,?,?)')
                         ->execute(['staff_action:' . $notice['id'], 'staff_action', $email, '', $subject, $body]);
                     $mailId = (int)$pdo->lastInsertId();
@@ -230,7 +298,7 @@ function staffNotificationRead(PDO $pdo, int $trainerId, int $noticeId, bool $re
     return $notice;
 }
 
-/** Rechecked immediately before delivery. No birth date, name or bearer token in the message. */
+/** Rechecked immediately before delivery to the intended work account. */
 function staffNotificationDeliveryInvalidReason(PDO $pdo, array $mail): ?string
 {
     $q = $pdo->prepare('SELECT n.*,e.event_type,e.source_id,e.resolved_at,t.email,t.aktivni FROM staff_notifications n '

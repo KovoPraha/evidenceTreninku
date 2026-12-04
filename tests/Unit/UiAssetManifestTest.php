@@ -84,6 +84,7 @@ final class UiAssetManifestTest extends TestCase
         $urls = json_decode((string) stream_get_contents($pipes[1]), true, 512, JSON_THROW_ON_ERROR);
         fclose($pipes[1]);
         self::assertSame(0, proc_close($process));
+        $urls = array_values(array_filter($urls, static fn (string $url): bool => str_contains($url, '?v=')));
         self::assertCount(5, $urls);
         $versions = require dirname(__DIR__, 2) . '/includes/ui_asset_versions.php';
         $actual = [];

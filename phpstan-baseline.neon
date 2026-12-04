@@ -568,18 +568,6 @@ parameters:
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
 			count: 5
-			path: booking/klubovy_kalendar.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 16
-			path: booking/krouzky.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
 			path: booking/moje_osoby.php
 
 		-

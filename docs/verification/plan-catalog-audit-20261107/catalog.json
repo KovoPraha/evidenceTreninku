@@ -15,6 +15,83 @@
       "evidence": []
     },
     {
+      "id": "PL-whatsapp-roster-20261203",
+      "path": "docs/WHATSAPP_SKUPINY_2026-12-03.md",
+      "title": "Skupiny WhatsApp pro sportovce a rodiče",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "WA-ROSTER-01",
+      "disposition": "Nasazeno přes #574 a #578, produkční odkaz a QR anonymně 4/4 PASS. Přihlášená klubová přejímka otevřená.",
+      "evidence": []
+    },
+    {
+      "id": "PL-modular-refactor-m2-mariadb-smoke-20261202",
+      "path": "tests/Support/ShopRefundReadBatchMariaDbSmoke.php",
+      "title": "M2 — syntetický MariaDB smoke čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Přímá parita dávkového SQL na MariaDB 10.3/11.4, CI otevřené.",
+      "evidence": ["docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md"]
+    },
+    {
+      "id": "PL-modular-refactor-m2-baseline-script-20261202",
+      "path": "tests/Support/RefundCoverageBaseline.php",
+      "title": "M2 — syntetický reprodukční skript čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Syntetická reprodukce 1/50/100 bez osobních dat.",
+      "evidence": ["docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md"]
+    },
+    {
+      "id": "PL-modular-refactor-m2-result-20261202",
+      "path": "docs/verification/modular-refactor-m2-shop-20261202/RESULTS.md",
+      "title": "MODULAR-REFACTOR-M2 — průběžný protokol čtení vratek",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-M2",
+      "disposition": "Syntetická baseline; implementace a vydání otevřené.",
+      "evidence": []
+    },
+    {
+      "id": "PL-modular-refactor-20261202",
+      "path": "docs/MODULAR_REFACTORING_2026-12-02.md",
+      "title": "MODULAR-REFACTOR-01 — navazující refaktoring po modulech",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "MODULAR-REFACTOR-01",
+      "disposition": "M1 nasazena; M2 místně ověřena, Linux CI/produkce a přihlášené UAT otevřené.",
+      "evidence": ["docs/verification/modular-refactor-20261202/RESULTS.md"]
+    },
+    {
+      "id": "PL-modular-refactor-result-20261202",
+      "path": "docs/verification/modular-refactor-20261202/RESULTS.md",
+      "title": "MODULAR-REFACTOR-01 — průběžné ověření",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "MODULAR-REFACTOR-01",
+      "disposition": "Průběžné ověření a meze jednotlivých modulů.",
+      "evidence": []
+    },
+    {
+      "id": "PL-uiux-audit-20261201",
+      "path": "docs/UI_UX_AUDIT_2026-12-01.md",
+      "title": "UI-UX-AUDIT-01 — hloubková kontrola rozhraní",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "UI-UX-AUDIT-01",
+      "disposition": "Kontrola a opravy v oddělené větvi; PR, merge, deploy a lidské UAT otevřené.",
+      "evidence": ["docs/verification/ui-ux-audit-20261201/RESULTS.md"]
+    },
+    {
       "id": "PL-makeup-external-20261201",
       "path": "docs/MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md",
       "title": "MAKEUP-EXTERNAL-PAYMENT-01 — externí platby kroužků",
@@ -89,15 +166,27 @@
     {
       "id": "PL-SEC01-20261108",
       "path": "docs/SECURITY_AUDIT_2026-11-08.md",
-      "title": "SEC01 — soukromé úložiště",
+      "title": "SEC01 a SEC02 — bezpečnostní audity",
       "primary": true,
       "role": "plan",
       "status": "PARTIAL",
-      "registry": "WIP-AUDIT-01/SEC01",
-      "disposition": "#504 sloučený a nasazený na 11505aed; 11 CI PASS, přihlášená provozní přejímka soukromého dokumentu otevřená.",
+      "registry": "WIP-AUDIT-01/SEC01; SEC02",
+      "disposition": "SEC01 #504 sloučený a nasazený; provozní přejímka soukromého dokumentu otevřená. SEC02 oprava AJAX práv v PR #564; CI implementačního stromu 11/11 PASS, merge/nasazení otevřené.",
       "evidence": [
-        "docs/verification/worktree-reconciliation-20261121/RESULTS.md"
+        "docs/verification/worktree-reconciliation-20261121/RESULTS.md",
+        "docs/verification/security-deep-audit-20261201/RESULTS.md"
       ]
+    },
+    {
+      "id": "PL-SEC02-result-20261201",
+      "path": "docs/verification/security-deep-audit-20261201/RESULTS.md",
+      "title": "SEC02 — výsledky kontroly",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "SEC02",
+      "disposition": "Čtecí audit, místní syntetické ověření a meze; produkční přejímka oddělená.",
+      "evidence": []
     },
     {
       "id": "PL-coach-attendance-20261113",

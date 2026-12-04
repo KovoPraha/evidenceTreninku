@@ -1,5 +1,25 @@
 # SEC01 — Bezpečnostní audit aplikace 8. 11. 2026
 
+## SEC02 — hloubková kontrola současného kódu (1. 12. 2026)
+
+- Stav: NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) sloučený jako `b7d8bc94`, společný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) s UI-UX-AUDIT-01 na `94536963` SUCCESS. Vlastník vývoj KIS.
+- Rozsah původního zadání: čtecí audit, oprava potvrzených vad, syntetické ověření, dokumentace a PR. Následný výslovný pokyn vlastníka v souběžné relaci schválil merge a společné produkční vydání; přihlášené/lidské UAT zůstává samostatné.
+- Základ `origin/main` `a90c1cc9`, větev `codex/security-deep-audit-20261201`, samostatný worktree `C:\xampp\worktrees\evidencePavel-security-deep-20261201`.
+- Postup: zmapovat webové hranice, autentizaci/autorizaci, CSRF, vstupy, SQL, soubory, externí volání a zamčené závislosti; nálezy reprodukovat, opravit a přidat cílené regrese.
+- Varianty: starší SEC01 je výchozí podklad; nové závěry se opírají o současný zdroj. Preventivní refaktor bez doložené vady není součástí opravy.
+- Akceptace: výsledkový protokol s konkrétními PASS/FAIL/NOT RUN, kontrola dokumentace a diffu, předání přes PR. Závislosti: dostupné místní PHP/Composer, CI a revize.
+- Předání: implementační commit `d4470bd7` a evidenční `5d596241` pushnuté; CI na `5d596241` 11/11 PASS včetně PHPUnit 2570/60882 a obou MariaDB smoke běhů; [důkazy](verification/security-deep-audit-20261201/RESULTS.md). Merge a nasazení jsou popsány níže. Další krok: přihlášené UAT skutečně odvolaného práva trenéra a podporované cesty koordinátora.
+
+### SEC02-1 — čtecí AJAX sportovišť obcházel nastavené oprávnění (střední)
+
+Na `origin/main` obě trasy kontrolovaly pouze přítomnost `trener_id` a pracovní pozici. `ajax_denny_rozvrh.php` vrací interní názvy tréninků, jména trenérů a zkrácené poznámky rezervací; `ajax_dostupnost_sportovist.php` vrací obsazenost. Nadřazené stránky `kalendar_sportovist.php` a `rezervovat_sportoviste.php` navíc vyžadují aktuální legacy oprávnění z DB. Pokud je trenérovi toto oprávnění odebráno nebo zpřísněno, přímé AJAX čtení původně zůstalo dostupné. Anonymní přístup ani zneužití v produkci nejsou doložené.
+
+Oprava ověřuje stejné oprávnění před prvním čtením dat. Registr tras nyní explicitně umožňuje koordinátorovi oba AJAX požadavky podporované rezervovací stránkou. Varianta omezit jen položky menu byla zamítnuta, protože přímou URL nechrání. [Rozhodnutí](DECISION_LOG.md#d2026-12-01-sec02), [ověření](verification/security-deep-audit-20261201/RESULTS.md).
+
+### Výsledek společného vydání 1. 12. 2026
+
+[PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) byl sloučen do `main` jako `b7d8bc94`. Po 20/20 CI na kombinovaném [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) proběhl jediný chráněný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) výsledného `main` `94536963`: testy, ověřená záloha, migrace, aktivace a HTTP smoke SUCCESS. Anonymní živý GET obou opravených AJAX tras po vydání vrací 403. [Výsledky](verification/security-deep-audit-20261201/RESULTS.md#společné-produkční-vydání-1-12-2026). Přihlášené ověření odebraného oprávnění trenéra a oprávněného koordinátora je `NOT RUN`.
+
 ## Převzetí na aktuální main — 21. 11. 2026
 
 Původní [PR #391](https://github.com/KovoPraha/evidenceTreninku/pull/391) zůstal otevřený s konflikty v obecných projektových dokumentech. Jeho změny `includes/private_storage.php` a `tests/Unit/PrivateStorageTest.php` byly porovnány s dnešním `main`: po původní základně se tyto dva soubory věcně nezměnily. Byly proto přeneseny spolu s tímto auditem do [PR #504](https://github.com/KovoPraha/evidenceTreninku/pull/504) z větve `codex/wip-reconciliation-20261121`, založené na `origin/main` po #503. Tím se nemíchají zastaralé přehledy z 8. 11. do dnešního release stavu.

@@ -167,6 +167,8 @@ function staffPositionDefinitions(): array
      'description' => 'Nastavení trvalých skupin a soupisek', 'icon' => 'pencil-square'],
                     ['route' => 'kis_child_access_admin.php', 'label' => 'Přístupy sportovců', 'description'
     => 'Samostatné účty dětí', 'icon' => 'key'],
+                    ['route' => 'roster_whatsapp_admin.php', 'label' => 'Skupiny WhatsApp',
+                        'description' => 'Pozvánky pro sportovce a rodiče podle soupisek', 'icon' => 'whatsapp'],
                     ['route' => 'roster_messages_admin.php', 'label' => 'Komunikace se soupiskami', 'description'
     => 'Auditované zprávy členům a rodičům', 'icon' => 'envelope-paper'],
                 ]],
@@ -659,7 +661,8 @@ function staffRouteDelegates(): array
         'ulozit_zatezovy_test.php' => ['sports_lead'],
         'zatezove_testy/zatezovy_test_form.php' => ['sports_lead'],
         'zatezove_testy/ulozit_zatezovy_test.php' => ['sports_lead'],
-        'ajax_dostupnost_sportovist.php' => ['sports_lead'],
+        'ajax_dostupnost_sportovist.php' => ['sports_lead','program_coordinator'],
+        'ajax_denny_rozvrh.php' => ['program_coordinator'],
         'ajax_update_plan.php' => ['sports_lead'],
         'planovac.php' => ['sports_lead'],
         'planovany_trenink_form.php' => ['sports_lead'],

@@ -1,6 +1,6 @@
 # Úplný index verzovaných podkladů
 
-Inventura založena 7. 11. 2026, aktualizována 24. 11. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
+Inventura založena 7. 11. 2026, aktualizována 2. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
 plány, koncepty a vložené ověřovací plány; tento seznam eviduje i zbytek
 textové dokumentace i binární plány/přílohy, aby žádný soubor nezmizel jen kvůli názvu, formátu nebo složce.
 Historický protokol/fixture není nové schválení ani tvrzení o dnešním provozu.
@@ -9,6 +9,15 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
 | PL-training-telegram-20261201 | [KIS integrace klubového asistenta a Rickyho](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) | IN_PROGRESS / TRAINING-TELEGRAM-01 | Přímý platný zápis a oddělené Ricky read implementovány; probíhají testy, provoz NOT RUN. |
+| PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | plan / PARTIAL | WA-ROSTER-01 |
+| PL-modular-refactor-m2-mariadb-smoke-20261202 | [M2 — syntetický MariaDB smoke](../tests/Support/ShopRefundReadBatchMariaDbSmoke.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
+| PL-modular-refactor-m2-baseline-script-20261202 | [M2 — syntetický reprodukční skript](../tests/Support/RefundCoverageBaseline.php) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
+| PL-modular-refactor-m2-result-20261202 | [M2 — baseline čtení vratek objednávek](verification/modular-refactor-m2-shop-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-M2 |
+| PL-modular-refactor-20261202 | [Navazující refaktoring po modulech](MODULAR_REFACTORING_2026-12-02.md) | plan / PARTIAL | MODULAR-REFACTOR-01 |
+| PL-modular-refactor-result-20261202 | [Průběžné výsledky](verification/modular-refactor-20261202/RESULTS.md) | verification / SUPPORT | MODULAR-REFACTOR-01 |
+| PL-uiux-audit-20261201 | [UI-UX-AUDIT-01 — hloubková kontrola rozhraní](UI_UX_AUDIT_2026-12-01.md) | plan / PARTIAL | UI-UX-AUDIT-01 |
+| PL-uiux-audit-result-20261201 | [UI-UX-AUDIT-01 — výsledky a reprodukce](verification/ui-ux-audit-20261201/RESULTS.md) | verification / SUPPORT | UI-UX-AUDIT-01 |
+| PL-uiux-audit-screenshot-20261201 | [UI-UX-AUDIT-01 — syntetický snímek opraveného katalogu](verification/ui-ux-audit-20261201/pagination-after.png) | artifact / SUPPORT | UI-UX-AUDIT-01 |
 | PL-makeup-external-20261201 | [Externí platby kroužků](MAKEUP_EXTERNAL_PAYMENTS_2026-12-01.md) | plan / PARTIAL | MAKEUP-EXTERNAL-PAYMENT-01 |
 | PL-server-storage-20261125 | [SERVER-STORAGE-01 — inventura kapacity hostingu](SERVER_STORAGE_AUDIT_2026-11-25.md) | plan / PARTIAL | SERVER-STORAGE-01 |
 | PL-kis-access-status-20261124 | [Aktivace účtů a stavy členství](ACCOUNT_ACTIVATION_AND_MEMBER_STATUS_2026-11-24.md) | plan / PARTIAL | KIS-ACCESS-STATUS-01 |
@@ -33,7 +42,8 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 | PL-DOC01-Q2-WINDOW-TXT | [Q2-TIME hodnoty po zavření okna](verification/training-form-uat-20261109/after-window-close-fields.txt) | artifact / SUPPORT | Q2-TIME |
 | PL-DOC01-Q2-RELOAD-PNG | [Q2-TIME stav po reloadu](verification/training-form-uat-20261109/after-reload-status.png) | artifact / SUPPORT | Q2-TIME |
 | PL-DOC01-Q2-CONCEPT-PNG | [Q2-TIME stav konceptu](verification/training-form-uat-20261109/concept-status.png) | artifact / SUPPORT | Q2-TIME |
-| PL-SEC01-20261108 | [SEC01 — soukromé úložiště](SECURITY_AUDIT_2026-11-08.md) | plan / PARTIAL | WIP-AUDIT-01/SEC01 |
+| PL-SEC01-20261108 | [SEC01 a SEC02 — bezpečnostní audity](SECURITY_AUDIT_2026-11-08.md) | plan / PARTIAL | WIP-AUDIT-01/SEC01; SEC02 |
+| PL-SEC02-result-20261201 | [SEC02 — výsledky kontroly](verification/security-deep-audit-20261201/RESULTS.md) | verification / SUPPORT | SEC02 |
 | PL-WIP-AUDIT-20261121 | [Inventura starých checkoutů](verification/worktree-reconciliation-20261121/RESULTS.md) | evidence / SUPPORT | WIP-AUDIT-01/SEC01 |
 | PL-coach-attendance-20261113 | [E4-06 — docházka trenéra z rozvrhu](COACH_ATTENDANCE_2026-11-13.md) | plan / PARTIAL | E4-06 |
 | PL-9d3bb013a4 | [KIS-ACT-01 — aktivace importovaných rodičů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md) | plan / PARTIAL | KIS-ACT-01 |
