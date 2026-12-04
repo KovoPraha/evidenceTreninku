@@ -67,7 +67,8 @@ final class UnifiedAccountTest extends TestCase
         $hash = password_hash('TrainerPassword123!', PASSWORD_DEFAULT);
         $statement = $pdo->prepare("INSERT INTO treneri VALUES(7,'Coach','coach@example.test',?,'admin',1,1)");
         $statement->execute([$hash]);
-        $pdo->exec('CREATE TABLE verejni_uzivatele(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,email TEXT NOT NULL UNIQUE,heslo_hash TEXT NOT NULL,email_overeno INTEGER NOT NULL DEFAULT 0,aktivni INTEGER NOT NULL DEFAULT 1,session_version INTEGER NOT NULL DEFAULT 1)');
+        $pdo->exec('CREATE TABLE verejni_uzivatele(id INTEGER PRIMARY KEY AUTOINCREMENT,jmeno TEXT NOT NULL,prijmeni TEXT NOT NULL,email TEXT NOT NULL UNIQUE,'
+            . 'heslo_hash TEXT NOT NULL,email_overeno INTEGER NOT NULL DEFAULT 0,aktivni INTEGER NOT NULL DEFAULT 1,session_version INTEGER NOT NULL DEFAULT 1)');
         $pdo->exec("CREATE TABLE planovane_treninky(id INTEGER PRIMARY KEY,datum TEXT NOT NULL,stav TEXT NOT NULL DEFAULT 'planovany')");
         return $pdo;
     }

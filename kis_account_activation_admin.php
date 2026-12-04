@@ -186,7 +186,8 @@ foreach ($rows as $row) {
 <button class="btn btn-outline-primary" type="submit">Zobrazit vazby</button>
 </form>
 <?php if ($review !== null): ?>
-<p>Veřejný účet #<?= (int)$review['public']['id'] ?> · <?= kisActivationH($review['email']) ?> · <?= (int)$review['public']['aktivni'] ? 'aktivní' : 'neaktivní' ?> · <?= (int)$review['public']['email_overeno'] ? 'ověřený e-mail' : 'neověřený e-mail' ?> ·
+<p>Veřejný účet #<?= (int)$review['public']['id'] ?> · <?= kisActivationH($review['email']) ?> · <?= (int)$review['public']['aktivni'] ? 'aktivní' : 'neaktivní' ?> ·
+<?= (int)$review['public']['email_overeno'] ? 'ověřený e-mail' : 'neověřený e-mail' ?> ·
 pracovní vazba <?= $review['public']['trener_id'] === null ? 'žádná' : '#' . (int)$review['public']['trener_id'] ?>.</p>
 <ul><?php foreach ($review['staff'] as $candidate): ?>
 <li>Pracovní účet #<?= (int)$candidate['id'] ?> <?= kisActivationH($candidate['jmeno']) ?> · <?= (int)$candidate['aktivni'] ? 'aktivní' : 'deaktivovaný' ?> ·

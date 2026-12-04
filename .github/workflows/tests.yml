@@ -156,6 +156,9 @@ jobs:
           EVIDENCE_MARIADB_SMOKE_PORT: '3306'
         run: php vendor/bin/phpunit tests/Integration/AthleteReadSchemaInventoryTest.php
 
+      - name: Ověřit kontrolu vlastníka a audit propojení na MariaDB
+        run: php tests/Support/AccountOwnerReviewMariaDbSmoke.php
+
       - name: Ověřit přístup sportovce na MariaDB
         run: php tests/Support/ChildAccessMariaDbSmoke.php
 
