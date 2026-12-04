@@ -247,3 +247,12 @@ nové spojení z modelového kontejneru na hosta zablokované.
 Ve WSL služba používá vlastní /etc/hosts shodný s IP allowlistem; osobní
 Windows resolver pod /mnt se nezpřístupňuje. Změna IP vyžaduje obnovu obou.
 Produkční merge/deploy/config a párovací Telegram zpráva v této fázi otevřené.
+
+### Opravná závislost před nasazením
+
+GitHub CI 47412297344 zastavil Composer audit kvůli třem hlášením pro
+web-token/jwt-library 4.2.8 (dvě zveřejněna 4. 12.). Aktualizována pouze tato
+závislost na opravnou 4.2.10; ostatní balíčky a audit pravidla beze změny.
+[Upstream vydání](https://github.com/web-token/jwt-framework/releases/tag/4.2.10)
+a [advisory](https://github.com/web-token/jwt-framework/security/advisories/GHSA-p254-mv9f-8qjr).
+Composer audit --locked PASS bez nálezů. Nové integrační CI bude ověřeno.
