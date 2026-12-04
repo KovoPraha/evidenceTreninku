@@ -2,6 +2,28 @@
 
 **WA-ROSTER-01 · NASAZENO · 3. 12. 2026.** Vlastník schválil realizaci první verze se zadáním odkazu, oběma profily a soupiskou účastníků. Větev `codex/whatsapp-roster-plan-20261203`, základ `b22bdf35`, worktree `C:/Users/Marek/Documents/Codex/evidencePavel-whatsapp-roster-plan`. [Registr práce](WORK_PLAN_CURRENT.md#wa-roster-01)
 
+## Oprava detailu soustředění
+
+WA-CAMP-FIX-01 · Vlastník schválil opravu obou odchylek, opakování přejímky a vydání. Vývoj KIS, větev `codex/whatsapp-camp-detail-fix-20261204`, worktree evidencePavel-whatsapp-roster-plan. Sportovní účet smí vidět akci své soupisky podle identity ze session a členství k datu akce. Detail musí nabídnout odkaz i rozbalitelný QR ke konkrétní autorizované skupině. Přejímka zopakuje veřejné i soupiskové soustředění před a po potvrzení účasti a kontrolu cizí osoby.
+
+**Opakovaná přejímka před vydáním PASS.** Ve stejné izolované instalaci PHP/SQLite jako při reprodukci rodič přes skutečný formulář přihlásil dítě na veřejné i soupiskové soustředění. Obě účasti byly potvrzeny. Sportovec způsobilý k účasti viděl cílený detail už před přihlášením, pozvánku až po potvrzení. Pro obě role a obě akce byl odkaz i rozbalitelný QR přímo na kartě dané akce. Kontrola následovala HTML cesty z detailu, ověřila přesný cíl přesměrování 302 a dekódovala SVG pomocí ZXing. Všechny čtyři dvojice vedly na shodnou testovací adresu. Rodina bez účasti a sportovec z jiné soupisky žádnou pozvánku nezískali. Soupiskové soustředění se cizímu sportovci nezobrazilo. Cílené PHPUnit 28 testů / 194 tvrzení PASS. Testovací adresa byla syntetická, vstup do živé skupiny WhatsApp nebyl předmětem tohoto běhu.
+
+## Přejímka skupiny soustředění
+
+WA-CAMP-UAT-01, 4. 12. 2026. Vlastník požaduje ověřit účast, zobrazení skupiny přímo v detailu a obě cesty do WhatsAppu. Vývoj KIS ověří nasazený kód na izolované skupině s rodičovskou vazbou a sportovním účtem, před a po potvrzení účasti. Kontrola zahrne skutečný cíl přesměrování a dekódování obrázku QR. V produkční administraci zatím není evidovaná skupina. Pro ověření platnosti pozvánky v samotném WhatsAppu je potřeba pozvánka testovací skupiny. Větev `codex/whatsapp-camp-acceptance-20261204`, worktree evidencePavel-whatsapp-roster-plan.
+
+**Výsledek nad produkční verzí `2657c855`: ČÁSTEČNĚ / dvě odchylky.** V izolovaném PHP serveru se SQLite jsme otevřeli skutečnou stránku `booking/klubovy_kalendar.php?zobrazeni=register` a pro dvě budoucí bezplatná soustředění použili její formulář s CSRF a souhlasem. Rodič přihlásil dítě, které je členem cílové soupisky. Databáze potvrdila obě registrace. Každá akce měla svoji zveřejněnou testovací skupinu pro obě publika, vázanou na potvrzenou účast. Oddělené syntetické relace použily aplikační identity rodiče, dítěte a cizí rodiny. Identita byla ověřena při požadavku, zadávání hesla součástí tohoto testu nebylo.
+
+| Po potvrzení účasti | Detail v klubovém kalendáři rodiče | Detail v klubovém kalendáři sportovce |
+| --- | --- | --- |
+| Veřejné soustředění | Skupina a odkaz PASS | Skupina a odkaz PASS |
+| Soustředění pro vybranou soupisku | Skupina a odkaz PASS | FAIL. Kalendář akci sportovci vůbec nezobrazil. |
+| Zobrazení QR přímo z detailu | FAIL u obou akcí | FAIL u veřejné akce; u neveřejné nebyl dostupný detail |
+
+Před registrací odkaz chyběl u obou rolí. Po registraci vracely odkazy z dostupných detailů 302 na přesnou testovací adresu příslušné skupiny. Pro oba účty a obě skupiny jsme samostatně vykreslili produkční komponentu profilové karty a následovali její odkaz a zdroj QR. SVG bylo vráceno s HTTP 200; nezávislý dekodér ZXing po rasterizaci přečetl ve všech čtyřech případech přesně adresu v přesměrování. Cizí rodina v detailu odkaz neviděla, přímá cesta i QR pro ni vrátily 403.
+
+**Příčiny a rozsah.** [Členský kalendář](../booking/klubovy_kalendar.php) předává pro výběr viditelných akcí pouze ID rodinného účtu. [Vykreslení odkazu v detailu](../includes/roster_whatsapp.php) vytváří pro skupinu odkaz do WhatsAppu, ovládání QR obsahuje profilová karta. Technická zkouška tak reprodukuje dvě různé překážky. Testovací adresa byla syntetická. Živý přechod do konkrétní skupiny ve WhatsAppu a fyzické načtení telefonem NOT RUN. Produkční administrace při kontrole se všemi filtry ukazovala prázdný seznam. Další krok je doplnit viditelnost pro oprávněného sportovce a QR do detailu a zopakovat průchod s platnou testovací pozvánkou.
+
 ## Odkaz v hlavním menu
 
 WA-MENU-01, 4. 12. 2026. Vlastník nahlásil chybějící odkaz po přihlášení na pracovní pozici. Odkaz je registrovaný u registráře, hlavní menu i rozcestník ho ale filtrují do pokročilých agend. Vývoj KIS na větvi `codex/whatsapp-admin-menu-20261204` doplní pozvánky mezi hlavní trasy registráře. Akceptace vyžaduje viditelný odkaz ve skupině KIS a soupisky, jediný výskyt v menu a dosavadní omezení přístupu. Závislostí je sdílený registr pracovních pozic. Další krok je ověření horní navigace a cílové stránky.
@@ -9,6 +31,8 @@ WA-MENU-01, 4. 12. 2026. Vlastník nahlásil chybějící odkaz po přihlášen�
 Před úpravou regresní test ověřil chybějící trasu registráře (FAIL). Po doplnění hlavní trasy prošly testy pracovních pozic a skupin WhatsApp, 20 testů a 2412 tvrzení.
 
 Přihlášený syntetický registrář na místní MariaDB otevřel skutečný pracovní rozcestník. Odkaz byl jednou v horním menu, jednou přímo v boční nabídce a jednou v hlavní části rozcestníku, vždy mimo sbalené nástroje. Přechod z menu na formulář správy vrátil HTTP 200. [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583).
+
+**Produkční ověření 4. 12. 2026.** [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583) po 11/11 úspěšných kontrolách začleněn jako `2657c855`. Chráněné [nasazení 47421125382](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47421125382) na stejném SHA uspělo. Před obnovením byl ve stávající relaci registráře v boční nabídce vidět jen odkaz na soupisky. Po obnovení se v sekci KIS a soupisky přímo objevily Skupiny WhatsApp v boční nabídce i jako samostatná karta rozcestníku. Kliknutí v boční nabídce otevřelo stránku Skupiny WhatsApp s odkazem Přidat skupinu. Ověření bylo čtecí. Přihlášený klubový pilot rodiny a sportovce zůstává samostatný.
 
 ## Společné vydání s TV
 

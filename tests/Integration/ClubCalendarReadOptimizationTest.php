@@ -14,6 +14,20 @@ require_once dirname(__DIR__) . '/Support/ClubCalendarReadFixture.php';
 
 final class ClubCalendarReadOptimizationTest extends TestCase
 {
+    public function testAthleteSeesOnlyEventsForTheirOwnRosterAndPublicEvents(): void
+    {
+        $pdo = $this->database();
+        $camp = $this->event($pdo, ['activity_kind' => 'camp', 'visibility' => 'rosters', 'team_ids' => [10]]);
+        $this->event($pdo, ['visibility' => 'staff', 'team_ids' => [10]]);
+        $this->event($pdo, ['visibility' => 'rosters', 'team_ids' => [11]]);
+        $public = $this->event($pdo, ['visibility' => 'public']);
+        $events = \clubCalendarEvents($pdo, '2026-09-01', '2026-09-30', athletePersonId: 200);
+        self::assertEqualsCanonicalizing([$camp, $public], array_column($events, 'id'));
+        self::assertFalse(\clubCalendarAccountCanSee($pdo, $camp, null, 'rosters', 201));
+        $pdo->prepare('DELETE FROM club_event_roster_targets WHERE event_id=?')->execute([$camp]);
+        self::assertFalse(\clubCalendarAccountCanSee($pdo, $camp, null, 'rosters', 200));
+    }
+
     public function testWholeCalendarPreservesVisibilityAndHasBoundedAttachmentQueries(): void
     {
         $pdo = $this->database();

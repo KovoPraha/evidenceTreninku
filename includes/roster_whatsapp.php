@@ -141,6 +141,13 @@ function rosterWhatsappSessionEvents(PDO $pdo): array
     }
 }
 
+function rosterWhatsappQr(string $path, string $groupName): string
+{
+    return '<details class="mt-2"><summary>Zobrazit QR kód</summary>'
+        . '<img class="img-fluid" loading="lazy" width="240" height="240" src="' . rosterWhatsappH($path . '&qr=1')
+        . '" alt="QR kód pozvánky do skupiny ' . rosterWhatsappH($groupName) . '"></details>';
+}
+
 function rosterWhatsappEventLinks(array $byEvent, int $eventId, string $context, ?int $personId = null): string
 {
     $links = [];
@@ -149,7 +156,8 @@ function rosterWhatsappEventLinks(array $byEvent, int $eventId, string $context,
             continue;
         }
         $path = 'whatsapp_pozvanka.php?' . http_build_query(['context' => $context, 'id' => $card['id']]);
-        $links[] = '<a class="btn btn-outline-success btn-sm" rel="noreferrer" href="' . rosterWhatsappH($path) . '">WhatsApp · ' . rosterWhatsappH($card['name']) . '</a>';
+        $links[] = '<div><a class="btn btn-outline-success btn-sm" rel="noreferrer" href="' . rosterWhatsappH($path)
+            . '">WhatsApp · ' . rosterWhatsappH($card['name']) . '</a>' . rosterWhatsappQr($path, $card['name']) . '</div>';
     }
     return $links ? '<div class="d-flex flex-wrap gap-2 my-2">' . implode(' ', $links) . '</div>' : '';
 }
@@ -191,9 +199,7 @@ function rosterWhatsappProfile(?array $cards, string $context, array $people): v
                     <?php if ($card['ends_on']): ?> · Do <?= rosterWhatsappH((new DateTimeImmutable($card['ends_on']))->format('j. n. Y')) ?><?php endif; ?>
                     · Kontakt: <?= rosterWhatsappH($card['contact']) ?></p>
                     <a class="btn btn-success btn-sm" href="<?= rosterWhatsappH($path) ?>" rel="noreferrer">Otevřít ve WhatsAppu</a>
-                    <details class="mt-2"><summary>Zobrazit QR kód</summary>
-                        <img loading="lazy" width="240" height="240" src="<?= rosterWhatsappH($path) ?>&amp;qr=1" alt="QR kód pozvánky do skupiny <?= rosterWhatsappH($card['name']) ?>">
-                    </details>
+                    <?= rosterWhatsappQr($path, $card['name']) ?>
                 </article>
             <?php endforeach; ?>
         <?php endif; ?>

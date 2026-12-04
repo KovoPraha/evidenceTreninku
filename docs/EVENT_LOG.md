@@ -49,6 +49,14 @@ Nezapisuj každý příkaz; zachyť co se změnilo, výsledek/meze a další kro
 Aktuální úkoly jsou v [registru](WORK_PLAN_CURRENT.md), důvody voleb a rejstřík
 uzavřených prací v [rozhodovacím logu](DECISION_LOG.md).
 
+**E2026-12-04-WA05** · Vlastník schválil obě opravy po přejímce a nasazení. [oprava detailu soustředění](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění).
+
+**E2026-12-04-WA04** · [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) odkryla dvě odchylky v detailu, přesměrování a dekódování profilového QR prošlo pro obě role.
+
+**E2026-12-04-WA03** · Začala [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) pro dvě role v detailu akce.
+
+**E2026-12-04-WA02** · [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583) a [nasazení 47421125382](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47421125382) dokončeny. Registrář v produkčním prohlížeči prošel z hlavního menu na správu WhatsApp skupin. [Výsledek](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
+
 **E2026-12-04-WA01** · Hlášení registráře potvrzeno v registru navigace. Správa je mezi pokročilými agendami. [Odkaz v hlavním menu](WHATSAPP_SKUPINY_2026-12-03.md#odkaz-v-hlavním-menu).
 
 **E2026-12-03-WA07** · [PR #578](https://github.com/KovoPraha/evidenceTreninku/pull/578) po 12/12 CI a [opravné vydání 47148111499](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47148111499) uzavírají odchylku hlavičky. [Produkční ověření](WHATSAPP_SKUPINY_2026-12-03.md#společné-vydání-s-tv) 4/4 PASS, klubový pilot zůstává otevřený.
