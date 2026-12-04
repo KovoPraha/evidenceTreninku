@@ -1,5 +1,43 @@
 # Deník událostí projektu
 
+4. 12. TRAINING-TELEGRAM-01: audit zastavil vydání na staré JWT závislosti; pouze jwt-library aktualizována na 4.2.10, audit PASS. [Důkaz](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#opravná-závislost-před-nasazením).
+
+TRAINING-TELEGRAM-01 v7 integrační PASS: 2612/61588, PHPStan a dokumentace; chráněná konfigurace pro jediný účet připravena. [Výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#integrační-ověření-v7).
+
+## TRAINING-TELEGRAM-01 — 4. 12. 2026
+
+Zahájena integrace a napojení jediného trenéra dle výslovného pokynu vlastníka. [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026).
+
+## E2026-12-01-CLUB-REPO — založen soukromý klubovy-asistent
+
+Po potvrzení vlastníka založen [KovoPraha/klubovy-asistent](https://github.com/KovoPraha/klubovy-asistent)
+a pushnut bootstrap architektury, MVP, ADR, schématu a struktury kódu do main.
+WSL/Ubuntu a NanoClaw active/running ověřeny pouze čtením. JSON Schema,
+syntetický příklad, 13 lokálních odkazů a diff PASS. KIS [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
+propojen s novým repem, souběžné main d515810c převzato bez ztráty jeho obsahu.
+Bot, API, modelové přístupy, instalace a provoz NOT RUN; HC64 beze změny.
+
+## E2026-12-01-CLUB-AI — rozšíření konceptu na místního klubového asistenta
+
+Po upřesnění vlastníka přepracován [plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md)
+a přehledy v [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
+Čtecí průzkum NanoClaw potvrdil použitelný základ Telegram/paměť/učení,
+nikoli hotovou klubovou konfiguraci. Relevantní HC64 předání je souběžně
+rozpracované; jeho zdroje ani živé řízení se neměnily. Publika dat, konkrétní
+složky, model a provedení OS izolace zůstávají otevřené. CIM: Windows 11 Home / asi 32 GiB RAM;
+Hyper-V role není pro Home podporovaná, konkrétní runtime dosud nevybraný.
+Kontrola dokumentace v2 a diff PASS. Provoz NOT RUN.
+
+## E2026-12-01-TRAINING-TELEGRAM — průzkum a koncept dvou vstupů
+
+Ověřen přístup přes GitHub a existující místní kopie; vytvořena izolovaná větev
+`codex/training-telegram-concept-20261201` z `001127b7`. Zdrojový průzkum ukázal
+session/CSRF zápis a návaznosti uzavření docházky na náhrady. Vznikl
+[koncept](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), propojený registr a přehledy.
+Předáno přes [draft PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560); kontrola dokumentace/diff PASS.
+Jde o návrh, ne nasazení. Politika přijetí, jmenná docházka a umístění otevřené;
+žádné soukromé runtime údaje Rickyho ani produkční data se nečetly/neměnily.
+
 Průběžná evidence významných změn stavu, plánů, implementací, ověření a předání.
 Časy/dny jsou Europe/Prague, pokud zdroj neuvádí UTC. Nové záznamy přidávej
 nahoru s jedinečným ID `EYYYY-MM-DD-NN`, vazbou na práci a odkazy.
@@ -616,3 +654,32 @@ Finální doklady ve vlastní větvi codex/catalog-sort-release-docs-20261119,
 zatím lokálně, po vydání vlastní docs PR bez dalšího nasazení.
 
 19. 11. 2026 — CATSORT dokončen, všechny brány i chráněný deploy PASS. **P11-CATSORT NASAZENO:** [plán](CATALOG_READ_PERFORMANCE_2026-11-07.md#p11-catsort--řazení-katalogu-19-11-2026), [výsledky](verification/catalog-sort-20261119/RESULTS.md). #500/62c00649, [deploy44473829467](https://github.com/KovoPraha/evidenceTreninku/actions/runs/44473829467) SUCCESS,13CI. 10000/1000 přehledHTTP 318.8→237.3ms / 232.7→164.0ms;30native/82HTTP scénářů naDB/4pixelpáry PASS. SQL3outside/6insideTX stejné. Přihlášené produkční UAT NOT RUN; WIP zachovaný.
+
+
+## 1. 12. 2026 — Telegram MVP implementace
+
+Vlastník výslovně zadal přímé platné zápisy bez schvalování, původ přes bota.
+Implementace ve vlastní větvi codex/telegram-training-api-20261201.
+Technický aktér jen audituje vazbu soupisky; uvedené jméno není přihlášení trenéra.
+Veřejný write token a osobní Ricky read token jsou oddělené.
+Syntetické ověření PASS: 2579 PHP testů, MariaDB souběh, PHPStan, anonymous sweep. Deploy/aktivace NOT RUN.
+[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+
+
+### Telegram MVP — předání PR
+
+Kód a ověření pushnuty do [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563).
+Bot a Ricky read CLI v [PR #1](https://github.com/KovoPraha/klubovy-asistent/pull/1).
+Lokální kontroly PASS, GitHub CI probíhá; merge/deploy/aktivace NOT RUN.
+
+## 1. 12. 2026 — TRAINING-TELEGRAM-01 v5 hlasový zápis plánu
+
+Nové zadání vlastníka nahrazuje standalone textovou šablonu: výběr vlastního
+existujícího plánu, hlasová délka, jmenná účast a náplň, bez schvalování.
+Implementace ve stejných PR #563 a klubovy-asistent #1; produkce NOT RUN.
+[Plán, rozhodnutí a průběžné výsledky](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#revize-v5--hlasový-zápis-existujícího-plánu-rozpracováno).
+Lokální Whisper byl ověřen českým syntetickým hlasem v odděleném kontejneru.
+KIS používá serverové vazby Telegram účtů na trenéry; konkrétní vazby dosud
+nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověření PASS:
+2586 PHP testů / 61021 tvrzení, MariaDB 11.4 souběh, PHPStan, PSR-12,
+15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.
