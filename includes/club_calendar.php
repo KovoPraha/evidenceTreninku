@@ -231,8 +231,7 @@ function clubCalendarEvents(
     ?int $accountId = null,
     bool $staff = false,
     ?int $athletePersonId = null
-): array
-{
+): array {
     $fromDate = DateTimeImmutable::createFromFormat('!Y-m-d', $from);
     $toDate = DateTimeImmutable::createFromFormat('!Y-m-d', $to);
     if (!$fromDate || !$toDate || $fromDate > $toDate) {
@@ -260,8 +259,7 @@ function clubCalendarAccountCanSee(
     ?int $accountId,
     string $visibility,
     ?int $athletePersonId = null
-): bool
-{
+): bool {
     if ($visibility === 'public') {
         return true;
     }
