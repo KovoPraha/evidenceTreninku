@@ -10,6 +10,8 @@ Před úpravou regresní test ověřil chybějící trasu registráře (FAIL). P
 
 Přihlášený syntetický registrář na místní MariaDB otevřel skutečný pracovní rozcestník. Odkaz byl jednou v horním menu, jednou přímo v boční nabídce a jednou v hlavní části rozcestníku, vždy mimo sbalené nástroje. Přechod z menu na formulář správy vrátil HTTP 200. [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583).
 
+**Produkční ověření 4. 12. 2026.** [PR #583](https://github.com/KovoPraha/evidenceTreninku/pull/583) po 11/11 úspěšných kontrolách začleněn jako `2657c855`. Chráněné [nasazení 47421125382](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47421125382) na stejném SHA uspělo. Před obnovením byl ve stávající relaci registráře v boční nabídce vidět jen odkaz na soupisky. Po obnovení se v sekci KIS a soupisky přímo objevily Skupiny WhatsApp v boční nabídce i jako samostatná karta rozcestníku. Kliknutí v boční nabídce otevřelo stránku Skupiny WhatsApp s odkazem Přidat skupinu. Ověření bylo čtecí. Přihlášený klubový pilot rodiny a sportovce zůstává samostatný.
+
 ## Společné vydání s TV
 
 Vlastník 3. 12. 2026 schválil sloučení a produkční nasazení s druhým vláknem. [PR #576](https://github.com/KovoPraha/evidenceTreninku/pull/576) prošel 11 kontrolami a je v hlavní větvi jako `fe2d4509`. Po začlenění [TV změn #575](https://github.com/KovoPraha/evidenceTreninku/pull/575) spustí správce TV vydání jeden společný chráněný deploy. Vlákno WhatsApp ověří dokončení migrace, dostupnost aplikace a anonymní přístup k administraci, odkazu a QR. Další krok klubu je přihlášená přejímka přes testovací skupinu.
