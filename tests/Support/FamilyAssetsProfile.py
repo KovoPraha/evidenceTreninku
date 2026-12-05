@@ -141,8 +141,8 @@ try:
             # Compare identical family content with/without the original redundant CSS request.
             tag, = re.findall(rb'<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/dist/css/bootstrap\.min\.css"[^>]+>', historical)
             current = originals[route]
-            assert current.count(b'</head>') == 1 and tag not in current
-            historical = current.replace(b'</head>', tag + b'</head>')
+            assert current.count(b'</title>') == 1 and tag not in current
+            historical = current.replace(b'</title>', b'</title>' + tag)
         (baseline_root/route).write_bytes(historical)
     (baseline_root/'config.php').symlink_to(root/'config.php')
     # No application file outside the two explicitly selected routes may differ.
