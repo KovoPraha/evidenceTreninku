@@ -1,7 +1,7 @@
 # KIS: klubový Telegram asistent a osobní Ricky
 
 ID: TRAINING-TELEGRAM-01. Revize v5, 1. 12. 2026, Europe/Prague.
-Stav: hlasové MVP implementováno a lokálně ověřeno; provoz NOT RUN.
+Stav: hlasové MVP nasazeno, od 5. 12. aktivní pro jediného vlastníka; první skutečný tréninkový pilot otevřený.
 Vlastník KIS; větev `codex/telegram-training-api-20261201`,
 worktree `/home/riki/worktrees/kis-telegram-training-api-20261201`.
 Navazuje na koncepční [PR #560](https://github.com/KovoPraha/evidenceTreninku/pull/560).
@@ -256,3 +256,9 @@ závislost na opravnou 4.2.10; ostatní balíčky a audit pravidla beze změny.
 [Upstream vydání](https://github.com/web-token/jwt-framework/releases/tag/4.2.10)
 a [advisory](https://github.com/web-token/jwt-framework/security/advisories/GHSA-p254-mv9f-8qjr).
 Composer audit --locked PASS bez nálezů. Nové integrační CI bude ověřeno.
+
+## Aktivace 5. 12. 2026
+
+Vlastník potvrdil odeslání; přesná párovací zpráva v soukromém Telegram chatu ověřena. ID uloženo jen v soukromé konfiguraci. Rozsah: jediný existující trenérský účet; bez nových rolí a zkušebních doménových zápisů. Větev codex/training-bot-activation-20261205, worktree beze změny. Postup: chráněné enable a read-only probe, kontrola vlastních plánů a odmítnutí nepřiřazeného účtu, aktivace oddělené systemd služby. První skutečný trénink zadá vlastník; Ricky runtime a Windows autostart jsou otevřené navazující etapy.
+
+Výsledek: aktivace a přesná jediná vazba PASS, běžící oddělený bot odpověděl na skutečný Start. [Výsledek](verification/training-bot-activation-20261205/RESULTS.md). Výsledky staršího vydání jsou [zde](verification/training-bot-release-20261204/RESULTS.md). Žádný skutečný trénink zatím nevytvořen; další krok zadá vlastník. Změny jsou dokumentační, aplikační kód beze změny.

@@ -1,5 +1,10 @@
 # Deník událostí projektu
 
+## TRAINING-TELEGRAM-01 — aktivace 5. 12. 2026
+
+TRAINING-TELEGRAM-01 AKTIVNÍ PRO JEDINÉHO TRENÉRA: přesné párování, chráněná konfigurace a read-only ACL probe PASS.
+Bot běží, Telegram přijal odpověď; první skutečný hlasový zápis a Ricky runtime otevřené. [Výsledek](verification/training-bot-activation-20261205/RESULTS.md).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## E2026-12-04-TRAINER72

@@ -1,10 +1,12 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
-TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok zelené CI po opravě JWT auditu a chráněná konfigurace. Provoz NOT RUN.
+TRAINING-TELEGRAM-01 AKTIVNÍ PRO JEDINÉHO TRENÉRA: přesné párování, chráněná konfigurace a read-only ACL probe PASS.
+Bot běží, Telegram přijal odpověď; první skutečný hlasový zápis a Ricky runtime otevřené. [Výsledek](verification/training-bot-activation-20261205/RESULTS.md). Vlastník zadavatel; větev codex/training-bot-activation-20261205.
 
 ## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
@@ -14,7 +16,7 @@ Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
 Revize v5: API plans/plan/submit/read, vlastní plán, skutečná docházka a hlasový průvodce.
 Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a oddělený Whisper.
 V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
-produkční nasazení, aktivace a pilot NOT RUN.
+Produkční nasazení a aktivace jediného účtu PASS 5. 12.; skutečný tréninkový pilot a Ricky runtime otevřené.
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 

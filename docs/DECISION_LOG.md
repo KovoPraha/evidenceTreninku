@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## TRAINING-TELEGRAM-01 — jediné ověřené párování 5. 12. 2026
+
+Vlastník potvrdil párovací zprávu. Přesná privátní identita přeložena na existující aktivní účet; žádné nové role ani automatické přidávání dalších trenérů. Aktivace v původním autorizovaném rozsahu. [Výsledek](verification/training-bot-activation-20261205/RESULTS.md).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## D2026-12-04-TRAINER72
