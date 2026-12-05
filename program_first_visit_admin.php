@@ -12,6 +12,9 @@ if (!isset($_SESSION['trener_id'])) {
     exit;
 }
 staffRequireActivePosition('registrar');
+if (!isset($pdo)) {
+    throw new LogicException('Databáze není dostupná.');
+}
 header('Cache-Control: no-store, private');
 $offerId = max(0, (int) ($_GET['offer_id'] ?? 0));
 $before = max(0, (int) ($_GET['before'] ?? 0));

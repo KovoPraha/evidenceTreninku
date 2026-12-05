@@ -4,6 +4,8 @@
 
 5. 12. 2026 · ROZPRACOVÁNO. Vlastník obsahu a osobního předání je registrář, implementaci a syntetické ověření připravuje vývoj. Zadání zahrnuje první návštěvu po aktivaci účasti v programu, pokyny pro rodinu a vyřízení nejasného termínu. Větev `codex/prvni-navsteva-20261205`, worktree `evidencePavel-prvni-navsteva-20261205`, základ `1cae90a1`. Návrh č. 5 je v [analýze #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Přijmout po ověření skutečného plánu, časového průniku členství, ručního výběru, oddělení sourozenců a odebrání přístupu. Provozní předání a nasazení mají samostatný stav.
 
+**Stav předání:** implementace v otevřeném [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), větev `codex/prvni-navsteva-20261205`. Vývoj dokončil přípravu kódu a izolovaný průchod oběma pracovními postupy.
+
 ### Předání první návštěvy v KIS
 
 1. Registrář otevře **První návštěvy**, vybere časově odpovídající nabídku a uloží místo srazu, výbavu a klubový kontakt určený rodinám. Stejné pokyny platí všem dětem v nabídce. Pokud nic zvláštního nepotřebují, může to uvést výslovně.
@@ -12,6 +14,8 @@
 4. Klubový pilot: u dvou nabídek ověřit s registrářem a rodinou místo, termín, vybavení a dosažitelnost kontaktu včetně nástupu během období. Pro porovnání zaznamenat počet dotazů na první návštěvu před pilotem a po něm.
 
 Lokálně prošlo sedm cílených testů na SQLite (30 tvrzení), včetně opakované migrace, sourozenců, začátku účasti a členství, chráněných rolí, změny termínu, fronty úkolů a zastaralého formuláře. [Regresní scénáře](../tests/Integration/ProgramFirstVisitTest.php). Nasazení, vyplnění skutečných klubových údajů a lidská přejímka jsou otevřené.
+
+Izolovaná MariaDB 10.4.32 a přihlášené HTTP formuláře: 11 kontrol PASS. Registrář se přihlásil, otevřel nabídku, uložil pokyny a vybral konkrétní lekci. Rodič se přihlásil běžným formulářem a v Moje kroužky našel přesné pokyny i datum a čas. Zrušení lekce obnovilo upozornění pro rodinu a úkol registráře. Odvolání rodinné vazby skrylo kartu. Anonymní kontrola vstupních stránek prošla (270 chráněných, 37 veřejných, 2 CLI, 0 chyb).
 
 ## UX01 — doplnění celoroční nabídky ke stávajícím skupinám (8. 11. 2026)
 

@@ -81,7 +81,7 @@ if ($success !== ''):
     ?></div><?php
 endif;
 ?>
-<?php firstVisitFamilySection($pdo, $accountId); ?>
+<?php firstVisitFamilySection($pdo ?? throw new LogicException('Databáze není dostupná.'), $accountId); ?>
 <section class="card mb-4">
     <div class="card-header fw-semibold">Přihlášky a objednaná období</div>
     <div class="table-responsive"><table class="table table-sm align-middle mb-0">
@@ -90,7 +90,7 @@ endif;
         <tbody>
         <?php
 foreach ($items as $item): $state = clubProgramAccountItemState($item);
-    $schedule = clubProgramOrderedSchedule($pdo ?? throw new LogicException('Databáze není dostupná.'), $item);
+    $schedule = clubProgramOrderedSchedule($pdo, $item);
     ?>
         <tr>
             <td><?=
