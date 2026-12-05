@@ -142,6 +142,8 @@ function staffPositionDefinitions(): array
                     ['route' => 'club_program_admissions_admin.php','label' => 'Osobní přijetí do programu',
 
     'description' => 'Přihláška, plátce a návazná účast','icon' => 'person-check'],
+                    ['route' => 'program_first_visit_admin.php', 'label' => 'První návštěvy',
+                        'description' => 'Pokyny pro nové členy a upřesnění prvních termínů', 'icon' => 'calendar-check'],
                     ['route' => 'registration_texts_admin.php', 'label' => 'Registrační texty a souhlasy',
 
      'description' => 'Koncepty, zveřejnění a historie verzí', 'icon' => 'file-earmark-text'],

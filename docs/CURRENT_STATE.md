@@ -1,5 +1,7 @@
 # Aktuální stav projektu
 
+PRVNI-NAVSTEVA-01 · Implementace k ověření ve větvi `codex/prvni-navsteva-20261205`. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
