@@ -2,7 +2,7 @@
 
 ## PRVNI-NAVSTEVA-01
 
-5. 12. 2026 · ROZPRACOVÁNO. Vlastník obsahu a osobního předání je registrář, implementaci a syntetické ověření připravuje vývoj. Zadání zahrnuje první návštěvu po aktivaci účasti v programu, pokyny pro rodinu a vyřízení nejasného termínu. Větev `codex/prvni-navsteva-20261205`, worktree `evidencePavel-prvni-navsteva-20261205`, základ `1cae90a1`. Návrh č. 5 je v [analýze #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Přijmout po ověření skutečného plánu, časového průniku členství, ručního výběru, oddělení sourozenců a odebrání přístupu. Provozní předání a nasazení mají samostatný stav.
+5. 12. 2026 · K OVĚŘENÍ. Vlastník obsahu a osobního předání je registrář, implementaci a syntetické ověření připravuje vývoj. Zadání zahrnuje první návštěvu po aktivaci účasti v programu, pokyny pro rodinu a vyřízení nejasného termínu. Větev `codex/prvni-navsteva-20261205`, worktree `evidencePavel-prvni-navsteva-20261205`, základ `1cae90a1`. Návrh č. 5 je v [analýze #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Přijmout po ověření skutečného plánu, časového průniku členství, ručního výběru, oddělení sourozenců a odebrání přístupu. Provozní předání a nasazení mají samostatný stav.
 
 **Stav předání:** implementace v otevřeném [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), větev `codex/prvni-navsteva-20261205`. Vývoj dokončil přípravu kódu a izolovaný průchod oběma pracovními postupy.
 
