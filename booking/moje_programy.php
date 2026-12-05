@@ -9,6 +9,8 @@ if (!isset($_SESSION['verejny_uzivatel_id'])) {
 require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
 require_once dirname(__DIR__) . '/includes/club_program.php';
+require_once dirname(__DIR__) . '/includes/program_first_visit.php';
+require_once dirname(__DIR__) . '/includes/program_first_visit_view.php';
 function clubProgramPageH(mixed $value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
@@ -79,6 +81,7 @@ if ($success !== ''):
     ?></div><?php
 endif;
 ?>
+<?php firstVisitFamilySection($pdo ?? throw new LogicException('Databáze není dostupná.'), $accountId); ?>
 <section class="card mb-4">
     <div class="card-header fw-semibold">Přihlášky a objednaná období</div>
     <div class="table-responsive"><table class="table table-sm align-middle mb-0">
@@ -87,7 +90,7 @@ endif;
         <tbody>
         <?php
 foreach ($items as $item): $state = clubProgramAccountItemState($item);
-    $schedule = clubProgramOrderedSchedule($pdo ?? throw new LogicException('Databáze není dostupná.'), $item);
+    $schedule = clubProgramOrderedSchedule($pdo, $item);
     ?>
         <tr>
             <td><?=

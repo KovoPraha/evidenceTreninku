@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+function firstVisitH(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function firstVisitDetails(array $row, ?array $plan): void
+{
+    ?>
+    <p class="mb-1"><strong><?= $plan ? firstVisitH(firstVisitPlanLabel($plan)) : 'Klub upřesní první termín.' ?></strong></p>
+    <?php if (!$plan): ?>
+        <p class="small">Registrář ověří zařazení a doplní termín sem. Přihlášku znovu nepodávejte.</p>
+    <?php endif; ?>
+    <dl class="mb-1">
+    <?php foreach (['visit_meeting' => 'Místo srazu', 'visit_equipment' => 'Co s sebou', 'visit_contact' => 'Kontakt na skupinu'] as $key => $label): ?>
+        <dt><?= firstVisitH($label) ?></dt><dd class="text-break"><?= firstVisitH(trim((string) $row[$key]) ?: 'Klub doplní.') ?></dd>
+    <?php endforeach; ?>
+    </dl>
+    <?php
+}
+
+function firstVisitFamilySection(PDO $pdo, int $accountId): void
+{
+    $rows = firstVisitFamilyRows($pdo, $accountId);
+    if (!$rows) {
+        return;
+    }
+    $candidates = firstVisitCandidateMap($pdo, $rows);
+    ?>
+    <section class="card mb-4" id="prvni-navsteva"><div class="card-body">
+        <h2 class="h5">První návštěva</h2>
+        <?php foreach ($rows as $row): ?>
+            <article class="border-top py-2">
+                <h3 class="h6"><?= firstVisitH($row['jmeno'] . ' ' . $row['prijmeni'] . ' · ' . $row['program_name'] . ' / ' . $row['offer_name']) ?></h3>
+                <?php firstVisitDetails($row, firstVisitSelectedPlan($row, $candidates[$row['id']] ?? [])); ?>
+            </article>
+        <?php endforeach; ?>
+    </div></section>
+    <?php
+}

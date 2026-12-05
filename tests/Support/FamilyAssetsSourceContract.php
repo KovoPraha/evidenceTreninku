@@ -100,13 +100,12 @@ foreach ($insertions as $path => $changes) {
         continue;
     }
     if ($path === 'booking/moje_programy.php') {
-        // KIS-ACCESS-STATUS-01 adds a read-only schedule preview to this route.
-        // Keep the complete reviewed source pinned; the other routes retain token parity.
-        $approvedHash = '87135e64def1b10a869675105424adf0a284e1e2e84535b7dd618bdecc449d96';
+        // The schedule preview and first-visit section share the same authenticated route.
+        $approvedHash = 'b6b80ccb94837c7ea08c9d6e67a7846d36e0804403fb1a3b068871931dcb5c7a';
         if (hash('sha256', $after) !== $approvedHash) {
-            throw new RuntimeException('Program route differs from approved schedule preview source.');
+            throw new RuntimeException('Program route differs from the schedule and first-visit source.');
         }
-        $routes[$path] = ['source_sha256' => $approvedHash, 'approved_schedule_preview_revision' => true,
+        $routes[$path] = ['source_sha256' => $approvedHash, 'approved_schedule_preview_revision' => true, 'first_visit_revision' => true,
             'whole_literal_html_except_exact_duplicate_equal' => false,
             'php_tokens_except_exact_listed_guard_braces_equal' => false,
             'brace_insertions' => []];

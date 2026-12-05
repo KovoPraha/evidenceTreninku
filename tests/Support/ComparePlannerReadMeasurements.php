@@ -23,7 +23,8 @@ $newCases = array_values($newCases);
 // WA-ROSTER-01 adds three tables in one migration. TV-SCHEDULE-01 adds two migrations without new tables.
 // TRAINING-TELEGRAM-01 adds one receipt table and one migration.
 $knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 17
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 11;
+    // PRVNI-NAVSTEVA-01 adds one migration extending existing program tables.
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 12;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 6 || count($newCases) !== 6
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

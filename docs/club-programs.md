@@ -1,5 +1,22 @@
 # Kroužkové programy, období a účasti (M1.4)
 
+## PRVNI-NAVSTEVA-01
+
+5. 12. 2026 · K OVĚŘENÍ. Vlastník obsahu a osobního předání je registrář, implementaci a syntetické ověření připravuje vývoj. Zadání zahrnuje první návštěvu po aktivaci účasti v programu, pokyny pro rodinu a vyřízení nejasného termínu. Větev `codex/prvni-navsteva-20261205`, worktree `evidencePavel-prvni-navsteva-20261205`, základ `1cae90a1`. Návrh č. 5 je v [analýze #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Přijmout po ověření skutečného plánu, časového průniku členství, ručního výběru, oddělení sourozenců a odebrání přístupu. Provozní předání a nasazení mají samostatný stav.
+
+**Stav předání:** implementace v otevřeném [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), větev `codex/prvni-navsteva-20261205`. Vývoj dokončil přípravu kódu a izolovaný průchod oběma pracovními postupy.
+
+### Předání první návštěvy v KIS
+
+1. Registrář otevře **První návštěvy**, vybere časově odpovídající nabídku a uloží místo srazu, výbavu a klubový kontakt určený rodinám. Stejné pokyny platí všem dětem v nabídce. Pokud nic zvláštního nepotřebují, může to uvést výslovně.
+2. Přepínač **Jen návštěvy k dořešení** zahrnuje chybějící pokyny nebo nejasný termín. U člena lze vybrat konkrétní způsobilou lekci nebo obnovit výběr podle rozvrhu. Chybí-li lekce, registrář zkontroluje fyzickou skupinu a předá vypsání plánovači. Po opravě zkontroluje stejný náhled jako rodina. Rodině bez účtu sdělí pokyny osobně.
+3. Rodič otevře **Moje kroužky → První návštěva**. Každé dítě a každá aktivovaná nabídka mají vlastní termín. Rezervace náhrady je samostatný postup. Stav dosud neaktivované přihlášky se dál zobrazuje v objednaných obdobích. Přesun vybrané lekce aktualizuje datum i čas. Zrušení ručně vybrané lekce vrátí případ registráři.
+4. Klubový pilot: u dvou nabídek ověřit s registrářem a rodinou místo, termín, vybavení a dosažitelnost kontaktu včetně nástupu během období. Pro porovnání zaznamenat počet dotazů na první návštěvu před pilotem a po něm.
+
+Lokálně prošlo sedm cílených testů na SQLite (30 tvrzení), včetně opakované migrace, sourozenců, začátku účasti a členství, chráněných rolí, změny termínu, fronty úkolů a zastaralého formuláře. [Regresní scénáře](../tests/Integration/ProgramFirstVisitTest.php). Nasazení, vyplnění skutečných klubových údajů a lidská přejímka jsou otevřené.
+
+Izolovaná MariaDB 10.4.32 a přihlášené HTTP formuláře: 11 kontrol PASS. Registrář se přihlásil, otevřel nabídku, uložil pokyny a vybral konkrétní lekci. Rodič se přihlásil běžným formulářem a v Moje kroužky našel přesné pokyny i datum a čas. Zrušení lekce obnovilo upozornění pro rodinu a úkol registráře. Odvolání rodinné vazby skrylo kartu. Anonymní kontrola vstupních stránek prošla (270 chráněných, 37 veřejných, 2 CLI, 0 chyb).
+
 ## UX01 — doplnění celoroční nabídky ke stávajícím skupinám (8. 11. 2026)
 
 Stav: KÓD SLOUČENÝ A NASAZENÝ; [PR #395](https://github.com/KovoPraha/evidenceTreninku/pull/395) vytvořil `1c828fbf`, [deploy 42492821311](https://github.com/KovoPraha/evidenceTreninku/actions/runs/42492821311) na stejném SHA skončil SUCCESS. [Dobový release důkaz a hranice](verification/year-offer-release-20261108/RESULTS.md) převzaté z konfliktního dokumentačního #401. Vlastník: vývoj; ceny a zveřejnění konkrétních nabídek schvaluje vedení klubu. Pověření k nasazení kódu neuvádělo částky ani pokyn vytvořit ostré nabídky. Položka [registru](WORK_PLAN_CURRENT.md#ux01--celoroční-nabídka-stávajícího-kroužku).

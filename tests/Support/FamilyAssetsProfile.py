@@ -136,7 +136,14 @@ try:
     for name in ['booking','includes']:
         shutil.copytree(root/name,baseline_root/name)
     for route in routes:
-        (baseline_root/route).write_bytes(subprocess.check_output(['git','show',base+':'+route],cwd=root))
+        historical = subprocess.check_output(['git','show',base+':'+route],cwd=root)
+        if route == 'booking/moje_programy.php':
+            # Compare identical family content with/without the original redundant CSS request.
+            tag, = re.findall(rb'<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/dist/css/bootstrap\.min\.css"[^>]+>', historical)
+            current = originals[route]
+            assert current.count(b'</title>') == 1 and tag not in current
+            historical = current.replace(b'</title>', b'</title>' + tag)
+        (baseline_root/route).write_bytes(historical)
     (baseline_root/'config.php').symlink_to(root/'config.php')
     # No application file outside the two explicitly selected routes may differ.
     # Replay the two CSS deletions on the CURRENT shared bootstrap. Every other
@@ -157,6 +164,9 @@ try:
     start_servers();front.start()
     php('FamilyAssetsHttp.php',output)
     native=json.loads((output/'family-http.json').read_text())
+    for key, signature in native['signatures'].items():
+        if key.endswith('-programs:before'):
+            assert native['signatures'][key.removesuffix(':before') + ':after'] == signature, key
     (safe/'whole-http.json.gz').write_bytes(gzip.compress(json.dumps(native).encode(),mtime=0))
     native_summary={case:{v:{metric:median(s[metric] for s in samples) for metric in ['total_ms','ttfb_ms']} for v,samples in variants.items()} for case,variants in native['samples'].items()}
     for case,variants in native_summary.items():
