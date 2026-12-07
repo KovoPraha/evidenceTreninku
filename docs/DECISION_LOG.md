@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+7. 12. 2026 · SPORT-DIALOG-01 · K diskusi je navržen vstup přes sportovní účet KIS kvůli ověřenému svěření, pravomoci trenéra a dohledatelným podkladům. Výběr provozu a pilot čekají na vlastníka. [Konzultace sportovce v KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#konzultace-sportovce-v-kis).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## D2026-12-04-TRAINER72

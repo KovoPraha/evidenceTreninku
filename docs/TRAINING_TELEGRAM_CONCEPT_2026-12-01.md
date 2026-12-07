@@ -256,3 +256,47 @@ závislost na opravnou 4.2.10; ostatní balíčky a audit pravidla beze změny.
 [Upstream vydání](https://github.com/web-token/jwt-framework/releases/tag/4.2.10)
 a [advisory](https://github.com/web-token/jwt-framework/security/advisories/GHSA-p254-mv9f-8qjr).
 Composer audit --locked PASS bez nálezů. Nové integrační CI bude ověřeno.
+
+## Konzultace sportovce v KIS
+
+SPORT-DIALOG-01 · 7. 12. 2026 · **KONCEPT k diskusi**. Vlastník návrhu je zadavatel KIS. Rozsah této práce zahrnuje návrh a dokumentaci. Větev `codex/athlete-dialog-concept`, samostatný worktree z `1cae90a1`. Návrh navazuje na zkušenost s diktátem trenéra. Oprávnění dosavadního bota platí pro jeho dosavadní účel.
+
+### Jeden trénink očima sportovce a trenéra
+
+Na telefonu otevře sportovec „Můj sport“, vybere úterní trénink a klepne na „Zeptat se“. Datum a jednotka jsou již vybrané. Před odesláním vidí jméno trenéra, který dotaz uvidí. Pokud nemá přiřazeného trenéra, KIS to řekne ještě před odesláním. Rozhovor zůstává u jednotky a je dostupný i ze seznamu vlastních dotazů.
+
+Modelový příklad je smyšlený. V pondělí trenér zveřejnil pro úterý pokyn „40 minut volně“. Sportovec se ptá „V týmovém plánu jsou intervaly. Co platí pro mě?“ Pokud individuální pokyn výslovně nahrazuje týmovou jednotku, KIS ukáže intervaly v týmovém plánu i osobní pokyn s autorem, datem a odkazem. AI může vysvětlit rozdíl. Když vztah mezi pokyny chybí, zobrazí oba a předá přesnou nejasnost trenérovi. Samotné novější datum rozpor nerozhodne.
+
+Trenér ve své pracovní frontě vidí dotaz, jednotku, podklady i doslovnou odpověď AI. Běžné vysvětlení může projít v denním přehledu. Rozpor nebo žádost sportovce o lidskou odpověď jde do „Čeká na trenéra“. Trenér odpoví jednou, např. „V úterý platí tvůj osobní pokyn.“ Sportovec dostane upozornění a v rozhovoru vidí podepsanou odpověď. Skutečnou změnu plánu trenér provede v plánovači. Sportovec po tréninku může dopsat „Jel jsem 35 minut, pocit lehký“. Jde o jeho výpověď, kterou lze později porovnat s evidovanou účastí.
+
+### Z čeho může odpověď vycházet
+
+| Podklad | Jak ho získat | Co se sportovci zobrazí |
+| --- | --- | --- |
+| Plán, skutečný trénink, účast | Využít [časovou osu](../includes/athlete_training_timeline.php) a vybrat pole pro konkrétní osobu a datum. Rozlišit skupinový plán, osobní pokyn a záznam uskutečnění. | Odkaz na jednotku a stav. Samotná přítomnost nedokládá odjeté minuty ani intenzitu. |
+| Měření a testy | Začít jedním typem již evidovaného měření. Trenér ověří hodnotu, jednotku, datum, protokol, srovnatelnost a viditelnost. | Dvě hodnoty a jejich rozdíl vypočítá KIS. Chybí-li stejný protokol či jednotka, ukáže jednotlivé výsledky a mezeru v podkladech. |
+| Osobní pokyn, slovní hodnocení, vlastní pocit | Trenérovi nabídnout krátký text u jednotky a výslovné zveřejnění pro vybraného sportovce. Sportovec zadává vlastní komentář. | U každé položky autor, ke komu patří, datum zápisu, platnost a případně nahrazená verze. Interní či skupinová poznámka vyžaduje samostatný výběr obsahu. |
+| Metodika a literatura | Trenér vybere několik otázek a krátké klubové metodiky. Ke článku či studii uloží odkaz, autora, rok, použitelný úryvek, cílovou populaci a datum revize. | Obecné vysvětlení a otevřitelný zdroj. Tvrzení o osobním plánu se vždy dokládá v KIS. Při chybějícím či nepoužitelném zdroji se odpověď zdrží závěru. |
+
+### Technický návrh
+
+Rozhraní v [Můj sport](../booking/muj_sport.php) předá serveru otázku a odkaz na jednotku. PHP odvodí osobu z ověřené relace. Ověří oprávnění k jednotce, rozhovoru a každému zdroji. U trenéra se ověří aktuální svěření a právo číst danou kategorii. Možnost zastoupit při zápisu tréninku sama neopravňuje číst soukromé konzultace. [Pravidla zastupování](COACH_TRAINING_ACCESS_2026-11-05.md)
+
+KIS sestaví pro otázku malý výběr ověřených faktů, relevantních zpráv a metodických úryvků. Výběr osobních podkladů provede před odesláním poskytovateli. Model dostane pouze tento výběr s místními značkami zdrojů. Jeho odpověď smí odkazovat jen na skutečně dodané podklady. Odkaz otevře KIS po nové kontrole práv. Přirozená otázka na čas nebo doslovný pokyn může dostat odpověď přímo z databáze. Pro první desítky metodik stačí témata a textové hledání.
+
+Navrhované nové záznamy v MariaDB jsou rozhovor s vazbou na sportovce a volitelně jednotku, zprávy s rolí autora, vazby odpovědi na zdroj a jeho verzi a položka pro vyřízení trenérem. Vlákno je trvalé v KIS. Při každém dotazu se znovu načte aktuální plán. Starší odpověď se označí, když se citovaný pokyn změní. Opravený či stažený citlivý podklad vyžaduje také kontrolu odvozených odpovědí. Výpadek modelu zachová otázku ve frontě a trenér může odpovědět přímo. Opakování požadavku nesmí vytvořit dvojí zprávu ani dvojí upozornění.
+
+Osobní ChatGPT je možný pozdější klient stejného omezeného rozhraní. Přímý přístup k DB, sdílená historie modelu či plná složka Dropboxu by znemožnily spolehlivě vymezit jednu osobu a zobrazit trenérovi přesný rozhovor. Dropbox lze využít jako zdroj jednotlivě vybraných klubových materiálů. Kanonické pokyny a jejich změny drží KIS.
+
+### Hlas a soukromí
+
+V dalším kroku trenér po otevření jednotky stiskne „Nadiktovat pokyn“. Uvidí přepis, opraví jména, datum, jednotky i čísla a vybere příjemce. Až potvrzením vznikne sdílený pokyn. Pro první verzi stačí text, celý zvukový archiv není pro konzultace potřebný. Případné nahrávání rozhovoru více lidí je samostatná volba se zřetelným začátkem a koncem, informováním účastníků a stanovenou dobou uchování. Do té doby počítáme jen s vědomým diktátem jednotlivce.
+
+Pro pilot navrhujeme dospělé dobrovolníky. Před zpracováním skutečných dat klub určí účel, přístup, dobu uchování a výmaz audia, zpráv, přepisů a odvozených kopií, podmínky zpracovatele a použití dat poskytovatelem. U mládeže se samostatně rozhodne o viditelnosti pro zákonného zástupce. V pilotu vynechat zdravotní dokumentaci. Dotaz na bolest či bezpečnost návratu po úrazu nemá vyústit v osobní tréninkovou předpověď nebo změnu zátěže. Rozhraní má přiznat hranici a umožnit kontakt s člověkem, bez příslibu okamžité reakce.
+
+### Jak ověřit, že budou data i užitek
+
+1. Trenér a testerka připraví na syntetickém týdnu deset skutečně kladených typů otázek. Ke každé předem napíší očekávanou odpověď, přesný podklad a kdo ho pořizuje. Chybějící údaje označí. První průchod lze udělat ručně nad kartami v KIS.
+2. První prototyp pokryje plán, poslední trénink, jeden typ testu, osobní pokyn a odpověď trenéra. Zahrne dva různé sportovce, rozpor pokynů, změnu plánu, odvolané svěření a výpadek AI. Akceptace vyžaduje správný zdroj u každého osobního údaje, nulové zpřístupnění cizí osoby a dohledatelné vyřízení dotazu i bez modelu.
+3. Po rozhodnutí vlastníka lze s jedním trenérem a několika dospělými sportovci porovnat dva týdny s dosavadním postupem. Měřit počet otázek zodpověditelných z evidence, věcné opravy trenéra, minuty zápisu a odpovídání, čekání na člověka a to, zda sportovec po přečtení správně popíše svůj příští trénink. Málo podkladů vede k úpravě formuláře nebo zúžení otázek. Hlas má přednost, pokud nejvíc času zabírá pořizování pokynů.
+4. Výsledek této etapy je koncepční revize zdrojového kódu. Implementace, test použití, pilot a nasazení SPORT-DIALOG-01 jsou NOT RUN. Další krok je vybrat s trenérem jeden vzorový týden, způsob svěření rozhovoru a první sadu otázek.

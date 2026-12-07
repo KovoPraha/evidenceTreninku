@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+7. 12. 2026 · SPORT-DIALOG-01 · Na žádost vlastníka zpracován návrh práce s osobním plánem, otázkou a pozdější odpovědí trenéra. [Konzultace sportovce v KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#konzultace-sportovce-v-kis).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 ## E2026-12-04-TRAINER72
