@@ -2,7 +2,7 @@
 
 ## KIS-MANUAL-ACCESS-01
 
-**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a syntetický test funkce. Provozní vydání povolil po úspěšném CI. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
 
 ### Analýza a postup
 
@@ -18,6 +18,12 @@
 2. Zadat důvod ověření bez hesla nebo nadbytečných osobních údajů, potvrdit ověření a uložit. Předat dočasné heslo ověřenému držiteli spolu s přihlašovacím jménem a odkazem z administrace. U veřejného účtu je přihlašovacím jménem jeho e-mail.
 3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 72 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
 4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
+
+### Vydání a klubová přejímka
+
+Vlastník 7. 12. 2026 schválil sloučení [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) po kontrolách a produkční vydání. Provozní evidence se připravuje ve větvi `codex/kis-manual-account-release-20261207` v pracovním stromu ruční aktivace. Podmínka vydání je zelené CI na potvrzeném headu a shoda produkčního workflow s výsledným commitem v main. Vydání použije běžné chráněné workflow s `uat_schvaleno=false` a `importovat_krouzky=false`. Klub ověří konkrétní účet po vydání ve správě systému.
+
+Akceptace vydání zahrnuje úspěšnou zálohu, migrace a HTTP smoke, dostupnost obou formulářů výměny dočasného hesla a odmítnutí anonymního přístupu ke správě. Výsledek přihlášené klubové přejímky se eviduje odděleně. Osobní údaje nepatří do této evidence.
 
 ### Ověření
 

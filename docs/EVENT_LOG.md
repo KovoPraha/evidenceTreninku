@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+7. 12. KIS-MANUAL-ACCESS-01 · vlastník schválil sloučení po zeleném CI a produkční vydání #599. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
 7. 12. KIS-MANUAL-ACCESS-01 · na pokyn vlastníka prodloužena platnost dočasného hesla na 72 hodin v draft PR #599. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
 7. 12. KIS-MANUAL-ACCESS-01 implementován individuální přístup bez doručeného e-mailu a předán v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).

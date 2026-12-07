@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+7. 12. KIS-MANUAL-ACCESS-01 · vlastník schválil vydání ruční aktivace po kontrolách #599. Přejímku konkrétního účtu provede klub po vydání. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
 ## D2026-12-07-MANUAL-ACCESS
 
 Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
