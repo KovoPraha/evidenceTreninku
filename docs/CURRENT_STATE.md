@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vydání schváleno, #595 v main. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit závislostí před připojením k produkci. [Postup](club-programs.md#prvni-navsteva-01).
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · První návštěva je v produkci na `d79244fd`. Záloha, migrace, aktivace a HTTP kontrola prošly. Produkční přejímka s rodinou je otevřená. [Produkční nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47827835332) · [První návštěva](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
