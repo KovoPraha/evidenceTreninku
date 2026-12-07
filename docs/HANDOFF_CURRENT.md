@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-KIS-ACCOUNT-PICKER-01 ROZPRACOVÁNO · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Další krok: implementace a ověření výběru účtu registrářem.
+KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). MariaDB PASS, další krok je prohlížeč, CI a přihlášená přejímka v KIS.
 
 PRVNI-NAVSTEVA-01 · [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), lokální přihlášené HTTP ověření rodiny a registráře PASS. Nasazení a převzetí klubem otevřené. [Postup](club-programs.md#prvni-navsteva-01).
 

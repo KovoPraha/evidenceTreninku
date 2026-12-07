@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-ACCOUNT-PICKER-01 ROZPRACOVÁNO · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Další krok: implementace a ověření výběru účtu registrářem.
+KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). MariaDB PASS, další krok je prohlížeč, CI a přihlášená přejímka v KIS.
 
 PRVNI-NAVSTEVA-01 · Implementace k ověření ve větvi `codex/prvni-navsteva-20261205`. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 

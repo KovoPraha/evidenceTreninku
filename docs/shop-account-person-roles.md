@@ -41,9 +41,9 @@ migrátorem před přepnutím nové verze. Před nasazením lze stav ověřit p�
 
 ## KIS-ACCOUNT-PICKER-01
 
-**7. 12. 2026 · ROZPRACOVÁNO.** Vlastník je zadavatel KIS. Zadání schvaluje vývoj
+**7. 12. 2026 · K OVĚŘENÍ.** Vlastník je zadavatel KIS. Zadání schvaluje vývoj
 a ověření vyhledávání ve formuláři Schválit vazbu. Větev
-`codex/kis-public-account-picker-20261207` z `origin/main` (`1cae90a1`),
+`codex/kis-public-account-picker-20261207` z `origin/main` (`009e122b`),
 worktree `C:/Users/Marek/.codex/worktrees/kis-public-account-picker/evidencePavel`.
 
 - Záměr: čtecí dotaz ve stávající agendě registráře, omezené a stránkované výsledky,
@@ -58,3 +58,17 @@ worktree `C:/Users/Marek/.codex/worktrees/kis-public-account-picker/evidencePave
   s určenými TEST daty. Lokální implementace, CI, merge, deploy i produkční
   přejímka při zahájení NOT RUN.
 - Další krok: implementovat a ověřit čtecí dotaz, výběr a navazující schválení.
+
+### Místní ověření a závislost vydání
+
+- Implementace: průběžný čtecí POST se stálým limitem 20 účtů na stránku po
+  200 ms od zadání, s kontrolou role a CSRF. Abecední řazení používá
+  `utf8mb4_czech_ci`, porovnání textu je nezávislé na velikosti písmen a
+  diakritice. Zápis ve stávající akci `approve` bere zvolený identifikátor.
+- MariaDB 10.4.32 PASS: 15 vyhledávacích scénářů, stav účtu a stránkování na 50 012
+  syntetických účtech. Browser a produkční přejímka jsou samostatné kroky.
+- Pokus o deploy jiné změny z main [47823611639](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639)
+  zastavil `composer audit --locked` kvůli PKI Framework 1.6.3. Rozsah nutný k
+  vydání: v `composer.lock` aktualizovat pouze tento balík na
+  [1.6.4](https://github.com/Spomky-Labs/pki-framework/releases/tag/1.6.4).
+  Composer po aktualizaci hlásí nulový počet advisory. Nasazení výběru NOT RUN.

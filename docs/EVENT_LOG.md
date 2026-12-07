@@ -1,6 +1,6 @@
 # Deník událostí projektu
 
-7. 12. 2026 · KIS-ACCOUNT-PICKER-01 zahájen: [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
+7. 12. 2026 · KIS-ACCOUNT-PICKER-01 zahájen a posunut k ověření (syntetická MariaDB PASS): [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
 
 PRVNI-NAVSTEVA-01 · Implementován postup pro rodinu a registráře včetně externího přijetí a osobního předání. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 
