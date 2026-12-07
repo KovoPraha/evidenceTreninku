@@ -2,7 +2,9 @@
 
 ## D2026-12-07-MANUAL-ACCESS
 
-Vlastník požaduje individuální ruční nastavení přístupu jako zálohu při nedoručení e-mailu. Zvoleno dočasné heslo na 24 hodin s výměnou před vstupem a možností pozdější standardní obnovy. Každý zásah vyžaduje ověření identity a audit. Jedna obrazovka v pozici Správce systému přijímá veřejné a sportovní účty; správu pracovních účtů vlastní existující agenda. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+Původní zadání požadovalo individuální ruční nastavení přístupu jako zálohu při nedoručení e-mailu. Zvoleno dočasné heslo na 24 hodin s výměnou před vstupem a možností pozdější standardní obnovy. Každý zásah vyžaduje ověření identity a audit. Jedna obrazovka v pozici Správce systému přijímá veřejné a sportovní účty; správu pracovních účtů vlastní existující agenda. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
 7. 12. 2026 · KIS-ACCOUNT-PICKER-01: požadavek vlastníka na výběr podle interního ID řeší stránkovaný čtecí dotaz v agendě registráře. Oproti plnému výběru omezuje přenos osobních údajů i práci prohlížeče. [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
 

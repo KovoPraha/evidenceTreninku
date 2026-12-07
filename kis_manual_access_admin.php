@@ -154,7 +154,7 @@ if ($accountId > 0) {
                     <input type="hidden" name="identifier" value="<?= manualAccessAdminH($manualAccessTarget['identifier']) ?>">
                     <input type="hidden" name="version" value="<?= (int)$manualAccessTarget['session_version'] ?>">
                     <div>
-                        <label for="manual-password" class="form-label">Dočasné heslo na 24 hodin</label>
+                        <label for="manual-password" class="form-label">Dočasné heslo na <?= MANUAL_ACCOUNT_ACCESS_TTL_HOURS ?> hodin</label>
                         <input id="manual-password" class="form-control" type="password" name="password"
                                autocomplete="new-password" minlength="12" maxlength="72" required>
                     </div>

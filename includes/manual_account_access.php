@@ -9,7 +9,7 @@ final class ManualAccountAccessException extends RuntimeException
 {
 }
 
-const MANUAL_ACCOUNT_ACCESS_TTL = 86400;
+const MANUAL_ACCOUNT_ACCESS_TTL_HOURS = 72;
 
 function manualAccountAccessLock(PDO $pdo): string
 {
@@ -147,7 +147,7 @@ function manualAccountAccessIssue(
             ? ',email_overeno=1,verifikacni_token=NULL,verifikacni_token_expires_at=NULL'
             : ',password_changed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP';
         // The tagged hash cannot authenticate through the ordinary login or legacy code.
-        $temporaryHash = 'kis-manual:' . (time() + MANUAL_ACCOUNT_ACCESS_TTL) . ':' . $hash;
+        $temporaryHash = 'kis-manual:' . (time() + MANUAL_ACCOUNT_ACCESS_TTL_HOURS * 3600) . ':' . $hash;
         $pdo->prepare(
             'UPDATE ' . $fields['table'] . ' SET ' . $fields['password'] . '=?,' . $fields['active'] . '=1,'
             . 'session_version=session_version+1' . $extra . ' WHERE id=?'

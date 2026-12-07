@@ -67,7 +67,9 @@ final class ManualAccountAccessTest extends TestCase
 
     public function testPublicActivationRequiresReplacementAndPreservesOrdinaryRecovery(): void
     {
+        $startedAt = time();
         $this->issue('public', 'parent@example.test');
+        $finishedAt = time();
         $account = $this->pdo->query('SELECT * FROM verejni_uzivatele')->fetch(PDO::FETCH_ASSOC);
         self::assertSame(1, $account['aktivni']);
         self::assertSame(1, $account['email_overeno']);
@@ -75,6 +77,9 @@ final class ManualAccountAccessTest extends TestCase
         self::assertNull($account['verifikacni_token']);
         self::assertNull($account['verifikacni_token_expires_at']);
         self::assertStringNotContainsString(self::TEMPORARY, $account['heslo_hash']);
+        [, $expiresAt] = explode(':', $account['heslo_hash'], 3);
+        self::assertGreaterThanOrEqual($startedAt + 72 * 3600, (int)$expiresAt);
+        self::assertLessThanOrEqual($finishedAt + 72 * 3600, (int)$expiresAt);
         self::assertNull(\unifiedAccountAuthenticate($this->pdo, 'parent@example.test', self::TEMPORARY));
         self::assertSame(['public','activation'], $this->consumedLinkTypes());
         self::assertFalse($this->replace('public', 'other@example.test'));

@@ -8,7 +8,7 @@
 
 - Veřejný účet může být založený registrací nebo importem. Přihlášení vyžaduje aktivní účet a ověřený e-mail. Správce po nezávislém ověření držitele a stávající adresy potvrdí aktivaci vybraného účtu a nastaví dočasné heslo. Shodu s pracovním účtem i nevyřízené importované vazby musí vyřešit stávajícími postupy. Ruční aktivace nepřiřazuje osoby ani práva.
 - Samostatný sportovní účet používá přihlašovací jméno a vlastní správu. U existujícího účtu doplnit společnou aktivaci a vydání hesla. Pracovní účty mají ruční nastavení hesla a aktivaci ve správě pracovních účtů. Pro propojený veřejný a pracovní účet zůstává řídící pracovní identita.
-- Ručně předané trvalé heslo by znal i správce. Zvoleno dočasné heslo s platností 24 hodin a výměnou bez e-mailu na běžném přihlášení před vytvořením plné relace. Správce předá heslo samostatně při osobním kontaktu nebo po ověření volajícího. Stávající odesílání a obnova zůstávají dostupné. Kód nebude přidávat nový typ účtu ani závislost na poštovní frontě.
+- Ručně předané trvalé heslo by znal i správce. Zvoleno dočasné heslo s platností 72 hodin od nastavení a výměnou bez e-mailu na běžném přihlášení před vytvořením plné relace. Správce předá heslo samostatně při osobním kontaktu nebo po ověření volajícího. Stávající odesílání a obnova zůstávají dostupné. Kód nebude přidávat nový typ účtu ani závislost na poštovní frontě.
 - Zápis vyžaduje aktivní pozici Správce systému a ověří její aktuální oprávnění z DB, CSRF, zobrazený cíl a jeho aktuální stav. Aktivace, zneplatnění relací a starých odkazů a audit proběhnou v jedné transakci. Využijí se stávající sloupce hashů, audit a verze relace. Dočasný hash s účelovým označením a expirací běžný ověřovač hesel nepřijme.
 - Akceptace na syntetických účtech zahrnuje správný cíl, odmítnutí jiného uživatele a změněného účtu, aktivaci veřejného a sportovního účtu, výměnu hesla bez schránky, jednorázovost, expiraci, odvolání starých relací a odkazů, audit a zachování běžné obnovy. Další krok přezkoumání PR a po případném schváleném nasazení klubová přejímka.
 
@@ -16,10 +16,12 @@
 
 1. V pracovní pozici **Správce systému** otevřít **Účty a přístupy → Ruční přístup do KIS**. Vybrat typ účtu, vyhledat jej podle jména, e-mailu, přihlašovacího jména či ID a porovnat zobrazené údaje s držitelem účtu.
 2. Zadat důvod ověření bez hesla nebo nadbytečných osobních údajů, potvrdit ověření a uložit. Předat dočasné heslo ověřenému držiteli spolu s přihlašovacím jménem a odkazem z administrace. U veřejného účtu je přihlašovacím jménem jeho e-mail.
-3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 24 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
+3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 72 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
 4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
 
 ### Ověření
+
+- Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. Expirace je uložená při vydání jako absolutní čas a výměnou hesla se dočasný přístup spotřebuje. Cílené PHPUnit PASS, 18 testů a 139 kontrol včetně uložení přesné lhůty 72 hodin.
 
 - Lokální cílené PHPUnit PASS, 65 testů a 545 kontrol. Zahrnuje výměnu bez e-mailu, expiraci, opakované použití, oddělení účtů, souběžnou změnu cíle/oprávnění, kolizi a importované vazby, zneplatnění odkazů, obnovu a návrat transakce při selhání auditu.
 - Přihlášené HTTP na izolované MariaDB 10.4.32, PHP 8.2.12 a syntetickém schématu PASS. Správce systému bez role registráře našel oba typy účtů a aktivoval je; anonymní požadavek a pokusy registráře i chybný CSRF byly odmítnuty. Dočasné heslo otevřelo pouze výměnu, po výměně byly dostupné chráněné stránky rodiče i sportovce, opakování selhalo a audit měl v obou případech výdej i výměnu. Poštovní fronta zůstala prázdná. Dočasná konfigurace, schéma a relace byly po testu uklizeny.
