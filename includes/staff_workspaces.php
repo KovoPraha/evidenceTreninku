@@ -454,6 +454,8 @@ function staffPositionDefinitions(): array
                     ['route' => 'sprava_treneru.php', 'label' => 'Pracovní účty', 'description' => 'Účty, hesla a aktivace',
 
      'icon' => 'person-gear'],
+                    ['route' => 'kis_manual_access_admin.php', 'label' => 'Ruční přístup do KIS',
+                        'description' => 'Aktivace účtu a dočasné heslo bez e-mailu', 'icon' => 'person-lock'],
                     ['route' => 'nastaveni_opravneni.php', 'label' => 'Legacy oprávnění', 'description'
     => 'Dočasný kompatibilní práh starých obrazovek', 'icon' => 'sliders'],
                 ]],
@@ -518,7 +520,7 @@ function staffPositionPrimaryRoutes(): array
         'tv_operator' => ['tv_programs_admin.php'],
         'bar_operator' => ['bar/checkout.php', 'bar/cashbox.php', 'bar/consumption.php'],
         'bar_admin' => ['bar/catalog.php', 'bar/stock.php', 'bar/invoices.php'],
-        'system_admin' => ['sprava_pracovnich_pozic.php','sprava_treneru.php'],
+        'system_admin' => ['sprava_pracovnich_pozic.php','sprava_treneru.php','kis_manual_access_admin.php'],
     ];
 }
 

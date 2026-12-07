@@ -610,12 +610,6 @@ parameters:
 			path: booking/potvrdit.php
 
 		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: booking/prihlaseni.php
-
-		-
 			message: '#^Right side of && is always true\.$#'
 			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
@@ -682,12 +676,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: booking/sportovec_odhlaseni.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 4
-			path: booking/sportovec_prihlaseni.php
 
 		-
 			message: '#^Offset ''sports_summary'' on array\{person\: array\<string, mixed\>, rosters\: list\<array\<string, mixed\>\>, events\: list\<array\<string, mixed\>\>, trainings\: list\<array\<string, mixed\>\>, member_charges\: list\<array\<string, mixed\>\>\} in isset\(\) does not exist\.$#'

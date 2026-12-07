@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+7. 12. KIS-MANUAL-ACCESS-01 · na pokyn vlastníka prodloužena platnost dočasného hesla na 72 hodin v draft PR #599. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+7. 12. KIS-MANUAL-ACCESS-01 implementován individuální přístup bez doručeného e-mailu a předán v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+7. 12. KIS-MANUAL-ACCESS-01 · opraveno hledání sportovce při rozdílných kolacích, oba syntetické HTTP průchody PASS. [Výsledky](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+7. 12. KIS-MANUAL-ACCESS-01 · 13 CI kontrol PASS na d793957c. Do předání převzat souběžný #598. [Výsledky](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
 7. 12. 2026 · KIS-ACCOUNT-PICKER-01 zahájen a předán do [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). MariaDB, prohlížeč, cílová vazba a audit synteticky PASS. [Protokol](shop-account-person-roles.md#kis-account-picker-01).
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník povolil nasazení, #595 prošel 13 kontrolami a byl sloučen. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) skončil před přístupem k produkci. [Postup](club-programs.md#prvni-navsteva-01).
