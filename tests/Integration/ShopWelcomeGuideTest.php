@@ -56,8 +56,8 @@ final class ShopWelcomeGuideTest extends TestCase
         self::assertCount(1, shopGuidesForAthlete($this->db, 1));
         self::assertSame([], shopGuidesForAthlete($this->db, 2));
         $guides = shopGuidesForOrder($this->db, 10);
-        self::assertStringContainsString('Vchod <A>', shopGuidesEmail($guides));
-        self::assertStringContainsString('detailu objednávky', shopGuidesEmail($guides, true));
+        self::assertStringContainsString('Vchod <A>', shopGuidesEmailBody($guides));
+        self::assertStringContainsString('detailu objednávky', shopGuidesEmailBody($guides, true));
         ob_start();
         shopGuidesRender($guides);
         self::assertStringContainsString('Vchod &lt;A&gt;', (string) ob_get_clean());

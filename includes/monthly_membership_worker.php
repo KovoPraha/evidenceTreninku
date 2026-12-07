@@ -26,7 +26,7 @@ function monthlyMembershipMessage(PDO $pdo, int $messageId, ?DateTimeImmutable $
     }
     if ($row['kind'] === 'welcome') {
         $guides = shopGuidesRead($pdo, shopGuidesMemberProductsSql() . ' AND c.id=?', [(int) $row['charge_id']]);
-        return $guides ? $row + ['subject' => 'Vítejte v KOVO Praha – pokyny k členství', 'body' => shopGuidesEmail($guides), 'remaining_minor' => 0] : null;
+        return $guides ? $row + ['subject' => 'Vítejte v KOVO Praha – pokyny k členství', 'body' => shopGuidesEmailBody($guides), 'remaining_minor' => 0] : null;
     }
     $remaining = monthlyMembershipRemaining($pdo, (int)$row['charge_id']);
     if ($row['kind'] === 'issued') {

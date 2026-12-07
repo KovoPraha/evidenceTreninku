@@ -216,7 +216,7 @@ function shopPaymentNotificationEnqueue(PDO $pdo, int $orderId): int
     }
     $items = shopPaymentNotificationItems($pdo, $orderId);
     $values = shopPaymentNotificationValues($order, $items);
-    $guideText = shopGuidesEmail(shopGuidesForOrder($pdo, $orderId), in_array($order['checkout_mode'], ['guest','quick_program'], true));
+    $guideText = shopGuidesEmailBody(shopGuidesForOrder($pdo, $orderId), in_array($order['checkout_mode'], ['guest','quick_program'], true));
     if ($guideText !== '') {
         $values['next_steps'] .= "\n\n" . $guideText;
     }

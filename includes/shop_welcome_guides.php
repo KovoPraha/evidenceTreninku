@@ -69,7 +69,7 @@ function shopGuidesForAthlete(PDO $pdo, int $personId): array
     return shopGuidesRead($pdo, $sql, [$personId, $personId]);
 }
 
-function shopGuidesEmail(array $guides, bool $guest = false): string
+function shopGuidesEmailBody(array $guides, bool $guest = false): string
 {
     if (!$guides) {
         return '';
