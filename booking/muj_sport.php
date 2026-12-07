@@ -207,12 +207,12 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-<?php shopGuidesRender(shopGuidesForAthlete($pdo ?? throw new LogicException('Databáze není dostupná.'), (int) $person['sportovec_id'])); ?>
     <?php
     $whatsappPeople = [$person + ['relation_roles' => ['self']]];
 $whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
 $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
 rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
+shopGuidesRender(shopGuidesForAthlete($pdo, (int) $person['sportovec_id']));
 ?>
 <?php
 if ($financeBalance !== null):
