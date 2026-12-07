@@ -197,6 +197,7 @@ final class AuthSecurityMigrationTest extends TestCase
                 '20261203120000_roster_whatsapp_groups',
                 '20261203120000_tv_broadcast',
                 '20261203123000_tv_screen_name',
+                '20261205090000_program_first_visit',
 
             ],
             array_keys($catalog)
