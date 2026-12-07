@@ -19,6 +19,11 @@ header('Referrer-Policy: no-referrer');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'search_public_accounts') {
     header('Content-Type: application/json; charset=utf-8');
+    if (!isset($pdo) || !$pdo instanceof PDO) {
+        http_response_code(503);
+        echo '{"error":"Vyhledávání účtů momentálně není dostupné."}';
+        exit;
+    }
     $token = $_POST['csrf_token'] ?? '';
     if (!is_string($token) || !csrf_verify($token)) {
         http_response_code(403);
