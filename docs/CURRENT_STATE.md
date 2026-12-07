@@ -1,5 +1,7 @@
 # Aktuální stav projektu
 
+KIS-ACCOUNT-PICKER-01 ROZPRACOVÁNO · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Další krok: implementace a ověření výběru účtu registrářem.
+
 PRVNI-NAVSTEVA-01 · Implementace k ověření ve větvi `codex/prvni-navsteva-20261205`. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).

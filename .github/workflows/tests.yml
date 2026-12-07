@@ -159,6 +159,9 @@ jobs:
       - name: Ověřit kontrolu vlastníka a audit propojení na MariaDB
         run: php tests/Support/AccountOwnerReviewMariaDbSmoke.php
 
+      - name: Ověřit vyhledávání a české řazení veřejných účtů na MariaDB
+        run: php tests/Support/IdentityAdminAccountPickerMariaDbSmoke.php
+
       - name: Ověřit přístup sportovce na MariaDB
         run: php tests/Support/ChildAccessMariaDbSmoke.php
 

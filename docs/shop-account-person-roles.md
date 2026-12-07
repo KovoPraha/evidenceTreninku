@@ -38,3 +38,23 @@ Kód vyžaduje migrace `20260802230000_account_person_roles` a
 `20260802233000_account_person_claim_requests`. Standardní deploy je provede
 migrátorem před přepnutím nové verze. Před nasazením lze stav ověřit příkazem
 `php bin/migrate.php --check`; samotná kontrola databázi nemění.
+
+## KIS-ACCOUNT-PICKER-01
+
+**7. 12. 2026 · ROZPRACOVÁNO.** Vlastník je zadavatel KIS. Zadání schvaluje vývoj
+a ověření vyhledávání ve formuláři Schválit vazbu. Větev
+`codex/kis-public-account-picker-20261207` z `origin/main` (`1cae90a1`),
+worktree `C:/Users/Marek/.codex/worktrees/kis-public-account-picker/evidencePavel`.
+
+- Záměr: čtecí dotaz ve stávající agendě registráře, omezené a stránkované výsledky,
+  česká kolace pro řazení, průběžné hledání podle jména, příjmení, e-mailu nebo ID.
+  Dlouhý seznam by dál zatěžoval přenos a vykreslení. Výběr je výslovný a používá
+  interní ID i při duplicitě adresy. Pole pro osobu, vztah a důvod používají původní zápis.
+- Akceptace: všechny vyhledávací režimy, české řazení a diakritika, duplicity,
+  prázdný dotaz, žádná shoda, desktop/mobil, kontrola oprávnění, ověření cílové vazby
+  i auditu a měření na rozsáhlých syntetických datech.
+- Závislosti: MariaDB s českou kolací, existující agenda registráře, CI,
+  chráněné vydání a přihlášená přejímka v KIS. Zápisovou přejímku provádět
+  s určenými TEST daty. Lokální implementace, CI, merge, deploy i produkční
+  přejímka při zahájení NOT RUN.
+- Další krok: implementovat a ověřit čtecí dotaz, výběr a navazující schválení.

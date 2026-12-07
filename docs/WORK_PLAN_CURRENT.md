@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+KIS-ACCOUNT-PICKER-01 ROZPRACOVÁNO · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Vlastník zadavatel KIS, větev `codex/kis-public-account-picker-20261207`. Další krok: vyhledávání a syntetické ověření, poté CI, vydání a přihlášená přejímka.
+
 PRVNI-NAVSTEVA-01 · K OVĚŘENÍ. Vývoj předává pokyny, termín a pracovní seznam registráře, klub určí obsah na konkrétní nabídce. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
