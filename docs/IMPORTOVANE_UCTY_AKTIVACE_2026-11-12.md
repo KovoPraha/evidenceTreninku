@@ -1,5 +1,29 @@
 # KIS: aktivace importovaných účtů rodičů
 
+## KIS-MANUAL-ACCESS-01
+
+**7. 12. 2026 · IMPLEMENTOVÁNO, probíhá ověření.** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b`. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+
+### Analýza a postup
+
+- Veřejný účet může být založený registrací nebo importem. Přihlášení vyžaduje aktivní účet a ověřený e-mail. Správce po nezávislém ověření držitele a stávající adresy potvrdí aktivaci vybraného účtu a nastaví dočasné heslo. Shodu s pracovním účtem i nevyřízené importované vazby musí vyřešit stávajícími postupy. Ruční aktivace nepřiřazuje osoby ani práva.
+- Samostatný sportovní účet používá přihlašovací jméno a vlastní správu. U existujícího účtu doplnit společnou aktivaci a vydání hesla. Pracovní účty mají ruční nastavení hesla a aktivaci ve správě pracovních účtů. Pro propojený veřejný a pracovní účet zůstává řídící pracovní identita.
+- Ručně předané trvalé heslo by znal i správce. Zvoleno dočasné heslo s platností 24 hodin a výměnou bez e-mailu na běžném přihlášení před vytvořením plné relace. Správce předá heslo samostatně při osobním kontaktu nebo po ověření volajícího. Stávající odesílání a obnova zůstávají dostupné. Kód nebude přidávat nový typ účtu ani závislost na poštovní frontě.
+- Zápis vyžaduje aktivní pozici Správce systému a ověří její aktuální oprávnění z DB, CSRF, zobrazený cíl a jeho aktuální stav. Aktivace, zneplatnění relací a starých odkazů a audit proběhnou v jedné transakci. Využijí se stávající sloupce hashů, audit a verze relace. Dočasný hash s účelovým označením a expirací běžný ověřovač hesel nepřijme.
+- Akceptace na syntetických účtech zahrnuje správný cíl, odmítnutí jiného uživatele a změněného účtu, aktivaci veřejného a sportovního účtu, výměnu hesla bez schránky, jednorázovost, expiraci, odvolání starých relací a odkazů, audit a zachování běžné obnovy. Další krok přezkoumání PR a po případném schváleném nasazení klubová přejímka.
+
+### Postup správce a uživatele
+
+1. V pracovní pozici **Správce systému** otevřít **Účty a přístupy → Ruční přístup do KIS**. Vybrat typ účtu, vyhledat jej podle jména, e-mailu, přihlašovacího jména či ID a porovnat zobrazené údaje s držitelem účtu.
+2. Zadat důvod ověření bez hesla nebo nadbytečných osobních údajů, potvrdit ověření a uložit. Předat dočasné heslo ověřenému držiteli spolu s přihlašovacím jménem a odkazem z administrace. U veřejného účtu je přihlašovacím jménem jeho e-mail.
+3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 24 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
+4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
+
+### Ověření
+
+- Lokální cílené PHPUnit PASS, 65 testů a 545 kontrol. Zahrnuje výměnu bez e-mailu, expiraci, opakované použití, oddělení účtů, souběžnou změnu cíle/oprávnění, kolizi a importované vazby, zneplatnění odkazů, obnovu a návrat transakce při selhání auditu.
+- Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
+
 ## KIS-OWNER-CHECK
 
 Vlastník Marek schválil obecnou opravu, syntetické testy a chráněné vydání. Větev `codex/kis-owner-check-20261204`, samostatný worktree `kis-owner-check-20261204`. Při kolizi zůstává pracovní přihlášení dostupné bez zákaznické identity. Spojení smí správce provést až po nezávislém ověření obou účtů a jejich vazeb v jednotlivém auditovaném kroku. Případová kontrola pouze čtecí. Akceptace zahrnuje staré odkazy, pracovní a zákaznické přihlášení, ochranu při změně údajů a zachování historie.

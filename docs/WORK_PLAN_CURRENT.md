@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-MANUAL-ACCESS-01 — ruční aktivace účtu (7. 12. 2026)
+
+KIS-MANUAL-ACCESS-01 · K OVĚŘENÍ. Správce systému může připravit ruční přístup bez e-mailu. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Další krok ověření návrhu v PR, potom případné schválení nasazení a klubová přejímka.
+
 PRVNI-NAVSTEVA-01 · K OVĚŘENÍ. Vývoj předává pokyny, termín a pracovní seznam registráře, klub určí obsah na konkrétní nabídce. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).

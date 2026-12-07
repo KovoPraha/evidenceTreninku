@@ -89,7 +89,10 @@ function childAccessEvent(
     string $note
 ): void {
     $allowedActors = ['trainer', 'athlete', 'system'];
-    $allowedActions = ['create', 'password_reset', 'activate', 'deactivate', 'login', 'logout'];
+    $allowedActions = [
+        'create', 'password_reset', 'activate', 'deactivate', 'login', 'logout',
+        'manual_access_issued', 'manual_password_replaced',
+    ];
     if ($accessAccountId < 1
         || !in_array($actorType, $allowedActors, true)
         || !in_array($action, $allowedActions, true)

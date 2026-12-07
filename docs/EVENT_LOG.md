@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+7. 12. KIS-MANUAL-ACCESS-01 implementován individuální přístup bez doručeného e-mailu a zařazen ke kontrole. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
 PRVNI-NAVSTEVA-01 · Implementován postup pro rodinu a registráře včetně externího přijetí a osobního předání. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
