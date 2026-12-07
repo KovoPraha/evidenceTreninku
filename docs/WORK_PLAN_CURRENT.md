@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Vlastník zadavatel KIS, větev `codex/kis-public-account-picker-20261207`, [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). Lokální ověření PASS, další krok CI, vydání a přihlášená přejímka.
+
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vývoj ověří opravu závislosti v CI a provede chráněné vydání. [Postup](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
