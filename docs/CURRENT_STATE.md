@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Přihlášený syntetický průchod a audit PASS. CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598), produkční administrace otevřená.
+KIS-ACCOUNT-PICKER-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ · [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) → `d27693b5`, 12/12 CI a [deploy 47831162657](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47831162657) SUCCESS. Produkční JavaScript a anonymní ochrana PASS. [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vydání schváleno, #595 v main. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit závislostí před připojením k produkci. [Postup](club-programs.md#prvni-navsteva-01).
 
