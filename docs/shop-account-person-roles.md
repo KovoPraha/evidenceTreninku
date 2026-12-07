@@ -72,3 +72,4 @@ worktree `C:/Users/Marek/.codex/worktrees/kis-public-account-picker/evidencePave
   vydání: v `composer.lock` aktualizovat pouze tento balík na
   [1.6.4](https://github.com/Spomky-Labs/pki-framework/releases/tag/1.6.4).
   Composer po aktualizaci hlásí nulový počet advisory. Nasazení výběru NOT RUN.
+- PHPUnit (vazby účtů a osob, práva pracovišť, anonymní průchod a pravidla vystavení): 47 testů / 2 749 tvrzení PASS. Větev odeslána, [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) otevřený.

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
@@ -82,8 +83,11 @@ try {
         throw new RuntimeException('Stránkování nad velkou sadou selhalo.');
     }
 
-    printf("PASS: %d vyhledávacích scénářů, stav účtu a stránkování. MariaDB %s, 50 012 účtů.\n",
-        count($checks), $pdo->getAttribute(PDO::ATTR_SERVER_VERSION));
+    printf(
+        "PASS: %d vyhledávacích scénářů, stav účtu a stránkování. MariaDB %s, 50 012 účtů.\n",
+        count($checks),
+        $pdo->getAttribute(PDO::ATTR_SERVER_VERSION)
+    );
     foreach (['prázdný' => '', 'častý' => 'example.test', 'selektivní' => 'mereni-43210', 'ID' => '#44210'] as $label => $query) {
         $samples = [];
         for ($i = 0; $i < 25; $i++) {

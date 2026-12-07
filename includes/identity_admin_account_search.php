@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /** @return array{accounts: list<array<string,mixed>>, previous_offset: ?int, next_offset: ?int} */
