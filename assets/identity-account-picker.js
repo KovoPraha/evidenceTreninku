@@ -118,7 +118,7 @@
     input.addEventListener('focus', () => queueSearch(), {once: true});
     input.addEventListener('input', () => queueSearch(0, false, 200));
     previous.addEventListener('click', () => queueSearch(previousOffset, true));
-    next.addEventListener('click', () => queueSearch(offset + pageSize, true));
+    next.addEventListener('click', () => queueSearch(nextOffset, true));
     form.addEventListener('submit', event => {
         if (accountId.value !== '') return;
         event.preventDefault();
