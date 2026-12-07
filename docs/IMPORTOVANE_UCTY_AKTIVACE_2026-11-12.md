@@ -1,5 +1,36 @@
 # KIS: aktivace importovaných účtů rodičů
 
+## KIS-MANUAL-ACCESS-01
+
+**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+
+### Analýza a postup
+
+- Veřejný účet může být založený registrací nebo importem. Přihlášení vyžaduje aktivní účet a ověřený e-mail. Správce po nezávislém ověření držitele a stávající adresy potvrdí aktivaci vybraného účtu a nastaví dočasné heslo. Shodu s pracovním účtem i nevyřízené importované vazby musí vyřešit stávajícími postupy. Ruční aktivace nepřiřazuje osoby ani práva.
+- Samostatný sportovní účet používá přihlašovací jméno a vlastní správu. U existujícího účtu doplnit společnou aktivaci a vydání hesla. Pracovní účty mají ruční nastavení hesla a aktivaci ve správě pracovních účtů. Pro propojený veřejný a pracovní účet zůstává řídící pracovní identita.
+- Ručně předané trvalé heslo by znal i správce. Zvoleno dočasné heslo s platností 72 hodin od nastavení a výměnou bez e-mailu na běžném přihlášení před vytvořením plné relace. Správce předá heslo samostatně při osobním kontaktu nebo po ověření volajícího. Stávající odesílání a obnova zůstávají dostupné. Kód nebude přidávat nový typ účtu ani závislost na poštovní frontě.
+- Zápis vyžaduje aktivní pozici Správce systému a ověří její aktuální oprávnění z DB, CSRF, zobrazený cíl a jeho aktuální stav. Aktivace, zneplatnění relací a starých odkazů a audit proběhnou v jedné transakci. Využijí se stávající sloupce hashů, audit a verze relace. Dočasný hash s účelovým označením a expirací běžný ověřovač hesel nepřijme.
+- Akceptace na syntetických účtech zahrnuje správný cíl, odmítnutí jiného uživatele a změněného účtu, aktivaci veřejného a sportovního účtu, výměnu hesla bez schránky, jednorázovost, expiraci, odvolání starých relací a odkazů, audit a zachování běžné obnovy. Další krok přezkoumání PR a po případném schváleném nasazení klubová přejímka.
+
+### Postup správce a uživatele
+
+1. V pracovní pozici **Správce systému** otevřít **Účty a přístupy → Ruční přístup do KIS**. Vybrat typ účtu, vyhledat jej podle jména, e-mailu, přihlašovacího jména či ID a porovnat zobrazené údaje s držitelem účtu.
+2. Zadat důvod ověření bez hesla nebo nadbytečných osobních údajů, potvrdit ověření a uložit. Předat dočasné heslo ověřenému držiteli spolu s přihlašovacím jménem a odkazem z administrace. U veřejného účtu je přihlašovacím jménem jeho e-mail.
+3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 72 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
+4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
+
+### Ověření
+
+- Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. Expirace je uložená při vydání jako absolutní čas a výměnou hesla se dočasný přístup spotřebuje. Cílené PHPUnit PASS, 18 testů a 139 kontrol včetně uložení přesné lhůty 72 hodin.
+
+- Lokální cílené PHPUnit PASS, 65 testů a 545 kontrol. Zahrnuje výměnu bez e-mailu, expiraci, opakované použití, oddělení účtů, souběžnou změnu cíle/oprávnění, kolizi a importované vazby, zneplatnění odkazů, obnovu a návrat transakce při selhání auditu.
+- Přihlášené HTTP na izolované MariaDB 10.4.32, PHP 8.2.12 a syntetickém schématu PASS. Správce systému bez role registráře našel oba typy účtů a aktivoval je; anonymní požadavek a pokusy registráře i chybný CSRF byly odmítnuty. Dočasné heslo otevřelo pouze výměnu, po výměně byly dostupné chráněné stránky rodiče i sportovce, opakování selhalo a audit měl v obou případech výdej i výměnu. Poštovní fronta zůstala prázdná. Dočasná konfigurace, schéma a relace byly po testu uklizeny.
+- HTTP odhalilo kolaci při hledání sportovce. Obě jmenná pole i přihlašovací identifikátor porovnává dotaz jednotně v `utf8mb4_unicode_ci`; po opravě prošlo i hledání celého jména veřejného účtu a hledání sportovce.
+- Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, cílený PHPStan, styl PHP, dokumentace a `git diff --check` PASS. Test duplicitního Bootstrap CSS porovnává aktuální přihlašovací formuláře se stejnou variantou doplněnou o jediný historický CSS odkaz. Zahrnuje výměnu dočasného hesla a odmítnutí chybného CSRF v obou režimech.
+- CI na d793957c: 13/13 PASS včetně [plné sady PHPUnit a integračních běhů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367784), [PHPStan a stylu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367713) a [HTTP a Chrome pro přihlášení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367903). Následně převzat souběžný výběr účtů registráře z #598. Změny této ruční aktivace zůstaly při převzetí stejné; kontrolu společného stromu sleduje [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599/checks).
+- Celý lokální běh PHPUnit na Windows překročil 300sekundový Composer limit. Úplný výsledek sledovat v CI.
+- Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
+
 ## KIS-OWNER-CHECK
 
 Vlastník Marek schválil obecnou opravu, syntetické testy a chráněné vydání. Větev `codex/kis-owner-check-20261204`, samostatný worktree `kis-owner-check-20261204`. Při kolizi zůstává pracovní přihlášení dostupné bez zákaznické identity. Spojení smí správce provést až po nezávislém ověření obou účtů a jejich vazeb v jednotlivém auditovaném kroku. Případová kontrola pouze čtecí. Akceptace zahrnuje staré odkazy, pracovní a zákaznické přihlášení, ochranu při změně údajů a zachování historie.

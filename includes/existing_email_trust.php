@@ -75,7 +75,10 @@ function existingEmailTrustCanActivate(PDO $pdo, array $account): bool
     if (!$imported->fetchColumn()) {
         return false;
     }
-    $consumed = $pdo->prepare("SELECT 1 FROM public_account_activation_events WHERE account_id=? AND action IN ('email_verified_password_set','legacy_first_password','password_reset') LIMIT 1");
+    $consumed = $pdo->prepare(
+        "SELECT 1 FROM public_account_activation_events WHERE account_id=? "
+        . "AND action IN ('email_verified_password_set','legacy_first_password','password_reset','manual_access_issued') LIMIT 1"
+    );
     $consumed->execute([$id]);
     if ($consumed->fetchColumn()) {
         return false;
@@ -107,7 +110,10 @@ function athleteEmailTrustCanReset(PDO $pdo, int $accessId, string $email): bool
     if ((int)$row['auto_created'] !== 1) {
         return false;
     }
-    $used = $pdo->prepare("SELECT 1 FROM child_access_events WHERE access_account_id=? AND action IN ('activate','deactivate','password_reset') LIMIT 1");
+    $used = $pdo->prepare(
+        "SELECT 1 FROM child_access_events WHERE access_account_id=? "
+        . "AND action IN ('activate','deactivate','password_reset','manual_access_issued') LIMIT 1"
+    );
     $used->execute([$accessId]);
     return !$used->fetchColumn();
 }

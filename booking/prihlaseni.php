@@ -8,10 +8,15 @@ require_once __DIR__ . '/../includes/auth_rate_limit.php';
 require_once __DIR__ . '/../includes/unified_account.php';
 require_once __DIR__ . '/../includes/public_login_destination.php';
 
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
+
 function h(string $s): string
 {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+$manualPassword = ($_GET['docasne'] ?? '') === '1';
 $requestedReturn = $_POST['redirect'] ?? $_GET['redirect'] ?? null;
 
 if (isset($_SESSION['verejny_uzivatel_id'])) {
@@ -28,8 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_verify($_POST['csrf_token'] ?? '')) {
         $errors[] = 'Neplatný token.';
     } else {
-        $email = strtolower(trim($_POST['email'] ?? ''));
-        $heslo = $_POST['heslo'] ?? '';
+        $email = is_string($_POST['email'] ?? null) ? strtolower(trim($_POST['email'])) : '';
+        $heslo = is_string($_POST['heslo'] ?? null) ? $_POST['heslo'] : '';
 
         try {
             $rateScope = 'public_login';
@@ -37,13 +42,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $rateAllowed = auth_rate_limit_reserve_attempt($pdo, $rateScope, $email, $clientIp);
             $identity = null;
 
-            if ($rateAllowed) {
+            if ($rateAllowed && $manualPassword) {
+                require_once __DIR__ . '/../includes/manual_account_access.php';
+                $newPassword = is_string($_POST['new_password'] ?? null) ? $_POST['new_password'] : '';
+                $confirmation = is_string($_POST['new_password_confirm'] ?? null) ? $_POST['new_password_confirm'] : '';
+                if (manualAccountAccessReplace($pdo, 'public', $email, $heslo, $newPassword, $confirmation)) {
+                    $identity = unifiedAccountAuthenticate($pdo, $email, $newPassword);
+                }
+            } elseif ($rateAllowed) {
                 $identity = unifiedAccountAuthenticate($pdo, $email, $heslo);
             }
 
             if (!$rateAllowed || $identity === null) {
                 $errors[] = $rateAllowed
-                    ? 'Nesprávný email nebo heslo.'
+                    ? ($manualPassword ? 'E-mail nebo dočasné heslo je nesprávné či neplatné.' : 'Nesprávný email nebo heslo.')
                     : 'Příliš mnoho pokusů o přihlášení. Zkuste to prosím znovu za několik minut.';
             } elseif (!$identity['public']['email_overeno']) {
                 auth_rate_limit_record_success($pdo, $rateScope, $email, $clientIp);
@@ -77,8 +89,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: ' . publicLoginDestination($requestedReturn, $identity['trainer'] !== null));
                 exit;
             }
+        } catch (InvalidArgumentException $exception) {
+            $errors[] = $exception->getMessage();
         } catch (Throwable $exception) {
-            error_log('Public login authentication error: ' . $exception->getMessage());
+            error_log('Public login authentication error: ' . get_class($exception));
             $errors[] = 'Přihlášení momentálně není dostupné. Zkuste to znovu.';
         }
     }
@@ -98,8 +112,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="container mt-5" style="max-width:420px">
     <div class="card shadow">
         <div class="card-body p-4">
-            <h1 class="h4 mb-2 text-center"><i class="bi bi-box-arrow-in-right me-2"></i>Přihlášení</h1>
-            <p class="text-center text-muted small mb-4">Přihlaste se k e-shopu, rezervacím a svému sportovnímu přehledu. Trenérská Evidence je dostupná po přidělení oprávnění.</p>
+            <?php if ($manualPassword): ?>
+                <h1 class="h4 mb-2 text-center">Změna dočasného hesla</h1>
+                <p class="text-center text-muted small mb-4">Zadejte heslo od správce a zvolte si vlastní heslo pro přihlášení do KIS.</p>
+            <?php else: ?>
+                <h1 class="h4 mb-2 text-center"><i class="bi bi-box-arrow-in-right me-2"></i>Přihlášení</h1>
+                <p class="text-center text-muted small mb-4">Přihlaste se k e-shopu, rezervacím a svému sportovnímu přehledu. Trenérská Evidence je dostupná po přidělení oprávnění.</p>
+            <?php endif; ?>
 
             <?php if (isset($_SESSION['sportovec_pristup_id'])): ?>
                 <div class="alert alert-info small" role="status">
@@ -108,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <?php foreach ($errors as $e): ?>
-                <div class="alert alert-danger"><?= $e ?></div>
+                <div class="alert alert-danger"><?= h($e) ?></div>
             <?php endforeach; ?>
 
             <form method="post">
@@ -117,22 +136,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="mb-3">
                     <label class="form-label" for="login-email">Email</label>
                     <input type="email" name="email" id="login-email" class="form-control"
-                           value="<?= h($_POST['email'] ?? '') ?>" autocomplete="username" required autofocus>
+                           value="<?= h(is_string($_POST['email'] ?? null) ? $_POST['email'] : '') ?>" autocomplete="username" required autofocus>
                 </div>
                 <div class="mb-4">
-                    <label class="form-label" for="login-password">Heslo</label>
+                    <label class="form-label" for="login-password"><?= $manualPassword ? 'Dočasné heslo' : 'Heslo' ?></label>
                     <input type="password" name="heslo" id="login-password" class="form-control" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Přihlásit se</button>
+                <?php if ($manualPassword) {
+                    require __DIR__ . '/../includes/manual_account_password_fields.php';
+                } ?>
+                <button type="submit" class="btn btn-primary w-100"><?= $manualPassword ? 'Uložit heslo a přihlásit se' : 'Přihlásit se' ?></button>
             </form>
-            <p class="text-center text-muted small mt-3">
-                Nemáte účet? <a href="registrace.php?redirect=<?=rawurlencode(bookingReturnDestination($requestedReturn))?>">Zaregistrujte se</a>
+            <p class="text-center small mt-3">
+                <?php if ($manualPassword): ?>
+                    <a href="prihlaseni.php?redirect=<?=rawurlencode($registrationReturn)?>">Zpět na přihlášení</a>
+                <?php else: ?>
+                    <a href="prihlaseni.php?docasne=1&amp;redirect=<?=rawurlencode($registrationReturn)?>">Mám dočasné heslo od správce</a>
+                <?php endif; ?>
             </p>
-            <p class="text-center small"><a href="zapomenute_heslo.php">Zapomenuté heslo</a></p>
-            <p class="text-center small"><a href="znovu_overit_email.php?redirect=<?=rawurlencode($registrationReturn)?>">Ověřovací e-mail nedorazil?</a></p>
-            <p class="text-center small mb-0">
-                Máte od klubu samostatný sportovní přístup? <a href="sportovec_prihlaseni.php">Přihlaste se sportovním účtem</a>
-            </p>
+            <?php if (!$manualPassword): ?>
+                <p class="text-center text-muted small mt-3">
+                    Nemáte účet? <a href="registrace.php?redirect=<?=rawurlencode(bookingReturnDestination($requestedReturn))?>">Zaregistrujte se</a>
+                </p>
+                <p class="text-center small"><a href="zapomenute_heslo.php">Zapomenuté heslo</a></p>
+                <p class="text-center small"><a href="znovu_overit_email.php?redirect=<?=rawurlencode($registrationReturn)?>">Ověřovací e-mail nedorazil?</a></p>
+                <p class="text-center small mb-0">
+                    Máte od klubu samostatný sportovní přístup? <a href="sportovec_prihlaseni.php">Přihlaste se sportovním účtem</a>
+                </p>
+            <?php endif; ?>
         </div>
     </div>
 </div>

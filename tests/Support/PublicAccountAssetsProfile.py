@@ -133,13 +133,19 @@ try:
     for name in ['booking','includes']:
         shutil.copytree(root/name,baseline_root/name)
     for route in routes:
-        (baseline_root/route).write_bytes(subprocess.check_output(['git','show',base+':'+route],cwd=root))
+        before = subprocess.check_output(['git', 'show', base + ':' + route], cwd=root)
+        if route in {'booking/prihlaseni.php', 'booking/sportovec_prihlaseni.php'}:
+            # Compare the same sign-in flows with and without the historical duplicate CSS.
+            duplicate = re.findall(rb'^[ \t]*<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/'
+                                   rb'dist/css/bootstrap\.min\.css"[^>]+>\r?\n', before, flags=re.MULTILINE)
+            anchor = b'    <?php appUiAssets(); ?>'
+            assert len(duplicate) == 1 and originals[route].count(anchor) == 1, route
+            before = originals[route].replace(anchor, duplicate[0] + anchor, 1)
+        (baseline_root / route).write_bytes(before)
     (baseline_root/'config.php').symlink_to(root/'config.php')
     # No application file outside the four explicitly selected routes may differ.
-    # Replay the four CSS deletions on the CURRENT shared bootstrap. Every other
-    # rendered PHP file must be byte-identical between the paired document roots.
-    # Three routes keep the original token contract. The reset route is pinned
-    # to its reviewed AUTH-MAIL-04 revision by the source contract.
+    # Keep every other rendered PHP file byte-identical between the paired roots.
+    # The source contract pins reviewed revisions for the four selected routes.
     shared_files=list(root.glob('*.php'))+list((root/'includes').rglob('*.php'))+list((root/'booking').rglob('*.php'))
     verified_shared=[]
     for path in shared_files:

@@ -30,12 +30,14 @@ $checksums = static function () use ($admin): array {
 $dataBefore = $checksums();
 $cases = [
     'login' => '/booking/prihlaseni.php',
+    'login-temporary' => '/booking/prihlaseni.php?docasne=1',
     'expired' => '/booking/prihlaseni.php?session=expired',
     'return' => '/booking/prihlaseni.php?redirect=eshop.php',
     'registration-family' => '/booking/registrace.php',
     'registration-shop' => '/booking/registrace.php?purpose=nakup',
     'registration-sport' => '/booking/registrace.php?purpose=sport',
     'athlete' => '/booking/sportovec_prihlaseni.php',
+    'athlete-temporary' => '/booking/sportovec_prihlaseni.php?docasne=1',
     'reset' => '/booking/zapomenute_heslo.php',
     'trainer-reset' => '/booking/zapomenute_heslo.php?pro=trener',
     'control' => '/booking/znovu_overit_email.php',
@@ -61,6 +63,11 @@ foreach (range(-4, 16) as $round) {
             if ($local !== 1 || $cdn !== ($variant === 'before' && $case !== 'control' ? 1 : 0)) {
                 throw new RuntimeException('Unexpected CSS resources: ' . $case . ':' . $variant);
             }
+            if (str_ends_with($case, '-temporary')
+                && (substr_count($body, 'name="new_password"') !== 1 || substr_count($body, 'name="new_password_confirm"') !== 1)
+            ) {
+                throw new RuntimeException('Missing temporary password form: ' . $case . ':' . $variant);
+            }
             $signature = hash('sha256', $normalize($response));
             $report['signatures'][$case][$variant] ??= $signature;
             if ($report['signatures'][$case][$variant] !== $signature) {
@@ -70,7 +77,7 @@ foreach (range(-4, 16) as $round) {
             if ($round >= 0) {
                 $report['samples'][$case][$variant][] = ['total_ms' => $response['total_ms'], 'ttfb_ms' => $response['ttfb_ms']];
             }
-            if ($round === -4 && in_array($case, ['login', 'registration-family', 'athlete', 'reset', 'trainer-reset'], true)) {
+            if ($round === -4 && in_array($case, ['login', 'login-temporary', 'registration-family', 'athlete', 'athlete-temporary', 'reset', 'trainer-reset'], true)) {
                 $denied = fullHttpRequest($rt, $output, 'account-' . $variant, $path, ['csrf_token' => 'invalid']);
                 if ($denied['status'] !== 200 || !str_contains($denied['body'], 'Neplatn')) {
                     throw new RuntimeException('Missing CSRF denial: ' . $case);
