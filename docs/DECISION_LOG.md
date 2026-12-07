@@ -1,6 +1,6 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
-PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
+PRVNI-NAVSTEVA-03 · Vlastník schválil vydání funkce a vyžádal návod. O výběru produktů a znění zveřejněných pokynů rozhoduje správce katalogu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
