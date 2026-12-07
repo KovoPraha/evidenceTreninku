@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+7. 12. KIS-MANUAL-ACCESS-01 · produkční [deploy 47837664979](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47837664979) SUCCESS na `62093c5a`, čtecí provozní HTTP 6/6 PASS. Klubová přejímka otevřená. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+7. 12. KIS-MANUAL-ACCESS-01 · 13 CI kontrol PASS na `068a4723`, PR #599 sloučen jako `62093c5a`, spuštěn [běh 47837664979](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47837664979). [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
 7. 12. KIS-MANUAL-ACCESS-01 · vlastník schválil sloučení po zeleném CI a produkční vydání #599. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
 7. 12. KIS-MANUAL-ACCESS-01 · na pokyn vlastníka prodloužena platnost dočasného hesla na 72 hodin v draft PR #599. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
