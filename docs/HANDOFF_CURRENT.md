@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Registrář doplní u dvou pilotních nabídek místo srazu, výbavu a klubový kontakt. S rodinou pak ověří pokyny i termín. [První návštěva](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
