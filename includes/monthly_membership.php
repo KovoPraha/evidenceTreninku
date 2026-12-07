@@ -10,6 +10,7 @@ require_once __DIR__.'/roster_hierarchy.php';
 require_once __DIR__.'/accounting_documents.php';
 require_once __DIR__.'/sportovec_status_lib.php';
 require_once __DIR__.'/staff_notifications.php';
+require_once __DIR__ . '/shop_welcome_guides.php';
 
 function monthlyMembershipToday(?DateTimeImmutable $now = null): string
 {
@@ -425,6 +426,9 @@ function monthlyMembershipAllocateLocked(PDO $pdo, int $payer): void
     ->execute([$charge['id']]);
                 $pdo->prepare("UPDATE monthly_membership_messages SET status='cancelled' WHERE charge_id=? AND kind<>'issued' AND status='pending'")
     ->execute([$charge['id']]);
+                if (shopGuidesFirstPaidMembership($pdo, (int) $charge['id'])) {
+                    monthlyMembershipQueue($pdo, (int) $charge['id'], $payer, 'welcome');
+                }
             }
             monthlyMembershipEvent($pdo, null, 'system', null, 'bank_allocated', ['receipt_id' => (int)$receipt['id']
     ,'charge_id' => (int)$charge['id'],'amount_minor'

@@ -434,6 +434,9 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
             101,
             601
         );
+        (require dirname(__DIR__, 2) . '/migrations/20261207180000_shop_welcome_guides.php')['up']($pdo);
+        $pdo->exec("INSERT INTO shop_welcome_guides(title,body,published,updated_by) VALUES('Pokyny ke kroužku','Sraz na recepci',1,7);
+            INSERT INTO shop_product_guides(product_id,guide_id) VALUES(501,1)");
         $result = \shopOrderAdminConfirmBankPayment($pdo, (int)$order['payment_id'], 7, 'Platba ověřena.', true);
         self::assertTrue($result['changed']);
         self::assertSame(1, $result['program_items']);
@@ -450,6 +453,7 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
         $paidBody = (string)$pdo->query('SELECT body_plain FROM club_event_notifications')->fetchColumn();
         self::assertStringContainsString('Kroužek byl po přijetí platby aktivován', $paidBody);
         self::assertStringContainsString('Vítejte v kroužku KOVO Praha!', $paidBody);
+        self::assertStringContainsString('Sraz na recepci', $paidBody);
         self::assertStringContainsString('/booking/prihlaseni.php?redirect=moje_programy.php%23prvni-navsteva', $paidBody);
         try {
             \shopOrderAdminMarkReady($pdo, (int)$order['id'], 7, 'Pokus o výdej kroužku.', true);

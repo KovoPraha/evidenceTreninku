@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
+
 PRVNI-NAVSTEVA-02 · Doplněno uvítání pro obě cesty aktivace a trvalý vstup do karty. Lokální testy pokryly také návrat po skončení nabídky. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 7. 12. 2026 · KIS-ACCOUNT-PICKER-01 zahájen a předán do [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). MariaDB, prohlížeč, cílová vazba a audit synteticky PASS. [Protokol](shop-account-person-roles.md#kis-account-picker-01).

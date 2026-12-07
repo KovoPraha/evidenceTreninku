@@ -24,6 +24,10 @@ function monthlyMembershipMessage(PDO $pdo, int $messageId, ?DateTimeImmutable $
     )) {
         return null;
     }
+    if ($row['kind'] === 'welcome') {
+        $guides = shopGuidesRead($pdo, shopGuidesMemberProductsSql() . ' AND c.id=?', [(int) $row['charge_id']]);
+        return $guides ? $row + ['subject' => 'Vítejte v KOVO Praha – pokyny k členství', 'body' => shopGuidesEmail($guides), 'remaining_minor' => 0] : null;
+    }
     $remaining = monthlyMembershipRemaining($pdo, (int)$row['charge_id']);
     if ($row['kind'] === 'issued') {
         if (!$row['document_id'] || $row['charge_status'] === 'cancelled') {

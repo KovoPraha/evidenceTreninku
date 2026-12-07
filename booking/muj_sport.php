@@ -11,6 +11,7 @@ require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
 require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
+require_once dirname(__DIR__) . '/includes/shop_welcome_guides.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
 require_once dirname(__DIR__) . '/includes/calendar_ui.php';
@@ -206,6 +207,7 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+<?php shopGuidesRender(shopGuidesForAthlete($pdo ?? throw new LogicException('Databáze není dostupná.'), (int) $person['sportovec_id'])); ?>
     <?php
     $whatsappPeople = [$person + ['relation_roles' => ['self']]];
 $whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);

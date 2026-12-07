@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
+
 PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Vlastník zadavatel KIS, větev `codex/kis-public-account-picker-20261207`, [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). Lokální ověření PASS, další krok CI, vydání a přihlášená přejímka.

@@ -1,5 +1,7 @@
 # Aktuální session handoff
 
+PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
+
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Desktop a 360 px, ověření zápisu a auditu PASS. Po CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) následuje vydání a přihlášená přejímka.
