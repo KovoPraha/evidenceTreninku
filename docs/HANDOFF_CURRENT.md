@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-PRVNI-NAVSTEVA-01 · [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), lokální přihlášené HTTP ověření rodiny a registráře PASS. Nasazení a převzetí klubem otevřené. [Postup](club-programs.md#prvni-navsteva-01).
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 

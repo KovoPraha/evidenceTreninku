@@ -2,6 +2,8 @@
 
 ## PRVNI-NAVSTEVA-01
 
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník schválil produkční vydání. [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595) sloučen na `009e122b`. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit Composeru před připojením k serveru. Na větvi `codex/prvni-navsteva-release-20261207` připravena samostatná oprava závislosti spomky-labs/pki-framework z 1.6.3 na 1.6.4. Po ověření následuje nový chráněný deploy a čtecí kontrola obou vstupních stránek. [Bezpečnostní vydání balíčku](https://github.com/Spomky-Labs/pki-framework/releases/tag/1.6.4).
+
 5. 12. 2026 · K OVĚŘENÍ. Vlastník obsahu a osobního předání je registrář, implementaci a syntetické ověření připravuje vývoj. Zadání zahrnuje první návštěvu po aktivaci účasti v programu, pokyny pro rodinu a vyřízení nejasného termínu. Větev `codex/prvni-navsteva-20261205`, worktree `evidencePavel-prvni-navsteva-20261205`, základ `1cae90a1`. Návrh č. 5 je v [analýze #593](https://github.com/KovoPraha/evidenceTreninku/pull/593). Přijmout po ověření skutečného plánu, časového průniku členství, ručního výběru, oddělení sourozenců a odebrání přístupu. Provozní předání a nasazení mají samostatný stav.
 
 **Stav předání:** implementace v otevřeném [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595), větev `codex/prvni-navsteva-20261205`. Vývoj dokončil přípravu kódu a izolovaný průchod oběma pracovními postupy.
