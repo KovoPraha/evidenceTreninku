@@ -2,7 +2,7 @@
 
 ## KIS-MANUAL-ACCESS-01
 
-**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+**7. 12. 2026 · IMPLEMENTOVÁNO a sloučeno v [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a syntetický test funkce. Provozní vydání povolil po úspěšném CI. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
 
 ### Analýza a postup
 
@@ -19,6 +19,12 @@
 3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 72 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
 4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
 
+### Vydání a klubová přejímka
+
+Vlastník 7. 12. 2026 schválil sloučení [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) po kontrolách a produkční vydání. Provozní evidence se připravuje ve větvi `codex/kis-manual-account-release-20261207` v pracovním stromu ruční aktivace. Podmínka vydání je zelené CI na potvrzeném headu a shoda produkčního workflow s výsledným commitem v main. Vydání použije běžné chráněné workflow s `uat_schvaleno=false` a `importovat_krouzky=false`. Klub ověří konkrétní účet po vydání ve správě systému.
+
+Akceptace vydání zahrnuje úspěšnou zálohu, migrace a HTTP smoke, dostupnost obou formulářů výměny dočasného hesla a odmítnutí anonymního přístupu ke správě. Výsledek přihlášené klubové přejímky se eviduje odděleně. Osobní údaje nepatří do této evidence.
+
 ### Ověření
 
 - Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. Expirace je uložená při vydání jako absolutní čas a výměnou hesla se dočasný přístup spotřebuje. Cílené PHPUnit PASS, 18 testů a 139 kontrol včetně uložení přesné lhůty 72 hodin.
@@ -29,7 +35,8 @@
 - Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, cílený PHPStan, styl PHP, dokumentace a `git diff --check` PASS. Test duplicitního Bootstrap CSS porovnává aktuální přihlašovací formuláře se stejnou variantou doplněnou o jediný historický CSS odkaz. Zahrnuje výměnu dočasného hesla a odmítnutí chybného CSRF v obou režimech.
 - CI na d793957c: 13/13 PASS včetně [plné sady PHPUnit a integračních běhů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367784), [PHPStan a stylu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367713) a [HTTP a Chrome pro přihlášení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367903). Následně převzat souběžný výběr účtů registráře z #598. Změny této ruční aktivace zůstaly při převzetí stejné; kontrolu společného stromu sleduje [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599/checks).
 - Celý lokální běh PHPUnit na Windows překročil 300sekundový Composer limit. Úplný výsledek sledovat v CI.
-- Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
+- Vydání ověřeno na `06894723`, 13/13 kontrol GitHub Actions PASS. Sloučení `62093c5a` a produkční stav jsou v [CURRENT_STATE](CURRENT_STATE.md). Produkční čtecí HTTP 6/6 PASS: `/index.php` 200, obě běžné stránky přihlášení 200 s odkazem „Mám dočasné heslo od správce“, obě varianty `?docasne=1` 200 s úplným formulářem, CSRF polem a hlavičkou `no-store`. Správa `/kis_manual_access_admin.php` anonymně 302 na pracovní přihlášení, bez administračního formuláře. Před vydáním vracela administrační cesta 404 a obě varianty přihlášení ještě neměly formulář výměny.
+- Zásah do reálného účtu a přihlášená klubová přejímka NOT RUN.
 
 ## KIS-OWNER-CHECK
 

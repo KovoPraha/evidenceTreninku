@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+KIS-MANUAL-ACCESS-01 · NASAZENO / KLUBOVÁ PŘEJÍMKA OTEVŘENÁ. [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) → `62093c5a`, [deploy 47837664979](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47837664979) SUCCESS. Správce systému po ověření držitele může použít Ruční přístup do KIS. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Desktop a 360 px, ověření zápisu a auditu PASS. Po CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) následuje vydání a přihlášená přejímka.
 

@@ -2,7 +2,7 @@
 
 ## KIS-MANUAL-ACCESS-01 — ruční aktivace účtu (7. 12. 2026)
 
-KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Další krok ověření návrhu v PR, potom případné schválení nasazení a klubová přejímka.
+KIS-MANUAL-ACCESS-01 · IMPLEMENTACE A VYDÁNÍ HOTOVÉ K KLUBOVÉ PŘEJÍMCE. [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) → `62093c5a`, [deploy 47837664979](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47837664979) SUCCESS, produkční čtecí kontroly PASS. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Vydání eviduje větev `codex/kis-manual-account-release-20261207`. Další krok klubová přejímka konkrétního účtu po ověření totožnosti držitele.
 
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Vlastník zadavatel KIS, větev `codex/kis-public-account-picker-20261207`, [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). Lokální ověření PASS, další krok CI, vydání a přihlášená přejímka.
 
