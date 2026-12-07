@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+7. 12. 2026 · KIS-ACCOUNT-PICKER-01 sloučen a nasazen přes [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) a [deploy 47831162657](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47831162657). Produkční anonymní kontrola PASS, přihlášená přejímka otevřená. [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
+
 7. 12. 2026 · KIS-ACCOUNT-PICKER-01 zahájen a předán do [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). MariaDB, prohlížeč, cílová vazba a audit synteticky PASS. [Protokol](shop-account-person-roles.md#kis-account-picker-01).
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník povolil nasazení, #595 prošel 13 kontrolami a byl sloučen. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) skončil před přístupem k produkci. [Postup](club-programs.md#prvni-navsteva-01).

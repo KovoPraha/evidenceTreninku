@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Desktop a 360 px, ověření zápisu a auditu PASS. Po CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) následuje vydání a přihlášená přejímka.
+KIS-ACCOUNT-PICKER-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Syntetické schválení a audit PASS. Další krok je přihlášená kontrola v agendě Registráře v KIS.
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
 
