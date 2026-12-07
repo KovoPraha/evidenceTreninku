@@ -1,8 +1,8 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
-PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
+PRVNI-NAVSTEVA-03 · Správce katalogu vybere produkt a doplní schválené klubové znění. Při prvním skutečném nákupu klub ověří pokyny v účtu a e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-03).
 
-PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).
+PRVNI-NAVSTEVA-02 · Na produkci. Otevřený krok pro klub je ověření odkazu v doručeném uvítání. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 ## KIS-MANUAL-ACCESS-01 — ruční aktivace účtu (7. 12. 2026)
 

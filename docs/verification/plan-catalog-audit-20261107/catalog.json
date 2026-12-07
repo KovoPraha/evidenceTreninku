@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-pokyny-k-produktum-navod-20261207",
+      "path": "docs/NAVOD_POKYNY_K_PRODUKTUM.md",
+      "title": "Jak zadat pokyny k členství, kroužku nebo zboží",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "PRVNI-NAVSTEVA-03",
+      "disposition": "Návod pro správce katalogu e-shopu.",
+      "evidence": []
+    },
+    {
       "id": "PL-training-telegram-20261201",
       "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
       "title": "KIS integrace klubového asistenta a Rickyho",

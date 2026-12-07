@@ -1,6 +1,6 @@
 # Deník událostí projektu
 
-PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
+PRVNI-NAVSTEVA-03 · 7. 12. 2026 byl sloučen PR #602. Proběhlo produkční nasazení, migrace a kontrola obou vstupů. Připraven [návod pro správce katalogu](NAVOD_POKYNY_K_PRODUKTUM.md). [Plán a ověření](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Doplněno uvítání pro obě cesty aktivace a trvalý vstup do karty. Lokální testy pokryly také návrat po skončení nabídky. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 

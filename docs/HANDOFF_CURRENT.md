@@ -1,8 +1,8 @@
 # Aktuální session handoff
 
-PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
+PRVNI-NAVSTEVA-03 · Správci předejte [návod pro správce katalogu](NAVOD_POKYNY_K_PRODUKTUM.md). V katalogu vybere produkt a zveřejní klubové pokyny. [Plán a ověření](club-programs.md#prvni-navsteva-03).
 
-PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
+PRVNI-NAVSTEVA-02 · Po první skutečné úhradě ověřit s rodinou doručení zprávy a návrat na kartu z účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
