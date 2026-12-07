@@ -1,8 +1,8 @@
 # Aktuální stav projektu
 
-KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). MariaDB PASS, další krok je prohlížeč, CI a přihlášená přejímka v KIS.
+KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Přihlášený syntetický průchod a audit PASS. CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598), produkční administrace otevřená.
 
-PRVNI-NAVSTEVA-01 · Implementace k ověření ve větvi `codex/prvni-navsteva-20261205`. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vydání schváleno, #595 v main. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit závislostí před připojením k produkci. [Postup](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
