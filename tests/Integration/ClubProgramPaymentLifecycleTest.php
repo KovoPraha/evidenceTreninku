@@ -447,7 +447,10 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
             $pdo->query('SELECT status FROM club_roster_members')->fetchColumn()
         );
         self::assertSame('trainer', $pdo->query('SELECT actor_type FROM club_program_enrollment_events')->fetchColumn());
-        self::assertStringContainsString('Kroužek byl po přijetí platby aktivován', (string)$pdo->query('SELECT body_plain FROM club_event_notifications')->fetchColumn());
+        $paidBody = (string)$pdo->query('SELECT body_plain FROM club_event_notifications')->fetchColumn();
+        self::assertStringContainsString('Kroužek byl po přijetí platby aktivován', $paidBody);
+        self::assertStringContainsString('Vítejte v kroužku KOVO Praha!', $paidBody);
+        self::assertStringContainsString('/booking/prihlaseni.php?redirect=moje_programy.php%23prvni-navsteva', $paidBody);
         try {
             \shopOrderAdminMarkReady($pdo, (int)$order['id'], 7, 'Pokus o výdej kroužku.', true);
             self::fail('Program order must not enter goods fulfillment.');
@@ -996,6 +999,7 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
         );
         $paymentBody = (string)$pdo->query("SELECT body_plain FROM club_event_notifications WHERE notification_type='shop_payment_received'")->fetchColumn();
         self::assertStringContainsString('Údaje sportovce nyní zkontroluje klub', $paymentBody);
+        self::assertStringNotContainsString('prvni-navsteva', $paymentBody);
         self::assertStringNotContainsString(
             'Kroužek byl po přijetí platby aktivován',
             $paymentBody
@@ -1024,7 +1028,8 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
         $notification = $pdo->query("SELECT * FROM club_event_notifications WHERE notification_type='program_activated'")->fetch();
         self::assertSame('quick@example.test', $notification['recipient_email']);
         self::assertStringContainsString('zařazen do soupisky', $notification['body_plain']);
-        self::assertStringContainsString('/booking/moje_programy.php', $notification['body_plain']);
+        self::assertStringContainsString('Vítejte v kroužku KOVO Praha!', $notification['body_plain']);
+        self::assertStringContainsString('/booking/prihlaseni.php?redirect=moje_programy.php%23prvni-navsteva', $notification['body_plain']);
         $pdo->beginTransaction();
         $repeated = \clubProgramLinkApprovedAthleteRequestInTransaction(
             $pdo,

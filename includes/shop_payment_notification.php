@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/app_url.php';
+require_once __DIR__ . '/program_first_visit_welcome.php';
 require_once __DIR__ . '/shop_system_email.php';
 
 final class ShopPaymentNotificationException extends RuntimeException
@@ -154,7 +154,7 @@ function shopPaymentNotificationValues(array $order, array $items): array
         }
     }
     if (in_array('program', $next, true)) {
-        $nextLines[] = '- Kroužek byl po přijetí platby aktivován; aktuální stav najdete ve svém účtu.';
+        $nextLines[] = "- Kroužek byl po přijetí platby aktivován.\n\n" . firstVisitWelcomeMessage();
     }
     if (in_array('program_pending_identity', $next, true)) {
         $nextLines[] = '- Platbu evidujeme. Údaje sportovce nyní zkontroluje klub; místo zůstává rezervované.';

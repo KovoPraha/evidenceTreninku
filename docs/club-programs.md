@@ -1,5 +1,11 @@
 # Kroužkové programy, období a účasti (M1.4)
 
+## PRVNI-NAVSTEVA-02
+
+7. 12. 2026 · Implementace připravena k ověření na žádost vlastníka. Vývoj na větvi `codex/prvni-navsteva-uvitani-20261207`, worktree `uvitani-20261207/evidencePavel`. Při okamžité aktivaci je uvítání v potvrzení platby. Při pozdějším ověření osoby je v potvrzení aktivace. Odkaz v e-mailu zachová cíl i přes přihlašovací formulář. Nabídka Můj účet vede na tutéž kartu. Obecné pokyny zůstanou dostupné po skončení období, osobní údaje čte původní rodinný přehled pro oprávněný účet.
+
+Lokální ověření · PASS. Na PHP 8.2 prošlo 65 cílených testů (1 375 tvrzení) pro první návštěvu, aktivační a platební zprávy, návrat po přihlášení a klubové programy. Regrese pokrývá návrat po evidované lekci, zobrazení obecné karty po skončení nabídky i absenci předčasného uvítání při čekání na ověření. Prošel výpočet skutečného návratového cíle z vygenerovaného e-mailu i kontrakt nabídky účtu. Nasazení rozšíření, skutečné doručení a přejímka s rodinou mají stav NOT RUN.
+
 ## PRVNI-NAVSTEVA-01
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník schválil produkční vydání. [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595) sloučen na `009e122b`. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit Composeru před připojením k serveru. Na větvi `codex/prvni-navsteva-release-20261207` připravena samostatná oprava závislosti spomky-labs/pki-framework z 1.6.3 na 1.6.4. Po ověření následuje nový chráněný deploy a čtecí kontrola obou vstupních stránek. [Bezpečnostní vydání balíčku](https://github.com/Spomky-Labs/pki-framework/releases/tag/1.6.4).

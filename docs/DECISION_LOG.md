@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
+
 7. 12. 2026 · KIS-ACCOUNT-PICKER-01: požadavek vlastníka na výběr podle interního ID řeší stránkovaný čtecí dotaz v agendě registráře. Oproti plnému výběru omezuje přenos osobních údajů i práci prohlížeče. [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Po zjištění 12 nových bezpečnostních hlášení se aktualizuje pouze dotčená nepřímá závislost. Zachovat audit jako podmínku vydání. [Postup](club-programs.md#prvni-navsteva-01).

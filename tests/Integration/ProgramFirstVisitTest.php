@@ -104,6 +104,29 @@ final class ProgramFirstVisitTest extends TestCase
         firstVisitSave($this->db, 3, array_replace($input, ['visit_meeting' => 'Starý formulář']));
     }
 
+    public function testFamilyCanReopenTheGuideAfterTheLessonAndAfterThePeriod(): void
+    {
+        $this->db->exec("UPDATE club_program_offers SET starts_on='2000-01-01',visit_meeting='Brána testu';
+            UPDATE club_program_enrollments SET valid_from='2000-01-01',activated_at='2000-01-01' WHERE id=20;
+            UPDATE club_roster_members SET valid_from='2000-01-01' WHERE sportovec_id=1;
+            UPDATE planovane_treninky SET datum='2000-01-02',stav='evidovany' WHERE id=3");
+
+        ob_start();
+        firstVisitFamilySection($this->db, 7);
+        $afterLesson = (string) ob_get_clean();
+        self::assertStringContainsString('2. 1. 2000', $afterLesson);
+        self::assertStringContainsString('Brána testu', $afterLesson);
+
+        $this->db->exec("UPDATE club_program_offers SET ends_on='2001-01-01'");
+        ob_start();
+        firstVisitFamilySection($this->db, 7);
+        $afterPeriod = (string) ob_get_clean();
+        self::assertStringContainsString('id="prvni-navsteva"', $afterPeriod);
+        self::assertStringContainsString('Můj účet → První návštěva', $afterPeriod);
+        self::assertStringNotContainsString('Eva Test', $afterPeriod);
+        self::assertStringNotContainsString('Brána testu', $afterPeriod);
+    }
+
     public function testOutOfScopePlanIsRejected(): void
     {
         $this->expectException(DomainException::class);

@@ -1,7 +1,8 @@
 <?php
+
 declare(strict_types=1);
 
-require_once __DIR__ . '/app_url.php';
+require_once __DIR__ . '/program_first_visit_welcome.php';
 
 /**
  * Decisions and their outbox row commit together. Never include internal decision
@@ -42,8 +43,12 @@ function parentJourneyNotificationEnqueueDecision(PDO $pdo, int $requestId, bool
         'cancelled' => 'zrušena',
     };
     return parentJourneyNotificationInsert(
-        $pdo, 'claim:' . $requestId . ':' . $status, 'identity_' . $status,
-        (string)$claim['email'], 'Žádost #' . $requestId . ' byla ' . $label, $body
+        $pdo,
+        'claim:' . $requestId . ':' . $status,
+        'identity_' . $status,
+        (string)$claim['email'],
+        'Žádost #' . $requestId . ' byla ' . $label,
+        $body
     );
 }
 
@@ -62,22 +67,35 @@ function parentJourneyNotificationEnqueueActivation(PDO $pdo, int $enrollmentId)
     );
     $statement->execute([$enrollmentId]);
     $row = $statement->fetch(PDO::FETCH_ASSOC);
-    if (!$row) throw new RuntimeException('Aktivní účast k oznámení nebyla nalezena.');
+    if (!$row) {
+        throw new RuntimeException('Aktivní účast k oznámení nebyla nalezena.');
+    }
     $body = "Dobrý den,\n\nKroužek z objednávky " . $row['public_code']
         . " byl aktivován a sportovec byl zařazen do soupisky.\n"
         . 'Období: ' . $row['name'] . ' (' . $row['starts_on'] . ' – ' . $row['ends_on'] . ')'
-        . "\n\nPodrobnosti a aktuální stav: " . appUrl('booking/moje_programy.php')
+        . "\n\n" . firstVisitWelcomeMessage()
         . "\n\nKlub KOVO Praha";
     return parentJourneyNotificationInsert(
-        $pdo, 'enrollment:' . $enrollmentId . ':activated', 'program_activated',
-        (string)$row['email'], 'Kroužek aktivován – objednávka ' . $row['public_code'], $body
+        $pdo,
+        'enrollment:' . $enrollmentId . ':activated',
+        'program_activated',
+        (string)$row['email'],
+        'Kroužek aktivován – objednávka ' . $row['public_code'],
+        $body
     );
 }
 
 function parentJourneyNotificationInsert(
-    PDO $pdo, string $key, string $type, string $email, string $subject, string $body
+    PDO $pdo,
+    string $key,
+    string $type,
+    string $email,
+    string $subject,
+    string $body
 ): int {
-    if (!$pdo->inTransaction()) throw new LogicException('Oznámení vyžaduje otevřenou transakci.');
+    if (!$pdo->inTransaction()) {
+        throw new LogicException('Oznámení vyžaduje otevřenou transakci.');
+    }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email . $subject)) {
         throw new RuntimeException('Oznámení nemá platného příjemce nebo předmět.');
     }
@@ -89,11 +107,15 @@ function parentJourneyNotificationInsert(
         )->execute([$key, $type, $email, $subject, $body]);
         return (int)$pdo->lastInsertId();
     } catch (PDOException $exception) {
-        if ((string)$exception->getCode() !== '23000') throw $exception;
+        if ((string)$exception->getCode() !== '23000') {
+            throw $exception;
+        }
         $existing = $pdo->prepare('SELECT id FROM club_event_notifications WHERE dedupe_key=?');
         $existing->execute([$key]);
         $id = (int)$existing->fetchColumn();
-        if ($id < 1) throw $exception;
+        if ($id < 1) {
+            throw $exception;
+        }
         return $id;
     }
 }
