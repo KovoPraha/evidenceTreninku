@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'searc
     }
     session_write_close();
     require_once __DIR__ . '/includes/identity_admin_account_search.php';
-    echo json_encode(identityAdminSearchAccounts($pdo, $query, $offset), JSON_INVALID_UTF8_SUBSTITUTE);
+    echo json_encode(identityAdminSearchAccounts($pdo, $query, $offset), JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG);
     exit;
 }
 
@@ -1258,8 +1258,9 @@ if ($accountTotal === 0):
                         </div>
                         <div data-account-selection hidden>
                             <div class="form-label">Vybraný veřejný účet</div>
-                            <p class="form-control mb-2 text-break" data-account-selected-label></p>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" data-account-change>Změnit účet</button>
+                            <p id="identity-account-selected" class="form-control mb-2 text-break" data-account-selected-label></p>
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                    aria-describedby="identity-account-selected" data-account-change>Změnit účet</button>
                         </div>
                     </div>
 <?php
@@ -1291,7 +1292,12 @@ endforeach;
                     .
                                                             'administrátorem podle přihlášky a kontaktu rodiče"></div>
 ');
-                ?>                    <div class="col-lg-2 d-grid align-self-end"><button class="btn btn-primary" type="submit" disabled><i class="bi bi-person-check me-1"></i>Schválit vazbu</button></div>
+                ?>
+                    <div class="col-lg-2 d-grid align-self-end">
+                        <button class="btn btn-primary" type="submit" disabled>
+                            <i class="bi bi-person-check me-1"></i>Schválit vazbu
+                        </button>
+                    </div>
                 </form>
             <?php
             endif;
