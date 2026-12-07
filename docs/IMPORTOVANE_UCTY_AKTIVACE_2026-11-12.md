@@ -22,7 +22,9 @@
 ### Ověření
 
 - Lokální cílené PHPUnit PASS, 65 testů a 545 kontrol. Zahrnuje výměnu bez e-mailu, expiraci, opakované použití, oddělení účtů, souběžnou změnu cíle/oprávnění, kolizi a importované vazby, zneplatnění odkazů, obnovu a návrat transakce při selhání auditu.
-- Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, styl PHP, dokumentace a `git diff --check` PASS.
+- Přihlášené HTTP na izolované MariaDB 10.4.32, PHP 8.2.12 a syntetickém schématu PASS. Správce systému bez role registráře našel oba typy účtů a aktivoval je; anonymní požadavek a pokusy registráře i chybný CSRF byly odmítnuty. Dočasné heslo otevřelo pouze výměnu, po výměně byly dostupné chráněné stránky rodiče i sportovce, opakování selhalo a audit měl v obou případech výdej i výměnu. Poštovní fronta zůstala prázdná. Dočasná konfigurace, schéma a relace byly po testu uklizeny.
+- HTTP odhalilo kolaci při hledání sportovce. Obě jmenná pole i přihlašovací identifikátor porovnává dotaz jednotně v `utf8mb4_unicode_ci`; po opravě prošlo i hledání celého jména veřejného účtu a hledání sportovce.
+- Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, cílený PHPStan, styl PHP, dokumentace a `git diff --check` PASS. Test duplicitního Bootstrap CSS porovnává aktuální přihlašovací formuláře se stejnou variantou doplněnou o jediný historický CSS odkaz. Zahrnuje výměnu dočasného hesla a odmítnutí chybného CSRF v obou režimech.
 - Celý lokální běh PHPUnit na Windows překročil 300sekundový Composer limit. Úplný výsledek sledovat v CI.
 - Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
 

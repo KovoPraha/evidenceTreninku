@@ -76,10 +76,12 @@ if ($accountId > 0) {
     $manualAccessTarget = $query->fetch(PDO::FETCH_ASSOC) ?: null;
 } elseif (mb_strlen($search) >= 2 || ctype_digit($search)) {
     $personAlias = $isAthlete ? 'p' : 'a';
+    $first = "CONVERT({$personAlias}.jmeno USING utf8mb4) COLLATE utf8mb4_unicode_ci";
+    $last = "CONVERT({$personAlias}.prijmeni USING utf8mb4) COLLATE utf8mb4_unicode_ci";
+    $login = "CONVERT({$searchLogin} USING utf8mb4) COLLATE utf8mb4_unicode_ci";
     $query = $pdo->prepare($select
-        . "WHERE CONCAT_WS(' ', {$personAlias}.jmeno, {$personAlias}.prijmeni) LIKE ? "
-        . "OR CONCAT_WS(' ', {$personAlias}.prijmeni, {$personAlias}.jmeno) LIKE ? "
-        . 'OR ' . $searchLogin . ' LIKE ? OR a.id=? ORDER BY prijmeni,jmeno,a.id LIMIT 21');
+        . "WHERE CONCAT_WS(' ', {$first}, {$last}) LIKE ? OR CONCAT_WS(' ', {$last}, {$first}) LIKE ? "
+        . "OR {$login} LIKE ? OR a.id=? ORDER BY prijmeni,jmeno,a.id LIMIT 21");
     $pattern = '%' . $search . '%';
     $query->execute([$pattern, $pattern, $pattern, ctype_digit($search) ? (int)$search : 0]);
     $results = $query->fetchAll(PDO::FETCH_ASSOC);
