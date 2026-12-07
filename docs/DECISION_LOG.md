@@ -4,6 +4,8 @@
 
 Vlastník požaduje individuální ruční nastavení přístupu jako zálohu při nedoručení e-mailu. Zvoleno dočasné heslo na 24 hodin s výměnou před vstupem a možností pozdější standardní obnovy. Každý zásah vyžaduje ověření identity a audit. Jedna obrazovka v pozici Správce systému přijímá veřejné a sportovní účty; správu pracovních účtů vlastní existující agenda. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
+7. 12. 2026 · KIS-ACCOUNT-PICKER-01: požadavek vlastníka na výběr podle interního ID řeší stránkovaný čtecí dotaz v agendě registráře. Oproti plnému výběru omezuje přenos osobních údajů i práci prohlížeče. [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01).
+
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Po zjištění 12 nových bezpečnostních hlášení se aktualizuje pouze dotčená nepřímá závislost. Zachovat audit jako podmínku vydání. [Postup](club-programs.md#prvni-navsteva-01).
 
 PRVNI-NAVSTEVA-01 · Termín odvozujeme z doložené lekce, časového členství a aktivované účasti. Nejasný termín vybere registrář. Stejné pokyny slouží online i při osobním předání. [Zadání a ověření](club-programs.md#prvni-navsteva-01).

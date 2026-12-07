@@ -17,6 +17,36 @@ header('Cache-Control: no-store, private, max-age=0');
 header('Pragma: no-cache');
 header('Referrer-Policy: no-referrer');
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'search_public_accounts') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (!isset($pdo) || !$pdo instanceof PDO) {
+        http_response_code(503);
+        echo '{"error":"Vyhledávání účtů momentálně není dostupné."}';
+        exit;
+    }
+    $token = $_POST['csrf_token'] ?? '';
+    if (!is_string($token) || !csrf_verify($token)) {
+        http_response_code(403);
+        echo '{"error":"Formulář vypršel. Obnovte stránku."}';
+        exit;
+    }
+    $query = $_POST['query'] ?? '';
+    $offset = filter_var(
+        $_POST['offset'] ?? 0,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 0, 'max_range' => 2147483647]]
+    );
+    if (!is_string($query) || !mb_check_encoding($query, 'UTF-8') || $offset === false) {
+        http_response_code(400);
+        echo '{"error":"Neplatný vyhledávací dotaz."}';
+        exit;
+    }
+    session_write_close();
+    require_once __DIR__ . '/includes/identity_admin_account_search.php';
+    echo json_encode(identityAdminSearchAccounts($pdo, $query, $offset), JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG);
+    exit;
+}
+
 function identityAdminH(mixed $value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -331,10 +361,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $success = (string)($_SESSION['flash_success'] ?? '');
 unset($_SESSION['flash_success']);
-$accounts = $pdo->query(
-    'SELECT id, jmeno, prijmeni, email, email_overeno, aktivni '
-    . 'FROM verejni_uzivatele ORDER BY prijmeni, jmeno, email, id'
-)->fetchAll(PDO::FETCH_ASSOC);
+$accountTotal = (int)$pdo->query('SELECT COUNT(*) FROM verejni_uzivatele')->fetchColumn();
 $peopleTotal = (int)$pdo->query('SELECT COUNT(*) FROM sportovci')->fetchColumn();
 $personSearch = trim((string)($_GET['person_q'] ?? ''));
 $people = [];
@@ -414,7 +441,7 @@ endif;
     <div class="row g-3 mb-3">
         <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Veřejné účty</div><div class="h3 mb-0"><?=
 
-count($accounts)
+$accountTotal
 ?></div></div></div></div>
         <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Aktivní schválené vazby</div><div class="h3 mb-0"><?=
 
@@ -1208,36 +1235,39 @@ endif;
         <div class="card-header bg-white fw-semibold">Schválit vazbu</div>
         <div class="card-body">
             <?php
-if ($accounts === []):
+if ($accountTotal === 0):
     ?>
                 <div class="text-muted">Zatím neexistuje žádný veřejný účet. Vazbu bude možné založit po registraci prvního uživatele.</div>
             <?php else:
                 ?>
-                <form method="post" class="row g-3 align-items-end">
+                <form method="post" class="row g-3" id="identity-approve-form">
                     <?=
                  csrf_field()
                 ?>
                     <input type="hidden" name="action" value="approve">
-<?php
-                echo('                    <div class="col-lg-4"><label class="form-label req">Veřejný účet</label><select ' .
 
-                                                            'class="form-select" name="account_id" required><option value="">Vyberte účet</option>');
-
-                ?><?php
-foreach ($accounts as $account):
-    ?><option value="<?=
-     (int)$account['id']
-    ?>"><?=
-     identityAdminH($account['prijmeni'] . ' ' .
-                                                 $account['jmeno'] . ' – ' . $account['email'])
-    ?><?=
-     !$account['email_overeno'] ? ' (e-mail neověřen)' : ''
-    ?><?=
-     !$account['aktivni']
-                                                ? ' (neaktivní)' : ''
-    ?></option><?php
-endforeach;
-                ?></select></div>
+                    <div class="col-lg-4" data-public-account-picker data-search-url="eshop_identity_admin.php">
+                        <input type="hidden" name="account_id">
+                        <div data-account-search>
+                            <label for="identity-account-query" class="form-label req">Veřejný účet</label>
+                            <input id="identity-account-query" type="search" class="form-control" maxlength="254"
+                                   placeholder="Jméno, příjmení, e-mail nebo ID" autocomplete="off" required disabled>
+                            <p class="form-text mb-0" role="status" data-account-status></p>
+                            <div class="list-group mt-2 overflow-auto" style="max-height: 16rem"
+                                 role="group" aria-label="Nalezené veřejné účty" data-account-results hidden></div>
+                            <div class="mt-2" data-account-pages hidden>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-account-prev>Předchozí účty</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-account-next>Další účty</button>
+                            </div>
+                            <noscript><p class="form-text mb-0">Pro výběr veřejného účtu povolte JavaScript.</p></noscript>
+                        </div>
+                        <div data-account-selection hidden>
+                            <div class="form-label">Vybraný veřejný účet</div>
+                            <p id="identity-account-selected" class="form-control mb-2 text-break" data-account-selected-label></p>
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                    aria-describedby="identity-account-selected" data-account-change>Změnit účet</button>
+                        </div>
+                    </div>
 <?php
                 echo('                    <div class="col-lg-4"><label class="form-label req">Sportovec / dítě</label><select ' .
 
@@ -1267,7 +1297,12 @@ endforeach;
                     .
                                                             'administrátorem podle přihlášky a kontaktu rodiče"></div>
 ');
-                ?>                    <div class="col-lg-2 d-grid"><button class="btn btn-primary"><i class="bi bi-person-check me-1"></i>Schválit vazbu</button></div>
+                ?>
+                    <div class="col-lg-2 d-grid align-self-end">
+                        <button class="btn btn-primary" type="submit" disabled>
+                            <i class="bi bi-person-check me-1"></i>Schválit vazbu
+                        </button>
+                    </div>
                 </form>
             <?php
             endif;
@@ -1418,5 +1453,9 @@ document.querySelectorAll('.athlete-group-select').forEach(function (groupSelect
     filterSubgroups();
 });
 </script>
+<?php if ($accountTotal > 0): ?>
+<script nonce="<?= identityAdminH(app_csp_nonce()) ?>"
+        src="assets/identity-account-picker.js?v=<?= (int)filemtime(__DIR__ . '/assets/identity-account-picker.js') ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>
