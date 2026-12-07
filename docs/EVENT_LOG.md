@@ -1,6 +1,8 @@
 # Deník událostí projektu
 
-7. 12. KIS-MANUAL-ACCESS-01 implementován individuální přístup bez doručeného e-mailu a zařazen ke kontrole. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+7. 12. KIS-MANUAL-ACCESS-01 implementován individuální přístup bez doručeného e-mailu a předán v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
+
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník povolil nasazení, #595 prošel 13 kontrolami a byl sloučen. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) skončil před přístupem k produkci. [Postup](club-programs.md#prvni-navsteva-01).
 
 PRVNI-NAVSTEVA-01 · Implementován postup pro rodinu a registráře včetně externího přijetí a osobního předání. [Zadání a ověření](club-programs.md#prvni-navsteva-01).
 

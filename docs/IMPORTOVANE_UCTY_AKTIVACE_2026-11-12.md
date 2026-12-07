@@ -2,7 +2,7 @@
 
 ## KIS-MANUAL-ACCESS-01
 
-**7. 12. 2026 · IMPLEMENTOVÁNO, probíhá ověření.** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b`. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd`. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
 
 ### Analýza a postup
 
@@ -22,6 +22,8 @@
 ### Ověření
 
 - Lokální cílené PHPUnit PASS, 65 testů a 545 kontrol. Zahrnuje výměnu bez e-mailu, expiraci, opakované použití, oddělení účtů, souběžnou změnu cíle/oprávnění, kolizi a importované vazby, zneplatnění odkazů, obnovu a návrat transakce při selhání auditu.
+- Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, styl PHP, dokumentace a `git diff --check` PASS.
+- Celý lokální běh PHPUnit na Windows překročil 300sekundový Composer limit. Úplný výsledek sledovat v CI.
 - Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
 
 ## KIS-OWNER-CHECK

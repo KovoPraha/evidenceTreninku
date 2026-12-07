@@ -7,6 +7,10 @@ require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/manual_account_access.php';
 
 staffRequireActivePosition('system_admin');
+
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
 
@@ -140,12 +144,31 @@ if ($accountId > 0) {
             </p>
             <?php if ($manualAccessTarget['trener_id'] !== null): ?>
                 <p class="mb-0">Heslo k propojenému účtu změňte v <a href="sprava_treneru.php">pracovních účtech</a>.</p>
-            <?php else:
-                $manualAccessConfirmation = $isAthlete
-                    ? 'Ověřil(a) jsem sportovce nebo jeho zákonného zástupce.'
-                    : 'Ověřil(a) jsem držitele účtu a jeho e-mail mimo zaslaný odkaz.';
-                require __DIR__ . '/includes/manual_account_access_form.php';
-            endif; ?>
+            <?php else: ?>
+                <form method="post" class="vstack gap-2 mt-2">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="manual_access">
+                    <input type="hidden" name="manual_id" value="<?= $accountId ?>">
+                    <input type="hidden" name="identifier" value="<?= manualAccessAdminH($manualAccessTarget['identifier']) ?>">
+                    <input type="hidden" name="version" value="<?= (int)$manualAccessTarget['session_version'] ?>">
+                    <div>
+                        <label for="manual-password" class="form-label">Dočasné heslo na 24 hodin</label>
+                        <input id="manual-password" class="form-control" type="password" name="password"
+                               autocomplete="new-password" minlength="12" maxlength="72" required>
+                    </div>
+                    <div>
+                        <label for="manual-reason" class="form-label">Důvod a způsob ověření</label>
+                        <input id="manual-reason" class="form-control" name="reason" minlength="10" maxlength="1000" required>
+                    </div>
+                    <label class="form-check">
+                        <input class="form-check-input" type="checkbox" name="manual_confirmed" value="1" required>
+                        <span class="form-check-label"><?= $isAthlete
+                            ? 'Ověřil(a) jsem sportovce nebo jeho zákonného zástupce.'
+                            : 'Ověřil(a) jsem držitele účtu a jeho e-mail mimo zaslaný odkaz.' ?></span>
+                    </label>
+                    <div><button class="btn btn-outline-primary" type="submit">Aktivovat a nastavit dočasné heslo</button></div>
+                </form>
+            <?php endif; ?>
         </section>
         <p><a href="<?= $loginPage ?>?docasne=1">Odkaz pro uživatele s dočasným heslem</a></p>
     <?php elseif ($accountId > 0): ?>
