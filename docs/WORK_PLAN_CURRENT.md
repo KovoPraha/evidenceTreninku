@@ -1,5 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+SPORT-DIALOG-01 · KONCEPT, vlastník zadavatel, větev codex/athlete-dialog-concept. Další krok vyžaduje vzorové pokyny a otázky trenéra. [Konzultace sportovce v KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#konzultace-sportovce-v-kis).
+
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
