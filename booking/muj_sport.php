@@ -11,6 +11,7 @@ require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/csrf_helper.php';
 require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
+require_once dirname(__DIR__) . '/includes/shop_welcome_guides.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
 require_once dirname(__DIR__) . '/includes/calendar_ui.php';
@@ -211,6 +212,7 @@ publicShellNav();
 $whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
 $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
 rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
+shopGuidesRender(shopGuidesForAthlete($pdo, (int) $person['sportovec_id']));
 ?>
 <?php
 if ($financeBalance !== null):

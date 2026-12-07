@@ -9,6 +9,7 @@ header('Referrer-Policy: no-referrer');
 require_once dirname(__DIR__).'/db.php';
 require_once dirname(__DIR__).'/csrf_helper.php';
 require_once dirname(__DIR__).'/includes/shop_checkout.php';
+require_once dirname(__DIR__).'/includes/shop_welcome_guides.php';
 require_once dirname(__DIR__).'/includes/shop_guest_checkout.php';
 require_once dirname(__DIR__).'/includes/stripe_gateway.php';
 require_once dirname(__DIR__).'/includes/sumup_gateway.php';
@@ -287,6 +288,7 @@ shopPublicNavigation($pdo); ?>
 <p class="alert alert-info">Skutečně vráceno
     <?=orderPublicMoney($paymentView['refunded_minor'], (string)$order['currency'])?> z <?=orderPublicMoney((int)$order['total_minor'
     ], (string)$order['currency'])?>. Původní obsah objednávky zůstává zachován.</p><?php endif;?>
+<?php shopGuidesRender(shopGuidesForOrder($pdo, (int) $order['id'])); ?>
 <div class="row g-3">
 <div class="col-md-7">
 <div class="card border-0 shadow-sm">

@@ -100,7 +100,7 @@ $memberships = array_values(array_filter($q->fetchAll(PDO::FETCH_ASSOC), static 
 <body class="bg-light"><?php publicShellNav(); ?><main class="container py-4" style="max-width:1000px">
 <h1 class="h3">Členství v klubu</h1>
 <p>
-<a href="sportovni_prehled.php">Sportovní přehled</a> · <a href="eshop.php">E-shop</a>
+<a href="sportovni_prehled.php">Sportovní přehled</a> · <a href="moje_programy.php#prvni-navsteva">První návštěva a pokyny k členství</a> · <a href="eshop.php">E-shop</a>
 </p>
 <?php if ($error !== ''): ?><div class="alert alert-danger"><?=mmH($error)?></div><?php endif;
 ?>

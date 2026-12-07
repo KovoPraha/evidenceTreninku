@@ -1,5 +1,9 @@
 # Aktuální stav projektu
 
+PRVNI-NAVSTEVA-03 · Administrace pokynů a jejich zobrazení po nákupu jsou připravené v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602). Produkční vydání otevřené. [Plán](club-programs.md#prvni-navsteva-03).
+
+PRVNI-NAVSTEVA-02 · Rozšíření pro uvítání má ověřenou implementaci, vydání je otevřené. Základní první návštěvu dokládá [produkční běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47827835332). [Plán a ověření](club-programs.md#prvni-navsteva-02).
+
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Přihlášený syntetický průchod a audit PASS. CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598), produkční administrace otevřená.

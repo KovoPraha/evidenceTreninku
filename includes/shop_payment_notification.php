@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/app_url.php';
+require_once __DIR__ . '/program_first_visit_welcome.php';
+require_once __DIR__ . '/shop_welcome_guides.php';
 require_once __DIR__ . '/shop_system_email.php';
 
 final class ShopPaymentNotificationException extends RuntimeException
@@ -154,7 +155,7 @@ function shopPaymentNotificationValues(array $order, array $items): array
         }
     }
     if (in_array('program', $next, true)) {
-        $nextLines[] = '- Kroužek byl po přijetí platby aktivován; aktuální stav najdete ve svém účtu.';
+        $nextLines[] = "- Kroužek byl po přijetí platby aktivován.\n\n" . firstVisitWelcomeMessage();
     }
     if (in_array('program_pending_identity', $next, true)) {
         $nextLines[] = '- Platbu evidujeme. Údaje sportovce nyní zkontroluje klub; místo zůstává rezervované.';
@@ -214,7 +215,12 @@ function shopPaymentNotificationEnqueue(PDO $pdo, int $orderId): int
         throw new ShopPaymentNotificationException('Zaplacenou objednávku nelze zařadit k oznámení.');
     }
     $items = shopPaymentNotificationItems($pdo, $orderId);
-    $message = shopSystemEmailMessage($pdo, 'shop_payment_received', shopPaymentNotificationValues($order, $items));
+    $values = shopPaymentNotificationValues($order, $items);
+    $guideText = shopGuidesEmailBody(shopGuidesForOrder($pdo, $orderId), in_array($order['checkout_mode'], ['guest','quick_program'], true));
+    if ($guideText !== '') {
+        $values['next_steps'] .= "\n\n" . $guideText;
+    }
+    $message = shopSystemEmailMessage($pdo, 'shop_payment_received', $values);
     $subject = $message['subject'];
     $body = $message['body'];
     try {

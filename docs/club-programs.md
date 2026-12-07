@@ -1,5 +1,23 @@
 # Kroužkové programy, období a účasti (M1.4)
 
+## PRVNI-NAVSTEVA-03
+
+7. 12. 2026 · Implementace a místní ověření dokončeny, připraveno k revizi na větvi `codex/prvni-navsteva-uvitani-20261207`, worktree `uvitani-20261207/evidencePavel`. Vlastník požádal o správu více textů a přiřazení k produktům včetně členství. Vývoj a výsledky jsou v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602).
+
+1. Správce katalogu otevře **Katalog → Pokyny k produktům**. Založí text nebo použije vzor pro členství, kroužek či zboží. Vyplní nadpis a pokyny a uloží koncept. Pod vyhledáváním vybere produkt podle názvu nebo čísla a stiskne **Přiřadit**. Stejný text může sloužit více produktům, produkt může mít více textů.
+2. Zaškrtnutím **Zveřejnit u přiřazených produktů** a uložením text zpřístupní. Vypnutím zveřejnění nebo odebráním přiřazení jej z karet stáhne. Úprava se projeví i u dřívějších nákupů. Již doručená zpráva obsahuje znění při odeslání. Volbu produktů a zveřejnění vlastní klub.
+3. Po zaplacení objednávky dostane kupující pokyny v platební zprávě. V účtu je najde pod **Můj účet → První návštěva**, u nákupu bez účtu také v zabezpečeném detailu objednávky. Oprávněný rodinný účet může číst pokyny k produktu přiřazenému sportovci a sportovec má své vlastní pokyny v **Můj sport**. Delší soubor textů e-mail odkáže na celý přehled.
+4. U měsíčního a ročního členství se produkt určí přes variantu sjednaného tarifu. První plně uhrazené období zařadí jednu uvítací zprávu, pokud jsou k produktu zveřejněné pokyny. Před odesláním pracovní proces znovu zkontroluje oprávnění rodiny a znění pokynů. Částečná platba přístup neotevírá. Přidání pokynů ke staršímu nákupu aktualizuje kartu bez zpětné rozesílky.
+
+**Ověření.** Na PHP 8.2 a SQLite proběhlo 92 cílených testů úspěšně, jeden unixový test symbolických odkazů byl na Windows přeskočen. Izolovaný HTTP průchod s testovací relací správce katalogu ověřil vzor pro členství, uložení konceptu, vyhledání produktu, přiřazení, zveřejnění, kontrolu CSRF a odebrání přiřazení. Testy dále ověřily výběr podle nákupu a příjemce, odebranou rodinnou vazbu, odmítnutí zastaralé revize, první a opakovanou platbu i stažení pokynů před odesláním. Samostatná kontrola nové migrace, transakční fronty a správy pokynů prošla (5 testů, 125 tvrzení). Anonymní kontrola 271 chráněných, 37 veřejných a 2 CLI vstupů skončila bez chyby. Produkční nasazení rozšíření, zveřejnění reálných textů, skutečná rozesílka a přejímka s klubem mají stav NOT RUN.
+
+
+## PRVNI-NAVSTEVA-02
+
+7. 12. 2026 · Implementace připravena k ověření na žádost vlastníka. Vývoj na větvi `codex/prvni-navsteva-uvitani-20261207`, worktree `uvitani-20261207/evidencePavel`. Při okamžité aktivaci je uvítání v potvrzení platby. Při pozdějším ověření osoby je v potvrzení aktivace. Odkaz v e-mailu zachová cíl i přes přihlašovací formulář. Nabídka Můj účet vede na tutéž kartu. Obecné pokyny zůstanou dostupné po skončení období, osobní údaje čte původní rodinný přehled pro oprávněný účet.
+
+Lokální ověření · PASS. Na PHP 8.2 prošlo 65 cílených testů (1 375 tvrzení) pro první návštěvu, aktivační a platební zprávy, návrat po přihlášení a klubové programy. Regrese pokrývá návrat po evidované lekci, zobrazení obecné karty po skončení nabídky i absenci předčasného uvítání při čekání na ověření. Prošel výpočet skutečného návratového cíle z vygenerovaného e-mailu i kontrakt nabídky účtu. Nasazení rozšíření, skutečné doručení a přejímka s rodinou mají stav NOT RUN.
+
 ## PRVNI-NAVSTEVA-01
 
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vlastník schválil produkční vydání. [PR #595](https://github.com/KovoPraha/evidenceTreninku/pull/595) sloučen na `009e122b`. [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47823611639) zastavil audit Composeru před připojením k serveru. Na větvi `codex/prvni-navsteva-release-20261207` připravena samostatná oprava závislosti spomky-labs/pki-framework z 1.6.3 na 1.6.4. Po ověření následuje nový chráněný deploy a čtecí kontrola obou vstupních stránek. [Bezpečnostní vydání balíčku](https://github.com/Spomky-Labs/pki-framework/releases/tag/1.6.4).

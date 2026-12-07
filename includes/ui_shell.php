@@ -93,6 +93,7 @@ function publicShellNav(string $active = ''): void
                   <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/verejny_profil.php')) ?>">Profil</a></li>
                   <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_osoby.php')) ?>">Moje osoby</a></li>
                   <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_programy.php')) ?>">Moje kroužky</a></li>
+                  <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_programy.php#prvni-navsteva')) ?>">První návštěva</a></li>
                   <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_rezervace.php')) ?>">Rezervace</a></li>
                   <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_objednavky.php')) ?>">Objednávky</a></li>
                 </ul>

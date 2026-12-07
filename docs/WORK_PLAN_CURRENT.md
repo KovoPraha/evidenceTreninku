@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
+
+PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).
+
 ## KIS-MANUAL-ACCESS-01 — ruční aktivace účtu (7. 12. 2026)
 
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Další krok ověření návrhu v PR, potom případné schválení nasazení a klubová přejímka.

@@ -65,6 +65,14 @@ foreach (['includes/ui_shell.php', 'booking/eshop.php'] as $path) {
             throw new RuntimeException('Exactly the five known metadata versions required.');
         }
         $expected = str_replace($old, $new, $expected);
+        // The family menu links back to the first-visit guide beside Moje kroužky.
+        $programLink = <<<'HTML'
+                  <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_programy.php')) ?>">Moje kroužky</a></li>
+HTML;
+        $visitLink = <<<'HTML'
+                  <li><a class="dropdown-item" href="<?= publicShellH(appUiUrl('booking/moje_programy.php#prvni-navsteva')) ?>">První návštěva</a></li>
+HTML;
+        $expected = str_replace($programLink, $programLink . "\n" . $visitLink, $expected);
     } else {
         $marker = "data-app-csp-handler=\"\n    <?=";
         if (substr_count($expected, $marker) !== 1) {

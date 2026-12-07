@@ -241,6 +241,7 @@ function staffPositionDefinitions(): array
                     ['route' => 'eshop_inventory_admin.php','label' => 'Skladové doklady a inventura',
 
     'description' => 'Ověřený počátek, příjemky, blokace a inventura','icon' => 'boxes'],
+                    ['route' => 'eshop_pokyny_admin.php', 'label' => 'Pokyny k produktům', 'description' => 'Uvítací texty pro kupující a členy', 'icon' => 'journal-text'],
                     ['route' => 'eshop_categories_admin.php', 'label' => 'Kategorie', 'description' => 'Hierarchie kategorií',
 
      'icon' => 'diagram-3'],
