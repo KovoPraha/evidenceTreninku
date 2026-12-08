@@ -31,3 +31,9 @@ Při 360 × 800, 390 × 844, 430 × 932 a 1440 × 900 CSS px se měřila šířk
 - [Výchozí veřejné přihlášení](pred-prihlaseni.png), [výchozí Moje kroužky](pred-krouzky.png), [výchozí správa soupisek](pred-soupisky.png).
 - [Návrh pro rodiče, trenéry a administraci](navrh.png).
 - [Karty kroužků po úpravě](po-krouzky.png) a [docházka po úpravě s dostupným uložením](po-dochazka.png). Stejný průchod ve [WebKitu v profilu iPhone](webkit-dochazka.png).
+
+## Příprava vydání 8. 12. 2026
+
+- Opakovaný úplný běh PHPUnit na Windows doběhl s 2 634 testy a 62 007 assertions. Tři případy tréninkového bota používají unixová oprávnění, symlinky nebo `/dev/null` a ve Windows selhaly. Dotčené aplikační soubory a testy jsou shodné s `main`. Pro vydání je rozhodující výsledek úplné sady v Linux CI.
+- [Profil plánovače MariaDB 10.3](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090613997/job/147562920253) zastavil historické porovnání HTML na novém mobilním CSS. Normalizace před porovnáním nově odebere právě jeden přesně zadaný blok. Obsah, ostatní HTML, oprávnění a limity počtu dotazů i řádků se nadále kontrolují.
+- `composer audit --locked` PASS. Čtecí výchozí měření produkce v Chromium zahrnulo pět veřejných tras na každé ze tří mobilních šířek, dva dotykové průchody a pět přesměrování chráněných stránek. Všechny veřejné trasy načetly původní verzi CSS a nepřetékaly.
