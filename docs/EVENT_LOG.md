@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 8. 12. 2026 · TRAINING-PLAN-COACHES-01 prošlo 27 kontrolami, [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607) byl sloučen v 17:55 SEČ a chráněné vydání na stejném SHA skončilo úspěšně v 18:01 SEČ. Čtecí kontroly živého KIS PASS. [Protokol](verification/training-plan-coaches-20261208/RESULTS.md).
+
 - 8. 12. 2026 · Vlastník schválil opravy CI, sloučení a produkční vydání TRAINING-PLAN-COACHES-01 po zelených kontrolách. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
 - 8. 12. 2026 · Zahájen [vývoj přiřazení více trenérů](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) ve vlastním worktree.

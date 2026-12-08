@@ -37,3 +37,13 @@ Při převzetí `71d6d079` prošlo 24 kontrol. Oba historické databázové prof
 Stav GitHub kontrol je v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607/checks).
 
 Rozsah a rozhodnutí o rolích: [D2026-12-08-01](../../DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu).
+
+## Sloučení a produkční ověření 8. 12. 2026
+
+Poslední revize PR `9b7d5708` měla všech **27 úspěšných kontrol**, včetně [PHPUnit 2 641 testů a 62 202 tvrzení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48107669698/job/147623746200), profilů a integračních sad na MariaDB 10.3/11.4 i [plánovače v Chrome](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48107669577). [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607) byl sloučen v 17:55 SEČ jako [`cfc1bd9d`](https://github.com/KovoPraha/evidenceTreninku/commit/cfc1bd9dc65b05ce01b606f6f53b61a1b7213acf).
+
+Chráněný [deploy 48112040214](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48112040214) ověřen jako **SUCCESS** na plném SHA `cfc1bd9dc65b05ce01b606f6f53b61a1b7213acf`. Produkční workflow znovu provedlo 2 641 testů a 62 202 tvrzení. Záloha před migrací obsahovala 409 tabulek a 2 triggery. Workflow ověřilo zachování variabilních symbolů a aktuální schéma s katalogem 176 migrací a `pending=[]`.
+
+Log aktivace v 18:00:46 SEČ ukazuje přenos `includes/training_plan_coaches.php`, `migrations/20261208110000_training_plan_coaches.php` a `var/deployment.json` do aktivní aplikace. HTTP smoke přímo z runneru v 18:01:01 SEČ vrátil 200. Celý workflow skončil v 18:01 SEČ. Vstupy `uat_schvaleno=false` a `importovat_krouzky=false`. [Log produkční úlohy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48112040214/job/147639407259).
+
+Samostatná čtecí kontrola po aktivaci vrátila HTTP 200 na `index.php`, `login.php` a klubovém logu. Nepřihlášené vstupy `planovac.php` a `coach_attendance.php` přesměrovaly 302 na přihlášení. Klubový scénář zůstává k ověření na dvou přihlášených účtech. [Aktuální stav](../../CURRENT_STATE.md).
