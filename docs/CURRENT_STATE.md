@@ -1,5 +1,7 @@
 # Aktuální stav projektu
 
+KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Ruční založení osoby včetně adresy a šifrovaného RČ ověřeno na syntetické DB. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+
 PRVNI-NAVSTEVA-03 · Administrace pokynů a jejich zobrazení po nákupu jsou připravené v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602). Produkční vydání otevřené. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Rozšíření pro uvítání má ověřenou implementaci, vydání je otevřené. Základní první návštěvu dokládá [produkční běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47827835332). [Plán a ověření](club-programs.md#prvni-navsteva-02).

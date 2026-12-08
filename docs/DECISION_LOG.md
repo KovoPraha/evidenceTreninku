@@ -1,5 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířit existující kontrolované založení osoby. Vložení řádku jen předvyplní formulář; jednotná potvrzovací cesta zachová kontrolu shod, šifrované uložení a audit. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
