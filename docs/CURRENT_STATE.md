@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Ruční založení osoby má ověřený jednosloupcový formulář a je předané v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+KIS-MANUAL-PERSON-01 VYDÁNÍ SCHVÁLENO · Jednosloupcové ruční založení osoby v [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) čeká na podmínky vydání. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 
 KIS-MOBILE-01 · Audit a první mobilní úpravy v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Vydání schváleno po zeleném CI, fyzická přejímka otevřená. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 

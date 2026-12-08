@@ -20,6 +20,14 @@ IMPLEMENTOVÁNO A OVĚŘENO · Marek 8. 12. požádal o samostatný řádek pro 
 
 Ověření rozložení 8. 12. 2026: přihlášený registrář v Chrome na izolované MariaDB 10.4.32, šířky 390, 768 a 1 280 px. Všech deset polí je viditelných, stejně širokých a na samostatných řádcích ve správném pořadí. Předvyplnění ze syntetického řádku, ruční doplnění PSČ a zobrazení potvrzení PASS. Cílené PHPUnit 52/291, syntaxe, styl, dokumentace a diff PASS. Vydání a klubová přejímka otevřené.
 
+### Schválené produkční vydání
+
+8. 12. 2026 · Marek výslovně schválil produkční nasazení ručního přidávání osob v jednosloupcové podobě. Rozsah schválení je [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) na `49013c2a`, squash merge po úspěšných kontrolách a chráněné workflow na výsledném `main`. Provozní ověření určuje [CURRENT_STATE](CURRENT_STATE.md). Vývoj KIS vede záznam na větvi `codex/kis-manual-person-release-20261208` v samostatném worktree.
+
+Podmínky vydání: schválený diff a aktuální výchozí stav ověřit před sloučením, spustit stávající chráněné vydání s výslovným potvrzením, prověřit zálohu, migrace, aktivovaný SHA a HTTP přístupovou ochranu. Produkční zápis konkrétní osoby a přihlášená klubová přejímka jsou samostatné. Před nasazením veřejný index HTTP 200, anonymní Správa sportovců 302 na přihlášení a `composer audit --locked` PASS. Další krok je dokončení PR kontrol, merge a zahájení vydání.
+
+Po 11/11 úspěšných kontrolách `49013c2a` se souběžně sloučila mobilní úprava [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) na `60c3bcf3`. Převzata do PR #606 jako `d063e1fc`, v přehledech zachovány oba záznamy. V aplikačním kódu Správy sportovců se spojil jednosloupcový formulář s popisem a přístupností posuvné tabulky. Cílené místní testy 65/6 394, syntaxe, dokumentace a Chrome při 390 a 1 280 px PASS. Vydání #606 naváže na samostatně schválené vydání #608 a vyžaduje CI společné verze.
+
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů z tabulky (1. 12. 2026)
 
 ### Pokyn k importu a změna postupu 1. 12. 2026
