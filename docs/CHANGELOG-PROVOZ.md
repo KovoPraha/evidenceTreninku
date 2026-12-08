@@ -5,6 +5,10 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 8. 12. 2026 — první etapa mobilního KIS
+
+[PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučený jako `60c3bcf3`; chráněný [běh 48099709756](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48099709756) SUCCESS. Nasazený stylesheet a veřejný mobilní i desktopový průchod ověřeny. [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026).
+
 ## 23. 11. 2026 — přednačtení fotografií TV baru
 
 [PR #522](https://github.com/KovoPraha/evidenceTreninku/pull/522) sloučený jako `7918ca05`, [deploy 45233456861](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45233456861) SUCCESS. Nová trojice fotografií se připravuje před výměnou karet, JS má nový klíč cache. Místní zpožděný browser test PASS, živé dlouhé měření rotace se zaseklo; fyzická TV přejímka otevřená. [Protokol](verification/bar-photo-screen-20261123/RESULTS.md).

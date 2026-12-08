@@ -2,7 +2,7 @@
 
 ## KIS-MOBILE-01
 
-Audit a první etapa K OVĚŘENÍ v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), navazující návrh KONCEPT. Vlastník vývoj KIS, větev `codex/kis-mobile-audit-20261208`. První etapa zahrnuje přehled, menu, kroužky, docházku, plánovač a popisky posuvu. Vlastník 8. 12. povolil po zeleném CI sloučení, vydání a čtecí ověření živého webu. Fyzická přejímka a širší mobilní úpravy zůstávají otevřené. [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
+Audit a první etapa hotové, veřejný postcheck PASS. Vlastník vývoj KIS; [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), doplnění důkazů na větvi `codex/kis-mobile-release-20261208`. Další krok je přihlášená čtecí přejímka s oprávněnou relací a fyzická přejímka. Širší přepracování zůstává KONCEPT. [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026). [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
 
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 
