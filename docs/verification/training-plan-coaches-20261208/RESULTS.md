@@ -21,6 +21,7 @@
 | Fronta připomínek v izolované DB | PASS. Dvě položky, při opakování nula nových, odebraný trenér neprošel kontrolou pro doručení, starší klíč fungoval. Bez odesílání. |
 | Profil čtení `php tests/Support/TrainingDayChoicesProfile.php` | PASS 12 scénářů na SQLite a 12 na MariaDB 10.4.32, shoda pořadí a transakčních výsledků pro starší data. Jeden dotaz na dostupnost tabulky, např. 153 → 7 SQL pro neprázdný běžný výběr. |
 | Cílené PHPUnit | PASS 116 testů a 3 281 tvrzení. Pokrývá docházku, verze zápisů, kolize, práva, plánovač, náhrady, návazné čtení a katalog migrací včetně opakování a kontraktu záloh. |
+| Úplné PHPUnit na Linux CI | PASS 2 635 testů a 62 134 tvrzení na `53f5d911`, doplňková sada 3 testy a 45 tvrzení. [GitHub job](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271634/job/147561695724). |
 | Projektové kontroly | PASS `composer validate --strict`, `composer style:check`, PHPStan na změněném PHP, `php tools/check-current-docs.php` a `git diff --check`. |
 | Celá sada na Windows | První běh přes Composer překročil 300 s. HTTP test Telegramu používá symlink a `/dev/null`, místní Windows běh jej nedokončil. Rozhodující je Linux CI. |
 | Přihlášená přejímka po vydání | NOT RUN. Ověřit více trenérů na klubovém termínu, otevření téže soupisky ze dvou účtů, jednu uloženou a následně opravenou docházku, přehled CSV/XLS a doručování případných připomínek. |
