@@ -66,10 +66,14 @@ function publicShellNav(string $active = ''): void
     ];
     ?>
     <nav class="app-public-nav navbar navbar-expand-xxl bg-white border-bottom shadow-sm" aria-label="Klubový portál">
-      <div class="container">
+      <div class="container<?= $customer || $athlete ? ' app-public-account-nav' : '' ?>">
         <a class="navbar-brand app-brand-link" href="<?=
  publicShellH(appUiUrl('index.php')) ?>" aria-label="KOVO Praha – úvodní stránka"><span class="app-brand-logo" aria-hidden="true"><img src="<?=
  publicShellH(appUiUrl('assets/kovo-praha-logo.png')) ?>" alt="" width="500" height="167"></span></a>
+        <?php if ($customer || $athlete): ?>
+          <a class="btn btn-primary btn-sm app-mobile-account-home d-md-none" href="<?=
+ publicShellH(appUiUrl($customer ? 'booking/sportovni_prehled.php' : 'booking/muj_sport.php')) ?>"><?= $customer ? 'Můj přehled' : 'Můj sport' ?></a>
+        <?php endif; ?>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appPublicNav"
                 aria-controls="appPublicNav" aria-expanded="false" aria-label="Otevřít hlavní nabídku">
           <span class="navbar-toggler-icon"></span>
@@ -86,7 +90,8 @@ function publicShellNav(string $active = ''): void
           </ul>
           <div class="d-flex flex-column flex-xxl-row align-items-stretch align-items-xxl-center gap-2 ms-xxl-2 pb-2 pb-xxl-0">
             <?php if ($customer): ?>
-              <a class="btn btn-outline-primary btn-sm" href="<?= publicShellH(appUiUrl('booking/sportovni_prehled.php')) ?>"><i class="bi bi-person-heart me-1"></i>Můj přehled</a>
+              <a class="btn btn-outline-primary btn-sm app-desktop-account-home"
+                 href="<?= publicShellH(appUiUrl('booking/sportovni_prehled.php')) ?>"><i class="bi bi-person-heart me-1"></i>Můj přehled</a>
               <details class="dropdown app-account-menu">
                 <summary class="btn btn-outline-secondary btn-sm dropdown-toggle"><i class="bi bi-person-circle me-1"></i>Můj účet</summary>
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -100,7 +105,8 @@ function publicShellNav(string $active = ''): void
               </details>
             <?php endif; ?>
             <?php if ($athlete): ?>
-              <a class="btn btn-outline-primary btn-sm" href="<?= publicShellH(appUiUrl('booking/muj_sport.php')) ?>"><i class="bi bi-activity me-1"></i>Můj sport</a>
+              <a class="btn btn-outline-primary btn-sm<?= $customer ? '' : ' app-desktop-account-home' ?>"
+                 href="<?= publicShellH(appUiUrl('booking/muj_sport.php')) ?>"><i class="bi bi-activity me-1"></i>Můj sport</a>
             <?php endif; ?>
             <?php if ($trainer): ?>
               <a class="btn btn-outline-primary btn-sm" href="<?= publicShellH(appUiUrl('index.php')) ?>"><i class="bi bi-speedometer2 me-1"></i>Evidence</a>

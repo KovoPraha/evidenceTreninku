@@ -389,6 +389,10 @@ try {
             .touch-move-btn { display: inline-block; }
             .drag-handle { display: none !important; }
         }
+        @media (max-width: 767.98px) {
+            #filterForm .form-select, #filterForm .form-control { min-height: 44px; font-size: 16px; }
+            .plan-card .btn { min-width: 44px; }
+        }
         .plan-nazev-input { font-size:.88rem; font-weight:600; border:none; border-bottom:2px solid #3b82f6;
                             background:transparent; outline:none; width:100%; padding:0; }
         .badge-orange { background-color: #fd7e14 !important; color: #fff; }

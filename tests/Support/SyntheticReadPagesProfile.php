@@ -202,6 +202,12 @@ function p11Worker(array $arguments): void
             $duplicate = '    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"'
                 . ' integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">' . "\n";
             $comparableHtml = str_replace("\r\n", "\n", $comparableHtml);
+            $mobilePlannerStyle = "        @media (max-width: 767.98px) {\n"
+                . "            #filterForm .form-select, #filterForm .form-control { min-height: 44px; font-size: 16px; }\n"
+                . "            .plan-card .btn { min-width: 44px; }\n"
+                . "        }\n";
+            $comparableHtml = str_replace($mobilePlannerStyle, '', $comparableHtml, $mobileStyleCount);
+            p11Assert($mobileStyleCount === 1, 'Expected exactly the reviewed mobile planner style block.');
             $comparableHtml = str_replace($title, $title . $duplicate, $comparableHtml, $titleCount);
             p11Assert($titleCount === 1, 'Planner title boundary changed.');
             $result['html_lf_expected_style_compat_sha256'] = hash('sha256', $comparableHtml);
