@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-MAKEUP-AGE-01 · Analýza kódu a 26 veřejných kroužků hotová. Otevřená interní inventura a rozhodnutí o věkových kategoriích. [Výsledky a návrh](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+MAKEUP-AGE-01 · Přesná shoda ročníků a jiná docházková skupina potvrzené. Otevřené čtecí ověření neveřejných nabídek. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
 
 PRVNI-NAVSTEVA-03 · Administrace pokynů a jejich zobrazení po nákupu jsou připravené v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602). Produkční vydání otevřené. [Plán](club-programs.md#prvni-navsteva-03).
 

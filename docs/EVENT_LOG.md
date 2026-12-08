@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+8. 12. 2026 · MAKEUP-AGE-01 · Vlastník potvrdil přesnou shodu ročníků včetně kategorií 4–6 a 6–10 let a jinou docházkovou skupinu. Před implementací bez platební podmínky probíhá interní inventura. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
 8. 12. 2026 · MAKEUP-AGE-01 · Ověřeno 26 zveřejněných kroužků a 78 variant podle ročníků; před implementací je otevřený interní výpis a schválení kategorií. [Výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
 
 8. 12. 2026 · MAKEUP-AGE-01 · Zahájena čtecí analýza náhrad podle věkových skupin. [Rozsah](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).

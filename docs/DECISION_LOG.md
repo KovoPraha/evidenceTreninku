@@ -2,7 +2,7 @@
 
 ## D2026-12-08-MAKEUP-AGE
 
-Vlastník zadal rovnost věkových kategorií, odstranění podmínky zaplacení a schválení přehledu před implementací. Předložený koncept staví jako výchozí variantu přesnou rovnost uložených ročníků. Pokud se při potvrzení ukáže věcný rozdíl mezi stejně širokými skupinami, použije se jedno explicitní přiřazení kategorie. Důvodem je průnik devíti nastavených rozsahů a samostatný účel ročníkových pravidel pro přihlášení. Potvrzení konceptu, případných výjimek a přechodu dosud otevřené. [Analýza](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+Vlastník 8. 12. potvrdil rovnost obou ročníků včetně věku 4–6 a 6–10 let. Náhrada musí mířit do jiné skutečné docházkové skupiny. Důvodem přesné shody jsou překryvy devíti nastavených rozsahů. Před implementací bez ověřování úhrady se ověří neveřejné nabídky včetně Kunratic. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
 
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 

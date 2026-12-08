@@ -2,7 +2,7 @@
 
 ## MAKEUP-AGE-01
 
-Veřejná inventura a analýza kódu hotové, návrh KONCEPT. Marek / klub potvrdí skupiny a zajistí interní inventuru, technické pokračování provede vývoj KIS ve větvi `codex/makeup-age-groups-20261208`. [Výsledky a plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+Pravidlo schválené vlastníkem. Čeká na interní inventuru včetně Kunratic, poté implementace vývojem KIS ve větvi `codex/makeup-age-groups-20261208`. [PR #605](https://github.com/KovoPraha/evidenceTreninku/pull/605). [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
 
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 

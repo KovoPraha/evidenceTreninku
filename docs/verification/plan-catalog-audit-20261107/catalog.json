@@ -2573,7 +2573,7 @@
       "role": "plan",
       "status": "PARTIAL",
       "registry": "P08 + MAKEUP-AUTO-01 + MAKEUP-AGE-01",
-      "disposition": "Původní náhrady a automatika mají doložené vydání. MAKEUP-AGE-01 má analýzu a veřejnou inventuru; interní inventura a schválení věkových kategorií otevřené.",
+      "disposition": "Původní náhrady a automatika mají doložené vydání. MAKEUP-AGE-01 má potvrzené věkové kategorie. Před implementací probíhá ověření neveřejných nabídek.",
       "evidence": [
         "docs/verification/makeup-audit-20261106/RESULTS.md"
       ]

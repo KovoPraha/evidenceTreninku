@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-- MAKEUP-AGE-01 · Před implementací doplnit neveřejné nabídky a získat potvrzení věkového přehledu. [Tabulka a rozhodnutí](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+- MAKEUP-AGE-01 · Pokračovat čtením neveřejných nabídek včetně Kunratic a poté implementací bez podmínky úhrady. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
 - PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
