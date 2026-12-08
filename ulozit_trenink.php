@@ -399,11 +399,12 @@ try {
         ")->execute([$treninkId, $planId]);
         clubMakeupFinalizeSource($pdo, $planId, $treninkId, $trenerId);
         clubMakeupFinalizeTarget($pdo, $planId, $treninkId, $trenerId);
-        if ((int)$planRow['trener_id'] !== $trenerId) {
+        $plannedCoaches = trainingPlanCoachIds($pdo, (int)$planRow['id'], (int)$planRow['trener_id'], true);
+        if (!in_array($trenerId, $plannedCoaches, true)) {
             $pdo->prepare('INSERT INTO training_schedule_events(plan_id,action,reason,before_json,actor_id) VALUES(?,?,?,?,?)')
                 ->execute([$planId, 'recorded_by_substitute', 'Zápis skutečného tréninku zastupujícím trenérem.'
     ,
-                    json_encode(['planned_trainer_id' => (int)$planRow['trener_id'], 'training_id' => $treninkId], JSON_THROW_ON_ERROR), $trenerId]);
+                    json_encode(['planned_trainer_id' => (int)$planRow['trener_id'], 'planned_trainer_ids' => $plannedCoaches, 'training_id' => $treninkId], JSON_THROW_ON_ERROR), $trenerId]);
         }
     } else {
         trainingRosterBridgeReplaceTrainingTeams($pdo, $treninkId, $teamIds, $trenerId);

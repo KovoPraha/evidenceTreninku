@@ -10,7 +10,8 @@ require_once __DIR__.'/club_makeup.php';
 function coachAttendanceLoad(PDO $pdo, int $planId, int $actor): array
 {
     $plan = trainingDayPlan($pdo, $actor, $planId);
-    if (!staffActivePositionIs('sports_lead') && (int)$plan['trener_id'] !== $actor) {
+    $coachIds = trainingPlanCoachIds($pdo, $planId, (int)$plan['trener_id'], $pdo->inTransaction());
+    if (!staffActivePositionIs('sports_lead') && !in_array($actor, $coachIds, true)) {
         throw new TrainingClosureException('Docházku tohoto termínu smí zapsat přiřazený trenér.');
     }
     $trainingId = (int)($plan['trenink_id'] ?? 0);
@@ -110,12 +111,13 @@ function coachAttendanceSave(PDO $pdo, int $planId, int $actor, int $expectedVer
 {
     $pdo->beginTransaction();
     try {
-        $view = coachAttendanceLoad($pdo, $planId, $actor);
-        $plan = $view['plan'];
+        trainingClosureAssertActor($pdo, $actor);
         $lock = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
-        $q = $pdo->prepare('SELECT id,trenink_id,stav FROM planovane_treninky WHERE id=?'.$lock);
+        $q = $pdo->prepare('SELECT id,trener_id,trenink_id,stav FROM planovane_treninky WHERE id=?'.$lock);
         $q->execute([$planId]);
         $locked = $q->fetch(PDO::FETCH_ASSOC);
+        $view = coachAttendanceLoad($pdo, $planId, $actor);
+        $plan = $view['plan'];
         if (!$locked || $locked['stav'] === 'zruseny' || (int)$locked['trenink_id'] !== $view['training_id']) {
             throw new TrainingClosureException('Termín se mezitím změnil. Načtěte docházku znovu.');
         }
@@ -183,7 +185,12 @@ function coachAttendanceSave(PDO $pdo, int $planId, int $actor, int $expectedVer
             $q = $pdo->prepare('INSERT INTO treninky(datum,delka,napln,poznamka) VALUES(?,?,?,?)');
             $q->execute([$plan['datum'], $duration, (string)$plan['nazev'], null]);
             $trainingId = (int)$pdo->lastInsertId();
-            $pdo->prepare('INSERT INTO trenink_trener(trenink_id,trener_id) VALUES(?,?)')->execute([$trainingId,$actor]);
+            $plannedCoaches = trainingPlanCoachIds($pdo, $planId, (int)$locked['trener_id'], true);
+            $coaches = trainingPlanRecordingCoaches($pdo, $plannedCoaches, $actor);
+            $insertCoach = $pdo->prepare('INSERT INTO trenink_trener(trenink_id,trener_id) VALUES(?,?)');
+            foreach ($coaches as $coach) {
+                $insertCoach->execute([$trainingId, $coach]);
+            }
             if ((int)($plan['skupina_id'] ?? 0) > 0) {
                 $pdo->prepare('INSERT INTO trenink_skupina(trenink_id,skupina_id) VALUES(?,?)')->execute([$trainingId,(int)$plan['skupina_id']]);
             }

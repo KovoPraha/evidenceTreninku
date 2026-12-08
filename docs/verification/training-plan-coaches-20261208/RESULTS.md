@@ -1,0 +1,25 @@
+# TRAINING-PLAN-COACHES-01 · ověření 8. 12. 2026
+
+[Tematický plán](../../TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01)
+
+## Zjištění a provedená změna
+
+- Plán měl povinné `planovane_treninky.trener_id`. Rozvrh, nedokončené lekce, příprava před tréninkem, oprávnění i kolize používaly tento jediný údaj. Skutečná evidence už používala `trenink_trener` s více řádky na trénink.
+- Migrace `20261208110000_training_plan_coaches` vytváří `training_plan_coaches`. Klíč `(plan_id, trainer_id)` zajišťuje unikátní dvojici. Index `(trainer_id, plan_id)` slouží pro hledání podle trenéra. Dosavadní `trener_id` zůstává primárním trenérem a nezměněný historický plán je platný i bez vazebních řádků. Migrace nemění existující řádky ani soupisky, sportoviště, RSVP nebo rezervace. Tabulka je součástí úplné zálohy.
+- Vedoucí sportu vybere nejméně jednoho trenéra při vytvoření nebo editaci. Úprava působí na jeden termín. Plánovač, agenda, filtry, příprava, docházka, přehledy soupisek/sportovců, kalendáře sportovišť a Telegram načítají sdílený termín podle přiřazení. Běžný přiřazený trenér může pracovat s termínem a soupiskou v dosavadní roli. Při kopírování týdne zachová celé obsazení vedoucí sportu, běžný trenér vypisuje nové kopie pod sebou.
+- U sdíleného termínu se do běžného zápisu docházky a Telegramu přebírají aktivní přiřazení trenéři. Klasický formulář je vybere předem pro potvrzení skutečného obsazení. Stávající CSV/XLS čtou uložené skutečné vazby `trenink_trener` a pro každého trenéra načtou jeden trénink. Přihlášené exporty ve skutečném provozu zůstávají k ověření.
+- Kontrola porovnává všechny trenéry. Kolizi trenérů může stejně jako dříve potvrdit vedoucí sportu. Kolize soupisky, místa a rezervace zůstávají blokující. Připomínka se ukládá do fronty jednou pro každého aktivního trenéra, příjemce se před případným doručením znovu ověří.
+
+## Výsledky
+
+| Kontrola | Výsledek |
+| --- | --- |
+| Izolovaná MariaDB 10.4.32 se syntetickým schématem a starším termínem | PASS. Řízená migrace, opakování a zachování starého trenéra. |
+| Místní přihlášené PHP HTTP formuláře a přímé ověření DB | PASS 42 kontrol. Vytvoření s 1, 2 a 3 trenéry, deduplikace výběru, jedna lekce v agendě všech tří, příprava a soupiska, změna primárního trenéra, odebrání přístupu k přípravě, zachování jiné lekce a vlastních rolí. Dva různí trenéři zapsali revize do jednoho záznamu. Kolize soupisek, sportovišť a dalšího trenéra zablokovaly uložení. |
+| Fronta připomínek v izolované DB | PASS. Dvě položky, při opakování nula nových, odebraný trenér neprošel kontrolou pro doručení, starší klíč fungoval. Bez odesílání. |
+| Profil čtení `php tests/Support/TrainingDayChoicesProfile.php` | PASS 12 scénářů na SQLite a 12 na MariaDB 10.4.32, shoda pořadí a transakčních výsledků pro starší data. Jeden dotaz na dostupnost tabulky, např. 153 → 7 SQL pro neprázdný běžný výběr. |
+| Cílené PHPUnit | PASS 96 testů a 2 989 tvrzení. Pokrývá docházku, verze zápisů, kolize, práva, plánovač, náhrady a návazné čtení. |
+| Celá sada na Windows | První běh přes Composer překročil 300 s. HTTP test Telegramu používá symlink a `/dev/null`, místní Windows běh jej nedokončil. Rozhodující je Linux CI. |
+| Přihlášená přejímka po vydání | NOT RUN. Ověřit více trenérů na klubovém termínu, otevření téže soupisky ze dvou účtů, jednu uloženou a následně opravenou docházku, přehled CSV/XLS a doručování případných připomínek. |
+
+Rozsah a rozhodnutí o rolích: [D2026-12-08-01](../../DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu).

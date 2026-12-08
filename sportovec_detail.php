@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/session_security.php';
+require_once __DIR__ . '/includes/training_plan_coaches.php';
 app_session_start();
 if (!isset($_SESSION['trener_id'])) {
     header('Location: login.php');
@@ -12,31 +13,52 @@ require_once __DIR__ . '/includes/sports_measurement_contract.php';
 require_once __DIR__.'/includes/coach_scope.php';
 require_once __DIR__.'/includes/sports_activity.php';
 
-function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function h($s): string
+{
+    return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+}
 
-function fmtDate(?string $d): string {
-    if (!$d || $d === '0000-00-00') return '—';
+function fmtDate(?string $d): string
+{
+    if (!$d || $d === '0000-00-00') {
+        return '—';
+    }
     $ts = strtotime($d);
     return $ts ? date('d.m.Y', $ts) : h($d);
 }
 
-function renderMereniData(array $mz): string {
+function renderMereniData(array $mz): string
+{
     $typ   = $mz['typ'] ?? '';
     $parts = [];
     if ($typ === 'kolo' || $typ === 'beh') {
-        if (!empty($mz['vzdalenost']) && $mz['vzdalenost'] !== '0') $parts[] = '<strong>' . h($mz['vzdalenost']) . '</strong> ' . h(sportsMeasurementDisplayUnit($mz['distance_unit'] ?? null));
-        if (!empty($mz['cas']))    $parts[] = '⏱ ' . h($mz['cas']);
-        if (!empty($mz['prevod']) && $typ === 'kolo') $parts[] = 'převod ' . h($mz['prevod']);
+        if (!empty($mz['vzdalenost']) && $mz['vzdalenost'] !== '0') {
+            $parts[] = '<strong>' . h($mz['vzdalenost']) . '</strong> ' . h(sportsMeasurementDisplayUnit($mz['distance_unit'] ?? null));
+        }
+        if (!empty($mz['cas'])) {
+            $parts[] = '⏱ ' . h($mz['cas']);
+        }
+        if (!empty($mz['prevod']) && $typ === 'kolo') {
+            $parts[] = 'převod ' . h($mz['prevod']);
+        }
     } elseif ($typ === 'posilovna') {
         $cvik = $mz['cvik_nazev'] ?: ($mz['cvik_id'] ? '#' . (int)$mz['cvik_id'] : '—');
         $parts[] = '<strong>' . h($cvik) . '</strong>';
-        if (!empty($mz['vaha']) && $mz['vaha'] !== '0') $parts[] = h($mz['vaha']) . ' kg';
-        if (!empty($mz['opakovani'])) $parts[] = (int)$mz['opakovani'] . '×';
-        if (!empty($mz['rpe']))       $parts[] = 'RPE ' . h($mz['rpe']);
+        if (!empty($mz['vaha']) && $mz['vaha'] !== '0') {
+            $parts[] = h($mz['vaha']) . ' kg';
+        }
+        if (!empty($mz['opakovani'])) {
+            $parts[] = (int)$mz['opakovani'] . '×';
+        }
+        if (!empty($mz['rpe'])) {
+            $parts[] = 'RPE ' . h($mz['rpe']);
+        }
     } elseif ($typ === 'kolo_krouzek' || $typ === 'kolo_silnice' || $typ === 'kolo_mtb') {
         $segment = $mz['segment_nazev'] ?? ($mz['segment_id'] ? '#' . (int)$mz['segment_id'] : '—');
         $parts[] = '<strong>' . h($segment) . '</strong>';
-        if (!empty($mz['cas'])) $parts[] = '⏱ ' . h($mz['cas']);
+        if (!empty($mz['cas'])) {
+            $parts[] = '⏱ ' . h($mz['cas']);
+        }
     } else {
         return '<span class="text-muted">—</span>';
     }
@@ -81,7 +103,8 @@ if (!empty($_GET['ajax']) && $_GET['ajax'] === 'search') {
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
             $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+        }
     }
     echo json_encode($results);
     exit;
@@ -95,7 +118,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
 }
 
-if (isset($_GET['ok']) && $_GET['ok'] === '1') $success = true;
+if (isset($_GET['ok']) && $_GET['ok'] === '1') {
+    $success = true;
+}
 
 // ── Vstupní data ────────────────────────────────────────────────────────
 $skupiny = $pdo->query("SELECT id, nazev FROM skupiny ORDER BY poradi, nazev")->fetchAll(PDO::FETCH_ASSOC);
@@ -104,8 +129,12 @@ $filterSkupinaId    = $_GET['skupina_id']    ?? '';
 $filterPodskupinaId = $_GET['podskupina_id'] ?? '';
 $filterJmeno        = trim($_GET['q']        ?? '');
 
-if ($filterSkupinaId    !== '' && !ctype_digit($filterSkupinaId))    $filterSkupinaId    = '';
-if ($filterPodskupinaId !== '' && !ctype_digit($filterPodskupinaId)) $filterPodskupinaId = '';
+if ($filterSkupinaId    !== '' && !ctype_digit($filterSkupinaId)) {
+    $filterSkupinaId    = '';
+}
+if ($filterPodskupinaId !== '' && !ctype_digit($filterPodskupinaId)) {
+    $filterPodskupinaId = '';
+}
 
 $podskupiny = [];
 if ($filterSkupinaId !== '') {
@@ -127,8 +156,14 @@ if ($sportovecId === null && (!empty($filterJmeno) || !empty($filterSkupinaId) |
                           OR CONVERT(s.prijmeni USING utf8mb4) COLLATE utf8mb4_general_ci LIKE CONVERT(:q USING utf8mb4) COLLATE utf8mb4_general_ci)";
         $params[':q'] = '%' . $filterJmeno . '%';
     }
-    if ($filterSkupinaId !== '') { $where[] = "g.id = :gid"; $params[':gid'] = (int)$filterSkupinaId; }
-    if ($filterPodskupinaId !== '') { $where[] = "p.id = :pid"; $params[':pid'] = (int)$filterPodskupinaId; }
+    if ($filterSkupinaId !== '') {
+        $where[] = "g.id = :gid";
+        $params[':gid'] = (int)$filterSkupinaId;
+    }
+    if ($filterPodskupinaId !== '') {
+        $where[] = "p.id = :pid";
+        $params[':pid'] = (int)$filterPodskupinaId;
+    }
 
     if ($where) {
         $sql  = "SELECT DISTINCT s.id, s.jmeno, s.prijmeni FROM sportovci s
@@ -206,18 +241,19 @@ if ($sportovecId !== null) {
                     $souboryByTest[(int)$row['test_id']][] = $row;
                 }
             }
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+        }
 
         // ── Nadcházející plánované tréninky ze skupin sportovce ──────
         try {
+            $planCoachNames = trainingPlanCoachNamesSql($pdo, 'pt');
             $stmtNT = $pdo->prepare("
                 SELECT pt.*, sk.nazev AS skupina_nazev, ps.nazev AS podskupina_nazev,
-                       sp.nazev AS sport_nazev, t.jmeno AS trener_jmeno
+                       sp.nazev AS sport_nazev, $planCoachNames AS trener_jmeno
                 FROM planovane_treninky pt
                 JOIN skupiny sk ON sk.id = pt.skupina_id
                 LEFT JOIN podskupiny ps ON ps.id = pt.podskupina_id
                 LEFT JOIN sportovist sp ON sp.id = pt.sportoviste_id
-                LEFT JOIN treneri t ON t.id = pt.trener_id
                 WHERE pt.datum >= CURDATE()
                   AND pt.stav = 'planovany'
                   AND pt.skupina_id IN (
@@ -254,7 +290,8 @@ if ($sportovecId !== null) {
             $stmtM->execute([':sid' => $sportovecId]);
             $mereniSportovce  = $stmtM->fetchAll(PDO::FETCH_ASSOC);
             $statCelkemMereni = count($mereniSportovce);
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+        }
 
         // ── Závody sportovce ─────────────────────────────────────────
         $zavodySpotovce = [];
@@ -274,7 +311,8 @@ if ($sportovecId !== null) {
             $stmtZ->execute([':sid' => $sportovecId]);
             $zavodySpotovce   = $stmtZ->fetchAll(PDO::FETCH_ASSOC);
             $statCelkemZavodu = count($zavodySpotovce);
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+        }
 
         // ── Skupiny / podskupiny ─────────────────────────────────────
         try {
@@ -289,25 +327,28 @@ if ($sportovecId !== null) {
             ");
             $stmtG->execute([':sid' => $sportovecId]);
             $skupinyMembership = $stmtG->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+        }
     }
 }
 
 // Unified category value (column may be named 'category' or 'kategorie')
 $katValue = $sportovec ? ($sportovec['category'] ?? $sportovec['kategorie'] ?? '') : '';
 $narozeniValue = $sportovec ? ($sportovec['narozeni'] ?? '') : '';
-if ($narozeniValue === '0000-00-00') $narozeniValue = '';
+if ($narozeniValue === '0000-00-00') {
+    $narozeniValue = '';
+}
 
 // Kategorie tréninků meta
 $kategorieMeta = [
-    'silnice'   => ['label'=>'Silnice',    'color'=>'success',  'icon'=>'bi-bicycle'],
-    'mtb'       => ['label'=>'MTB',        'color'=>'warning',  'icon'=>'bi-tree'],
-    'draha'     => ['label'=>'Dráha',      'color'=>'primary',  'icon'=>'bi-stopwatch'],
-    'cyklokros' => ['label'=>'Cyklokros',  'color'=>'orange',   'icon'=>'bi-signpost-split'],
-    'posilovna' => ['label'=>'Posilovna',  'color'=>'danger',   'icon'=>'bi-heart-pulse'],
-    'atletika'  => ['label'=>'Atletika',   'color'=>'info',     'icon'=>'bi-person-walking'],
-    'cviceni'   => ['label'=>'Cvičení',    'color'=>'secondary','icon'=>'bi-activity'],
-    'plavani'   => ['label'=>'Plavání',    'color'=>'teal',     'icon'=>'bi-water'],
+    'silnice'   => ['label' => 'Silnice',    'color' => 'success',  'icon' => 'bi-bicycle'],
+    'mtb'       => ['label' => 'MTB',        'color' => 'warning',  'icon' => 'bi-tree'],
+    'draha'     => ['label' => 'Dráha',      'color' => 'primary',  'icon' => 'bi-stopwatch'],
+    'cyklokros' => ['label' => 'Cyklokros',  'color' => 'orange',   'icon' => 'bi-signpost-split'],
+    'posilovna' => ['label' => 'Posilovna',  'color' => 'danger',   'icon' => 'bi-heart-pulse'],
+    'atletika'  => ['label' => 'Atletika',   'color' => 'info',     'icon' => 'bi-person-walking'],
+    'cviceni'   => ['label' => 'Cvičení',    'color' => 'secondary','icon' => 'bi-activity'],
+    'plavani'   => ['label' => 'Plavání',    'color' => 'teal',     'icon' => 'bi-water'],
 ];
 ?>
 <!DOCTYPE html>
@@ -316,8 +357,10 @@ $kategorieMeta = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Detail sportovce<?= $sportovec ? (' – ' . h(($sportovec['jmeno'] ?? '') . ' ' . ($sportovec['prijmeni'] ?? ''))) : '' ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+         integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
     <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
         .thumb-test { height: 72px; object-fit: cover; border-radius: .4rem; margin: 2px; }
         .stat-card  { border-left: 4px solid; border-radius: .5rem; padding: .9rem 1.2rem; background: #fff; }
@@ -359,7 +402,7 @@ $kategorieMeta = [
         <?php endif; ?>
     </div>
 
-    <?php if ($sportovec): $verifiedSports=sportsActivitySummary($pdo,(int)$sportovecId,date('Y-01-01'),date('Y-m-d')); ?>
+    <?php if ($sportovec): $verifiedSports = sportsActivitySummary($pdo, (int)$sportovecId, date('Y-01-01'), date('Y-m-d')); ?>
     <section class="alert alert-info"><strong>Ověřená činnost letos:</strong>
         <?= (int)$verifiedSports['training_count'] ?> uzavřených tréninků,
         <?= (int)$verifiedSports['training_minutes'] ?> doložených minut,
@@ -376,7 +419,7 @@ $kategorieMeta = [
     <?php if (!empty($errors)): ?>
         <script nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">document.addEventListener('DOMContentLoaded', function() {
             <?php foreach ($errors as $e): ?>
-            showToast(<?= json_encode(h($e),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>, 'danger');
+            showToast(<?= json_encode(h($e), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, 'danger');
             <?php endforeach; ?>
         });</script>
     <?php endif; ?>
@@ -435,7 +478,7 @@ $kategorieMeta = [
 
     <?php else:
         $jmeno   = h(($sportovec['jmeno'] ?? '') . ' ' . ($sportovec['prijmeni'] ?? ''));
-    ?>
+        ?>
 
     <!-- STATISTIKY ─────────────────────────────────────────────── -->
     <div class="row g-3 mb-4">
@@ -517,11 +560,11 @@ $kategorieMeta = [
                 <div class="fw-semibold text-muted small mb-2">TRÉNINKOVÉ SKUPINY</div>
                 <div class="d-flex flex-wrap gap-2">
                     <?php
-                    $grouped = [];
-                    foreach ($skupinyMembership as $row) {
-                        $grouped[$row['skupina_nazev']][] = $row['podskupina_nazev'];
-                    }
-                    foreach ($grouped as $sk => $ps):
+                        $grouped = [];
+                foreach ($skupinyMembership as $row) {
+                    $grouped[$row['skupina_nazev']][] = $row['podskupina_nazev'];
+                }
+                foreach ($grouped as $sk => $ps):
                     ?>
                         <span class="badge bg-primary fs-6 fw-normal px-3 py-2">
                             <?= h($sk) ?>
@@ -625,7 +668,7 @@ $kategorieMeta = [
                         <?php foreach ($treninky as $tr):
                             $trKat = $tr['kategorie'] ?? '';
                             $trKm  = $kategorieMeta[$trKat] ?? null;
-                        ?>
+                            ?>
                             <tr>
                                 <td class="fw-semibold"><?= fmtDate($tr['datum']) ?></td>
                                 <td class="text-muted">
@@ -685,8 +728,8 @@ $kategorieMeta = [
                     </button>
                     <?php
                     $typCounts = array_count_values(array_column($mereniSportovce, 'typ'));
-                    $typLabels = ['kolo' => '🚴 Kolo', 'kolo_krouzek' => '🔄 Kroužek', 'kolo_silnice' => '🛣️ Silnice', 'kolo_mtb' => '🌲 MTB', 'beh' => '🏃 Běh', 'posilovna' => '💪 Posilovna'];
-                    foreach ($typCounts as $typ => $cnt):
+                $typLabels = ['kolo' => '🚴 Kolo', 'kolo_krouzek' => '🔄 Kroužek', 'kolo_silnice' => '🛣️ Silnice', 'kolo_mtb' => '🌲 MTB', 'beh' => '🏃 Běh', 'posilovna' => '💪 Posilovna'];
+                foreach ($typCounts as $typ => $cnt):
                     ?>
                     <button class="btn btn-sm btn-outline-secondary mereni-filter-btn" data-typ="<?= h($typ) ?>">
                         <?= $typLabels[$typ] ?? h($typ) ?> (<?= (int)$cnt ?>)
@@ -710,9 +753,16 @@ $kategorieMeta = [
                                 <td class="text-muted small"><?= fmtDate($mz['trenink_datum'] ?? '') ?></td>
                                 <td>
                                     <?php
-                                    $typBadge = ['kolo' => 'mereni-typ-kolo', 'kolo_krouzek' => 'mereni-typ-kolo_krouzek', 'kolo_silnice' => 'mereni-typ-kolo_silnice', 'kolo_mtb' => 'mereni-typ-kolo_mtb', 'beh' => 'mereni-typ-beh', 'posilovna' => 'mereni-typ-posilovna'];
-                                    $cls = $typBadge[$mz['typ'] ?? ''] ?? 'bg-secondary';
-                                    ?>
+                                    $typBadge = [
+                                        'kolo' => 'mereni-typ-kolo',
+                                        'kolo_krouzek' => 'mereni-typ-kolo_krouzek',
+                                        'kolo_silnice' => 'mereni-typ-kolo_silnice',
+                                        'kolo_mtb' => 'mereni-typ-kolo_mtb',
+                                        'beh' => 'mereni-typ-beh',
+                                        'posilovna' => 'mereni-typ-posilovna',
+                                    ];
+                            $cls = $typBadge[$mz['typ'] ?? ''] ?? 'bg-secondary';
+                            ?>
                                     <span class="badge <?= $cls ?>"><?= h($mz['typ'] ?? '') ?></span>
                                 </td>
                                 <td><?= renderMereniData($mz) ?></td>
@@ -729,11 +779,11 @@ $kategorieMeta = [
         <div class="tab-pane fade" id="tab-zavody">
             <?php
             $zavKatMeta = [
-                'silnice' => ['label'=>'Silnice', 'color'=>'success', 'icon'=>'bi-bicycle'],
-                'draha'   => ['label'=>'Dráha',   'color'=>'primary', 'icon'=>'bi-stopwatch'],
-                'mtb'     => ['label'=>'MTB',      'color'=>'warning', 'icon'=>'bi-tree'],
+                'silnice' => ['label' => 'Silnice', 'color' => 'success', 'icon' => 'bi-bicycle'],
+                'draha'   => ['label' => 'Dráha',   'color' => 'primary', 'icon' => 'bi-stopwatch'],
+                'mtb'     => ['label' => 'MTB',      'color' => 'warning', 'icon' => 'bi-tree'],
             ];
-            if (empty($zavodySpotovce)): ?>
+if (empty($zavodySpotovce)): ?>
                 <div class="alert alert-info">Sportovec nemá žádné evidované závody.</div>
             <?php else: ?>
                 <div class="table-responsive">
@@ -753,7 +803,7 @@ $kategorieMeta = [
                         <?php foreach ($zavodySpotovce as $zav):
                             $zkat = $zav['kategorie'] ?? 'silnice';
                             $zmeta = $zavKatMeta[$zkat] ?? $zavKatMeta['silnice'];
-                        ?>
+                            ?>
                             <tr>
                                 <td class="text-nowrap"><?= h(date('d.m.Y', strtotime($zav['datum']))) ?></td>
                                 <td>
@@ -800,7 +850,7 @@ $kategorieMeta = [
                         $files = $souboryByTest[$tid] ?? [];
                         $popisSport   = $t['popis_sportovec'] ?? '';
                         $popisInterni = $t['popis_interni'] ?? $t['popis_trener'] ?? ($t['popis'] ?? '');
-                    ?>
+                        ?>
                         <tr>
                             <td><?= fmtDate($t['datum']) ?></td>
                             <td><?= h($t['vek'] ?? '') ?></td>
@@ -815,7 +865,7 @@ $kategorieMeta = [
                                         $nazev = $f['nazev'] ?? basename($path);
                                         $downloadUrl = 'private_download.php?kind=stress&amp;id=' . (int)$f['id'];
                                         $isImg = in_array($f['typ'] ?? '', ['public_img','internal_img','img'], true);
-                                    ?>
+                                        ?>
                                         <?php if ($path): ?>
                                             <?php if ($isImg): ?>
                                                 <a href="<?= $downloadUrl ?>" target="_blank" rel="noopener">
@@ -842,16 +892,16 @@ $kategorieMeta = [
         <div class="tab-pane fade" id="tab-plan">
             <?php
             $planKatMeta = [
-                'silnice'   => ['label'=>'Silnice',   'color'=>'success', 'icon'=>'bi-bicycle'],
-                'mtb'       => ['label'=>'MTB',        'color'=>'warning', 'icon'=>'bi-tree'],
-                'draha'     => ['label'=>'Dráha',      'color'=>'primary', 'icon'=>'bi-stopwatch'],
-                'cyklokros' => ['label'=>'Cyklokros',  'color'=>'orange',  'icon'=>'bi-tornado'],
-                'posilovna' => ['label'=>'Posilovna',  'color'=>'danger',  'icon'=>'bi-trophy'],
-                'atletika'  => ['label'=>'Atletika',   'color'=>'info',    'icon'=>'bi-person-walking'],
-                'cviceni'   => ['label'=>'Cvičení',    'color'=>'secondary','icon'=>'bi-heart-pulse'],
-                'plavani'   => ['label'=>'Plavání',    'color'=>'teal',    'icon'=>'bi-water'],
+                'silnice'   => ['label' => 'Silnice',   'color' => 'success', 'icon' => 'bi-bicycle'],
+                'mtb'       => ['label' => 'MTB',        'color' => 'warning', 'icon' => 'bi-tree'],
+                'draha'     => ['label' => 'Dráha',      'color' => 'primary', 'icon' => 'bi-stopwatch'],
+                'cyklokros' => ['label' => 'Cyklokros',  'color' => 'orange',  'icon' => 'bi-tornado'],
+                'posilovna' => ['label' => 'Posilovna',  'color' => 'danger',  'icon' => 'bi-trophy'],
+                'atletika'  => ['label' => 'Atletika',   'color' => 'info',    'icon' => 'bi-person-walking'],
+                'cviceni'   => ['label' => 'Cvičení',    'color' => 'secondary','icon' => 'bi-heart-pulse'],
+                'plavani'   => ['label' => 'Plavání',    'color' => 'teal',    'icon' => 'bi-water'],
             ];
-            ?>
+?>
             <?php if (empty($nadchazejiciTreninky)): ?>
                 <div class="alert alert-info">
                     <i class="bi bi-calendar3 me-2"></i>Žádné plánované tréninky v nadcházejících 30 záznamech pro skupiny tohoto sportovce.
@@ -863,8 +913,8 @@ $kategorieMeta = [
                     <a href="planovac.php" class="ms-2"><i class="bi bi-calendar3-week me-1"></i>Otevřít plánovač</a>
                 </p>
                 <?php
-                // Seskupit tréninky dle data
-                $planByDate = [];
+    // Seskupit tréninky dle data
+    $planByDate = [];
                 foreach ($nadchazejiciTreninky as $pt) {
                     $planByDate[$pt['datum']][] = $pt;
                 }
@@ -890,7 +940,9 @@ $kategorieMeta = [
                             $cas = '';
                             if (!empty($pt['cas_od'])) {
                                 $cas = substr($pt['cas_od'], 0, 5);
-                                if (!empty($pt['cas_do'])) $cas .= '–' . substr($pt['cas_do'], 0, 5);
+                                if (!empty($pt['cas_do'])) {
+                                    $cas .= '–' . substr($pt['cas_do'], 0, 5);
+                                }
                             }
                             ?>
                             <div class="card border-start border-4 border-primary shadow-sm mb-2" style="border-radius:.5rem">
@@ -949,7 +1001,7 @@ $kategorieMeta = [
 
     </div><!-- /tab-content -->
 
-    <?php endif; // $sportovec ?>
+    <?php endif; // $sportovec?>
 
 </div>
 

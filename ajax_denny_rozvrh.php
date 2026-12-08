@@ -69,9 +69,10 @@ foreach ($treneri as $i => $tid) {
 }
 
 // ── Dotazy ────────────────────────────────────────────────────────────────────
+$coachNames = trainingPlanCoachNamesSql($pdo, 'pt');
 $rezStmt = $pdo->prepare("
     SELECT r.cas_od, r.cas_do, r.kapacita_dilu, r.lekce_id, r.poznamka, r.trener_id,
-           t.jmeno AS trener_jmeno,
+           COALESCE($coachNames, t.jmeno) AS trener_jmeno,
            pt.nazev AS plan_nazev
     FROM rezervace_sportovist r
     LEFT JOIN treneri t  ON t.id  = r.trener_id

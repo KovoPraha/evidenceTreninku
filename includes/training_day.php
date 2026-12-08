@@ -23,7 +23,8 @@ function trainingDayChoices(PDO $pdo, int $actor, string $search, string $on): a
     $f = staffListFilters(['q' => $search,'from' => $on,'to' => $on], '', []);
     $params = [];
     $where = staffListWhere($f, ['p.nazev','p.id'], 'p.datum', null, $params);
-    $q = $pdo->prepare('SELECT p.* FROM planovane_treninky p WHERE '.$where.' ORDER BY CASE WHEN p.trener_id='.$actor
+    $match = trainingPlanCoachMatch($pdo, 'p', $actor);
+    $q = $pdo->prepare('SELECT p.* FROM planovane_treninky p WHERE '.$where.' ORDER BY CASE WHEN '.$match
     .' THEN 0 ELSE 1 END,p.datum DESC,p.cas_od,p.id DESC LIMIT 50');
     $q->execute($params);
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);

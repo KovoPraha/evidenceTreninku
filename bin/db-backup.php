@@ -558,6 +558,7 @@ const EVIDENCE_TABLES = [
     'trenink_tag',
     'trenink_trener',
     'training_roster_expected',
+    'training_plan_coaches',
     'training_roster_links',
     'training_bot_submissions',
     'training_rsvp_events',

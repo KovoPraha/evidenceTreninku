@@ -51,12 +51,6 @@ parameters:
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
-			count: 4
-			path: ajax_denny_rozvrh.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
 			count: 2
 			path: ajax_dostupnost_sportovist.php
 
@@ -113,12 +107,6 @@ parameters:
 			identifier: variable.undefined
 			count: 8
 			path: ajax_treninky.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 19
-			path: ajax_update_plan.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
@@ -871,12 +859,6 @@ parameters:
 			path: cron_report_tyden.php
 
 		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 12
-			path: cron_upominky.php
-
-		-
 			message: '#^Variable \$errors in empty\(\) always exists and is always falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -1144,12 +1126,6 @@ parameters:
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
-			path: formular.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 22
 			path: formular.php
 
 		-
@@ -2032,12 +2008,6 @@ parameters:
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
 			count: 6
-			path: kalendar_sportovist.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
 			path: kis_child_access_admin.php
 
 		-
@@ -2221,12 +2191,6 @@ parameters:
 			path: person_lifecycle_admin.php
 
 		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 36
-			path: planovac.php
-
-		-
 			message: '#^Empty array passed to foreach\.$#'
 			identifier: foreach.emptyArray
 			count: 1
@@ -2267,12 +2231,6 @@ parameters:
 			identifier: nullCoalesce.variable
 			count: 1
 			path: planovany_trenink_form.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: pracovni_pozice.php
 
 		-
 			message: '#^Strict comparison using \=\=\= between float and null will always evaluate to false\.$#'
@@ -2369,12 +2327,6 @@ parameters:
 			identifier: variable.undefined
 			count: 7
 			path: private_download.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: program_skupiny.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
@@ -2506,12 +2458,6 @@ parameters:
 			message: '#^Variable \$errors in empty\(\) always exists and is always falsy\.$#'
 			identifier: empty.variable
 			count: 1
-			path: sportovec_detail.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 16
 			path: sportovec_detail.php
 
 		-
@@ -2699,12 +2645,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: testovaci_scenare.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 21
-			path: training_rsvps_admin.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'

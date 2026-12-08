@@ -5,8 +5,10 @@
  * Zobrazí nadcházející plánované tréninky skupiny (4–6 týdnů dopředu).
  */
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/includes/training_plan_coaches.php';
 
-function h(string $s): string {
+function h(string $s): string
+{
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
@@ -33,16 +35,16 @@ $datumOd = date('Y-m-d');
 $datumDo = date('Y-m-d', strtotime("+{$tyzdny} weeks"));
 
 // ── 3. Načíst plánované tréninky skupiny ─────────────────────────────────────
+$planCoachNames = trainingPlanCoachNamesSql($pdo, 'pt');
 $stmtPT = $pdo->prepare("
     SELECT pt.id, pt.datum, pt.cas_od, pt.cas_do, pt.nazev, pt.kategorie,
            pt.popis, pt.trenink_id,
            ps.nazev AS podskupina_nazev,
            sp.nazev AS sport_nazev,
-           t.jmeno  AS trener_jmeno
+           $planCoachNames AS trener_jmeno
     FROM planovane_treninky pt
     LEFT JOIN podskupiny ps ON ps.id = pt.podskupina_id
     LEFT JOIN sportovist  sp ON sp.id = pt.sportoviste_id
-    LEFT JOIN treneri      t ON t.id  = pt.trener_id
     WHERE pt.skupina_id = ?
       AND pt.stav IN ('planovany', 'evidovany')
       AND pt.datum BETWEEN ? AND ?
@@ -70,11 +72,12 @@ $kategorieMeta = [
 
 $czDayNames = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 $czMonthNames = [
-    1=>'ledna',2=>'února',3=>'března',4=>'dubna',5=>'května',6=>'června',
-    7=>'července',8=>'srpna',9=>'září',10=>'října',11=>'listopadu',12=>'prosince'
+    1 => 'ledna',2 => 'února',3 => 'března',4 => 'dubna',5 => 'května',6 => 'června',
+    7 => 'července',8 => 'srpna',9 => 'září',10 => 'října',11 => 'listopadu',12 => 'prosince'
 ];
 
-function formatDatum(string $datum, array $czDay, array $czMonth): string {
+function formatDatum(string $datum, array $czDay, array $czMonth): string
+{
     $ts = strtotime($datum);
     $dow = (int)date('w', $ts);
     $d   = (int)date('j', $ts);
@@ -89,7 +92,8 @@ function formatDatum(string $datum, array $czDay, array $czMonth): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Program skupiny — <?= h($skupinaNazev) ?></title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <?php appUiAssets(); ?>
     <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
         .page-header {
@@ -140,7 +144,7 @@ function formatDatum(string $datum, array $czDay, array $czMonth): string {
     <!-- Filter bar -->
     <div class="filter-bar d-flex align-items-center gap-3 flex-wrap">
         <span class="text-muted small fw-semibold">Zobrazit:</span>
-        <?php foreach ([2=>2, 4=>4, 6=>6, 8=>8] as $t => $tLabel): ?>
+        <?php foreach ([2 => 2, 4 => 4, 6 => 6, 8 => 8] as $t => $tLabel): ?>
             <a href="?hash=<?= h($groupHash) ?>&tydny=<?= $t ?>"
                class="btn btn-sm <?= $tyzdny === $t ? 'btn-primary' : 'btn-outline-secondary' ?>">
                 <?= $tLabel ?> týdny
@@ -174,7 +178,7 @@ function formatDatum(string $datum, array $czDay, array $czMonth): string {
                 $isoDay   = (int)date('N', $ts); // 1=Po, 7=Ne
                 $mondayTs = $ts - ($isoDay - 1) * 86400;
                 $sundayTs = $mondayTs + 6 * 86400;
-        ?>
+                ?>
             <div class="week-label">
                 Týden <?= $weekNum ?> &nbsp;·&nbsp;
                 <?= date('j. n.', $mondayTs) ?> – <?= date('j. n. Y', $sundayTs) ?>
@@ -185,12 +189,12 @@ function formatDatum(string $datum, array $czDay, array $czMonth): string {
             <div class="mb-2">
                 <div class="text-muted small fw-semibold mb-1 ms-1">
                     <?php
-                    $dow = (int)date('w', $ts);
-                    $d   = (int)date('j', $ts);
-                    $m   = (int)date('n', $ts);
-                    $isToday = ($datum === date('Y-m-d'));
-                    echo $czDayNames[$dow] . ' ' . $d . '. ' . $czMonthNames[$m];
-                    if ($isToday): ?> <span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:.1rem .4rem;font-size:.7rem;font-weight:700">Dnes</span><?php endif; ?>
+                            $dow = (int)date('w', $ts);
+            $d   = (int)date('j', $ts);
+            $m   = (int)date('n', $ts);
+            $isToday = ($datum === date('Y-m-d'));
+            echo $czDayNames[$dow] . ' ' . $d . '. ' . $czMonthNames[$m];
+            if ($isToday): ?> <span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:.1rem .4rem;font-size:.7rem;font-weight:700">Dnes</span><?php endif; ?>
                 </div>
 
                 <?php foreach ($dne as $p):
@@ -198,10 +202,12 @@ function formatDatum(string $datum, array $czDay, array $czMonth): string {
                     $cas = '';
                     if (!empty($p['cas_od'])) {
                         $cas = substr($p['cas_od'], 0, 5);
-                        if (!empty($p['cas_do'])) $cas .= '–' . substr($p['cas_do'], 0, 5);
+                        if (!empty($p['cas_do'])) {
+                            $cas .= '–' . substr($p['cas_do'], 0, 5);
+                        }
                     }
                     $isEvidovano = !empty($p['trenink_id']);
-                ?>
+                    ?>
                 <div class="trening-card card" style="border-left: 4px solid <?= $kat ? $kat['color'] : '#9ca3af' ?>;">
                     <div class="card-body <?= $isEvidovano ? 'evidovano-bar' : '' ?>">
                         <?php if ($kat): ?>

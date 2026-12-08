@@ -1,5 +1,6 @@
 # Aktuální session handoff
 
+TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, následuje revize a CI.
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
@@ -76,5 +77,4 @@ Kontrola i přenos běží na serverech, bez zapnutého počítače vlastníka.
 Skutečné P05/P07 a export P06 zůstávají odložené.
 
 <!-- membership-morning-preflight:end -->
-
 Při převzetí načti [AGENTS](../AGENTS.md), [pravidla dokumentace](WORK_DOCUMENTATION_POLICY.md), [registr](WORK_PLAN_CURRENT.md) a dotčený tematický plán. Ověř `git fetch --prune origin`, stav checkoutu, PR a důkazy; cizí WIP zachovej. Změny stavu zapiš do [deníku](EVENT_LOG.md), volby do [rozhodovacího logu](DECISION_LOG.md), úplný rozcestník je [katalog](PLAN_CATALOG.md). [Historický snímek](verification/branch-documentation-audit-20261121/STATE_BEFORE.md) uchovává zkrácené předchozí přehledy.

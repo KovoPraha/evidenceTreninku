@@ -24,19 +24,16 @@ function trainingRsvpAdminH(mixed $value): string
 }
 
 $planId = (int)($_GET['plan_id'] ?? 0);
+$coachNames = trainingPlanCoachNamesSql($pdo, 'p');
 $statement = $pdo->prepare(
-    'SELECT p.id,p.trener_id,p.serie_id,p.nazev,p.datum,p.cas_od,p.cas_do,p.stav,t.jmeno AS trener_jmeno '
-    . 'FROM planovane_treninky p LEFT JOIN treneri t ON t.id=p.trener_id WHERE p.id=?'
+    "SELECT p.id,p.trener_id,p.serie_id,p.nazev,p.datum,p.cas_od,p.cas_do,p.stav,$coachNames AS trener_jmeno "
+    . 'FROM planovane_treninky p WHERE p.id=?'
 );
 $statement->execute([$planId]);
 $plan = $statement->fetch(PDO::FETCH_ASSOC);
 if (!$plan) {
     http_response_code(404);
     exit('Plánovaný trénink nebyl nalezen.');
-}
-if (!roleAtLeast('hlavni') && (int)$plan['trener_id'] !== (int)$_SESSION['trener_id']) {
-    http_response_code(403);
-    exit('K přípravě tohoto tréninku nemáte oprávnění.');
 }
 coachScopeRequirePlan($pdo, $planId);
 $makeupError = '';

@@ -88,6 +88,41 @@ final class CoachAttendanceTest extends TestCase
         self::assertSame(2, (int)$pdo->query('SELECT COUNT(*) FROM training_closure_revisions')->fetchColumn());
     }
 
+    public function testSharedPlanSupportsDifferentCoachesInOneAttendanceRecord(): void
+    {
+        $pdo = $this->fixture();
+        $migration = require dirname(__DIR__, 2) . '/migrations/20261208110000_training_plan_coaches.php';
+        $migration['up']($pdo);
+        $migration['up']($pdo);
+        self::assertTrue($migration['verify']($pdo));
+        self::assertSame([1], \trainingPlanCoachIds($pdo, 4, 1));
+        $pdo->exec("INSERT INTO treneri VALUES(3,'LOCALHOST Third',1),(5,'LOCALHOST Unrelated',1)");
+        $pdo->exec("INSERT INTO staff_user_positions VALUES(3,'coach'),(5,'coach')");
+        $pdo->beginTransaction();
+        \trainingPlanReplaceAdditionalCoaches($pdo, 4, [1, 2]);
+        self::assertSame([1, 2], \trainingPlanCoachIds($pdo, 4, 1));
+        \trainingPlanReplaceAdditionalCoaches($pdo, 4, \trainingPlanCoachSelection([3, 1, 2, 2], 1));
+        $pdo->commit();
+        self::assertSame([1, 2, 3], \trainingPlanCoachIds($pdo, 4, 1));
+
+        foreach ([1, 2, 3] as $actor) {
+            $_SESSION['trener_id'] = $actor;
+            \coachScopeAssertPlan($pdo, 4);
+            self::assertSame([10, 12, 13], array_keys(\coachAttendanceLoad($pdo, 4, $actor)['people']));
+        }
+        $draft = \coachAttendanceSave($pdo, 4, 3, 0, [10 => 'present', 12 => 'excused', 13 => '']);
+        $_SESSION['trener_id'] = 2;
+        $final = \coachAttendanceSave($pdo, 4, 2, 1, [10 => 'present', 12 => 'excused', 13 => 'absent']);
+        self::assertSame($draft['training_id'], $final['training_id']);
+        self::assertSame('closed', $final['status']);
+        self::assertSame(1, (int)$pdo->query('SELECT COUNT(*) FROM treninky')->fetchColumn());
+        self::assertSame([1, 2, 3], array_map('intval', $pdo->query('SELECT trener_id FROM trenink_trener ORDER BY trener_id')->fetchAll(PDO::FETCH_COLUMN)));
+
+        $_SESSION['trener_id'] = 5;
+        $this->expectException(\TrainingClosureException::class);
+        \coachAttendanceLoad($pdo, 4, 5);
+    }
+
     public function testOtherCoachCannotOpenOrSavePlan(): void
     {
         $pdo = $this->fixture();

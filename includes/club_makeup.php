@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/family_portal.php';
+require_once __DIR__ . '/training_plan_coaches.php';
 require_once __DIR__ . '/child_access.php';
 require_once __DIR__ . '/roster_hierarchy.php';
 require_once __DIR__ . '/participant_write_authorization.php';
@@ -709,8 +710,8 @@ function clubMakeupSlotSave(
     }
     $query = $pdo->prepare("SELECT p.id,p.datum,p.cas_od,p.stav,o.id AS offer_id,o.team_id,o.birth_year_from,o.birth_year_to FROM "
         . "planovane_treninky p JOIN club_program_offers o ON o.id=? AND o.starts_on<=p.datum AND o.ends_on>=p.datum WHERE p.id=? "
-        . "AND (p.trener_id=? OR ?=1) AND p.stav='planovany' LIMIT 1");
-    $query->execute([$offerId,$planId,$actorId,$allowOtherTrainer ? 1 : 0]);
+        . 'AND (' . trainingPlanCoachMatch($pdo, 'p', $actorId) . " OR ?=1) AND p.stav='planovany' LIMIT 1");
+    $query->execute([$offerId,$planId,$allowOtherTrainer ? 1 : 0]);
     $row = $query->fetch(PDO::FETCH_ASSOC);
     if (!$row || !clubMakeupPlanCoversTeam($pdo, $planId, (int)$row['team_id'], (string)$row['datum'])
     || clubMakeupStart($row) <= clubMakeupNow()) {

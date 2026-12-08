@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## TRAINING-PLAN-COACHES-01
+
+K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Revize, CI a přihlášená přejímka otevřené.
+
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).

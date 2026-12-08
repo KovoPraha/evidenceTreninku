@@ -1,5 +1,8 @@
 # Deník událostí projektu
 
+- 8. 12. 2026 · Zahájen [vývoj přiřazení více trenérů](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) ve vlastním worktree.
+- 8. 12. 2026 · TRAINING-PLAN-COACHES-01 implementováno. [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md), včetně formulářů a migrace na syntetické MariaDB.
+
 PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Doplněno uvítání pro obě cesty aktivace a trvalý vstup do karty. Lokální testy pokryly také návrat po skončení nabídky. [Plán a ověření](club-programs.md#prvni-navsteva-02).

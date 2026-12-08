@@ -44,13 +44,14 @@ try {
     error_log('pracovni_pozice vehicle conflicts: ' . $exception->getMessage());
 }
 try {
+    $match = trainingPlanCoachMatch($pdo, 'p', (int)$_SESSION['trener_id']);
     $statement = $pdo->prepare(
         "SELECT p.id,p.nazev,p.cas_od,p.cas_do,p.kategorie,g.nazev AS skupina,s.nazev AS sportoviste "
         . "FROM planovane_treninky p LEFT JOIN skupiny g ON g.id=p.skupina_id "
         . "LEFT JOIN sportovist s ON s.id=p.sportoviste_id "
-        . "WHERE p.trener_id=? AND p.datum=CURRENT_DATE AND p.stav='planovany' ORDER BY COALESCE(p.cas_od,'23:59'),p.id"
+        . "WHERE $match AND p.datum=CURRENT_DATE AND p.stav='planovany' ORDER BY COALESCE(p.cas_od,'23:59'),p.id"
     );
-    $statement->execute([(int)$_SESSION['trener_id']]);
+    $statement->execute();
     $todayPlans = $statement->fetchAll(PDO::FETCH_ASSOC);
     $backlog = trainingPlannerTrainerBacklog($pdo, (int)$_SESSION['trener_id'], date('Y-m-d'));
     $overduePlanCount = $backlog['count'];
