@@ -2,7 +2,8 @@
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/sportovec_status_lib.php';
-require_once __DIR__ . '/includes/person_match.php';
+require_once __DIR__ . '/includes/sportovec_creation.php';
+require_once __DIR__ . '/includes/sportovec_creation_view.php';
 require_once __DIR__ . '/includes/sportovec_editor.php';
 require_once __DIR__ . '/includes/sportovec_directory_read.php';
 
@@ -31,7 +32,10 @@ function h($s): string
 }
 
 $createPreview = null;
-$createInput = ['jmeno' => '', 'prijmeni' => '', 'narozeni' => '', 'email' => ''];
+$createInput = [];
+$createReviewCode = '';
+$createdPersonId = (int)($_SESSION['created_person_id'] ?? 0);
+unset($_SESSION['created_person_id']);
 $createError = '';
 $createNotice = '';
 
@@ -46,111 +50,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $akce = $_POST['akce'] ?? '';
     $editorLastAction = is_string($akce) ? $akce : '';
 
-    if ($akce === 'create') {
+    if (in_array($akce, ['create_fill', 'create', 'create_confirm'], true)) {
         if (!roleAtLeast('admin')) {
             http_response_code(403);
             exit('Tuto akci smí provést pouze administrátor.');
         }
-        $createInput = [
-            'jmeno' => trim((string)($_POST['jmeno'] ?? '')),
-            'prijmeni' => trim((string)($_POST['prijmeni'] ?? '')),
-            'narozeni' => trim((string)($_POST['narozeni'] ?? '')),
-            'email' => trim((string)($_POST['email'] ?? '')),
-        ];
-        $confirmation = (string)($_POST['create_confirmation'] ?? '');
-        $overrideReason = trim((string)($_POST['override_reason'] ?? ''));
         try {
-            $birthDate = personMatchV1Date($createInput['narozeni']);
-            if ($createInput['jmeno'] === '' || $createInput['prijmeni'] === '' || $birthDate === null) {
-                throw new InvalidArgumentException('Jméno, příjmení a platné datum narození jsou povinné.');
-            }
-            if (new DateTimeImmutable($birthDate) > new DateTimeImmutable('today')) {
-                throw new InvalidArgumentException('Datum narození nesmí být v budoucnosti.');
-            }
-            $match = personMatchV1($pdo, $createInput);
-            $createPreview = $match;
-            if ($confirmation === '') {
-                if ($match['level'] === PERSON_MATCH_EXACT) {
-                    personMatchV1Audit(
-                        $pdo,
-                        (int)$_SESSION['trener_id'],
-                        'exact_discovery',
-                        $match,
-                        null,
-                        '',
-                        ['source' => 'sprava_sportovcu']
-                    );
-                    $createError = 'Nalezena přesná shoda. Osoba zatím nebyla založena. Použijte existující osobu, nebo zdůvodněte výjimku.';
-                } elseif ($match['level'] === PERSON_MATCH_SIMILARITY) {
-                    personMatchV1Audit(
-                        $pdo,
-                        (int)$_SESSION['trener_id'],
-                        'similarity_discovery',
-                        $match,
-                        null,
-                        '',
-                        ['source' => 'sprava_sportovcu']
-                    );
-                    $createNotice = 'Nalezeny podobné osoby. Osoba zatím nebyla založena. Zkontrolujte výsledky a pokračujte druhým krokem.';
-                } else {
-                    $createNotice = 'Nebyla nalezena žádná shoda. Osoba zatím nebyla založena. Ve druhém kroku potvrďte její vytvoření.';
+            if ($akce === 'create_fill') {
+                $row = $_POST['person_row'] ?? '';
+                if (!is_string($row)) {
+                    throw new InvalidArgumentException('Vložte jeden řádek s údaji osoby.');
                 }
-            } elseif ($match['level'] === PERSON_MATCH_EXACT && $confirmation !== 'exact_override') {
-                personMatchV1Audit(
-                    $pdo,
-                    (int)$_SESSION['trener_id'],
-                    'exact_discovery',
-                    $match,
-                    null,
-                    '',
-                    ['source' => 'sprava_sportovcu']
-                );
-                $createError = 'Nalezena přesná shoda. Osoba zatím nebyla založena. Použijte existující osobu, nebo zdůvodněte výjimku.';
-            } elseif ($match['level'] === PERSON_MATCH_EXACT && mb_strlen($overrideReason, 'UTF-8') < 10) {
-                $createError = 'Důvod výjimky musí mít alespoň 10 znaků.';
-            } elseif ($match['level'] === PERSON_MATCH_SIMILARITY && $confirmation !== 'similarity') {
-                personMatchV1Audit(
-                    $pdo,
-                    (int)$_SESSION['trener_id'],
-                    'similarity_discovery',
-                    $match,
-                    null,
-                    '',
-                    ['source' => 'sprava_sportovcu']
-                );
-                $createNotice = 'Nalezeny podobné osoby. Osoba zatím nebyla založena. Zkontrolujte je a založení výslovně potvrďte.';
-            } elseif ($match['level'] !== PERSON_MATCH_EXACT && $match['level'] !== PERSON_MATCH_SIMILARITY && $confirmation !== 'no_match') {
-                $createNotice = 'Kontrola shod skončila. Osoba zatím nebyla založena; potvrďte druhý krok.';
+                $createInput = sportovecCreationParseRow($row);
+                $createNotice = 'Údaje byly předvyplněny. Zkontrolujte je a případně je v polích opravte.';
             } else {
-                $pdo->beginTransaction();
-                $newPersonId = personMatchV1CreateManual($pdo, $createInput);
-                $auditAction = $match['level'] === PERSON_MATCH_EXACT
-                    ? 'override_create'
-                    : ($match['level'] === PERSON_MATCH_SIMILARITY ? 'similarity_create' : 'create');
-                personMatchV1Audit(
-                    $pdo,
-                    (int)$_SESSION['trener_id'],
-                    $auditAction,
-                    $match,
-                    $newPersonId,
-                    $overrideReason,
-                    ['source' => 'sprava_sportovcu']
-                );
-                $pdo->commit();
-                $_SESSION['flash_success'] = 'Osoba ' . $createInput['prijmeni'] . ' ' . $createInput['jmeno'] . ' byla založena jako čekající.';
-                header('Location: sprava_sportovcu.php?q=' . rawurlencode($createInput['prijmeni']));
-                exit;
+                $createInput = array_intersect_key($_POST, sportovecCreationFields());
+                $data = sportovecCreationValidate($createInput);
+                $actor = (int)$_SESSION['trener_id'];
+                if ($akce === 'create_confirm') {
+                    $reviewCode = $_POST['create_review_code'] ?? '';
+                    $overrideReason = $_POST['override_reason'] ?? '';
+                    if (!is_string($reviewCode) || !is_string($overrideReason)) {
+                        throw new InvalidArgumentException('Zkontrolujte potvrzení a případný důvod výjimky.');
+                    }
+                    $personId = sportovecCreationConfirm(
+                        $pdo,
+                        $data,
+                        $reviewCode,
+                        (string)($_SESSION['person_creation_key'] ?? ''),
+                        trim($overrideReason),
+                        $actor
+                    );
+                    $_SESSION['created_person_id'] = $personId;
+                    header('Location: sprava_sportovcu.php#create-card', true, 303);
+                    exit;
+                }
+                $match = sportovecCreationCheck($pdo, $data);
+                if ($match['level'] !== PERSON_MATCH_NONE) {
+                    $action = $match['level'] === PERSON_MATCH_EXACT ? 'exact_discovery' : 'similarity_discovery';
+                    personMatchV1Audit($pdo, $actor, $action, $match, null, '', ['source' => 'sprava_sportovcu']);
+                }
+                $_SESSION['person_creation_key'] ??= bin2hex(random_bytes(32));
+                $createReviewCode = sportovecCreationReviewCode($data, $match, $_SESSION['person_creation_key']);
+                $createPreview = $match;
+                $createNotice = 'Osoba zatím nebyla založena. Pokud údaje souhlasí, potvrďte založení.';
             }
+        } catch (DomainException $exception) {
+            http_response_code(403);
+            $createError = $exception->getMessage();
+        } catch (InvalidArgumentException | PersonSensitiveException $exception) {
+            $createError = $exception->getMessage();
         } catch (Throwable $exception) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            if ($exception instanceof InvalidArgumentException) {
-                $createError = $exception->getMessage();
-            } else {
-                error_log('sprava_sportovcu create: ' . $exception->getMessage());
-                $createError = 'Osobu se nepodařilo bezpečně založit.';
-            }
+            error_log('sprava_sportovcu create: ' . get_class($exception) . ' ' . $exception->getCode());
+            $createError = 'Osobu se nepodařilo bezpečně založit. Zkontrolujte údaje a zkuste to znovu.';
         }
     } elseif (in_array($akce, ['save', 'reveal_person', 'load_birth_number', 'save_birth_number', 'save_parent', 'unlink_parent', 'attach_account', 'revoke_account', 'add_roster'], true)) {
         $editId = max(0, (int)($_POST['id'] ?? 0));
@@ -319,6 +271,9 @@ function sortLink(string $key, string $label): string
                 <div class="opacity-75 small">Osobní údaje, adresy, kontakty, rodiče a původní evidence KIS.</div>
             </div>
             <div class="d-flex gap-2 flex-wrap">
+                <?php if (roleAtLeast('admin')): ?>
+                    <a href="#create-card" class="btn btn-light btn-sm"><i class="bi bi-person-plus me-1"></i>Přidat osobu</a>
+                <?php endif; ?>
                 <a href="index.php" class="btn btn-outline-light btn-sm">
                     <i class="bi bi-house me-1"></i>Rozcestník
                 </a>
@@ -369,89 +324,7 @@ function sortLink(string $key, string $label): string
     </div>
 
     <?php if (roleAtLeast('admin')): ?>
-    <div class="card section-card mb-4" id="create-card">
-        <div class="card-header bg-success text-white">
-            <i class="bi bi-person-plus-fill me-1"></i>Založit novou osobu
-        </div>
-        <div class="card-body">
-            <p class="text-muted small mb-3">Ruční založení má dva jasné kroky: nejdříve kontrolu možných shod a teprve potom potvrzení vytvoření. Nová osoba vznikne ve stavu „čekající“.</p>
-            <ol class="small d-flex flex-wrap gap-4 ps-3" aria-label="Postup založení osoby"><li class="<?=
- is_array($createPreview) ? 'text-success' : 'fw-semibold'
-        ?>">Zkontrolovat možné shody</li><li class="<?=
-         is_array($createPreview) ? 'fw-semibold' : 'text-muted'
-        ?>">Potvrdit založení osoby</li></ol>
-            <?php if ($createError !== ''): ?><div class="alert alert-warning"><?= h($createError) ?></div><?php endif; ?>
-            <?php if ($createNotice !== ''): ?><div class="alert alert-info"><strong><?= h($createNotice) ?></strong></div><?php endif; ?>
-            <?php if (is_array($createPreview) && $createPreview['candidates'] !== []): ?>
-                <div class="alert <?= $createPreview['level'] === PERSON_MATCH_EXACT ? 'alert-danger' : 'alert-warning' ?>">
-                    <div class="fw-semibold mb-2">
-                        <?= $createPreview['level'] === PERSON_MATCH_EXACT ? 'Přesná shoda – založení je zablokováno' : 'Nalezeny podobné osoby' ?>
-                    </div>
-                    <div class="list-group mb-2">
-                    <?php foreach ($createPreview['candidates'] as $candidate): ?>
-                        <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <span>
-                                <strong><?= h($candidate['prijmeni'] . ' ' . $candidate['jmeno']) ?></strong>
-                                · nar. <?= h($candidate['narozeni'] ?? 'neuvedeno') ?>
-                                · pravidlo <?= h(implode(', ', $candidate['rules'])) ?>
-                                <?php if ($candidate['kis_external_id']): ?><span class="badge bg-info text-dark">KIS</span><?php endif; ?>
-                            </span>
-                            <a class="btn btn-sm btn-outline-primary" href="sportovec_karta.php?sportovec_id=<?= (int)$candidate['id'] ?>">
-                                Připojit k této osobě / otevřít kartu
-                            </a>
-                        </div>
-                    <?php endforeach; ?>
-                    </div>
-                    <span class="small">Zobrazeny jsou všechny nalezené shody a podobnosti.</span>
-                </div>
-            <?php endif; ?>
-            <form method="post" class="row g-3" novalidate>
-                <?= csrf_field() ?>
-                <input type="hidden" name="akce" value="create">
-                <?php if (is_array($createPreview)): ?>
-                    <input type="hidden" name="create_confirmation" value="<?=
-         $createPreview['level'] === PERSON_MATCH_EXACT ? 'exact_override' : ($createPreview['level'] === PERSON_MATCH_SIMILARITY ? 'similarity' : 'no_match')
-                    ?>">
-                <?php endif; ?>
-                <div class="col-md-3"><label class="form-label req">Příjmení</label><input class="form-control" name="prijmeni" maxlength="100" required value="<?=
-                     h($createInput['prijmeni'])
-        ?>"></div>
-                <div class="col-md-3"><label class="form-label req">Jméno</label><input class="form-control" name="jmeno" maxlength="100" required value="<?= h($createInput['jmeno']) ?>"></div>
-                <div class="col-md-3"><label class="form-label req">Datum narození</label><input class="form-control" type="date" name="narozeni" required value="<?=
-         h($createInput['narozeni'])
-        ?>"></div>
-                <div class="col-md-3"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" value="<?= h($createInput['email']) ?>"></div>
-                <?php if (is_array($createPreview) && $createPreview['level'] === PERSON_MATCH_EXACT): ?>
-<?php echo '                    <div class="col-12"><label class="form-label req">Důvod, proč jde o jinou osobu<'
-         . '/label><textarea class="form-control" name="override_reason" minlength="10" maxlength="1000" require'
-         . 'd placeholder="Alespoň 10 znaků; důvod se uloží do auditu."></textarea></div>
-'; ?>                <?php endif; ?>
-                <div class="col-12">
-                    <button class="btn <?= is_array($createPreview) && $createPreview['level'] === PERSON_MATCH_EXACT ? 'btn-danger' : 'btn-success' ?>">
-                        <i class="bi bi-person-plus me-1"></i>
-                        <?= is_array($createPreview) && $createPreview['level'] === PERSON_MATCH_EXACT
-                                    ? 'Přesto založit jako novou osobu'
-                                    : (is_array($createPreview) && $createPreview['level'] === PERSON_MATCH_SIMILARITY
-                                        ? 'Potvrzuji kontrolu a zakládám osobu'
-                                        : (is_array($createPreview)
-                                            ? 'Potvrzuji kontrolu a zakládám osobu'
-                                            : '1. Zkontrolovat možné shody')) ?>
-                    </button>
-                </div>
-            </form>
-            <?php
-if (is_array($createPreview)):
-    ?><script nonce="<?=
-    htmlspecialchars(
-        app_csp_nonce(),
-        ENT_QUOTES,
-        'UTF-8'
-    )
-    ?>">document.getElementById('create-card')?.scrollIntoView({behavior:'smooth',block:'start'});</script><?php
-endif;
-        ?>
-        </div>
-    </div>
+        <?php sportovecCreationRender($createdPersonId, $createInput, $createError, $createNotice, $createPreview, $createReviewCode); ?>
     <?php endif; ?>
 
     <!-- Filtr -->
@@ -515,7 +388,8 @@ endif;
                 </button>
                 <span class="text-muted small">Pro úpravu jednoho sportovce klikněte na tužku. Zaškrtávátka slouží pro hromadné akce.</span>
             </div>
-            <div class="table-wrap">
+            <p class="d-md-none small text-muted px-2 pt-2 mb-2">Posunutím tabulky do strany zobrazíte další sloupce a akce.</p>
+            <div class="table-wrap" role="region" aria-label="Seznam sportovců" tabindex="0">
             <table class="table table-sm table-hover align-middle mb-0 sticky-head">
                 <thead class="table-dark">
                     <tr>

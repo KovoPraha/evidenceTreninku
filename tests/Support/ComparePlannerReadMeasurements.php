@@ -41,7 +41,7 @@ foreach ([1, 2] as $phase) {
 }
 $report = ['complete' => false, 'before_source_sha' => $before['source_sha'], 'after_source_sha' => $after['source_sha'],
     'server' => $before['server'], 'php' => $before['php'], 'domain_results_equal' => true, 'html_lf_equal' => true,
-    'html_lf_equal_except_filter_width_and_duplicate_css' => true,
+    'html_lf_equal_except_reviewed_presentation' => true,
     'timing_samples_per_phase' => 180, 'sql_samples_per_phase' => 6, 'cases' => []];
 foreach ($oldCases as $i => $old) {
     $new = $newCases[$i];
@@ -52,7 +52,7 @@ foreach ($oldCases as $i => $old) {
     }
     if ($old['result']['data'] !== $new['result']['data']
         || $old['result']['html_lf_sha256'] !== ($new['result']['html_lf_expected_style_compat_sha256'] ?? null)) {
-        throw new RuntimeException('Planner data or HTML changed beyond the three filter widths and the duplicate stylesheet.');
+        throw new RuntimeException('Planner data or HTML changed beyond the reviewed presentation adjustments.');
     }
     $report['html_lf_equal'] = $report['html_lf_equal'] && $old['result']['html_lf_sha256'] === $new['result']['html_lf_sha256'];
     // Structural budgets for this fixed fixture; shared CI timing is diagnostic only.

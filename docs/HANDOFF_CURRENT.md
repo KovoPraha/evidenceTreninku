@@ -1,6 +1,8 @@
 # Aktuální session handoff
 
-TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, revize a CI v [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
+TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
+KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Jeden údaj na řádek při šířce 390, 768 i 1 280 px a syntetické předvyplnění PASS. Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
@@ -67,7 +69,6 @@ Všech pět otevřených věcných PR je draft; [KONCEPT dispozice každého PR]
 [Ranní serverový výsledek PASS](verification/membership-scheduler-20261107/RESULTS.md).
 Kontrola i přenos běží na serverech, bez zapnutého počítače vlastníka.
 Skutečné P05/P07 a export P06 zůstávají odložené.
-
 <!-- membership-morning-publish:end -->
 <!-- membership-morning-preflight:start -->
 ## Serverový preflight
@@ -75,6 +76,5 @@ Skutečné P05/P07 a export P06 zůstávají odložené.
 [Serverový preflight](verification/membership-morning-server-20261106/RESULTS.md).
 Kontrola i přenos běží na serverech, bez zapnutého počítače vlastníka.
 Skutečné P05/P07 a export P06 zůstávají odložené.
-
 <!-- membership-morning-preflight:end -->
 Při převzetí načti [AGENTS](../AGENTS.md), [pravidla dokumentace](WORK_DOCUMENTATION_POLICY.md), [registr](WORK_PLAN_CURRENT.md) a dotčený tematický plán. Ověř `git fetch --prune origin`, stav checkoutu, PR a důkazy; cizí WIP zachovej. Změny stavu zapiš do [deníku](EVENT_LOG.md), volby do [rozhodovacího logu](DECISION_LOG.md), úplný rozcestník je [katalog](PLAN_CATALOG.md). [Historický snímek](verification/branch-documentation-audit-20261121/STATE_BEFORE.md) uchovává zkrácené předchozí přehledy.

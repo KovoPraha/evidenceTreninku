@@ -96,6 +96,21 @@ function caH(mixed $value): string
 .attendance-choices label{border:1px solid var(--bs-border-color);border-radius:.5rem;padding:.55rem .7rem;min-height:44px;cursor:pointer}
 .attendance-choices label:has(input:checked){border-color:var(--bs-primary);background:var(--bs-primary-bg-subtle);font-weight:700}
 .attendance-choices input{margin-right:.3rem}
+@media (max-width:767.98px) {
+    .attendance-save {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: var(--bs-body-bg);
+        border-top: 1px solid var(--bs-border-color);
+        padding: .5rem 0 calc(.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .attendance-save button { width: 100%; }
+    .attendance-row { scroll-margin-block-end: 6rem; }
+    @supports selector(:has(*)) {
+        .attendance-row:not(:has(input[value="excused"]:checked)) .attendance-reason { display: none; }
+    }
+}
 </style></head><body><?php require __DIR__.'/hlavicka.php'; ?>
 <main class="container py-4" style="max-width:960px">
 <p><a href="planovac.php?datum=<?=caH($plan['datum'])?>">← Rozvrh</a></p>
@@ -136,12 +151,16 @@ function caH(mixed $value): string
 <?php if ($person['excuse'] === null || $person['manual_excuse']):
     $reason = $error && isset($_POST['excuse_reason'][$id]) ? (string)$_POST['excuse_reason'][$id]
         : (string)($person['manual_excuse'] ? $person['excuse'] : ''); ?>
+<div class="attendance-reason">
 <label class="d-block small mt-2" for="excuse-reason-<?=$id?>">Důvod omluvy při volbě „Omluven“ (minimálně 10 znaků)</label>
 <input class="form-control" id="excuse-reason-<?=$id?>" name="excuse_reason[<?=$id?>]" value="<?=caH($reason)?>" maxlength="1000" <?=$canSave ? '' : 'disabled'?>>
+</div>
 <?php endif;?></div>
 <?php endforeach;?>
 <?php if (!$people):?><p class="alert alert-warning">K tomuto termínu není přiřazena platná soupiska ani rezervovaný náhradník.</p><?php endif;?>
+<div class="attendance-save">
 <button class="btn btn-primary btn-lg" type="submit" <?=$canSave ? '' : 'disabled'?>>Uložit docházku</button>
+</div>
 <p class="small text-muted mt-2">Úplná docházka se uzavře po skončení lekce. Dříve se uloží jako rozpracovaná.</p>
 </form>
 <?php if ($history):?><section class="mt-4"><h2 class="h4">Historie změn</h2><ol>

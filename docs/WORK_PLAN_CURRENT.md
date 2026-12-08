@@ -2,7 +2,15 @@
 
 ## TRAINING-PLAN-COACHES-01
 
-K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Revize a CI v [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.
+K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.
+
+## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
+
+IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606); vydání a klubová přejímka otevřené.
+
+## KIS-MOBILE-01
+
+Audit a první etapa K OVĚŘENÍ v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), navazující návrh KONCEPT. Vlastník vývoj KIS, větev `codex/kis-mobile-audit-20261208`. První etapa zahrnuje přehled, menu, kroužky, docházku, plánovač a popisky posuvu. Vlastník 8. 12. povolil po zeleném CI sloučení, vydání a čtecí ověření živého webu. Fyzická přejímka a širší mobilní úpravy zůstávají otevřené. [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
 
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 

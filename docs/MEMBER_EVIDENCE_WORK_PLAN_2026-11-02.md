@@ -1,5 +1,25 @@
 # Pracovní plán jednotné evidence členů bez sezon
 
+## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
+
+**IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ.** Vlastník Marek, implementace vývoj KIS. Větev `codex/kis-manual-person-entry-20261208` z `origin/main` `45d071f2`, worktree `C:/Users/Marek/.codex/worktrees/kis-manual-person-entry-20261208/evidencePavel`.
+
+Zadání pokrývá založení jednotlivých osob v administraci: jméno, příjmení, datum narození, rodné číslo, trvalá adresa a kontaktní e-mail. Rozšířit existující akci Správa sportovců se stejnou rolí správce. Vedle psaní do polí umožnit předvyplnění z jednoho řádku se šesti sloupci oddělenými tabulátory; rozdělenou adresu lze opravit. Osobu založit až po kontrole údajů a shod a výslovném potvrzení.
+
+Závislosti: stávající ochrana role a CSRF, `personMatchV1`, kanonická tabulka `osoba_citlive_udaje` a její aplikační klíče, audit. Čekající záznam, adresa, šifrované RČ a audit mají vzniknout v jedné transakci. Shoda e-mailu se může týkat sourozenců. Bez automatického založení přístupu, rodičovské vazby, členství, soupisky, platby nebo zprávy. Ukázkové osobní údaje neukládat do repozitáře ani ověřovacích podkladů.
+
+Akceptace na syntetických datech: ruční zadání i předvyplnění, české i ISO datum, RČ s lomítkem i bez a kontrola data/součtu, rozdělení adresy bez odhadu PSČ, kontrola stávajících osob včetně opakování, zákaz zápisu bez oprávnění a žádný částečný záznam při chybě. Další krok je kontrola PR. Merge, nasazení, skutečný zápis a klubová přejímka NOT RUN.
+
+Provozní postup po vydání: v pozici Registrář členů a KIS otevřít Správa sportovců → Přidat osobu. Vyplnit pole nebo vložit jeden řádek ze šesti sloupců v uvedeném pořadí a předvyplnit formulář. Zkontrolovat je a potvrdit založení. Pokud pracovník změní údaje po kontrole, zopakuje kontrolu. Nový záznam zůstává čekající, kontaktní e-mail je na kartě a sdílení e-mailu mezi sourozenci je povolené. Zapsané rodné číslo je v chráněném záznamu. Pro další osobu formulář zůstane otevřený a prázdný.
+
+Ověření 8. 12. 2026: cílené PHP testy 43/229 PASS, včetně 6 nových scénářů pro formát vstupu, uložení a ochranu RČ, sdílený e-mail, opakování, revokaci oprávnění a rollback po chybě auditu. Na izolované MariaDB 10.4.32 jsou migrace aktuální. Chrome při 390 px PASS: syntetický řádek se předvyplnil, kontrola ponechala 0 profilů, potvrzení vytvořilo právě 1 čekající profil s rozdělenou adresou a jedním schváleným chráněným záznamem RČ. Původní plaintext sloupec je NULL. Validace Composeru, syntaxe, kontrola stylu, dokumentace a diff PASS. Přihlášený trenér na přímém POST dostal 403, anonymní POST 302 na přihlášení. AnonymousSweep 272 chráněných, 37 veřejných, 2 CLI a 0 chyb. Úplný místní `composer test` ukončil po 300 sekundách časový limit Composeru. Změna je pushnutá a předaná přes [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). První Linux běh odkryl nedefinované parametry šablony pro PHPStan a zastaralou vazbu testu na původní text tlačítka. Šablona nyní deklaruje vstupy a test kontroluje ovládací prvky obou kroků. Výsledek opakované CI kontroly je u PR, merge a vydání otevřené. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208).
+
+### Rozložení formuláře po jednom poli
+
+IMPLEMENTOVÁNO A OVĚŘENO · Marek 8. 12. požádal o samostatný řádek pro každý údaj. Použít jeden sloupec v existujícím formuláři na mobilu i počítači, s omezenou šířkou na větších displejích. Předvyplnění zůstane součástí tohoto formuláře jako rozbalovací volba. Rozsah zahrnuje zobrazení a lokální ověření, bez produkčního zásahu. Akceptace: deset popsaných polí v přirozeném pořadí, žádné dvě na stejném řádku, hodnoty předvyplnění a obě fáze založení dostupné. Vlastník Marek, vývoj KIS na stejné pracovní větvi a v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606).
+
+Ověření rozložení 8. 12. 2026: přihlášený registrář v Chrome na izolované MariaDB 10.4.32, šířky 390, 768 a 1 280 px. Všech deset polí je viditelných, stejně širokých a na samostatných řádcích ve správném pořadí. Předvyplnění ze syntetického řádku, ruční doplnění PSČ a zobrazení potvrzení PASS. Cílené PHPUnit 52/291, syntaxe, styl, dokumentace a diff PASS. Vydání a klubová přejímka otevřené.
+
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů z tabulky (1. 12. 2026)
 
 ### Pokyn k importu a změna postupu 1. 12. 2026

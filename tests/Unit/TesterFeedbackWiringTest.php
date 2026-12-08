@@ -34,7 +34,10 @@ final class TesterFeedbackWiringTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $people = (string)file_get_contents($root . '/sprava_sportovcu.php');
-        self::assertStringContainsString('1. Zkontrolovat možné shody', $people);
+        $peopleForm = (string)file_get_contents($root . '/includes/sportovec_creation_view.php');
+        self::assertStringContainsString('sportovecCreationRender(', $people);
+        self::assertStringContainsString('Zkontrolovat údaje a shody', $peopleForm);
+        self::assertStringContainsString('value="create_confirm"', $peopleForm);
         self::assertStringContainsString('zatím nebyla založena', $people);
         $payment = (string)file_get_contents($root . '/booking/objednavka.php');
         self::assertStringContainsString('session_write_close()', $payment);

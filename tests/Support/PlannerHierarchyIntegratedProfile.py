@@ -125,6 +125,17 @@ def browser(variant, role):
     template = (root / "tests/Support/FullHttpBrowserProfile.js").read_text()
     template = template.replace("JSON.parse('__P11_CONFIG__')", json.dumps(dict(role=role, base_url="http://127.0.0.1:18097", cases=[case])))
     template = template.replace("  const context =", "  await page.setViewportSize({width:1036,height:703});\n  const context =", 1)
+    template = template.replace(
+        "  const errors = [];",
+        """  const errors = [];
+  page.on('response', r => {
+    if (r.status() >= 400) {
+      const url = new URL(r.url());
+      errors.push('HTTP ' + r.status() + ' ' + url.hostname + url.pathname);
+    }
+  });""",
+        1,
+    )
     script = runtime / (session + ".js")
     script.write_text(template)
     report = result(cli(session, "run-code", "--filename=" + str(script)))
@@ -132,7 +143,11 @@ def browser(variant, role):
     for sample in report["cases"][0]["samples"]:
         if sample["console_errors"] or sample["failed_requests"]:
             failures = [(urlsplit(r["url"]).hostname, r["error"]) for r in sample["failed_requests"]]
-            error_types = [re.split(r"[: (]", error, maxsplit=1)[0] for error in sample["console_errors"]]
+            error_types = [
+                error if re.fullmatch(r"HTTP [45]\d{2} [a-zA-Z0-9._/-]+", error)
+                else (re.search(r"status of \d{3}|net::ERR_[A-Z_]+", error) or ["browser error"])[0]
+                for error in sample["console_errors"]
+            ]
             raise RuntimeError(f"Planner browser errors ({variant}, {role}): console={error_types}; requests={failures}")
     (output / f"browser-{role}-{variant}.json").write_text(json.dumps(report))
     cli(session, "close")

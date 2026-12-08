@@ -21,10 +21,10 @@ $oldCases = array_values($oldCases);
 $newCases = array_values($newCases);
 // Makeup, AUTH-MAIL-04/05, KIS-ACCESS-STATUS-01 and external payments add seven migration rows.
 // WA-ROSTER-01 adds three tables in one migration. TV-SCHEDULE-01 adds two migrations without new tables.
-// TRAINING-TELEGRAM-01 and TRAINING-PLAN-COACHES-01 each add one table and one migration.
-$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 20
+// Shared-coach migration is present on both sides; TRAINING-TELEGRAM-01 adds one table and migration.
+$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 19
     // Product guides add two tables and one migration after the first-visit columns.
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 14;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 13;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']
@@ -52,10 +52,10 @@ foreach ($oldCases as $i => $old) {
     if ($old['result']['data'] !== $new['result']['data'] || $old['result']['html_lf_sha256'] !== $new['result']['html_lf_sha256']) {
         throw new RuntimeException('Attendance data or rendered HTML changed.');
     }
-    // Current shared UI: original 45 + 14 bounded-picker reads - 3 batched lesson reads.
+    // Current shared UI: original 45 + 14 bounded-picker reads - 3 batched lesson reads + 1 shared-coach schema probe.
     // Canonical validator budgets (3/200 and 5/1200) stay in AttendanceReadProfile.
     // Full HTML/data parity, row cap and relative improvement remain mandatory.
-    if ($new['sql']['count'] > 56 || $new['sql']['fetched_rows'] > 1000
+    if ($new['sql']['count'] > 57 || $new['sql']['fetched_rows'] > 1000
         || $new['sql']['count'] >= $old['sql']['count'] || $new['sql']['fetched_rows'] > $old['sql']['fetched_rows']) {
         throw new RuntimeException('Attendance query/row budget or measured improvement regressed.');
     }

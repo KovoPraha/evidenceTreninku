@@ -246,91 +246,99 @@ $sportovist = $pdo->query("SELECT id, nazev FROM sportovist WHERE aktivni=1")->f
 $sportIdx   = array_column($sportovist, 'nazev', 'id');
 
 // ── Plánované tréninky v týdnu ────────────────────────────────────────────────
-$params = [$monday->format('Y-m-d'), $sunday->format('Y-m-d')];
-$where  = ['pt.datum BETWEEN ? AND ?', "pt.stav != 'zruseny'"];
-if ($filterSkupina) {
-    $where[] = 'pt.skupina_id = ?';
-    $params[] = $filterSkupina;
-}
-if ($filterJenMoje) {
-    $where[] = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
-} elseif ($filterTrener) {
-    $where[] = trainingPlanCoachMatch($pdo, 'pt', $filterTrener);
-}
+$schemaScope = FamilySchemaReadScope::begin($pdo);
+try {
+    $params = [$monday->format('Y-m-d'), $sunday->format('Y-m-d')];
+    $where  = ['pt.datum BETWEEN ? AND ?', "pt.stav != 'zruseny'"];
+    if ($filterSkupina) {
+        $where[] = 'pt.skupina_id = ?';
+        $params[] = $filterSkupina;
+    }
+    if ($filterJenMoje) {
+        $where[] = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
+    } elseif ($filterTrener) {
+        $where[] = trainingPlanCoachMatch($pdo, 'pt', $filterTrener);
+    }
 
-$coachNames = trainingPlanCoachNamesSql($pdo, 'pt');
-$coachAssigned = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
-$stPlan = $pdo->prepare("
-    SELECT pt.*, sk.nazev AS skupina_nazev,
-           COALESCE(
-               (SELECT GROUP_CONCAT(ps2.nazev ORDER BY ps2.poradi SEPARATOR ', ')
-                FROM planovane_treninky_podskupiny ptp2
-                JOIN podskupiny ps2 ON ps2.id = ptp2.podskupina_id
-                WHERE ptp2.plan_id = pt.id),
-               (SELECT ps3.nazev FROM podskupiny ps3 WHERE ps3.id = pt.podskupina_id)
-           ) AS podskupiny_nazvy,
-           $coachNames AS trener_jmeno, ($coachAssigned) AS coach_assigned
-    FROM planovane_treninky pt
-    LEFT JOIN skupiny sk ON sk.id = pt.skupina_id
-    WHERE " . implode(' AND ', $where) . "
-    ORDER BY pt.datum, pt.cas_od, pt.nazev
-");
-$stPlan->execute($params);
-$plany = $stPlan->fetchAll(PDO::FETCH_ASSOC);
-if ($filterTeam > 0) {
-    $plany = trainingRosterBridgeFilterPlanRows($pdo, $plany, $filterTeam);
-}
-$canonicalPlanLabels = trainingRosterBridgePlanLabels($pdo, $plany);
-$rsvpSummaries = trainingPlannerRsvpSummaries($pdo, array_map(static fn (array $plan): int => (int)$plan['id'], $plany));
+    $coachNames = trainingPlanCoachNamesSql($pdo, 'pt');
+    $coachAssigned = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
+    $stPlan = $pdo->prepare("
+        SELECT pt.*, sk.nazev AS skupina_nazev,
+               COALESCE(
+                   (SELECT GROUP_CONCAT(ps2.nazev ORDER BY ps2.poradi SEPARATOR ', ')
+                    FROM planovane_treninky_podskupiny ptp2
+                    JOIN podskupiny ps2 ON ps2.id = ptp2.podskupina_id
+                    WHERE ptp2.plan_id = pt.id),
+                   (SELECT ps3.nazev FROM podskupiny ps3 WHERE ps3.id = pt.podskupina_id)
+               ) AS podskupiny_nazvy,
+               $coachNames AS trener_jmeno, ($coachAssigned) AS coach_assigned
+        FROM planovane_treninky pt
+        LEFT JOIN skupiny sk ON sk.id = pt.skupina_id
+        WHERE " . implode(' AND ', $where) . "
+        ORDER BY pt.datum, pt.cas_od, pt.nazev
+    ");
+    $stPlan->execute($params);
+    $plany = $stPlan->fetchAll(PDO::FETCH_ASSOC);
+    if ($filterTeam > 0) {
+        $plany = trainingRosterBridgeFilterPlanRows($pdo, $plany, $filterTeam);
+    }
+    $canonicalPlanLabels = trainingRosterBridgePlanLabels($pdo, $plany);
+    $rsvpSummaries = trainingPlannerRsvpSummaries($pdo, array_map(static fn (array $plan): int => (int)$plan['id'], $plany));
 
-// Indexovat dle data
-$planyDne = [];
-foreach ($plany as $p) {
-    $planyDne[$p['datum']][] = $p;
-}
+    // Indexovat dle data
+    $planyDne = [];
+    foreach ($plany as $p) {
+        $planyDne[$p['datum']][] = $p;
+    }
 
-// ── Stats (plánováno / evidováno / čeká) ─────────────────────────────────────
-$statsWhere  = ['pt.datum BETWEEN ? AND ?'];
-$statsParams = [$monday->format('Y-m-d'), $sunday->format('Y-m-d')];
-if ($filterSkupina) {
-    $statsWhere[] = 'pt.skupina_id = ?';
-    $statsParams[] = $filterSkupina;
-}
-if ($filterJenMoje) {
-    $statsWhere[] = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
-} elseif ($filterTrener) {
-    $statsWhere[] = trainingPlanCoachMatch($pdo, 'pt', $filterTrener);
-}
-$stStats = $pdo->prepare("
-    SELECT stav, COUNT(*) AS cnt FROM planovane_treninky pt
-    WHERE " . implode(' AND ', $statsWhere) . " AND stav != 'zruseny'
-    GROUP BY stav
-");
-$stStats->execute($statsParams);
-$statsRaw = $stStats->fetchAll(PDO::FETCH_ASSOC);
-$stats = ['planovany' => 0, 'evidovany' => 0];
-foreach ($statsRaw as $row) {
-    $stats[$row['stav']] = (int)$row['cnt'];
-}
-if ($filterTeam > 0) {
+    // ── Stats (plánováno / evidováno / čeká) ─────────────────────────────────────
+    $statsWhere  = ['pt.datum BETWEEN ? AND ?'];
+    $statsParams = [$monday->format('Y-m-d'), $sunday->format('Y-m-d')];
+    if ($filterSkupina) {
+        $statsWhere[] = 'pt.skupina_id = ?';
+        $statsParams[] = $filterSkupina;
+    }
+    if ($filterJenMoje) {
+        $statsWhere[] = trainingPlanCoachMatch($pdo, 'pt', $trenerId);
+    } elseif ($filterTrener) {
+        $statsWhere[] = trainingPlanCoachMatch($pdo, 'pt', $filterTrener);
+    }
+    $stStats = $pdo->prepare("
+        SELECT stav, COUNT(*) AS cnt FROM planovane_treninky pt
+        WHERE " . implode(' AND ', $statsWhere) . " AND stav != 'zruseny'
+        GROUP BY stav
+    ");
+    $stStats->execute($statsParams);
+    $statsRaw = $stStats->fetchAll(PDO::FETCH_ASSOC);
     $stats = ['planovany' => 0, 'evidovany' => 0];
-    foreach ($plany as $plan) {
-        if (isset($stats[$plan['stav']])) {
-            $stats[$plan['stav']]++;
+    foreach ($statsRaw as $row) {
+        $stats[$row['stav']] = (int)$row['cnt'];
+    }
+    if ($filterTeam > 0) {
+        $stats = ['planovany' => 0, 'evidovany' => 0];
+        foreach ($plany as $plan) {
+            if (isset($stats[$plan['stav']])) {
+                $stats[$plan['stav']]++;
+            }
         }
     }
+    $statsCelkem = $stats['planovany'] + $stats['evidovany'];
+    $kCount = trainingPlannerCopyCount(
+        $pdo,
+        $monday->format('Y-m-d'),
+        $sunday->format('Y-m-d'),
+        $filterJenMoje,
+        $trenerId,
+        $filterTrener,
+        $filterSkupina,
+        $filterTeam
+    );
+    $pendingSummary = trainingPlannerPendingSummary(
+        $pdo, $today, $filterJenMoje, $trenerId, $filterTrener, $filterSkupina, $filterTeam
+    );
+} finally {
+    $schemaScope->close();
 }
-$statsCelkem = $stats['planovany'] + $stats['evidovany'];
-$kCount = trainingPlannerCopyCount(
-    $pdo,
-    $monday->format('Y-m-d'),
-    $sunday->format('Y-m-d'),
-    $filterJenMoje,
-    $trenerId,
-    $filterTrener,
-    $filterSkupina,
-    $filterTeam
-);
 
 
 // ── Metadata kategorií ────────────────────────────────────────────────────────
@@ -397,6 +405,10 @@ try {
         @media (pointer: coarse) {
             .touch-move-btn { display: inline-block; }
             .drag-handle { display: none !important; }
+        }
+        @media (max-width: 767.98px) {
+            #filterForm .form-select, #filterForm .form-control { min-height: 44px; font-size: 16px; }
+            .plan-card .btn { min-width: 44px; }
         }
         .plan-nazev-input { font-size:.88rem; font-weight:600; border:none; border-bottom:2px solid #3b82f6;
                             background:transparent; outline:none; width:100%; padding:0; }
@@ -595,9 +607,6 @@ try {
 
     <!-- Varování na nezaevidované minulé tréninky -->
     <?php
-$pendingSummary = trainingPlannerPendingSummary(
-    $pdo, $today, $filterJenMoje, $trenerId, $filterTrener, $filterSkupina, $filterTeam
-);
 $pocetNezaevidovanych = $pendingSummary['count'];
 $oldestPendingDate = $pendingSummary['oldest_date'];
 ?>
