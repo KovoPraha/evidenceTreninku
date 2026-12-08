@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Podle vlastníka má každý údaj ve formuláři samostatný řádek. Jednosloupcové rozložení zpřehlední postupné ruční vyplňování na počítači i mobilu. [Rozsah a akceptace](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#rozložení-formuláře-po-jednom-poli).
+
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířit existující kontrolované založení osoby. Vložení řádku jen předvyplní formulář; jednotná potvrzovací cesta zachová kontrolu shod, šifrované uložení a audit. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+
 ## D2026-12-08-KIS-MOBILE
 
 Vývoj KIS zvolil úpravy společného responzivního webu. Jeden formulář a jeden zdroj dat na obrazovku zachovají původní pravidla akcí. První etapa řeší nejbližší časté kroky a vnitřní posuv kroužků. Pro denní agendu a hromadnou správu se připraví samostatné rozložení se stejnými rolemi a akcemi. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).

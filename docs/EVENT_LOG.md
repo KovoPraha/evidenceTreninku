@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Po upřesnění vlastníka má formulář Přidat osobu jeden údaj na řádek. Ověřeno v Chrome při šířce 390, 768 a 1 280 px. [Záznam](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#rozložení-formuláře-po-jednom-poli).
+
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířeno individuální založení ve Správě sportovců. Cílené testy, syntetický prohlížečový zápis a kontrola rolí PASS. Předáno v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+
 8. 12. 2026 · KIS-MOBILE-01 · Vlastník povolil sloučení a produkční vydání po zeleném CI, následně ověřit mobil na živém webu. [Rozsah vydání](KIS_MOBILNI_AUDIT_2026-12-08.md#schválené-vydání-první-etapy).
 
 8. 12. 2026 · KIS-MOBILE-01 · Po předložení auditu a návrhu dokončena první sada úprav a předána v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). [Ověření](verification/kis-mobile-20261208/RESULTS.md).

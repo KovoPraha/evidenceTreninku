@@ -1,4 +1,5 @@
 # Aktuální session handoff
+KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Jeden údaj na řádek při šířce 390, 768 i 1 280 px a syntetické předvyplnění PASS. Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
@@ -76,5 +77,4 @@ Kontrola i přenos běží na serverech, bez zapnutého počítače vlastníka.
 Skutečné P05/P07 a export P06 zůstávají odložené.
 
 <!-- membership-morning-preflight:end -->
-
 Při převzetí načti [AGENTS](../AGENTS.md), [pravidla dokumentace](WORK_DOCUMENTATION_POLICY.md), [registr](WORK_PLAN_CURRENT.md) a dotčený tematický plán. Ověř `git fetch --prune origin`, stav checkoutu, PR a důkazy; cizí WIP zachovej. Změny stavu zapiš do [deníku](EVENT_LOG.md), volby do [rozhodovacího logu](DECISION_LOG.md), úplný rozcestník je [katalog](PLAN_CATALOG.md). [Historický snímek](verification/branch-documentation-audit-20261121/STATE_BEFORE.md) uchovává zkrácené předchozí přehledy.
