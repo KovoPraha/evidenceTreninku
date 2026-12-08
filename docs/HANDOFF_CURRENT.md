@@ -1,5 +1,5 @@
 # Aktuální session handoff
-KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+KIS-MOBILE-01 · První etapa nasazená. Pro přihlášenou čtecí přejímku je potřeba oprávněná relace KIS; fyzické telefony zůstávají otevřené. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).

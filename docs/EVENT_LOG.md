@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+8. 12. 2026 · KIS-MOBILE-01 · [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) po opravě porovnání plánovače 20/20 CI, squash `60c3bcf3`, [běh 48099709756](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48099709756) SUCCESS. Veřejný postcheck PASS, přihlášená a fyzická přejímka otevřená. [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026).
+
 8. 12. 2026 · KIS-MOBILE-01 · Vlastník povolil sloučení a produkční vydání po zeleném CI, následně ověřit mobil na živém webu. [Rozsah vydání](KIS_MOBILNI_AUDIT_2026-12-08.md#schválené-vydání-první-etapy).
 
 8. 12. 2026 · KIS-MOBILE-01 · Po předložení auditu a návrhu dokončena první sada úprav a předána v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). [Ověření](verification/kis-mobile-20261208/RESULTS.md).
