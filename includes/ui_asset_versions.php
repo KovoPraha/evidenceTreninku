@@ -12,6 +12,6 @@ return [
     'assets/vendor/bootstrap/bootstrap.min.css' => '3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8',
     'assets/vendor/bootstrap/bootstrap.bundle.min.js' => '0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c',
     'assets/vendor/bootstrap-icons/font/bootstrap-icons.css' => '4ffa6bea4304d2eda418683f56261685ed47bf00995039f27e5ad62d53938d2d',
-    'assets/app-ui.css' => 'f24a5e513d63d305b2792171dba2034a75447a69ece4eea74d9b135855326e1e',
+    'assets/app-ui.css' => '48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816',
     'assets/app-ui.js' => '189e4338724ef9f014b1c5a2eedcbfbab0be1fa927287b83ef03e37ffdbb69c3',
 ];

@@ -88,6 +88,18 @@ HTML;
             throw new RuntimeException('Reviewed favicon addition changed.');
         }
         $after = str_replace($favicon, '', $after);
+        // Keep the historical check for asset loading while pinning the reviewed mobile navigation.
+        $navStart = 'function publicShellNav(';
+        $navEnd = 'function publicShellFooter(';
+        [$beforeNav, $navigationAndFooter] = explode($navStart, $after, 2);
+        [$navigation, $footer] = explode($navEnd, $navigationAndFooter, 2);
+        if (hash('sha256', $navigation) !== '13196c1b3ef83f7ca98250e8d74d85c58125bad707c3583aab3b05eedfe41440') {
+            throw new RuntimeException('Reviewed public navigation changed.');
+        }
+        [$expectedBeforeNav, $expectedNavigationAndFooter] = explode($navStart, $expected, 2);
+        [, $expectedFooter] = explode($navEnd, $expectedNavigationAndFooter, 2);
+        $after = $beforeNav . $navEnd . $footer;
+        $expected = $expectedBeforeNav . $navEnd . $expectedFooter;
     }
     if ($path === 'booking/eshop.php') {
         // The catalog pagination is a separately reviewed UI change, not part of this historical asset-only comparison.
@@ -109,9 +121,9 @@ foreach (['assets/vendor/bootstrap/bootstrap.min.css', 'assets/vendor/bootstrap/
     $canonical = $read($path);
     $current = file_get_contents($root . '/' . $path);
     if ($path === 'assets/app-ui.css') {
-        $reviewedHash = 'f24a5e513d63d305b2792171dba2034a75447a69ece4eea74d9b135855326e1e';
+        $reviewedHash = '48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816';
         if (hash('sha256', $current) !== $reviewedHash) {
-            throw new RuntimeException('Reviewed pagination CSS changed.');
+            throw new RuntimeException('Reviewed public UI CSS changed.');
         }
     } elseif ($canonical !== $current) {
         throw new RuntimeException('UI payload changed: ' . $path);

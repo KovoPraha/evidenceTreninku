@@ -389,7 +389,8 @@ endforeach;
 ?><?php
 echo('</ul></div></div></section><section class="col-lg-7"><div class="card"><div class="card-header">Historie ' .
 
-'vazeb</div><div class="table-responsive"><table class="table table-sm ' .
+'vazeb</div><p class="d-md-none small text-muted px-2 pt-2 mb-2">Posunutím tabulky do strany zobrazíte platnost a akce.</p>' .
+'<div class="table-responsive" role="region" aria-label="Historie vazeb soupisek" tabindex="0"><table class="table table-sm ' .
 'mb-0"><thead><tr><th>Skupina</th><th>Soupiska</th><th>Platnost</th><th></th></tr></thead><tbody>');
 ?><?php
 foreach ($edges as $edge):

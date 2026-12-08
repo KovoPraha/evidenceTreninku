@@ -100,10 +100,10 @@ foreach ($insertions as $path => $changes) {
         continue;
     }
     if ($path === 'booking/moje_programy.php') {
-        // The schedule preview and first-visit section share the same authenticated route.
-        $approvedHash = 'b6b80ccb94837c7ea08c9d6e67a7846d36e0804403fb1a3b068871931dcb5c7a';
+        // Review pin for the schedule preview, first visit and mobile card layout.
+        $approvedHash = '3e5ed39d6cb726550d15cddec166e32604bbfda8c72aea0eccbe9b2f33a86a0f';
         if (hash('sha256', $after) !== $approvedHash) {
-            throw new RuntimeException('Program route differs from the schedule and first-visit source.');
+            throw new RuntimeException('Program route differs from the reviewed family UI source.');
         }
         $routes[$path] = ['source_sha256' => $approvedHash, 'approved_schedule_preview_revision' => true, 'first_visit_revision' => true,
             'whole_literal_html_except_exact_duplicate_equal' => false,

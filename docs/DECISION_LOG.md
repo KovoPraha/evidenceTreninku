@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-08-KIS-MOBILE
+
+Vývoj KIS zvolil úpravy společného responzivního webu. Jeden formulář a jeden zdroj dat na obrazovku zachovají původní pravidla akcí. První etapa řeší nejbližší časté kroky a vnitřní posuv kroužků. Pro denní agendu a hromadnou správu se připraví samostatné rozložení se stejnými rolemi a akcemi. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).

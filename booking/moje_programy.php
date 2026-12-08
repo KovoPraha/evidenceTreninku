@@ -65,7 +65,7 @@ appUiAssets();
 <?php
 publicShellNav();
 ?>
-<main class="container py-4" style="max-width:1100px"><div class="d-flex justify-content-between mb-3"><div><h1 class="h4 mb-0">Moje<?php
+<main class="container py-4" style="max-width:1100px"><div class="d-flex justify-content-between mb-3 app-program-heading"><div><h1 class="h4 mb-0">Moje<?php
 ?> kroužky</h1><div class="text-muted">Zakoupená období a historie účastí vašich profilů.</div></div><div><a class="btn btn-outline-primary<?php
 ?> btn-sm" href="eshop.php">E-shop</a> <a class="btn btn-outline-secondary btn-sm" href="sportovni_prehled.php">Sportovní přehled</a></div></div>
 <?php
@@ -84,35 +84,41 @@ endif;
 <?php firstVisitFamilySection($pdo ?? throw new LogicException('Databáze není dostupná.'), $accountId); ?>
 <section class="card mb-4">
     <div class="card-header fw-semibold">Přihlášky a objednaná období</div>
-    <div class="table-responsive"><table class="table table-sm align-middle mb-0">
-        <thead><tr><th scope="col">Program</th><th scope="col">Sportovec</th><th scope="col">Objednávka a platba</th><th scope="col">Stav a<?php
-?> další krok</th></tr></thead>
-        <tbody>
+    <div class="table-responsive"><table class="table table-sm align-middle mb-0 app-program-table" role="table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th role="columnheader" scope="col">Program</th>
+                <th role="columnheader" scope="col">Sportovec</th>
+                <th role="columnheader" scope="col">Objednávka a platba</th>
+                <th role="columnheader" scope="col">Stav a další krok</th>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
         <?php
 foreach ($items as $item): $state = clubProgramAccountItemState($item);
     $schedule = clubProgramOrderedSchedule($pdo, $item);
     ?>
-        <tr>
-            <td><?=
+        <tr role="row">
+            <td role="cell" class="app-program-card-title"><?=
     clubProgramPageH($item['program_name'].' / '.$item['offer_name'])
     ?><div class="small text-muted"><?=
     clubProgramPageH($item['starts_on'].' – '.$item['ends_on'])
     ?></div></td>
-            <td><?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Sportovec</span><?=
     clubProgramPageH(trim($item['prijmeni'].' '.$item['jmeno']))
     ?><?php
 if (empty($item['beneficiary_sportovec_id'])):
     ?><div class="small text-muted">Údaje z vaší přihlášky</div><?php
 endif;
     ?></td>
-            <td><a href="objednavka.php?code=<?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Objednávka a platba</span><a href="objednavka.php?code=<?=
     rawurlencode((string)$item['public_code'])
     ?>"><?=
     clubProgramPageH($item['public_code'])
     ?></a><div class="small"><?=
     clubProgramPageH(clubProgramAccountPaymentLabel((string)$item['payment_status']))
     ?></div></td>
-            <td><span class="badge text-bg-<?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Stav a další krok</span><span class="badge text-bg-<?=
     clubProgramPageH($state['tone'])
     ?>"><?=
     clubProgramPageH($state['label'])
@@ -154,7 +160,7 @@ endforeach;
 ?>
         <?php
 if ($items === []):
-    ?><tr><td colspan="4" class="text-muted">Zatím zde nemáte žádná objednaná období.</td></tr><?php
+    ?><tr role="row"><td role="cell" colspan="4" class="text-muted">Zatím zde nemáte žádná objednaná období.</td></tr><?php
 endif;
 ?>
         </tbody>
@@ -162,26 +168,33 @@ endif;
 </section>
 <section class="card">
     <div class="card-header fw-semibold">Účasti a zařazení do soupisek</div>
-    <div class="table-responsive"><table class="table table-sm mb-0">
-        <thead><tr><th scope="col">Sportovec</th><th scope="col">Program</th><th scope="col">Platnost účasti</th><th<?php
-?> scope="col">Soupiska</th><th scope="col">Stav</th></tr></thead>
-        <tbody>
+    <div class="table-responsive"><table class="table table-sm mb-0 app-program-table" role="table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th role="columnheader" scope="col">Sportovec</th>
+                <th role="columnheader" scope="col">Program</th>
+                <th role="columnheader" scope="col">Platnost účasti</th>
+                <th role="columnheader" scope="col">Soupiska</th>
+                <th role="columnheader" scope="col">Stav</th>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
         <?php
 foreach ($enrollments as $enrollment):
     ?>
-        <tr>
-            <td><?=
+        <tr role="row">
+            <td role="cell" class="app-program-card-title"><?=
     clubProgramPageH($enrollment['prijmeni'].' '.$enrollment['jmeno'])
     ?></td>
-            <td><?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Program</span><?=
     clubProgramPageH($enrollment['program_name'].' / '.$enrollment['offer_name'])
     ?><div class="small"><code><?=
     clubProgramPageH($enrollment['public_code'])
     ?></code></div></td>
-            <td><?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Platnost účasti</span><?=
     clubProgramPageH($enrollment['valid_from'].' – '.$enrollment['valid_to'])
     ?></td>
-            <td><?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Soupiska</span><?=
     clubProgramPageH($enrollment['team_name'])
     ?><div class="small text-muted"><?php
 if ($enrollment['roster_status'] !== null):
@@ -197,7 +210,7 @@ if ($enrollment['roster_status'] !== null):
         ?>Členství nenalezeno<?php
     endif;
     ?></div></td>
-            <td><?=
+            <td role="cell"><span class="d-md-none d-block fw-semibold small" aria-hidden="true">Stav</span><?=
     clubProgramPageH(clubProgramAccountEnrollmentLabel($enrollment))
     ?></td>
         </tr>
@@ -206,7 +219,7 @@ endforeach;
 ?>
         <?php
 if ($enrollments === []):
-    ?><tr><td colspan="5" class="text-muted">Zatím není aktivována žádná účast. Stav přihlášky a platby najdete výše.</td></tr><?php
+    ?><tr role="row"><td role="cell" colspan="5" class="text-muted">Zatím není aktivována žádná účast. Stav přihlášky a platby najdete výše.</td></tr><?php
 endif;
 ?>
         </tbody>

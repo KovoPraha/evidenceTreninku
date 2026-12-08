@@ -1,0 +1,31 @@
+# KIS-MOBILE-01 — ověření auditu a první etapy
+
+Datum 8. 12. 2026. Aplikační základ `45d071f23b88e9aa0d68884ebb10e174810ab9bc`. [Plán a nálezy](../../KIS_MOBILNI_AUDIT_2026-12-08.md). Na produkci jsme pouze načítali veřejné stránky. Přihlášené scénáře a zápisy proběhly v izolované MariaDB 10.4.32 se syntetickými daty projektu a 176 migracemi. PHP 8.2.12, Playwright CLI 0.1.25, Chromium s profilem Android a WebKit s profilem iPhone na Windows. Snímky přihlášených stránek obsahují jen syntetické osoby a objednávky.
+
+## Výchozí stav a šířky
+
+Při 360 × 800, 390 × 844, 430 × 932 a 1440 × 900 CSS px se měřila šířka dokumentu, skutečný `scrollX` po pokusu posunout stránku a šířky jednotlivých vnitřních posuvů. Rozměry dotykových cílů vychází z jejich obdélníku. U radio voleb je dotykovým cílem popisek, který volbu obaluje. Samostatná kontrola kliknutím ověřila význam interakce.
+
+- Produkční veřejné přihlášení rodiče a trenéra, vstup sportovce, registrace a katalog byly měřeny bez zápisů. Na 360, 390 a 430 px v emulaci nebyl při pokusu o posun stránky nenulový `scrollX`. Produkční 1440 px vzorek se také vešel.
+- Výchozí syntetické Moje kroužky na 390 px měly dva vnitřní posuvy (364/507 a 364/380 px). Po změně karet byly oba odstraněny. V syntetickém Sportovním přehledu a administraci některé záměrné vnitřní posuvy zůstávají. Historie vazeb soupisek na 390 px měla vnitřní posuv 364/498 px a druhá tabulka 332/414 px.
+- Při doplnění starších polí místní testovací databáze se některé prvotní průchody přesměrovaly nebo skončily chybou. S opravenou syntetickou výbavou prošla konečná matice Chromium ve všech čtyřech šířkách.
+
+## První etapa
+
+| Kontrola | Výsledek | Důkaz a hranice |
+| --- | --- | --- |
+| Přihlášené Chromium 360, 390 a 430 px | PASS 48/48 | Na každé šířce 16 očekávaných obrazovek po přihlášení jako rodič, trenér, vedoucí sportu a registrář. Vše HTTP 200, bez posuvu celého dokumentu, včetně naplněných seznamů a formuláře úprav tréninku. |
+| Desktop Chromium 1440 × 900 | PASS 16/16 | Stejné čtyři role a 16 očekávaných obrazovek, HTTP 200 a `scrollX=0`. Moje kroužky vykreslují tabulku na desktopu a karty na mobilu z jediného zdroje údajů. |
+| Dotykové průchody 390 × 844 | PASS 9/9 | Přihlášení rodiče; otevření účtového menu a kroužků; uložení omluvy s viditelným stavem; přihlášení sportovce a odkaz Můj sport; rezervace a zrušení náhrady; pracovní menu, odkrytí důvodu a uložení docházky; otevření úpravy tréninku; otevření plánovacího formuláře; vyhledání člena a otevření soupisek. Na soupisce se 40 osobami bylo tlačítko Uložit docházku vysoké 48 px a dostupné při posunu. |
+| WebKit v profilu iPhone | PASS veřejné stránky 15/15 | Pět veřejných tras při každé ze tří šířek. Bez posuvu celého dokumentu. Přihlášení přes místní nezabezpečený HTTP transport narazilo na SSL chybu testovacího prostředí. |
+| Cílené PHP regrese | PASS | 60 testů / 380 assertions. Docházka, náhrady, RSVP, stav účasti a rodinný přístup. |
+| Úplná místní sada `composer test` | TIMEOUT | Výchozí časový limit Composeru 300 sekund. Rozhodující výsledek úplné sady doplní CI. |
+| Zápisy mimo syntetickou docházku, omluvu a náhrady | NOT RUN | Nová registrace s poštou, nová skutečná objednávka nebo platba, zápis změny plánu, úprava tréninku a mutace soupisek či členů. Jejich obrazovky jsou součástí matice. |
+| Fyzická zařízení a přihlášená produkční přejímka | NOT RUN | Na iPhonu se Safari a Androidu s Chrome ověřit mobilní menu a zobrazení při otevřené klávesnici, automatické vyplňování přihlášení, omluvu a náhradu, dlouhou docházku s uložením a posuv administrativních tabulek. |
+| Merge a produkční nasazení | NOT RUN | První etapa určená k revizi. |
+
+## Snímky
+
+- [Výchozí veřejné přihlášení](pred-prihlaseni.png), [výchozí Moje kroužky](pred-krouzky.png), [výchozí správa soupisek](pred-soupisky.png).
+- [Návrh pro rodiče, trenéry a administraci](navrh.png).
+- [Karty kroužků po úpravě](po-krouzky.png) a [docházka po úpravě s dostupným uložením](po-dochazka.png).

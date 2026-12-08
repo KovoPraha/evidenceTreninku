@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-MOBILE-01
+
+Audit a první etapa K OVĚŘENÍ, navazující návrh KONCEPT. Vlastník vývoj KIS, větev `codex/kis-mobile-audit-20261208`. První etapa zahrnuje přehled, menu, kroužky, docházku, plánovač a popisky posuvu. Další krok je revize, fyzická přejímka a rozhodnutí o větším mobilním přepracování. [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
+
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).
