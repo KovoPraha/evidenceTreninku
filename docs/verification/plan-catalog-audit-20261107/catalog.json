@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-mobile-audit-20261208",
+      "path": "docs/KIS_MOBILNI_AUDIT_2026-12-08.md",
+      "title": "Audit a zlepšení mobilního KIS",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "KIS-MOBILE-01",
+      "disposition": "Audit a první úpravy v revizi, skutečné telefony a vydání otevřené.",
+      "evidence": ["docs/verification/kis-mobile-20261208/RESULTS.md"]
+    },
+    {
       "id": "PL-training-telegram-20261201",
       "path": "docs/TRAINING_TELEGRAM_CONCEPT_2026-12-01.md",
       "title": "KIS integrace klubového asistenta a Rickyho",

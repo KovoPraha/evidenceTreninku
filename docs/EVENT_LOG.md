@@ -4,6 +4,12 @@
 
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířeno individuální založení ve Správě sportovců. Cílené testy, syntetický prohlížečový zápis a kontrola rolí PASS. Předáno v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 
+8. 12. 2026 · KIS-MOBILE-01 · Vlastník povolil sloučení a produkční vydání po zeleném CI, následně ověřit mobil na živém webu. [Rozsah vydání](KIS_MOBILNI_AUDIT_2026-12-08.md#schválené-vydání-první-etapy).
+
+8. 12. 2026 · KIS-MOBILE-01 · Po předložení auditu a návrhu dokončena první sada úprav a předána v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+
+8. 12. 2026 · KIS-MOBILE-01 zahájen. [Rozsah a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
+
 PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Doplněno uvítání pro obě cesty aktivace a trvalý vstup do karty. Lokální testy pokryly také návrat po skončení nabídky. [Plán a ověření](club-programs.md#prvni-navsteva-02).

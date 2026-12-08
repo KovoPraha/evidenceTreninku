@@ -4,6 +4,10 @@
 
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířit existující kontrolované založení osoby. Vložení řádku jen předvyplní formulář; jednotná potvrzovací cesta zachová kontrolu shod, šifrované uložení a audit. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 
+## D2026-12-08-KIS-MOBILE
+
+Vývoj KIS zvolil úpravy společného responzivního webu. Jeden formulář a jeden zdroj dat na obrazovku zachovají původní pravidla akcí. První etapa řeší nejbližší časté kroky a vnitřní posuv kroužků. Pro denní agendu a hromadnou správu se připraví samostatné rozložení se stejnými rolemi a akcemi. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).

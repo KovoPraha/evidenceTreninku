@@ -388,7 +388,8 @@ function sortLink(string $key, string $label): string
                 </button>
                 <span class="text-muted small">Pro úpravu jednoho sportovce klikněte na tužku. Zaškrtávátka slouží pro hromadné akce.</span>
             </div>
-            <div class="table-wrap">
+            <p class="d-md-none small text-muted px-2 pt-2 mb-2">Posunutím tabulky do strany zobrazíte další sloupce a akce.</p>
+            <div class="table-wrap" role="region" aria-label="Seznam sportovců" tabindex="0">
             <table class="table table-sm table-hover align-middle mb-0 sticky-head">
                 <thead class="table-dark">
                     <tr>
