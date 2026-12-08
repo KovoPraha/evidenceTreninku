@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once __DIR__.'/training_closure.php';
+require_once __DIR__.'/training_plan_coaches.php';
 require_once __DIR__.'/staff_record_list.php';
 
 function trainingDayPlan(PDO $pdo, int $actor, int $planId): array

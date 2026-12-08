@@ -35,10 +35,12 @@ state = dict(runtime=str(runtime), datadir=os.environ["EVIDENCE_PERFORMANCE_DATA
 routes = ["sportovec_treninky.php", "moje_treninky.php", "sprava_treninku.php", "ajax_sportovec_treninky.php", "includes/athlete_profile_read.php", "hlavicka.php", "pracovni_pozice.php"]
 originals = {p: (root / p).read_bytes() for p in routes}
 baselines = {p: subprocess.check_output(["git", "show", base + ":" + p], cwd=root) for p in routes}
-# Shared header evolved after the historical workspace CSS baseline. Keep its
-# current reviewed source identical in both variants; this comparison owns only
-# the workspace stylesheet removal.
-baselines["hlavicka.php"] = originals["hlavicka.php"]
+# This comparison owns the workspace stylesheet. Share the current header and athlete page.
+for route in ("hlavicka.php", "sportovec_treninky.php"):
+    baselines[route] = originals[route]
+baselines["pracovni_pozice.php"] = subprocess.check_output(
+    ["php", "tests/Support/WorkspaceAssetsSourceContract.php", "--before-source"], cwd=root
+)
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
 source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in routes + ["includes/athlete_profile_read.php", "includes/sports_activity.php", "includes/sports_activity_overview_read.php"]}
 (safe / "source-identity.json").write_text(json.dumps(dict(baseline_sha=base, optimized_sha=head,

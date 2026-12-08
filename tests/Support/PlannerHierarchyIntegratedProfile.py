@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[2]
 base = os.environ.get("PLANNER_BASE_SHA", "")
@@ -128,7 +129,11 @@ def browser(variant, role):
     script.write_text(template)
     report = result(cli(session, "run-code", "--filename=" + str(script)))
     assert report["complete"] and len(report["cases"][0]["samples"]) == 13
-    assert all(not s["console_errors"] and not s["failed_requests"] for s in report["cases"][0]["samples"])
+    for sample in report["cases"][0]["samples"]:
+        if sample["console_errors"] or sample["failed_requests"]:
+            failures = [(urlsplit(r["url"]).hostname, r["error"]) for r in sample["failed_requests"]]
+            error_types = [re.split(r"[: (]", error, maxsplit=1)[0] for error in sample["console_errors"]]
+            raise RuntimeError(f"Planner browser errors ({variant}, {role}): console={error_types}; requests={failures}")
     (output / f"browser-{role}-{variant}.json").write_text(json.dumps(report))
     cli(session, "close")
     sessions.remove(session)

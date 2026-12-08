@@ -27,6 +27,10 @@
 
 GitHub kontrola plánovače na `32def13d` skončila před měřením na kontrole hashe upraveného `planovac.php` ([běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48089031344)). Profil eviduje hash aktuálního plánovače a vazeb pro obě varianty. Porovnání nezměněných zdrojů, HTML a zápisů do DB zůstává součástí ověření.
 
+Na `53f5d911` prošla [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271394) a [PHPStan se stylem](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271410). Historické profily [Bootstrapu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271686) a [pracovního rozcestníku](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271371) narazily na nový zdroj stránky sportovce. Obě varianty nyní sdílejí aktuální aplikaci a do srovnávací varianty se vrací pouze původní duplicitní CSS odkaz. [Profil plánovače](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271859) po přijetí změny zdroje zastavil běh na Chrome chybě; nový výstup označuje variantu a roli a uvádí hostitele a typ selhání bez adres s přihlašovacími údaji.
+
+[Historické profily čtení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271634) při kopírování sdíleného čtení vyžadují i nový pomocný soubor a očekávají jednu novou tabulku a migraci. Historické zdrojové soubory mají své původní revize. Lokální testy porovnání CSS mají 2/2 PASS a obnova duplicitního odkazu splnila kontrolu shody ostatního zdroje.
+
 Stav GitHub kontrol je v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607/checks).
 
 Rozsah a rozhodnutí o rolích: [D2026-12-08-01](../../DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu).

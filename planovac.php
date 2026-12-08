@@ -987,9 +987,6 @@ $oldestPendingDate = $pendingSummary['oldest_date'];
 ?>">
                 <input type="hidden" name="kopirovat_jen_moje" value="<?= $filterJenMoje ? '1' : '0'
 ?>">
-                <?php if (!staffActivePositionIs('sports_lead')): ?>
-                    <p class="form-text">V nových termínech budete přiřazeni vy. Celé obsazení může zkopírovat vedoucí sportu.</p>
-                <?php endif; ?>
                 <input type="hidden" name="kopirovat_trener_id" value="<?= $filterTrener ?>">
                 <input type="hidden" name="kopirovat_skupina_id" value="<?= $filterSkupina
 ?>">
