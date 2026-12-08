@@ -20,11 +20,13 @@
 | Opakování a kopie týdne | PASS 8 kontrol. Dvě opakování, úplná kopie obsazení vedoucím a kopie pod vlastním účtem běžným spolutrenérem. |
 | Fronta připomínek v izolované DB | PASS. Dvě položky, při opakování nula nových, odebraný trenér neprošel kontrolou pro doručení, starší klíč fungoval. Bez odesílání. |
 | Profil čtení `php tests/Support/TrainingDayChoicesProfile.php` | PASS 12 scénářů na SQLite a 12 na MariaDB 10.4.32, shoda pořadí a transakčních výsledků pro starší data. Jeden dotaz na dostupnost tabulky, např. 153 → 7 SQL pro neprázdný běžný výběr. |
-| Cílené PHPUnit | PASS 96 testů a 2 989 tvrzení. Pokrývá docházku, verze zápisů, kolize, práva, plánovač, náhrady a návazné čtení. |
+| Cílené PHPUnit | PASS 116 testů a 3 281 tvrzení. Pokrývá docházku, verze zápisů, kolize, práva, plánovač, náhrady, návazné čtení a katalog migrací včetně opakování a kontraktu záloh. |
 | Projektové kontroly | PASS `composer validate --strict`, `composer style:check`, PHPStan na změněném PHP, `php tools/check-current-docs.php` a `git diff --check`. |
 | Celá sada na Windows | První běh přes Composer překročil 300 s. HTTP test Telegramu používá symlink a `/dev/null`, místní Windows běh jej nedokončil. Rozhodující je Linux CI. |
 | Přihlášená přejímka po vydání | NOT RUN. Ověřit více trenérů na klubovém termínu, otevření téže soupisky ze dvou účtů, jednu uloženou a následně opravenou docházku, přehled CSV/XLS a doručování případných připomínek. |
 
 GitHub kontrola plánovače na `32def13d` skončila před měřením na kontrole hashe upraveného `planovac.php` ([běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48089031344)). Profil eviduje hash aktuálního plánovače a vazeb pro obě varianty. Porovnání nezměněných zdrojů, HTML a zápisů do DB zůstává součástí ověření.
+
+Stav GitHub kontrol je v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607/checks).
 
 Rozsah a rozhodnutí o rolích: [D2026-12-08-01](../../DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu).

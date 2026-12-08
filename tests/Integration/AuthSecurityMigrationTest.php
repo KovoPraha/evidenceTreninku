@@ -199,7 +199,7 @@ final class AuthSecurityMigrationTest extends TestCase
                 '20261203123000_tv_screen_name',
                 '20261205090000_program_first_visit',
                 '20261207180000_shop_welcome_guides',
-
+                '20261208110000_training_plan_coaches',
             ],
             array_keys($catalog)
         );
@@ -211,6 +211,8 @@ final class AuthSecurityMigrationTest extends TestCase
         self::assertTrue($this->tableExists($pdo, 'child_access_events'));
         self::assertTrue($this->tableExists($pdo, 'training_rsvps'));
         self::assertTrue($this->tableExists($pdo, 'training_rsvp_events'));
+        self::assertTrue($this->tableExists($pdo, 'training_plan_coaches'));
+        self::assertTrue($this->indexExists($pdo, 'idx_training_plan_coaches_trainer'));
         self::assertTrue($this->tableExists($pdo, 'email_log'));
         self::assertTrue($this->tableExists($pdo, 'public_profile_access_tokens'));
         self::assertTrue($this->tableExists($pdo, 'cviky'));
