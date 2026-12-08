@@ -2572,8 +2572,8 @@
       "primary": true,
       "role": "plan",
       "status": "PARTIAL",
-      "registry": "MAKEUP-AUTO-01",
-      "disposition": "Původní náhrady nasazené a ověřené; oddíl MAKEUP-AUTO-01 je nový připravený návrh bez implementace.",
+      "registry": "P08 + MAKEUP-AUTO-01 + MAKEUP-AGE-01",
+      "disposition": "Původní náhrady a automatika mají doložené vydání. MAKEUP-AGE-01 má analýzu a veřejnou inventuru; interní inventura a schválení věkových kategorií otevřené.",
       "evidence": [
         "docs/verification/makeup-audit-20261106/RESULTS.md"
       ]

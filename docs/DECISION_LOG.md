@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-08-MAKEUP-AGE
+
+Vlastník zadal rovnost věkových kategorií, odstranění podmínky zaplacení a schválení přehledu před implementací. Předložený koncept staví jako výchozí variantu přesnou rovnost uložených ročníků. Pokud se při potvrzení ukáže věcný rozdíl mezi stejně širokými skupinami, použije se jedno explicitní přiřazení kategorie. Důvodem je průnik devíti nastavených rozsahů a samostatný účel ročníkových pravidel pro přihlášení. Potvrzení konceptu, případných výjimek a přechodu dosud otevřené. [Analýza](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
