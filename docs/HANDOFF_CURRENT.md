@@ -1,7 +1,7 @@
 # Aktuální session handoff
 
-PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
-
+- MAKEUP-AGE-01 · Pokračovat čtením neveřejných nabídek včetně Kunratic a poté implementací bez podmínky úhrady. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+- PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).

@@ -1,5 +1,11 @@
 # Deník událostí projektu
 
+8. 12. 2026 · MAKEUP-AGE-01 · Vlastník potvrdil přesnou shodu ročníků včetně kategorií 4–6 a 6–10 let a jinou docházkovou skupinu. Před implementací bez platební podmínky probíhá interní inventura. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
+8. 12. 2026 · MAKEUP-AGE-01 · Ověřeno 26 zveřejněných kroužků a 78 variant podle ročníků; před implementací je otevřený interní výpis a schválení kategorií. [Výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
+8. 12. 2026 · MAKEUP-AGE-01 · Zahájena čtecí analýza náhrad podle věkových skupin. [Rozsah](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
 PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Doplněno uvítání pro obě cesty aktivace a trvalý vstup do karty. Lokální testy pokryly také návrat po skončení nabídky. [Plán a ověření](club-programs.md#prvni-navsteva-02).

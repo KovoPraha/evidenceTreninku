@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-08-MAKEUP-AGE
+
+Vlastník 8. 12. potvrdil rovnost obou ročníků včetně věku 4–6 a 6–10 let. Náhrada musí mířit do jiné skutečné docházkové skupiny. Důvodem přesné shody jsou překryvy devíti nastavených rozsahů. Před implementací bez ověřování úhrady se ověří neveřejné nabídky včetně Kunratic. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
 PRVNI-NAVSTEVA-03 · Na kartě se čte současná publikovaná verze podle zaplaceného produktu. Objednávka a členství mají odlišné účetní toky, které určují první oprávněný okamžik pro zprávu. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Uvítání patří do existujícího potvrzení o aktivaci. Odkaz na aktuální kartu zabrání tomu, aby po změně termínu či srazu rodina vycházela ze starých údajů v e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
