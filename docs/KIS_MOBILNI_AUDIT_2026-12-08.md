@@ -42,6 +42,6 @@ KIS používá společné PHP stránky, Bootstrap, `app-ui.css` a lokální styl
 
 ## Předání první etapy
 
-Změny jsou zaměřené na prezentaci do 767,98 CSS px. Obsah a akce kroužků vykresluje stejná tabulka v mobilním a desktopovém rozvržení. Docházka používá původní formulář; starší prohlížeč bez selektoru `:has()` ponechá pole důvodu viditelné. Produkční vydání a fyzická přejímka jsou otevřené. Zbytek návrhu zahrnuje denní agendu, sjednocení práce s termíny a kartové zobrazení členů a soupisek.
+Změny jsou zaměřené na prezentaci do 767,98 CSS px. Obsah a akce kroužků vykresluje stejná tabulka v mobilním a desktopovém rozvržení. Docházka používá původní formulář; starší prohlížeč bez selektoru `:has()` ponechá pole důvodu viditelné. Implementace a důkazy byly odeslány v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Produkční vydání a fyzická přejímka jsou otevřené. Zbytek návrhu zahrnuje denní agendu, sjednocení práce s termíny a kartové zobrazení členů a soupisek.
 
 [Matice testů, snímky a meze](verification/kis-mobile-20261208/RESULTS.md).
