@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Ruční založení osoby má ověřený jednosloupcový formulář a je předané v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+KIS-MANUAL-PERSON-01 NASAZENO · [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) → `57d552cb` po 11/11 CI. [Chráněné vydání 48102333381](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48102333381) SUCCESS na `57d552cba3d82be26b7bccdb2d3a0a121eccb11d` v 17:14 CET. Ověřená záloha, příprava klíče, migrace `current=true`, `pending=[]`, kontrola VS, aktivace a HTTP smoke PASS. `uat_schvaleno=false`, `importovat_krouzky=false`. Čtecí postcheck: index a login 200, anonymní Správa sportovců 302 na login. Přihlášená produkční přejímka otevřená. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 
 KIS-MOBILE-01 · Audit a první mobilní úpravy v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Vydání schváleno po zeleném CI, fyzická přejímka otevřená. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 
@@ -46,7 +46,7 @@ BAR-PHOTO-SCREEN-01 NASAZENO, TV UAT OTEVŘENÉ: [PR #521](https://github.com/Ko
 
 BAR-CHECKOUT-TABLET-01 NASAZENO: [PR #519](https://github.com/KovoPraha/evidenceTreninku/pull/519) sloučený jako `e647b7bf`, [deploy 45156963794](https://github.com/KovoPraha/evidenceTreninku/actions/runs/45156963794) SUCCESS na stejném SHA; produkční záloha, migrace a HTTP smoke PASS. Přihlášené UAT obsluhy na skutečném tabletu NOT RUN. [Plán](BAR_INTEGRATION_PLAN_2026-11-05.md#bar-checkout-tablet-01--kompaktní-pokladna-na-tabletu-23-11-2026), [registr](WORK_PLAN_CURRENT.md#bar-checkout-tablet-01--kompaktní-pokladna-baru-23-11-2026), [ověření](verification/bar-checkout-tablet-20261123/RESULTS.md).
 
-Aktualizováno 1. 12. 2026 (Europe/Prague). Poslední ověřený produkční deploy je [46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) na `94536963d0f05479ab10945cc0c1240f7c7a3dce` (UI-UX-AUDIT-01 + SEC02): SUCCESS, ověřená záloha, migrace, aktivace a HTTP smoke 200. Vstupy `uat_schvaleno=false`, `importovat_krouzky=false`; import kroužků přeskočen. Navazující dokumentační PR web nenasazuje a lidské UAT zůstává otevřené.
+Historický snímek 1. 12. 2026 (Europe/Prague). Ověřený produkční deploy byl [46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) na `94536963d0f05479ab10945cc0c1240f7c7a3dce` (UI-UX-AUDIT-01 + SEC02): SUCCESS, ověřená záloha, migrace, aktivace a HTTP smoke 200. Vstupy `uat_schvaleno=false`, `importovat_krouzky=false`; import kroužků přeskočen. Navazující dokumentační PR web nenasazuje a lidské UAT zůstává otevřené.
 
 ## Poslední vydané řezy a otevřená přejímka
 
