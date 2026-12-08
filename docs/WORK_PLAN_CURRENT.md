@@ -2,7 +2,7 @@
 
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
-IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ · Správa sportovců, individuální zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Další krok je kontrola PR; vydání a klubová přejímka otevřené.
+IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ · Správa sportovců, individuální zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606); vydání a klubová přejímka otevřené.
 
 PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
 

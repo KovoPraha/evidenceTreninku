@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Syntetický průchod Správa sportovců → Přidat osobu při 390 px PASS. Další krok je kontrola PR, po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Syntetický průchod Správa sportovců → Přidat osobu při 390 px PASS. Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
