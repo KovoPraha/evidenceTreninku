@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+8. 12. 2026 · KIS-MOBILE-01 · Vlastník povolil sloučení a produkční vydání po zeleném CI, následně ověřit mobil na živém webu. [Rozsah vydání](KIS_MOBILNI_AUDIT_2026-12-08.md#schválené-vydání-první-etapy).
+
 8. 12. 2026 · KIS-MOBILE-01 · Po předložení auditu a návrhu dokončena první sada úprav a předána v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 
 8. 12. 2026 · KIS-MOBILE-01 zahájen. [Rozsah a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).

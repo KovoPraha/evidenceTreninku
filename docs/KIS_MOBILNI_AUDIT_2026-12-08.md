@@ -45,3 +45,9 @@ KIS používá společné PHP stránky, Bootstrap, `app-ui.css` a lokální styl
 Změny jsou zaměřené na prezentaci do 767,98 CSS px. Obsah a akce kroužků vykresluje stejná tabulka v mobilním a desktopovém rozvržení. Docházka používá původní formulář; starší prohlížeč bez selektoru `:has()` ponechá pole důvodu viditelné. Implementace a důkazy byly odeslány v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Produkční vydání a fyzická přejímka jsou otevřené. Zbytek návrhu zahrnuje denní agendu, sjednocení práce s termíny a kartové zobrazení členů a soupisek.
 
 [Matice testů, snímky a meze](verification/kis-mobile-20261208/RESULTS.md).
+
+## Schválené vydání první etapy
+
+Vlastník 8. 12. 2026 povolil opravit případné chyby kontrol, po zeleném CI sloučit [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), nasadit první etapu a ověřit živý mobilní web. Před sloučením zkontrolovat celý výsledek kontrol přesného head commitu a změny souběžně sloučených PR. Produkční vydání poběží chráněným workflow `deploy-production.yml` z ověřeného `main` s `potvrzeni=NASADIT`, `uat_schvaleno=false` a `importovat_krouzky=false`.
+
+Po vydání ověřit stav a SHA workflow, zálohu, migrace, aktivaci a základní HTTP kontrolu. Na webu `https://kis.kovopraha.cz` ověřit živý asset, veřejné mobilní trasy a nabídku ve šířkách 360, 390 a 430 px plus desktop. Přihlášené zobrazení prověřit čtením podle dostupných oprávněných účtů. Produkční ověření nevyžaduje zápisy docházky, rezervací, plateb ani novou přípravu testovacích dat.

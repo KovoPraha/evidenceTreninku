@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-MOBILE-01 · Audit a první mobilní úpravy v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Vydání a fyzická přejímka otevřené. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+KIS-MOBILE-01 · Audit a první mobilní úpravy v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Vydání schváleno po zeleném CI, fyzická přejímka otevřená. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 
 PRVNI-NAVSTEVA-03 · Administrace pokynů a jejich zobrazení po nákupu jsou připravené v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602). Produkční vydání otevřené. [Plán](club-programs.md#prvni-navsteva-03).
 
