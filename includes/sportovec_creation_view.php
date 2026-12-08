@@ -1,6 +1,17 @@
 <?php
-$hasExactMatch = ($createPreview['level'] ?? null) === PERSON_MATCH_EXACT;
-?>
+
+declare(strict_types=1);
+
+function sportovecCreationRender(
+    int $createdPersonId,
+    array $createInput,
+    string $createError,
+    string $createNotice,
+    ?array $createPreview,
+    string $createReviewCode
+): void {
+    $hasExactMatch = ($createPreview['level'] ?? null) === PERSON_MATCH_EXACT;
+    ?>
 <section class="card section-card mb-4" id="create-card" aria-labelledby="create-person-title">
     <h2 class="card-header bg-success text-white fs-6 mb-0" id="create-person-title">
         <i class="bi bi-person-plus-fill me-1" aria-hidden="true"></i>Přidat osobu
@@ -89,3 +100,5 @@ $hasExactMatch = ($createPreview['level'] ?? null) === PERSON_MATCH_EXACT;
         </form>
     </div>
 </section>
+<?php
+}

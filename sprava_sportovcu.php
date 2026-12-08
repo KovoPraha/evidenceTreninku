@@ -3,6 +3,7 @@ require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/sportovec_status_lib.php';
 require_once __DIR__ . '/includes/sportovec_creation.php';
+require_once __DIR__ . '/includes/sportovec_creation_view.php';
 require_once __DIR__ . '/includes/sportovec_editor.php';
 require_once __DIR__ . '/includes/sportovec_directory_read.php';
 
@@ -92,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['person_creation_key'] ??= bin2hex(random_bytes(32));
                 $createReviewCode = sportovecCreationReviewCode($data, $match, $_SESSION['person_creation_key']);
                 $createPreview = $match;
-                $createNotice = 'Kontrola proběhla. Údaje uložte výslovným potvrzením.';
+                $createNotice = 'Osoba zatím nebyla založena. Pokud údaje souhlasí, potvrďte založení.';
             }
         } catch (DomainException $exception) {
             http_response_code(403);
@@ -323,7 +324,7 @@ function sortLink(string $key, string $label): string
     </div>
 
     <?php if (roleAtLeast('admin')): ?>
-        <?php require __DIR__ . '/includes/sportovec_creation_view.php'; ?>
+        <?php sportovecCreationRender($createdPersonId, $createInput, $createError, $createNotice, $createPreview, $createReviewCode); ?>
     <?php endif; ?>
 
     <!-- Filtr -->
