@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, následuje revize a CI.
+TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, revize a CI v [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).

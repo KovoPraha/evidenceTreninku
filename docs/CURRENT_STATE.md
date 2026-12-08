@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-TRAINING-PLAN-COACHES-01 · K OVĚŘENÍ, vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
+TRAINING-PLAN-COACHES-01 · K OVĚŘENÍ v [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
 PRVNI-NAVSTEVA-03 · Administrace pokynů a jejich zobrazení po nákupu jsou připravené v [PR #602](https://github.com/KovoPraha/evidenceTreninku/pull/602). Produkční vydání otevřené. [Plán](club-programs.md#prvni-navsteva-03).
 

@@ -6,7 +6,7 @@
 
 Rozšířit existující termín o více trenérů. Ověřit zápis a úpravu, rozvrh, role, docházku, RSVP, oznámení, exporty a kolize. Prověřit vazební tabulku se zachováním dosavadního trenéra, ID termínu a soupisek. Samostatné termíny by rozdělily docházku a obsadily stejné místo vícekrát.
 
-Akceptace na izolované syntetické databázi: jeden, dva a tři trenéři, změna a odebrání, sdílený termín v agendě, odpovídající přístup k soupisce a docházce, starý termín, kolize místa a soupisky. Závislosti: plánování #508, docházka E4-06, řízené migrace. [Rozhodnutí](DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu). [Výsledky místní přejímky](verification/training-plan-coaches-20261208/RESULTS.md). Další krok: revize a CI v GitHub PR, poté rozhodnutí o vydání a přihlášená přejímka v KIS.
+Akceptace na izolované syntetické databázi: jeden, dva a tři trenéři, změna a odebrání, sdílený termín v agendě, odpovídající přístup k soupisce a docházce, starý termín, kolize místa a soupisky. Závislosti: plánování #508, docházka E4-06, řízené migrace. [Rozhodnutí](DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu). [Výsledky místní přejímky](verification/training-plan-coaches-20261208/RESULTS.md). Implementace pushnuta jako `c461c1c1` v [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607). Další krok: revize a CI, poté rozhodnutí o vydání a přihlášená přejímka v KIS.
 
 ## KIS-ROSTER-CALENDAR-01 — veřejný a osobní kalendář (26. 11. 2026)
 
