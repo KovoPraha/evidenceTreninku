@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/training_bot.php';
+require_once __DIR__ . '/training_plan_coaches.php';
 require_once __DIR__ . '/club_makeup.php';
 
 /** Server-owned mapping; never accept an arbitrary trainer id from Telegram. */
@@ -75,9 +76,10 @@ function trainingBotPlans(PDO $pdo, string $telegramUser, string $from, string $
     if ($from > $to || (new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days > 31) {
         throw new InvalidArgumentException('Neplatný rozsah plánů.');
     }
-    $q = $pdo->prepare("SELECT id,datum AS date,cas_od AS time,kategorie AS category,nazev AS label FROM planovane_treninky
-        WHERE trener_id=? AND stav='planovany' AND trenink_id IS NULL AND datum BETWEEN ? AND ? ORDER BY datum DESC,cas_od,id LIMIT 51");
-    $q->execute([$actor, $from, $to]);
+    $match = trainingPlanCoachMatch($pdo, 'p', $actor);
+    $q = $pdo->prepare("SELECT id,datum AS date,cas_od AS time,kategorie AS category,nazev AS label FROM planovane_treninky p
+        WHERE $match AND stav='planovany' AND trenink_id IS NULL AND datum BETWEEN ? AND ? ORDER BY datum DESC,cas_od,id LIMIT 51");
+    $q->execute([$from, $to]);
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     if (count($rows) > 50) {
         throw new InvalidArgumentException('Zúžte výběr na konkrétní den.');
@@ -93,10 +95,10 @@ function trainingBotPlans(PDO $pdo, string $telegramUser, string $from, string $
 function trainingBotOwnedPlan(PDO $pdo, int $actor, int $planId): array
 {
     $lock = $pdo->inTransaction() && $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
-    $q = $pdo->prepare('SELECT * FROM planovane_treninky WHERE id=? AND trener_id=?' . $lock);
-    $q->execute([$planId, $actor]);
+    $q = $pdo->prepare('SELECT * FROM planovane_treninky WHERE id=?' . $lock);
+    $q->execute([$planId]);
     $plan = $q->fetch(PDO::FETCH_ASSOC);
-    if (!$plan) {
+    if (!$plan || !in_array($actor, trainingPlanCoachIds($pdo, $planId, (int)$plan['trener_id'], $lock !== ''), true)) {
         throw new DomainException('Plán není pro tento účet dostupný.', 403);
     }
     if ($plan['stav'] !== 'planovany' || $plan['trenink_id'] !== null) {
@@ -180,7 +182,11 @@ function trainingBotPlannedSubmit(PDO $pdo, array $input): array
         $pdo->prepare('INSERT INTO treninky(datum,delka,kategorie,napln,poznamka,obrazky) VALUES(?,?,?,?,?,?)')
             ->execute([$plan['datum'], $t['duration_minutes'] / 60, $plan['kategorie'], $t['content'], 'Přes bota', '[]']);
         $id = (int) $pdo->lastInsertId();
-        $pdo->prepare('INSERT INTO trenink_trener(trenink_id,trener_id) VALUES(?,?)')->execute([$id, $actor]);
+        $plannedCoaches = trainingPlanCoachIds($pdo, $data['plan_id'], (int)$plan['trener_id'], true);
+        $insertCoach = $pdo->prepare('INSERT INTO trenink_trener(trenink_id,trener_id) VALUES(?,?)');
+        foreach (trainingPlanRecordingCoaches($pdo, $plannedCoaches, $actor) as $coach) {
+            $insertCoach->execute([$id, $coach]);
+        }
         $attendance = $pdo->prepare('INSERT INTO trenink_sportovec(trenink_id,sportovec_id) VALUES(?,?)');
         foreach ($t['participant_ids'] as $person) {
             $attendance->execute([$id, $person]);

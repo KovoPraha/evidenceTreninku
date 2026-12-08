@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/session_security.php';
+require_once __DIR__ . '/includes/training_plan_coaches.php';
 /**
  * sportovec_treninky.php
  * Veřejná karta sportovce – přístup přes hash (bez přihlášení)
@@ -398,6 +399,7 @@ $planKatMeta = [
     'plavani'   => ['label' => 'Plavání',   'bgcls' => 'badge-teal',           'icon' => 'bi-water'],
 ];
 try {
+    $planCoachNames = trainingPlanCoachNamesSql($pdo, 'pt');
     $stmtPl = $pdo->prepare("
         SELECT pt.*, sk.nazev AS skupina_nazev,
                COALESCE(
@@ -407,10 +409,9 @@ try {
                     WHERE ptp2.plan_id = pt.id),
                    (SELECT ps3.nazev FROM podskupiny ps3 WHERE ps3.id = pt.podskupina_id)
                ) AS podskupiny_nazvy,
-               t.jmeno AS trener_jmeno
+               $planCoachNames AS trener_jmeno
         FROM planovane_treninky pt
         LEFT JOIN skupiny sk ON sk.id = pt.skupina_id
-        LEFT JOIN treneri t  ON t.id  = pt.trener_id
         WHERE pt.stav = 'planovany'
           AND pt.datum >= CURDATE()
           AND pt.skupina_id IN (

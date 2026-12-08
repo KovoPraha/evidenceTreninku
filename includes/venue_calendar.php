@@ -1,5 +1,8 @@
 <?php
+
 declare(strict_types=1);
+
+require_once __DIR__ . '/training_plan_coaches.php';
 
 final class VenueCalendarException extends RuntimeException
 {
@@ -29,10 +32,9 @@ function venueCalendarUnreservedPlans(PDO $pdo, string $from, string $to, ?int $
         $parameters[] = $venueId;
     }
     $statement = $pdo->prepare(
-        'SELECT pt.*,sp.nazev AS sport_nazev,t.jmeno AS trener_jmeno,sk.nazev AS skupina_nazev '
+        'SELECT pt.*,sp.nazev AS sport_nazev,' . trainingPlanCoachNamesSql($pdo, 'pt') . ' AS trener_jmeno,sk.nazev AS skupina_nazev '
         . 'FROM planovane_treninky pt '
         . 'LEFT JOIN sportovist sp ON sp.id=pt.sportoviste_id '
-        . 'LEFT JOIN treneri t ON t.id=pt.trener_id '
         . 'LEFT JOIN skupiny sk ON sk.id=pt.skupina_id '
         . 'WHERE ' . implode(' AND ', $where) . ' ORDER BY pt.datum,pt.cas_od,pt.id'
     );

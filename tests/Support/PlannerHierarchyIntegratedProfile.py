@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[2]
 base = os.environ.get("PLANNER_BASE_SHA", "")
@@ -33,12 +34,15 @@ route = root / "includes/training_planner_read.php"
 original = route.read_bytes()
 baseline = subprocess.check_output(["git", "show", base + ":includes/training_planner_read.php"], cwd=root)
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-source_files = ["planovac.php", "includes/training_roster_filter_read.php", "includes/training_roster_bridge.php",
+source_files = ["includes/training_roster_filter_read.php", "includes/training_roster_bridge.php",
                 "includes/roster_hierarchy.php", "includes/coach_training_access.php", "includes/init.php"]
 for p in source_files:
     if subprocess.check_output(["git", "show", base + ":" + p], cwd=root) != (root / p).read_bytes():
         raise RuntimeError("Unrelated application source differs from baseline: " + p)
-source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in source_files}
+# Both variants boot the same current planner. The fixture has only single-coach plans,
+# so switching the read helper still measures the original hierarchy optimization.
+shared_planner_context = ["planovac.php", "includes/training_plan_coaches.php"]
+source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in source_files + shared_planner_context}
 source["includes/training_planner_pending_read.php"] = hashlib.sha256((root / "includes/training_planner_pending_read.php").read_bytes()).hexdigest()
 source["includes/training_planner_read.php"] = hashlib.sha256(original).hexdigest()
 source["baseline_planner_read"] = hashlib.sha256(baseline).hexdigest()
@@ -121,11 +125,30 @@ def browser(variant, role):
     template = (root / "tests/Support/FullHttpBrowserProfile.js").read_text()
     template = template.replace("JSON.parse('__P11_CONFIG__')", json.dumps(dict(role=role, base_url="http://127.0.0.1:18097", cases=[case])))
     template = template.replace("  const context =", "  await page.setViewportSize({width:1036,height:703});\n  const context =", 1)
+    template = template.replace(
+        "  const errors = [];",
+        """  const errors = [];
+  page.on('response', r => {
+    if (r.status() >= 400) {
+      const url = new URL(r.url());
+      errors.push('HTTP ' + r.status() + ' ' + url.hostname + url.pathname);
+    }
+  });""",
+        1,
+    )
     script = runtime / (session + ".js")
     script.write_text(template)
     report = result(cli(session, "run-code", "--filename=" + str(script)))
     assert report["complete"] and len(report["cases"][0]["samples"]) == 13
-    assert all(not s["console_errors"] and not s["failed_requests"] for s in report["cases"][0]["samples"])
+    for sample in report["cases"][0]["samples"]:
+        if sample["console_errors"] or sample["failed_requests"]:
+            failures = [(urlsplit(r["url"]).hostname, r["error"]) for r in sample["failed_requests"]]
+            error_types = [
+                error if re.fullmatch(r"HTTP [45]\d{2} [a-zA-Z0-9._/-]+", error)
+                else (re.search(r"status of \d{3}|net::ERR_[A-Z_]+", error) or ["browser error"])[0]
+                for error in sample["console_errors"]
+            ]
+            raise RuntimeError(f"Planner browser errors ({variant}, {role}): console={error_types}; requests={failures}")
     (output / f"browser-{role}-{variant}.json").write_text(json.dumps(report))
     cli(session, "close")
     sessions.remove(session)

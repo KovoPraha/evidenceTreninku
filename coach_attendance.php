@@ -60,6 +60,10 @@ $success = (string)($_SESSION['coach_attendance_success'] ?? '');
 unset($_SESSION['coach_attendance_success']);
 $plan = $view['plan'];
 $rosterLabels = trainingRosterBridgePlanLabels($pdo, [$plan]);
+$coachNamesSql = trainingPlanCoachNamesSql($pdo, 'p');
+$coachNames = $pdo->prepare("SELECT $coachNamesSql FROM planovane_treninky p WHERE p.id=?");
+$coachNames->execute([$planId]);
+$assignedCoachNames = (string)$coachNames->fetchColumn();
 $current = $view['current'];
 $staleSubmission = $error !== '' && $_SERVER['REQUEST_METHOD'] === 'POST'
     && (int)($_POST['version'] ?? -1) !== (int)($current['version'] ?? 0);
@@ -112,6 +116,7 @@ function caH(mixed $value): string
 <p><a href="planovac.php?datum=<?=caH($plan['datum'])?>">← Rozvrh</a></p>
 <h1 class="h2">Docházka · <?=caH($plan['nazev'])?></h1>
 <p><?=caH($plan['datum'])?> · <?=caH(substr((string)$plan['cas_od'], 0, 5))?>–<?=caH(substr((string)$plan['cas_do'], 0, 5))?></p>
+<?php if ($assignedCoachNames !== ''): ?><p>Trenéři: <?=caH($assignedCoachNames)?></p><?php endif; ?>
 <p>Soupiska: <strong><?=caH($rosterLabels[$planId] ?? 'Bez přiřazené soupisky')?></strong></p>
 <?php if ($error):?><div class="alert alert-danger" role="alert"><?=caH($error)?></div><?php endif;?>
 <?php if ($staleSubmission):?>

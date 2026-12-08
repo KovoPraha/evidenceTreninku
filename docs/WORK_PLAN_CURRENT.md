@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## TRAINING-PLAN-COACHES-01
+
+K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.
+
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
 IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606); vydání a klubová přejímka otevřené.

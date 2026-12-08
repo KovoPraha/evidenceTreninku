@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/app_url.php';
+require_once __DIR__ . '/training_plan_coaches.php';
 require_once __DIR__.'/staff_email_policy.php';
 
 /** The booking change and its notification are committed together. No bearer links in this queue. */
@@ -106,10 +107,15 @@ function bookingNotificationInvalidReason(PDO $pdo, array $notification): ?strin
         ) ? null : 'family_authorization_revoked';
     }
     if ($notification['notification_type'] === 'training_reminder') {
-        if (!preg_match('/^training_reminder:([1-9][0-9]*)$/D', (string)($notification['dedupe_key'] ?? ''), $match)) {
+        if (!preg_match('/^training_reminder:([1-9][0-9]*)(?::([1-9][0-9]*))?$/D', (string)($notification['dedupe_key'] ?? ''), $match)) {
             return 'missing_training_context';
         }
-        $q = $pdo->prepare("SELECT t.id FROM planovane_treninky p JOIN treneri t ON t.id=p.trener_id WHERE p.id=? AND p.stav='planovany' AND t.aktivni=1 AND t.email=? AND p.datum>=?");
+        $trainerId = (int)($match[2] ?? 0);
+        $assigned = $trainerId > 0
+            ? trainingPlanCoachMatch($pdo, 'p', 't.id') . ' AND t.id=' . $trainerId
+            : 't.id=p.trener_id';
+        $q = $pdo->prepare("SELECT t.id FROM planovane_treninky p JOIN treneri t ON $assigned
+            WHERE p.id=? AND p.stav='planovany' AND t.aktivni=1 AND t.email=? AND p.datum>=?");
         $q->execute([(int)$match[1],$notification['recipient_email'],date('Y-m-d', strtotime('-14 days'))]);
         $trainerId = $q->fetchColumn();
         if (!$trainerId) {

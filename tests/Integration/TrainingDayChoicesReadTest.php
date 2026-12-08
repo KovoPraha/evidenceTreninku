@@ -121,7 +121,7 @@ final class TrainingDayChoicesReadTest extends TestCase
             self::assertSame($outcomes[0], $outcomes[1]);
         }
     }
-    public function testQueryBudgetAndUnchangedTransactionalReadOrder(): void
+    public function testQueryBudgetAndUnchangedTransactionalReadOrderAfterSchemaProbe(): void
     {
         $pdo = new \Tests\Support\QueryProfilePdo('sqlite::memory:');
         \trainingDayChoicesSeed($pdo, 100);
@@ -130,10 +130,10 @@ final class TrainingDayChoicesReadTest extends TestCase
         $this->parity($pdo, 1);
         $pdo->profile = [];
         \trainingDayChoices($pdo, 1, '', '');
-        self::assertCount(6, $pdo->profile);
+        self::assertCount(7, $pdo->profile);
         $pdo->profile = [];
         \trainingDayChoices($pdo, 1, 'NOTFOUND', '');
-        self::assertCount(3, $pdo->profile);
+        self::assertCount(4, $pdo->profile);
         $pdo->beginTransaction();
         $pdo->profile = [];
         $before = \beforeTrainingDayChoices($pdo, 1, '', '');
@@ -141,7 +141,10 @@ final class TrainingDayChoicesReadTest extends TestCase
         $pdo->profile = [];
         self::assertSame($before, \trainingDayChoices($pdo, 1, '', ''));
         $shape = static fn (array $q): array => [$q['sql'], $q['parameters'], $q['fetched_rows']];
-        self::assertSame(array_map($shape, $queries), array_map($shape, $pdo->profile));
+        $schemaQueries = array_filter($pdo->profile, static fn (array $q): bool => $q['parameters'] === ['training_plan_coaches']);
+        self::assertCount(1, $schemaQueries);
+        $reads = array_values(array_diff_key($pdo->profile, $schemaQueries));
+        self::assertSame(array_map($shape, $queries), array_map($shape, $reads));
         $pdo->rollBack();
     }
 }

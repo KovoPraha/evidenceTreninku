@@ -85,7 +85,8 @@ function lessonChoiceMeasure(PDO $pdo, Tests\Support\QueryProfilePdo $instrument
             'fetched_rows' => array_sum(array_column($instrument->profile, 'fetched_rows')),
             'queries' => $groups, 'median_ms' => ($times[14] + $times[15]) / 2, 'p95_ms' => $times[28]];
     }
-    if ($out['after']['sql'] > ($actor === 4 ? 9 : 6)) {
+    // The shared-assignment predicate probes the schema once even on a legacy fixture.
+    if ($out['after']['sql'] > ($actor === 4 ? 10 : 7)) {
         throw new RuntimeException('Bounded current lesson read exceeded its query budget.');
     }
     $pdo->beginTransaction();
@@ -141,7 +142,7 @@ foreach ($specs as $index => [$size, $actor, $position, $search, $on]) {
     }
 }
 $hashes = [];
-foreach (['includes/training_day.php', 'includes/coach_scope.php', 'includes/coach_training_access.php',
+foreach (['includes/training_day.php', 'includes/training_plan_coaches.php', 'includes/coach_scope.php', 'includes/coach_training_access.php',
     'tests/Support/TrainingDayChoicesBaseline.php', 'tests/Support/TrainingDayChoicesFixture.php', 'tests/Support/TrainingDayChoicesProfile.php'] as $file) {
     $hashes[$file] = hash_file('sha256', dirname(__DIR__, 2) . '/' . $file);
 }

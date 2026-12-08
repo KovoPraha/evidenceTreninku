@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once __DIR__.'/roster_hierarchy.php';
+require_once __DIR__ . '/training_plan_coaches.php';
 require_once __DIR__.'/member_roster_age.php';
 require_once __DIR__.'/operational_cases.php';
 require_once __DIR__.'/staff_record_list.php';
@@ -93,9 +94,9 @@ function seasonPreparationRead(PDO $pdo, int $teamId, array $input = []): array
     }unset($g);
     $until = (new DateTimeImmutable($on))->modify('+90 days')->format('Y-m-d');
     // A child may join or leave the hierarchy during this period. Resolve each lesson on its own date.
-    $q = $pdo->prepare(('SELECT p.id,p.nazev,p.datum,p.cas_od,p.cas_do,t.jmeno,l.team_id FROM planovane_treninky p JOIN '
+    $q = $pdo->prepare(('SELECT p.id,p.nazev,p.datum,p.cas_od,p.cas_do,' . trainingPlanCoachNamesSql($pdo, 'p') . ' AS jmeno,l.team_id FROM planovane_treninky p JOIN '
     .
-    'training_roster_links l ON l.plan_id=p.id LEFT JOIN treneri t ON t.id=p.trener_id WHERE p.stav<>\'zruseny\' AND ' .
+    'training_roster_links l ON l.plan_id=p.id WHERE p.stav<>\'zruseny\' AND ' .
 
     'p.datum>=? AND p.datum<=? ORDER BY p.datum,p.cas_od,p.id'));
     $q->execute([$on,$until]);

@@ -36,7 +36,7 @@ if ($editId) {
     $stE = $pdo->prepare("SELECT * FROM planovane_treninky WHERE id=? AND stav != 'zruseny'");
     $stE->execute([$editId]);
     $existujici = $stE->fetch(PDO::FETCH_ASSOC);
-    if (!$existujici || (!roleAtLeast('hlavni') && (int)$existujici['trener_id'] !== $trenerId)) {
+    if (!$existujici) {
         header('Location: planovac.php');
         exit;
     }
@@ -72,8 +72,10 @@ $def = [
     'sportoviste_id' => $existujici['sportoviste_id'] ?? '',
     'popis'         => $existujici['popis']         ?? '',
     'je_verejny'    => (int)($existujici['je_verejny'] ?? 0),
-    'trener_id'     => (int)($existujici['trener_id'] ?? $trenerId),
 ];
+$assignedCoachIds = $existujici
+    ? trainingPlanCoachIds($pdo, $editId, (int)$existujici['trener_id'])
+    : [$trenerId];
 
 // ── POST ─────────────────────────────────────────────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -81,7 +83,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Neplatný CSRF token.';
     } else {
         $nazev         = trim($_POST['nazev'] ?? '');
-        $assignedTrainerId = $isManager ? (int)($_POST['trener_id'] ?? 0) : $trenerId;
+        if ($isManager) {
+            $postedCoaches = $_POST['trainer_ids'] ?? (isset($_POST['trener_id']) ? [$_POST['trener_id']] : []);
+            $assignedCoachIds = trainingPlanCoachSelection(
+                is_array($postedCoaches) ? $postedCoaches : [],
+                (int)($existujici['trener_id'] ?? $trenerId)
+            );
+        }
         $kategorie     = $_POST['kategorie'] ?? '';
         $teamIds        = array_values(array_unique(array_filter(array_map('intval', $_POST['team_ids'] ?? []))));
         $rosterMode     = (string)($_POST['roster_mode'] ?? 'teams');
@@ -120,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($rosterMode === 'internal') {
             $teamIds = [];
         }
-        if ($assignedTrainerId < 1) {
+        if ($assignedCoachIds === []) {
             $errors[] = 'Vyberte přiřazeného trenéra.';
         }
 
@@ -133,11 +141,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($isManager) {
                         coachScopeAssertManager($pdo, $trenerId);
                     }
-                    $trainerCheck = $pdo->prepare('SELECT id FROM treneri WHERE id=? AND aktivni=1'.trainingClosureLockSuffix($pdo));
-                    $trainerCheck->execute([$assignedTrainerId]);
-                    if (!$trainerCheck->fetchColumn()) {
-                        throw new RuntimeException('Vybraný trenér již není aktivní.');
-                    }
                     coachTrainingAssertTeams($pdo, $teamIds, $datum);
                     $currentSql = 'SELECT datum,cas_od,cas_do,sportoviste_id,trener_id,stav FROM planovane_treninky WHERE id=?';
                     if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
@@ -149,18 +152,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (!$current) {
                         throw new RuntimeException('Plánovaný trénink již neexistuje.');
                     }
-                    if (!$isManager && (int)$current['trener_id'] !== $trenerId) {
-                        throw new RuntimeException('Plán již není přiřazen vám.');
+                    $previousCoachIds = trainingPlanCoachIds($pdo, $editId, (int)$current['trener_id'], true);
+                    if ($isManager) {
+                        $assignedCoachIds = trainingPlanCoachSelection($assignedCoachIds, (int)$current['trener_id']);
+                        trainingPlanAssertActiveCoaches($pdo, $assignedCoachIds);
+                    } else {
+                        $assignedCoachIds = $previousCoachIds;
                     }
+                    $assignedTrainerId = $assignedCoachIds[0];
                     if ($current['stav'] !== 'planovany') {
                         throw new RuntimeException('Zapsaný trénink upravte přes skutečnou docházku.');
                     }
                     $trainerCollisions = $isManager ? [] : null;
-                    trainingScheduleAssertAvailable($pdo, $trenerId, $assignedTrainerId, $datum, $casOd, $casDo, $sportId, $teamIds, $editId, $trainerCollisions);
+                    trainingScheduleAssertAvailable($pdo, $trenerId, $assignedCoachIds, $datum, $casOd, $casDo, $sportId, $teamIds, $editId, $trainerCollisions);
                     $collisionWarning = $trainerCollisions ?? [];
                     trainingScheduleAssertCollisionDecision(
                         $collisionWarning,
-                        [$editId, $assignedTrainerId, $nazev, $kategorie, $teamIds, $datum, $casOd, $casDo, $sportId, $popis, $jeVerejny],
+                        [$editId, $assignedCoachIds, $nazev, $kategorie, $teamIds, $datum, $casOd, $casDo, $sportId, $popis, $jeVerejny],
                         !empty($_POST['confirm_trainer_collision'])
                     );
                     $oldTeamIds = trainingRosterBridgePlanTeamIds($pdo, $editId);
@@ -203,6 +211,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         WHERE id=?
                     ")->execute([$assignedTrainerId, $nazev, $kategorie, $skupinaId, $podskupinaId,
                                  $datum, $casOd, $casDo, $sportId, $popis, $jeVerejny, $editId]);
+                    if ($previousCoachIds !== $assignedCoachIds) {
+                        trainingPlanReplaceAdditionalCoaches($pdo, $editId, $assignedCoachIds);
+                    }
                     // Aktualizace podskupin v junction tabulce
                     $pdo->prepare("DELETE FROM planovane_treninky_podskupiny WHERE plan_id=?")->execute([$editId]);
                     if (!empty($podskupinyIds)) {
@@ -215,7 +226,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         trainingRosterBridgeReplacePlanTeams($pdo, $editId, $teamIds, $trenerId);
                     }
                     clubMakeupSyncPlanRules($pdo, $editId);
-                    if ($collisionWarning !== [] || (int)$current['trener_id'] !== $assignedTrainerId) {
+                    if ($collisionWarning !== [] || $previousCoachIds !== $assignedCoachIds) {
                         zapisAuditLog(
                             $pdo,
                             $trenerId,
@@ -223,6 +234,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'planovane_treninky',
                             $editId,
                             ['trainer_id' => $assignedTrainerId, 'previous_trainer_id' => (int)$current['trener_id'],
+                                'trainer_ids' => $assignedCoachIds, 'previous_trainer_ids' => $previousCoachIds,
                                 'confirmed_trainer_collisions' => $collisionWarning]
                         );
                     }
@@ -230,7 +242,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     unset($_SESSION['plan_collision_confirmation']);
                     $_SESSION['flash_success'] = 'Plánovaný trénink upraven.';
                 } catch (Exception $e) {
-                    $pdo->rollBack();
+                    if ($pdo->inTransaction()) {
+                        $pdo->rollBack();
+                    }
                     $errors[] = 'Chyba při ukládání: ' . $e->getMessage();
                 }
             } else {
@@ -240,11 +254,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($isManager) {
                         coachScopeAssertManager($pdo, $trenerId);
                     }
-                    $trainerCheck = $pdo->prepare('SELECT id FROM treneri WHERE id=? AND aktivni=1'.trainingClosureLockSuffix($pdo));
-                    $trainerCheck->execute([$assignedTrainerId]);
-                    if (!$trainerCheck->fetchColumn()) {
-                        throw new RuntimeException('Vybraný trenér již není aktivní.');
-                    }
+                    trainingPlanAssertActiveCoaches($pdo, $assignedCoachIds);
+                    $assignedTrainerId = $assignedCoachIds[0];
                     coachTrainingAssertTeams($pdo, $teamIds, $datum);
                     $stmt   = $pdo->prepare("
                         INSERT INTO planovane_treninky
@@ -290,12 +301,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     foreach ($datumy as $d) {
                         coachTrainingAssertTeams($pdo, $teamIds, $d);
                         $dateCollisions = $isManager ? [] : null;
-                        trainingScheduleAssertAvailable($pdo, $trenerId, $assignedTrainerId, $d, $casOd, $casDo, $sportId, $teamIds, 0, $dateCollisions);
+                        trainingScheduleAssertAvailable($pdo, $trenerId, $assignedCoachIds, $d, $casOd, $casDo, $sportId, $teamIds, 0, $dateCollisions);
                         array_push($collisionWarning, ...($dateCollisions ?? []));
                     }
                     trainingScheduleAssertCollisionDecision(
                         $collisionWarning,
-                        [0, $assignedTrainerId, $nazev, $kategorie, $teamIds, $datumy, $casOd, $casDo, $sportId, $popis, $jeVerejny],
+                        [0, $assignedCoachIds, $nazev, $kategorie, $teamIds, $datumy, $casOd, $casDo, $sportId, $popis, $jeVerejny],
                         !empty($_POST['confirm_trainer_collision'])
                     );
 
@@ -306,6 +317,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $stmt->execute([$assignedTrainerId, $nazev, $kategorie, $skupinaId, $podskupinaId,
                                         $d, $casOd, $casDo, $sportId, $popis, null, $jeVerejny]);
                         $planId = (int)$pdo->lastInsertId();
+                        trainingPlanReplaceAdditionalCoaches($pdo, $planId, $assignedCoachIds);
                         $createdIds[] = $planId;
                         if ($prveId === null) {
                             $prveId = $planId;
@@ -317,14 +329,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                         trainingRosterBridgeReplacePlanTeams($pdo, $planId, $teamIds, $trenerId);
                         clubMakeupSyncPlanRules($pdo, $planId);
-                        if ($isManager && ($assignedTrainerId !== $trenerId || $collisionWarning !== [])) {
+                        if ($isManager && ($assignedCoachIds !== [$trenerId] || $collisionWarning !== [])) {
                             zapisAuditLog(
                                 $pdo,
                                 $trenerId,
                                 'planned_training_assignment',
                                 'planovane_treninky',
                                 $planId,
-                                ['trainer_id' => $assignedTrainerId, 'confirmed_trainer_collisions' => array_values(array_filter(
+                                ['trainer_id' => $assignedTrainerId, 'trainer_ids' => $assignedCoachIds, 'confirmed_trainer_collisions' => array_values(array_filter(
                                     $collisionWarning,
                                     static fn (array $collision): bool => $collision['date'] === $d
                                 ))]
@@ -345,7 +357,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ? "Vypsáno {$pocet} plánovaných tréninků jako opakující se série."
                         : 'Plánovaný trénink vypsán.';
                 } catch (Exception $e) {
-                    $pdo->rollBack();
+                    if ($pdo->inTransaction()) {
+                        $pdo->rollBack();
+                    }
                     $errors[] = 'Chyba při ukládání: ' . $e->getMessage();
                 }
             }
@@ -364,7 +378,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $def['cas_od']         = $casOd ?? '';
         $def['cas_do']         = $casDo ?? '';
         $def['je_verejny']     = $jeVerejny ?? 0;
-        $def['trener_id']      = $assignedTrainerId;
     }
 }
 
@@ -372,6 +385,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $skupiny     = $pdo->query("SELECT id, nazev FROM skupiny ORDER BY nazev")->fetchAll(PDO::FETCH_ASSOC);
 $sportovist  = $pdo->query("SELECT id, nazev FROM sportovist WHERE aktivni=1 ORDER BY poradi, nazev")->fetchAll(PDO::FETCH_ASSOC);
 $trainers = $isManager ? $pdo->query('SELECT id,jmeno FROM treneri WHERE aktivni=1 ORDER BY jmeno,id')->fetchAll(PDO::FETCH_ASSOC) : [];
+$existingCoachNames = '';
+if (!$isManager && $existujici) {
+    $namesSql = trainingPlanCoachNamesSql($pdo, 'p');
+    $q = $pdo->prepare("SELECT $namesSql FROM planovane_treninky p WHERE p.id=?");
+    $q->execute([$editId]);
+    $existingCoachNames = (string)$q->fetchColumn();
+}
 $podskupiny  = [];
 if (!empty($def['skupina_id'])) {
     $stPs = $pdo->prepare("SELECT id, nazev FROM podskupiny WHERE skupina_id=? ORDER BY poradi, nazev");
@@ -430,7 +450,8 @@ integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEw
             <ul class="mb-2">
                 <?php foreach ($collisionWarning as $collision): ?>
                     <li>Lekce #<?= (int)$collision['id'] ?>, <?= h($collision['date']) ?>,
-                        <?= h($collision['from']) ?>–<?= h($collision['to']) ?></li>
+                        <?= h($collision['from']) ?>–<?= h($collision['to']) ?>
+                        · trenéři #<?= h(implode(', #', $collision['trainer_ids'])) ?></li>
                 <?php endforeach; ?>
             </ul>
             Vyberte jiného trenéra nebo níže výslovně potvrďte souběh.
@@ -502,18 +523,22 @@ nevyberete, stará vazba zůstane zachována.</div>
 
                 <!-- Datum + Časy -->
                 <?php if ($isManager): ?>
-                <div class="mb-3">
-                    <label class="form-label req" for="assigned-trainer">Přiřazený trenér</label>
-                    <select name="trener_id" id="assigned-trainer" class="form-select" required>
-                        <option value="">— vyberte trenéra —</option>
+                <fieldset class="mb-3">
+                    <legend class="form-label req fs-6">Přiřazení trenéři</legend>
+                    <div class="border rounded p-2 overflow-auto" style="max-height: 12rem">
                         <?php foreach ($trainers as $trainer): ?>
-                            <option value="<?= (int)$trainer['id'] ?>" <?= (int)$def['trener_id'] === (int)$trainer['id'] ? 'selected' : '' ?>>
-                                <?= h($trainer['jmeno']) ?> (#<?= (int)$trainer['id'] ?>)
-                            </option>
+                            <?php $id = (int)$trainer['id']; ?>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="trainer_ids[]" id="assigned-trainer-<?= $id ?>"
+                                       value="<?= $id ?>" <?= in_array($id, $assignedCoachIds, true) ? 'checked' : '' ?>>
+                                <label class="form-check-label" for="assigned-trainer-<?= $id ?>"><?= h($trainer['jmeno']) ?> (#<?= $id ?>)</label>
+                            </div>
                         <?php endforeach; ?>
-                    </select>
-                    <div class="form-text">Termín může být pro jiné skupiny než vlastní skupiny trenéra. Kolize se posuzuje podle zde přiřazeného trenéra.</div>
-                </div>
+                    </div>
+                    <div class="form-text">Vyberte alespoň jednoho trenéra. Kolize se kontrolují u všech vybraných trenérů.</div>
+                </fieldset>
+                <?php elseif ($existujici): ?>
+                <div class="mb-3"><strong>Přiřazení trenéři</strong> · <?= h($existingCoachNames) ?></div>
                 <?php endif; ?>
                 <div class="row g-3 mb-3">
                     <div class="col-sm-4">

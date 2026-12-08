@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-training-plan-coaches-results-20261208",
+      "path": "docs/verification/training-plan-coaches-20261208/RESULTS.md",
+      "title": "Více trenérů konkrétního tréninku",
+      "primary": false,
+      "role": "reference",
+      "status": "REFERENCE",
+      "registry": "TRAINING-PLAN-COACHES-01",
+      "disposition": "Protokol ověření syntetické migrace, plánovače, docházky a připomínek.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-mobile-audit-20261208",
       "path": "docs/KIS_MOBILNI_AUDIT_2026-12-08.md",
       "title": "Audit a zlepšení mobilního KIS",
@@ -2583,10 +2594,11 @@
       "primary": true,
       "role": "plan",
       "status": "PARTIAL",
-      "registry": "MAKEUP-AUTO-01",
-      "disposition": "Původní náhrady nasazené a ověřené; oddíl MAKEUP-AUTO-01 je nový připravený návrh bez implementace.",
+      "registry": "MAKEUP-AUTO-01 / TRAINING-PLAN-COACHES-01",
+      "disposition": "Obsahuje aktuální plán obsazení jednotlivých termínů a historické etapy RSVP a náhrad.",
       "evidence": [
-        "docs/verification/makeup-audit-20261106/RESULTS.md"
+        "docs/verification/makeup-audit-20261106/RESULTS.md",
+        "docs/verification/training-plan-coaches-20261208/RESULTS.md"
       ]
     },
     {

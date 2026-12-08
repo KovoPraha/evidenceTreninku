@@ -34,6 +34,13 @@ state = dict(runtime=str(runtime), datadir=os.environ["EVIDENCE_PERFORMANCE_DATA
 routes = ["sportovec_treninky.php", "moje_treninky.php", "sprava_treninku.php", "ajax_sportovec_treninky.php", "includes/athlete_profile_read.php"]
 originals = {p: (root / p).read_bytes() for p in routes}
 baselines = {p: subprocess.check_output(["git", "show", base + ":" + p], cwd=root) for p in routes}
+pattern=r'^[ \t]*<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/dist/css/bootstrap\.min\.css" rel="stylesheet"\s+integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW\+ALEwIH"\s+crossorigin="anonymous">[ \t]*\n'
+# Keep the current athlete history in both variants, with only the historically duplicated link restored.
+sportovec_route = "sportovec_treninky.php"
+duplicate = re.findall(pattern, baselines[sportovec_route].decode(), flags=re.M)
+asset_anchor = b"<?php appUiAssets(); ?>\n"
+assert len(duplicate) == 1 and originals[sportovec_route].count(asset_anchor) == 1
+baselines[sportovec_route] = originals[sportovec_route].replace(asset_anchor, duplicate[0].encode() + asset_anchor, 1)
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
 source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in routes + ["includes/athlete_profile_read.php", "includes/sports_activity.php", "includes/sports_activity_overview_read.php"]}
 (safe / "source-identity.json").write_text(json.dumps(dict(baseline_sha=base, optimized_sha=head,
@@ -305,7 +312,6 @@ try:
     php("AthleteProfileHttpProfile.php",output,"prepare")
     php("AthleteTargetedHttpProfile.php",output,"prepare",1000)
     assert originals["includes/athlete_profile_read.php"] == baselines["includes/athlete_profile_read.php"], "Reader must remain unchanged"
-    pattern=r'^[ \t]*<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/dist/css/bootstrap\.min\.css" rel="stylesheet"\s+integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW\+ALEwIH"\s+crossorigin="anonymous">[ \t]*\n'
     for route in ["sportovec_treninky.php","moje_treninky.php","sprava_treninku.php"]:
         removed,count=re.subn(pattern,"",baselines[route].decode(),flags=re.M)
         assert count==1 and removed.encode()==originals[route],"Unexpected app edit: "+route

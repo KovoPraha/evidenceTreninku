@@ -215,14 +215,17 @@ final class TrainingClosureTest extends TestCase
     public function testManagerCanInspectTrainerCollisionsButCoachCannotBypassThem(): void
     {
         $p = $this->fixture();
-        $p->exec("INSERT INTO planovane_treninky VALUES(4,1,'2026-01-02','15:00','16:30',NULL,'planovany',NULL,'LOCALHOST')");
+        $p->exec("INSERT INTO planovane_treninky VALUES(4,2,'2026-01-02','15:00','16:30',NULL,'planovany',NULL,'LOCALHOST')");
         $p->exec("INSERT INTO planovane_treninky VALUES(5,1,'2026-01-02','16:00','17:00',NULL,'planovany',NULL,'LOCALHOST')");
+        $migration = require dirname(__DIR__, 2) . '/migrations/20261208110000_training_plan_coaches.php';
+        $migration['up']($p);
         $p->beginTransaction();
+        \trainingPlanReplaceAdditionalCoaches($p, 4, [2, 1]);
         $collisions = [];
-        \trainingScheduleAssertAvailable($p, 2, 1, '2026-01-02', '16:15', '16:45', null, [3], 0, $collisions);
+        \trainingScheduleAssertAvailable($p, 2, [2, 1], '2026-01-02', '16:15', '16:45', null, [3], 0, $collisions);
         self::assertSame([
-            ['id' => 4, 'date' => '2026-01-02', 'from' => '15:00', 'to' => '16:30'],
-            ['id' => 5, 'date' => '2026-01-02', 'from' => '16:00', 'to' => '17:00'],
+            ['id' => 4, 'date' => '2026-01-02', 'from' => '15:00', 'to' => '16:30', 'trainer_ids' => [1, 2]],
+            ['id' => 5, 'date' => '2026-01-02', 'from' => '16:00', 'to' => '17:00', 'trainer_ids' => [1]],
         ], $collisions);
         $p->exec('INSERT INTO training_roster_links VALUES(1,4,NULL,3)');
         try {

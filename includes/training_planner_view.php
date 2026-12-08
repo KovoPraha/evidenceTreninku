@@ -1,15 +1,21 @@
 <?php
+
 declare(strict_types=1);
+
+require_once __DIR__ . '/training_plan_coaches.php';
 
 /** All outstanding past plans of this trainer, matching the planner's default scope. */
 function trainingPlannerTrainerBacklog(PDO $pdo, int $trainerId, string $today): array
 {
-    if ($trainerId < 1) throw new InvalidArgumentException('Trainer is required.');
+    if ($trainerId < 1) {
+        throw new InvalidArgumentException('Trainer is required.');
+    }
+    $match = trainingPlanCoachMatch($pdo, 'p', $trainerId);
     $statement = $pdo->prepare(
-        "SELECT COUNT(*) AS total, MIN(datum) AS oldest_date FROM planovane_treninky "
-        . "WHERE trener_id=? AND stav='planovany' AND datum<?"
+        "SELECT COUNT(*) AS total, MIN(datum) AS oldest_date FROM planovane_treninky p "
+        . "WHERE $match AND stav='planovany' AND datum<?"
     );
-    $statement->execute([$trainerId, $today]);
+    $statement->execute([$today]);
     $row = $statement->fetch(PDO::FETCH_ASSOC);
     return ['count' => (int)$row['total'], 'oldest_date' => $row['oldest_date'] ?: null];
 }

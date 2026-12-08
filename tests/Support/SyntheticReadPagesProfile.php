@@ -208,6 +208,14 @@ function p11Worker(array $arguments): void
                 . "        }\n";
             $comparableHtml = str_replace($mobilePlannerStyle, '', $comparableHtml, $mobileStyleCount);
             p11Assert($mobileStyleCount === 1, 'Expected exactly the reviewed mobile planner style block.');
+            $comparableHtml = preg_replace(
+                '~^    <link rel="icon" type="image/png" href="[^"\r\n]*assets/kovo-praha-logo\.png">\n~m',
+                '',
+                $comparableHtml,
+                1,
+                $iconCount
+            );
+            p11Assert($comparableHtml !== null && $iconCount === 1, 'Expected one planner favicon in the document head.');
             $comparableHtml = str_replace($title, $title . $duplicate, $comparableHtml, $titleCount);
             p11Assert($titleCount === 1, 'Planner title boundary changed.');
             $result['html_lf_expected_style_compat_sha256'] = hash('sha256', $comparableHtml);

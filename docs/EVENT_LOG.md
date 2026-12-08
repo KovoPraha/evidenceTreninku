@@ -1,5 +1,10 @@
 # Deník událostí projektu
 
+- 8. 12. 2026 · Vlastník schválil opravy CI, sloučení a produkční vydání TRAINING-PLAN-COACHES-01 po zelených kontrolách. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
+
+- 8. 12. 2026 · Zahájen [vývoj přiřazení více trenérů](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) ve vlastním worktree.
+- 8. 12. 2026 · TRAINING-PLAN-COACHES-01 implementováno. [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md), včetně formulářů a migrace na syntetické MariaDB. Otevřen [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607). Doplněny syntetické exporty a kopie týdne, profil plánovače porovnává čtení při stejném aktuálním plánovači.
+
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Po upřesnění vlastníka má formulář Přidat osobu jeden údaj na řádek. Ověřeno v Chrome při šířce 390, 768 a 1 280 px. [Záznam](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#rozložení-formuláře-po-jednom-poli).
 
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířeno individuální založení ve Správě sportovců. Cílené testy, syntetický prohlížečový zápis a kontrola rolí PASS. Předáno v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).

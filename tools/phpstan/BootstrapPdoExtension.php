@@ -15,13 +15,23 @@ use PHPStan\Parser\Parser;
 final class BootstrapPdoExtension implements IgnoreErrorExtension
 {
     private const BOOTSTRAPS = [
+        'ajax_denny_rozvrh.php' => 'db.php',
+        'ajax_update_plan.php' => 'db.php',
         'booking/eshop.php' => 'db.php',
         'booking/moje_objednavky.php' => 'db.php',
         'booking/objednavka.php' => 'db.php',
+        'cron_upominky.php' => 'db.php',
+        'formular.php' => 'db.php',
         'individualni_lekce_sprava.php' => 'db.php',
+        'kalendar_sportovist.php' => 'db.php',
         'kis_review_admin.php' => 'includes/init.php',
         'kis_sync_center.php' => 'includes/init.php',
         'member_charges_admin.php' => 'includes/init.php',
+        'planovac.php' => 'db.php',
+        'pracovni_pozice.php' => 'includes/init.php',
+        'program_skupiny.php' => 'db.php',
+        'sportovec_detail.php' => 'db.php',
+        'training_rsvps_admin.php' => 'db.php',
         'zavod_detail.php' => 'db.php',
         'zavod_vysledky.php' => 'includes/init.php',
     ];

@@ -56,6 +56,7 @@ try {
 $planPrefill = null;
 $planExpectedParticipants = [];
 $planMakeupParticipants = [];
+$plannedRecordingCoaches = [$currentTrener];
 $planPrefillSubgroups = [];
 $selectedTeamIds = [];
 if (isset($_GET['plan_id']) && ctype_digit($_GET['plan_id'])) {
@@ -75,7 +76,7 @@ if (isset($_GET['plan_id']) && ctype_digit($_GET['plan_id'])) {
         http_response_code($plan === false ? 404 : 403);
         exit($plan === false
             ? 'Plánovaný trénink nebyl nalezen.'
-            : ((int)$plan['trener_id'] !== $currentTrener && !roleAtLeast('hlavni')
+            : (!in_array($currentTrener, trainingPlanCoachIds($pdo, (int)$_GET['plan_id'], (int)$plan['trener_id']), true) && !roleAtLeast('hlavni')
                 ? 'Tento plán patří jinému trenérovi. Pro evidenci přepněte pracovní pozici nebo požádejte hlavního trenéra.'
                 : 'Evidenci lze zadat pouze pro plánovaný trénink.'));
     }
@@ -91,6 +92,8 @@ if (isset($_GET['plan_id']) && ctype_digit($_GET['plan_id'])) {
         if ($planPrefillSubgroups === [] && (int)($planPrefill['podskupina_id'] ?? 0) > 0) {
             $planPrefillSubgroups = [(int)$planPrefill['podskupina_id']];
         }
+        $plannedCoaches = trainingPlanCoachIds($pdo, (int)$planPrefill['id'], (int)$planPrefill['trener_id']);
+        $plannedRecordingCoaches = trainingPlanRecordingCoaches($pdo, $plannedCoaches, $currentTrener);
         $planExpectedParticipants = trainingRosterBridgeExpectedForPlan($pdo, (int)$planPrefill['id']);
         $selectedTeamIds = trainingRosterBridgePlanTeamIds($pdo, (int)$planPrefill['id']);
         $planMakeupParticipants = clubMakeupReservationsForPlan($pdo, (int)$planPrefill['id']);
@@ -612,7 +615,7 @@ function h($s)
                 <div class="card-body">
                     <?php foreach ($trenereList as $tr):
                         $isCurrent = ((int)$tr['id'] === $currentTrener);
-                        $checked   = $isCurrent ? 'checked' : '';
+                        $checked   = in_array((int)$tr['id'], $plannedRecordingCoaches, true) ? 'checked' : '';
                         $disabled  = $isCurrent ? 'disabled' : '';
                         ?>
                     <div class="form-check">

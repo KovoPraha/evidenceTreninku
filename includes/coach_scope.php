@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__.'/staff_workspaces.php';
 require_once __DIR__.'/member_charge_read.php';
 require_once __DIR__.'/coach_training_access.php';
+require_once __DIR__.'/training_plan_coaches.php';
 
 /** No grants are inferred from training history, contacts or public links. */
 function coachScopePersonPredicateForTrainer(PDO $pdo, int $trainerId, string $personExpression = 's.id'): string
@@ -121,10 +122,16 @@ function coachScopeAssertTeams(PDO $pdo, array $ids, ?string $date = null): void
 function coachScopeAssertPlan(PDO $pdo, int $planId, bool $substitution = false): void
 {
     coachTrainingRequireActor($pdo);
-    $q = $pdo->prepare('SELECT trener_id FROM planovane_treninky WHERE id=?');
+    $requiresAssignment = !$substitution && !staffActivePositionIs('sports_lead');
+    $lock = !$substitution && $pdo->inTransaction() && $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
+    $q = $pdo->prepare('SELECT trener_id FROM planovane_treninky WHERE id=?' . $lock);
     $q->execute([$planId]);
-    $owner = $q->fetchColumn();
-    if ($owner === false || (!$substitution && !staffActivePositionIs('sports_lead') && (int)$owner !== (int)$_SESSION['trener_id'])) {
+    $primary = $q->fetchColumn();
+    if ($primary === false || ($requiresAssignment && !in_array(
+        (int)$_SESSION['trener_id'],
+        trainingPlanCoachIds($pdo, $planId, (int)$primary, $lock !== ''),
+        true
+    ))) {
         throw new RuntimeException('Plán není přiřazen vám.');
     }
 }

@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-08-01 — trenéři konkrétního termínu
+
+Vedoucí sportu spravuje obsazení. Dosavadní povinný trenér zůstává v plánu, další jsou ve vazební tabulce. Termín, soupiska a rezervace se sdílí, bez přepisu starších řádků. [Rozsah a akceptace](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
+
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Podle vlastníka má každý údaj ve formuláři samostatný řádek. Jednosloupcové rozložení zpřehlední postupné ruční vyplňování na počítači i mobilu. [Rozsah a akceptace](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#rozložení-formuláře-po-jednom-poli).
 
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Rozšířit existující kontrolované založení osoby. Vložení řádku jen předvyplní formulář; jednotná potvrzovací cesta zachová kontrolu shod, šifrované uložení a audit. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).

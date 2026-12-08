@@ -1,30 +1,40 @@
 <?php
 require_once __DIR__ . '/includes/session_security.php';
 app_session_start();
-if (!isset($_SESSION['trener_id'])) { header('Location: login.php'); exit; }
+if (!isset($_SESSION['trener_id'])) {
+    header('Location: login.php');
+    exit;
+}
 require_once 'includes/funkce.php';
 require_once 'db.php';
-if (!canAccess('kalendar_sportovist')) { header('Location: index.php'); exit; }
+if (!canAccess('kalendar_sportovist')) {
+    header('Location: index.php');
+    exit;
+}
 require_once 'csrf_helper.php';
 require_once __DIR__ . '/includes/venue_calendar.php';
 require_once __DIR__ . '/includes/venue_operations.php';
 
-function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function h(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
 $trenerId = (int)$_SESSION['trener_id'];
+$planCoachNames = trainingPlanCoachNamesSql($pdo, 'pt');
 
 // ── Smazání rezervace ─────────────────────────────────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     if (csrf_verify($_POST['csrf_token'] ?? '')) {
         $delId = (int)($_POST['rezervace_id'] ?? 0);
         try {
-            $reason=trim((string)($_POST['reason']??''));
-            $manageAll=function_exists('staffActivePositionIs')&&staffActivePositionIs('program_coordinator');
-            venueReservationCancel($pdo,$delId,$trenerId,$manageAll,$reason,($_POST['confirm_action']??'')==='1');
+            $reason = trim((string)($_POST['reason'] ?? ''));
+            $manageAll = function_exists('staffActivePositionIs') && staffActivePositionIs('program_coordinator');
+            venueReservationCancel($pdo, $delId, $trenerId, $manageAll, $reason, ($_POST['confirm_action'] ?? '') === '1');
             $_SESSION['flash_success'] = 'Rezervace byla auditovaně zrušena.';
         } catch (Throwable $exception) {
             error_log('kalendar_sportovist delete: ' . $exception->getMessage());
-            $_SESSION['flash_error'] = $exception instanceof InvalidArgumentException||$exception instanceof RuntimeException?$exception->getMessage():'Rezervaci se nepodařilo zrušit.';
+            $_SESSION['flash_error'] = $exception instanceof InvalidArgumentException || $exception instanceof RuntimeException ? $exception->getMessage() : 'Rezervaci se nepodařilo zrušit.';
         }
     }
     header('Location: ' . $_SERVER['REQUEST_URI']);
@@ -33,7 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
 
 // ── Datum + týden ─────────────────────────────────────────────────────────────
 $datumParam = $_GET['datum'] ?? date('Y-m-d');
-try { $datumBase = new DateTime($datumParam); } catch (Exception $e) { $datumBase = new DateTime(); }
+try {
+    $datumBase = new DateTime($datumParam);
+} catch (Exception $e) {
+    $datumBase = new DateTime();
+}
 
 // Pondělí aktuálního týdne
 $dow = (int)$datumBase->format('N'); // 1=Po … 7=Ne
@@ -52,7 +66,10 @@ $sportovist = $pdo->query("SELECT * FROM sportovist WHERE aktivni=1 ORDER BY por
 // ── Rezervace v týdnu ─────────────────────────────────────────────────────────
 $stmt = $pdo->prepare("
     SELECT r.*, s.nazev AS sport_nazev, s.kod AS sport_kod,
-           t.jmeno AS trener_jmeno,
+           COALESCE(
+               (SELECT $planCoachNames FROM planovane_treninky pt WHERE pt.rezervace_id=r.id ORDER BY pt.id LIMIT 1),
+               t.jmeno
+           ) AS trener_jmeno,
            il.nazev AS lekce_nazev, il.typ AS lekce_typ, il.cena_kc
     FROM rezervace_sportovist r
     JOIN sportovist s ON s.id = r.sportoviste_id
@@ -127,7 +144,8 @@ $today = date('Y-m-d');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kalendář sportovišť</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
         .rez-blok {
             border-radius: 6px;
@@ -284,7 +302,9 @@ $today = date('Y-m-d');
                             <?php foreach ($bloky as $r): ?>
                                 <?php
                                 // Starý kód: rezervace_sportovist s lekce_id — přeskočit (nová logika je níže)
-                                if ($r['lekce_id']) continue;
+                                if ($r['lekce_id']) {
+                                    continue;
+                                }
                                 $barva = $trenerBarva[$r['trener_id']] ?? '#6b7280';
                                 ?>
                                 <div class="rez-blok" style="background:<?= $barva ?>">
@@ -304,14 +324,16 @@ $today = date('Y-m-d');
                                         </div>
                                     <?php endif; ?>
                                     <?php if ($r['trener_id'] == $trenerId || roleAtLeast('hlavni')): ?>
-                                        <div class="d-flex gap-2 mt-1"><a class="text-white-50" style="font-size:.65rem" href="rezervovat_sportoviste.php?edit_id=<?= (int)$r['id'] ?>"><i class="bi bi-pencil"></i> upravit</a>
+                                        <div class="d-flex gap-2 mt-1"><a class="text-white-50" style="font-size:.65rem"
+                                                href="rezervovat_sportoviste.php?edit_id=<?= (int)$r['id'] ?>"><i class="bi bi-pencil"></i> upravit</a>
                                         <form method="post" class="d-inline"
                                               data-confirm="Zrušit rezervaci po vyplnění důvodu?">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="rezervace_id" value="<?= $r['id'] ?>">
                                             <input type="hidden" name="confirm_action" value="1">
-                                            <input type="text" name="reason" maxlength="1000" required class="form-control form-control-sm py-0 px-1 d-inline-block" style="width:110px;font-size:.65rem" placeholder="Důvod storna">
+                                            <input type="text" name="reason" maxlength="1000" required class="form-control form-control-sm py-0 px-1 d-inline-block"
+                                                   style="width:110px;font-size:.65rem" placeholder="Důvod storna">
                                             <button type="submit" class="btn btn-sm p-0 text-white-50"
                                                     style="font-size:.65rem;background:none;border:none">
                                                 <i class="bi bi-x"></i> zrušit
@@ -324,12 +346,12 @@ $today = date('Y-m-d');
                             <!-- Kapacitní pruh (jen rezervace_sportovist bez lekce_id) -->
                             <?php
                             $obsazenoTeam = array_sum(array_map(
-                                fn($r) => $r['lekce_id'] ? 0 : (int)$r['kapacita_dilu'],
+                                fn ($r) => $r['lekce_id'] ? 0 : (int)$r['kapacita_dilu'],
                                 $bloky
                             ));
-                            $pctTeam = $max > 0 ? min(100, round($obsazenoTeam / $max * 100)) : 0;
-                            $fillColorTeam = $pctTeam >= 100 ? '#ef4444' : ($pctTeam >= 60 ? '#f59e0b' : '#10b981');
-                            ?>
+                        $pctTeam = $max > 0 ? min(100, round($obsazenoTeam / $max * 100)) : 0;
+                        $fillColorTeam = $pctTeam >= 100 ? '#ef4444' : ($pctTeam >= 60 ? '#f59e0b' : '#10b981');
+                        ?>
                             <?php if ($obsazenoTeam > 0): ?>
                                 <div class="cap-bar">
                                     <div class="cap-fill" style="width:<?= $pctTeam ?>%;background:<?= $fillColorTeam ?>"></div>
@@ -340,7 +362,7 @@ $today = date('Y-m-d');
                             <!-- Individuální lekce — informační bloky (neblokují kapacitu) -->
                             <?php foreach ($lekceIdx[$d][$sport['id']] ?? [] as $l): ?>
                                 <?php
-                                $aktivniRez  = (int)$l['aktivni_rez'];
+                            $aktivniRez  = (int)$l['aktivni_rez'];
                                 $potvrzenych = (int)$l['potvrzenych'];
                                 $hasRez      = $aktivniRez > 0;
                                 $cls         = 'lekce-blok ' . $l['typ'] . ($hasRez ? ' has-rezervace' : '');

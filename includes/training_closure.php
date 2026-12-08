@@ -406,7 +406,7 @@ function trainingClosureStatesForPerson(PDO $pdo, int $personId, string $from, s
 function trainingScheduleAssertAvailable(
     PDO $pdo,
     int $actor,
-    int $trainerId,
+    int|array $trainerId,
     string $date,
     ?string $from,
     ?string $to,
@@ -425,8 +425,19 @@ function trainingScheduleAssertAvailable(
         }
         $trainerCollisions = [];
     }
-    if (!staffActivePositionIs('sports_lead') && $trainerId !== $actor) {
-        throw new TrainingClosureException('Plán jiného trenéra spravuje vedoucí sportu.');
+    $coachIds = (array)$trainerId;
+    if (!staffActivePositionIs('sports_lead')) {
+        if ($excludePlan > 0) {
+            coachScopeAssertPlan($pdo, $excludePlan);
+            $plan = $pdo->prepare('SELECT trener_id FROM planovane_treninky WHERE id=?' . trainingClosureLockSuffix($pdo));
+            $plan->execute([$excludePlan]);
+            $allowed = trainingPlanCoachIds($pdo, $excludePlan, (int)$plan->fetchColumn(), true);
+        } else {
+            $allowed = [$actor];
+        }
+        if ($coachIds !== $allowed) {
+            throw new TrainingClosureException('Obsazení trenérů spravuje vedoucí sportu.');
+        }
     }
     trainingClosureDateTime($date.' '.substr((string)$from, 0, 5).':00');
     trainingClosureDateTime($date.' '.substr((string)$to, 0, 5).':00');
@@ -450,8 +461,9 @@ function trainingScheduleAssertAvailable(
     'COALESCE(cas_od,\'00:00:00\')<? AND COALESCE(cas_do,\'23:59:59\')>?').trainingClosureLockSuffix($pdo));
     $s->execute([$date,$excludePlan,$to,$from]);
     foreach ($s->fetchAll(PDO::FETCH_ASSOC) as $other) {
-        $trainerCollision = (int)$other['trener_id'] === $trainerId;
-        $collision = $trainerCollision ? 'trenér' : null;
+        $overlap = array_values(array_intersect($coachIds, trainingPlanCoachIds($pdo, (int)$other['id'], (int)$other['trener_id'], true)));
+        sort($overlap, SORT_NUMERIC);
+        $collision = $overlap !== [] ? 'trenér' : null;
         if ($venueId && (int)$other['sportoviste_id'] === $venueId) {
             $collision = 'sportoviště';
         }
@@ -467,7 +479,7 @@ function trainingScheduleAssertAvailable(
                 'from' => $other['cas_od'] === null ? 'čas nezadán' : substr((string)$other['cas_od'], 0, 5),
                 'to' => $other['cas_do'] === null ? 'čas nezadán' : substr((string)$other['cas_do'], 0, 5)];
             if ($collision === 'trenér' && $trainerCollisions !== null) {
-                $trainerCollisions[] = $detail;
+                $trainerCollisions[] = $detail + ['trainer_ids' => $overlap];
                 continue;
             }
             throw new TrainingClosureException('Kolize: '.$collision.' má lekci #'.$detail['id'].' dne '.$date.' v čase '
@@ -546,6 +558,7 @@ function trainingScheduleCancel(PDO $pdo, int $planId, int $actor, string $reaso
             throw new TrainingClosureException('Náhradní termín není dostupný.');
         }
     }
+    $old['trainer_ids'] = trainingPlanCoachIds($pdo, $planId, (int)$old['trener_id'], true);
     $pdo->prepare("UPDATE planovane_treninky SET stav='zruseny' WHERE id=?")->execute([$planId]);
     require_once __DIR__.'/club_makeup.php';
     clubMakeupCancelPlannedTarget($pdo, $planId, $actor);
