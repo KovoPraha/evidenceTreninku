@@ -1,7 +1,7 @@
 # Deník událostí projektu
 
 - 8. 12. 2026 · Zahájen [vývoj přiřazení více trenérů](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) ve vlastním worktree.
-- 8. 12. 2026 · TRAINING-PLAN-COACHES-01 implementováno. [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md), včetně formulářů a migrace na syntetické MariaDB. Otevřen [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
+- 8. 12. 2026 · TRAINING-PLAN-COACHES-01 implementováno. [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md), včetně formulářů a migrace na syntetické MariaDB. Otevřen [draft PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607). Doplněny syntetické exporty a kopie týdne, profil plánovače porovnává čtení při stejném aktuálním plánovači.
 
 PRVNI-NAVSTEVA-03 · Implementovány koncepty, publikace a vazby produktů. Místní přejímka ověřila průchod správce a zpřístupnění po objednávce i zaplaceném členství. [Plán](club-programs.md#prvni-navsteva-03).
 

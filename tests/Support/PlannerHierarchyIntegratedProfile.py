@@ -33,12 +33,15 @@ route = root / "includes/training_planner_read.php"
 original = route.read_bytes()
 baseline = subprocess.check_output(["git", "show", base + ":includes/training_planner_read.php"], cwd=root)
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-source_files = ["planovac.php", "includes/training_roster_filter_read.php", "includes/training_roster_bridge.php",
+source_files = ["includes/training_roster_filter_read.php", "includes/training_roster_bridge.php",
                 "includes/roster_hierarchy.php", "includes/coach_training_access.php", "includes/init.php"]
 for p in source_files:
     if subprocess.check_output(["git", "show", base + ":" + p], cwd=root) != (root / p).read_bytes():
         raise RuntimeError("Unrelated application source differs from baseline: " + p)
-source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in source_files}
+# Both variants boot the same current planner. The fixture has only single-coach plans,
+# so switching the read helper still measures the original hierarchy optimization.
+shared_planner_context = ["planovac.php", "includes/training_plan_coaches.php"]
+source = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in source_files + shared_planner_context}
 source["includes/training_planner_pending_read.php"] = hashlib.sha256((root / "includes/training_planner_pending_read.php").read_bytes()).hexdigest()
 source["includes/training_planner_read.php"] = hashlib.sha256(original).hexdigest()
 source["baseline_planner_read"] = hashlib.sha256(baseline).hexdigest()
