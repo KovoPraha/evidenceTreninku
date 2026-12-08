@@ -334,7 +334,13 @@ try {
         $filterTeam
     );
     $pendingSummary = trainingPlannerPendingSummary(
-        $pdo, $today, $filterJenMoje, $trenerId, $filterTrener, $filterSkupina, $filterTeam
+        $pdo,
+        $today,
+        $filterJenMoje,
+        $trenerId,
+        $filterTrener,
+        $filterSkupina,
+        $filterTeam
     );
 } finally {
     $schemaScope->close();
@@ -389,6 +395,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Plánovač tréninků</title>
+    <link rel="icon" type="image/png" href="<?= h(appUiUrl('assets/kovo-praha-logo.png')) ?>">
     <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
         .plan-card {
             border-left: 4px solid #6b7280;

@@ -32,6 +32,8 @@ Na `53f5d911` prošla [dokumentace](https://github.com/KovoPraha/evidenceTrenink
 
 [Historické profily čtení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090271634) při kopírování sdíleného čtení vyžadují i nový pomocný soubor a očekávají jednu novou tabulku a migraci. Historické zdrojové soubory mají své původní revize. Lokální testy porovnání CSS mají 2/2 PASS a obnova duplicitního odkazu splnila kontrolu shody ostatního zdroje.
 
+Při převzetí `71d6d079` prošlo 24 kontrol. Oba historické databázové profily překročily rozpočet dotazů či načtených řádků a Chrome skončil na chybě už v referenční variantě. Z artefaktů MariaDB vyšlo 34 dotazů pro plánovač trenéra a 57 pro docházku. Plánovač nyní sdílí jeden rozsah čtení metadat a docházkové měření používá migraci na obou stranách s rozpočtem navýšeným výhradně o jeden dotaz na schéma. Místní Chrome reprodukoval HTTP 404 pro automatický požadavek na `/favicon.ico`. Výslovný odkaz na existující logo je v hlavičce plánovače. Zachovány jsou změny #606 a #608 z main.
+
 Stav GitHub kontrol je v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607/checks).
 
 Rozsah a rozhodnutí o rolích: [D2026-12-08-01](../../DECISION_LOG.md#d2026-12-08-01--trenéři-konkrétního-termínu).
