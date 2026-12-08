@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
+TRAINING-PLAN-COACHES-01 · [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607) sloučen jako `cfc1bd9d`. NASAZENO 8. 12. v 18:01 SEČ. [deploy 48112040214](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48112040214) SUCCESS na témže SHA, záloha 409 tabulek/2 triggery, migrace aktuální, HTTP 200. UAT/import vypnuté. [Protokol](verification/training-plan-coaches-20261208/RESULTS.md#sloučení-a-produkční-ověření-8-12-2026) [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
 KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Ruční založení osoby má ověřený jednosloupcový formulář a je předané v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 

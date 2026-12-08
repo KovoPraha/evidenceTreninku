@@ -2,7 +2,7 @@
 
 ## TRAINING-PLAN-COACHES-01
 
-K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.
+K OVĚŘENÍ · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01), [výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Ověřit společný termín a docházku se dvěma klubovými trenéry. [Provozní stav](CURRENT_STATE.md).
 
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
