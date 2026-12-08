@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Chráněné vydání skončilo úspěšně a čtecí produkční postcheck prošel. [Aktuální stav](CURRENT_STATE.md), [postup a přejímka](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#schválené-produkční-vydání).
+
+8. 12. 2026 · KIS-MANUAL-PERSON-01 · Po převzetí již vydané mobilní změny prošlo společné CI 11/11. Sloučeno [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) a spuštěn [chráněný produkční běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48102333381).
+
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Marek schválil produkční vydání [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Rozsah a podmínky](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#schválené-produkční-vydání).
 
 8. 12. 2026 · KIS-MANUAL-PERSON-01 · Po upřesnění vlastníka má formulář Přidat osobu jeden údaj na řádek. Ověřeno v Chrome při šířce 390, 768 a 1 280 px. [Záznam](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#rozložení-formuláře-po-jednom-poli).

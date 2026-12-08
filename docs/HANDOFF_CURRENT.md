@@ -1,5 +1,5 @@
 # Aktuální session handoff
-KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Jeden údaj na řádek při šířce 390, 768 i 1 280 px a syntetické předvyplnění PASS. Vlastník schválil vydání. Další krok po CI je sloučení [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), chráněné vydání a klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
+KIS-MANUAL-PERSON-01 VYDÁNO · Registrář může v živé Správě sportovců otevřít Přidat osobu. Čtecí postcheck PASS; další krok je první ruční založení a klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upraví vzory a potvrdí jejich zveřejnění. [Plán](club-programs.md#prvni-navsteva-03).
 
