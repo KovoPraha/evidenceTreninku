@@ -26,7 +26,7 @@ function sportovecCreationRender(
         <?php if ($createError !== ''): ?><div class="alert alert-warning" role="alert"><?= h($createError) ?></div><?php endif; ?>
         <?php if ($createNotice !== ''): ?><div class="alert alert-info" role="status"><?= h($createNotice) ?></div><?php endif; ?>
 
-        <details class="border rounded p-3 mb-3">
+        <details class="col-lg-7 border rounded p-3 mb-3">
             <summary class="fw-semibold">Vložit řádek z tabulky</summary>
             <form method="post" action="sprava_sportovcu.php#create-card" class="mt-3" autocomplete="off">
                 <?= csrf_field() ?>
@@ -60,7 +60,7 @@ function sportovecCreationRender(
             </div>
         <?php endif; ?>
 
-        <form method="post" action="sprava_sportovcu.php#create-card" class="row g-3" autocomplete="off" novalidate>
+        <form method="post" action="sprava_sportovcu.php#create-card" class="col-lg-7 d-grid gap-3" autocomplete="off" novalidate>
             <?= csrf_field() ?>
             <?php if ($createPreview !== null): ?>
                 <input type="hidden" name="create_review_code" value="<?= h($createReviewCode) ?>">
@@ -68,13 +68,9 @@ function sportovecCreationRender(
             <?php foreach (sportovecCreationFields() as $field => [$label, $limit]): ?>
                 <?php
                 $required = in_array($field, ['jmeno', 'prijmeni', 'narozeni'], true);
-                $width = match ($field) {
-                    'email', 'adresa_ulice', 'adresa_obec' => 'col-sm-6',
-                    default => 'col-sm-6 col-lg-3',
-                };
                 $value = $createInput[$field] ?? '';
                 ?>
-                <div class="<?= $width ?>">
+                <div>
                     <label class="form-label" for="create-<?= $field ?>"><?= h($label) ?><?= $required ? ' *' : '' ?></label>
                     <input class="form-control" id="create-<?= $field ?>" name="<?= $field ?>" maxlength="<?= $limit ?>"
                            type="<?= $field === 'email' ? 'email' : 'text' ?>" value="<?= h(is_string($value) ? mb_substr($value, 0, $limit) : '') ?>"
@@ -82,12 +78,12 @@ function sportovecCreationRender(
                 </div>
             <?php endforeach; ?>
             <?php if ($hasExactMatch): ?>
-                <div class="col-12">
+                <div>
                     <label class="form-label" for="create-override-reason">Důvod výjimky (alespoň 10 znaků)</label>
                     <textarea class="form-control" id="create-override-reason" name="override_reason" maxlength="1000" rows="2"></textarea>
                 </div>
             <?php endif; ?>
-            <div class="col-12 d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap gap-2">
                 <?php if ($createPreview !== null): ?>
                     <button class="btn <?= $hasExactMatch ? 'btn-danger' : 'btn-success' ?>" name="akce" value="create_confirm">
                         <?= $hasExactMatch ? 'Přesto založit jinou osobu' : 'Potvrdit založení osoby' ?>

@@ -14,6 +14,12 @@ Provozní postup po vydání: v pozici Registrář členů a KIS otevřít Sprá
 
 Ověření 8. 12. 2026: cílené PHP testy 43/229 PASS, včetně 6 nových scénářů pro formát vstupu, uložení a ochranu RČ, sdílený e-mail, opakování, revokaci oprávnění a rollback po chybě auditu. Na izolované MariaDB 10.4.32 jsou migrace aktuální. Chrome při 390 px PASS: syntetický řádek se předvyplnil, kontrola ponechala 0 profilů, potvrzení vytvořilo právě 1 čekající profil s rozdělenou adresou a jedním schváleným chráněným záznamem RČ. Původní plaintext sloupec je NULL. Validace Composeru, syntaxe, kontrola stylu, dokumentace a diff PASS. Přihlášený trenér na přímém POST dostal 403, anonymní POST 302 na přihlášení. AnonymousSweep 272 chráněných, 37 veřejných, 2 CLI a 0 chyb. Úplný místní `composer test` ukončil po 300 sekundách časový limit Composeru. Změna je pushnutá a předaná přes [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). První Linux běh odkryl nedefinované parametry šablony pro PHPStan a zastaralou vazbu testu na původní text tlačítka. Šablona nyní deklaruje vstupy a test kontroluje ovládací prvky obou kroků. Výsledek opakované CI kontroly je u PR, merge a vydání otevřené. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208).
 
+### Rozložení formuláře po jednom poli
+
+IMPLEMENTOVÁNO A OVĚŘENO · Marek 8. 12. požádal o samostatný řádek pro každý údaj. Použít jeden sloupec v existujícím formuláři na mobilu i počítači, s omezenou šířkou na větších displejích. Předvyplnění zůstane součástí tohoto formuláře jako rozbalovací volba. Rozsah zahrnuje zobrazení a lokální ověření, bez produkčního zásahu. Akceptace: deset popsaných polí v přirozeném pořadí, žádné dvě na stejném řádku, hodnoty předvyplnění a obě fáze založení dostupné. Vlastník Marek, vývoj KIS na stejné pracovní větvi a v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606).
+
+Ověření rozložení 8. 12. 2026: přihlášený registrář v Chrome na izolované MariaDB 10.4.32, šířky 390, 768 a 1 280 px. Všech deset polí je viditelných, stejně širokých a na samostatných řádcích ve správném pořadí. Předvyplnění ze syntetického řádku, ruční doplnění PSČ a zobrazení potvrzení PASS. Cílené PHPUnit 52/291, syntaxe, styl, dokumentace a diff PASS. Vydání a klubová přejímka otevřené.
+
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů z tabulky (1. 12. 2026)
 
 ### Pokyn k importu a změna postupu 1. 12. 2026
