@@ -6,6 +6,9 @@ require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/includes/staff_account_lifecycle.php';
 require_once __DIR__ . '/csrf_helper.php';
 
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 staffAccessRequireSuperadmin($pdo);
 $actorId = (int)$_SESSION['trener_id'];
 
@@ -181,7 +184,7 @@ foreach ($opravneni as $o) {
             <input class="form-check-input" name="confirmed" value="1" type="checkbox" required>
             <span class="form-check-label">Potvrzuji změnu systémových oprávnění</span>
         </label>
-        <input type="hidden" name="action" value="save">
+
 
         <div class="card shadow-sm mb-3">
             <div class="card-body p-0">
@@ -232,7 +235,7 @@ foreach ($opravneni as $o) {
         </div>
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <button type="submit" class="btn btn-success">
+            <button type="submit" name="action" value="save" class="btn btn-success">
                 <i class="bi bi-save me-1"></i>Uložit oprávnění
             </button>
             <button type="submit" name="action" value="reset" class="btn btn-outline-warning"

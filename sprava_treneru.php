@@ -7,6 +7,9 @@ require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/staff_account_lifecycle.php';
 
 staffRequireActivePosition('system_admin');
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 $actorId = (int)$_SESSION['trener_id'];
 $actorIsSuperadmin = staffIsSuperadmin();
 $roleLabels = staffAccountRoles();
