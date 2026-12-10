@@ -17,6 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
+| PL-kis-system-admin-20261210 | [Přidělování role Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | KONCEPT / KIS-SYSTEM-ADMIN-01 | Analýza a návrh ke schválení vlastníka. |
 | PL-kis-mobile-audit-20261208 | [Audit a zlepšení mobilního KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) | PARTIAL / KIS-MOBILE-01 | Audit a první úpravy v revizi. [Ověření](verification/kis-mobile-20261208/RESULTS.md). |
 | PL-training-telegram-20261201 | [KIS integrace klubového asistenta a Rickyho](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) | IN_PROGRESS / TRAINING-TELEGRAM-01 | Přímý platný zápis a oddělené Ricky read implementovány; probíhají testy, provoz NOT RUN. |
 | PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | PARTIAL / WA-ROSTER-01 | Nasazeno přes #574 a #578, produkční odkaz a QR anonymně 4/4 PASS. Přihlášená klubová přejímka otevřená. |

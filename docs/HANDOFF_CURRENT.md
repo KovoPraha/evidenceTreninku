@@ -1,5 +1,6 @@
 # Aktuální session handoff
 
+KIS-SYSTEM-ADMIN-01 · KONCEPT. Analýza hotová, návrh čeká na schválení vlastníka. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
 KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Jeden údaj na řádek při šířce 390, 768 i 1 280 px a syntetické předvyplnění PASS. Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
@@ -62,7 +63,6 @@ Aktualizováno 1. 12. 2026. Výsledný `main` po společném vydání je `945369
 | Zdravotní filtr #384 | Draft měření zůstává otevřený; dokončit párové měření a úklid nebo věcně uzavřít po revizi, [plán](MEDICAL_STATE_READ_PERFORMANCE_2026-11-07.md). |
 
 Všech pět otevřených věcných PR je draft; [KONCEPT dispozice každého PR](verification/branch-documentation-audit-20261121/RESULTS.md#koncept-doc-branch-close-01--rozhodnutí-o-pěti-draftech-21-11-2026) odděluje měření #384 od P15 řetězce. Prioritu P15 určuje vlastník; uzavření draftu není nasazení ani přejímka. Neprovádět hromadné mazání: nepřímý předek `main` nedokazuje chybějící obsah po squash merge.
-
 <!-- membership-morning-publish:start -->
 ## Ranní serverový výsledek PASS
 
