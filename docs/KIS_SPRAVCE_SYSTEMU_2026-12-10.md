@@ -111,3 +111,6 @@ nejvyšší role. Stávající explicitní granty zůstávají platné.
 | Poslední aktivní správce | NOT RUN. Ověřit odebrání grantu, snížení role, deaktivaci, neaktivního držitele a dvě souběžné změny v samostatných DB transakcích. |
 | Regrese nižších rolí a delegací | NOT RUN. Porovnat před/po pro existující trenéry, správce, adminy, superadminy, jednotlivé delegované pozice a přihlášení v KIS, bookingu a SSO. Zachovat doménová omezení. |
 | Implementace, migrace, merge implementace, chráněné vydání a přihlášené produkční UAT | NOT RUN. Další krok je schválení mapování úrovní a hranice delegované systémové pozice vlastníkem. |
+
+Dokumentační předání: [draft PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612).
+Kontroly `php tools/check-current-docs.php` a `git diff --check` prošly.
