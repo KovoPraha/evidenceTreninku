@@ -22,6 +22,7 @@ try {
     $pdo->exec('DELETE FROM kis_bar_products');
     $pdo->exec('DELETE FROM kis_bar_categories');
     $pdo->exec("DELETE FROM staff_user_positions WHERE trainer_id IN (2,3)");
+    $pdo->exec("INSERT INTO staff_superadmins(trainer_id,reason) VALUES(2,'LOCALHOST permission actor')");
     $pdo->exec("INSERT INTO staff_user_positions(trainer_id,position_code,is_default) VALUES(2,'system_admin',1)");
     $pdo->exec("UPDATE treneri SET jmeno='LOCALHOST Cutover Owner' WHERE id=2");
     $pdo->exec('CREATE TABLE verejni_uzivatele(id INT PRIMARY KEY,email VARCHAR(255),trener_id INT) ENGINE=InnoDB');

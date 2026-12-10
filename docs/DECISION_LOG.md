@@ -2,7 +2,7 @@
 
 ## D2026-12-10-KIS-SYSTEM-ADMIN
 
-KONCEPT k rozhodnutí vlastníka. Vývoj navrhuje využít stávající explicitní grant a doplnit ho do založení i editace účtu. Čtvrtá hodnota v legacy enumu by rozšířila paralelní model a vyžadovala změnu přihlašování, doménových kontrol i kompatibilních integrací. Volba ochrání dosavadní přístupy s výslovnou výjimkou vyhrazených změn pro případné delegované systémové účty. [Varianty, hranice a akceptace](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+PŘIJATO 10. 12. 2026 vlastníkem KIS. Návrh využije stávající explicitní grant a doplnit ho do založení i editace účtu. Čtvrtá hodnota v legacy enumu by rozšířila paralelní model a vyžadovala změnu přihlašování, doménových kontrol i kompatibilních integrací. Volba ochrání dosavadní přístupy s výslovnou výjimkou vyhrazených změn pro případné delegované systémové účty. [Varianty, hranice a akceptace](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 
 ## D2026-12-08-01 — trenéři konkrétního termínu
 

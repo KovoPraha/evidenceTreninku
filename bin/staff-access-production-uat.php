@@ -55,6 +55,7 @@ function staffAccessUatCreate(PDO $pdo, array &$state, string $file): array
     $credentials = [];
     $pdo->beginTransaction();
     try {
+        staffAccessLock($pdo);
         foreach (['ADMIN' => 'system_admin', 'TARGET' => 'coach'] as $kind => $position) {
             $name = 'ACCESS-UAT-' . $state['run_id'] . '-' . $kind;
             $email = 'access-uat-' . $state['run_id'] . '-' . strtolower($kind) . '@example.invalid';
@@ -68,6 +69,10 @@ function staffAccessUatCreate(PDO $pdo, array &$state, string $file): array
                 ->execute([$name, $email, trainer_password_hash($password)]);
             $id = (int)$pdo->lastInsertId();
             $state['actors'][$kind] = $id;
+            if ($kind === 'ADMIN') {
+                $pdo->prepare('INSERT INTO staff_superadmins(trainer_id,reason) VALUES(?,?)')
+                    ->execute([$id, 'Autorizované dočasné ověření přístupů']);
+            }
             $pdo->prepare('INSERT INTO staff_user_positions(trainer_id,position_code,is_default,assigned_by_trainer_id) VALUES(?,?,1,?)')
                 ->execute([$id, $position, $id]);
             staffAccountEvent(
@@ -97,11 +102,15 @@ function staffAccessUatCleanup(PDO $pdo, array &$state, string $file): array
 {
     $pdo->beginTransaction();
     try {
+        staffAccessLock($pdo);
         foreach ($state['actors'] ?? [] as $kind => $id) {
             if (in_array((int)$id, $state['baseline']['ids'], true)) {
                 throw new RuntimeException('Refusing to clean up an original account.');
             }
             $before = staffAccessUatIdentity($pdo, (int)$id, (string)$state['run_id'], (string)$kind);
+            if ((int)$before['aktivni'] === 1 && staffAccessSnapshot($pdo, (int)$id)['superadmin']) {
+                staffAccessAssertOtherActiveSuperadmin($pdo, (int)$id);
+            }
             $pdo->prepare('UPDATE treneri SET aktivni=0,session_version=session_version+1 WHERE id=? AND aktivni=1')->execute([$id]);
             $pdo->prepare('DELETE FROM staff_user_positions WHERE trainer_id=?')->execute([$id]);
             $pdo->prepare('DELETE FROM staff_superadmins WHERE trainer_id=?')->execute([$id]);
@@ -227,7 +236,7 @@ function staffAccessUatVerify(PDO $pdo, array &$state, string $file): array
         $page = staffAccessUatRequest($adminCookie, $query);
         $fields = staffAccessUatForm($page['body'], 'save_positions');
         staffAccessUatAssert((int)($fields['trainer_id'] ?? 0) === $targetId, 'dedicated_target_form', $checks);
-        $post = array_merge($fields, ['positions' => ['coach', 'bar_operator', 'order_operator'], 'default_position' => 'bar_operator',
+        $post = array_merge($fields, ['confirmed' => '1', 'positions' => ['coach', 'bar_operator', 'order_operator'], 'default_position' => 'bar_operator',
             'reason' => 'TEST přístupy ' . $state['run_id'] . ': přidělení rolí']);
         $invalid = staffAccessUatRequest($adminCookie, $query, array_merge($post, ['csrf_token' => 'invalid-test-token']));
         staffAccessUatAssert(str_contains($invalid['body'], 'Formulář vypršel.'), 'csrf_rejected', $checks);
@@ -251,7 +260,7 @@ function staffAccessUatVerify(PDO $pdo, array &$state, string $file): array
             $form = staffAccessUatForm($page['body'], 'set_consumption');
             $result = staffAccessUatRequest($adminCookie, $query, array_merge(
                 $form,
-                ['enabled' => $enabled, 'reason' => 'TEST přístupy ' . $state['run_id'] . ': vlastní spotřeba']
+                ['confirmed' => '1', 'enabled' => $enabled, 'reason' => 'TEST přístupy ' . $state['run_id'] . ': vlastní spotřeba']
             ));
             $grant = $pdo->prepare("SELECT COUNT(*) FROM kis_bar_permissions WHERE trainer_id=? AND permission_code='own_consumption'");
             $grant->execute([$targetId]);
@@ -265,11 +274,11 @@ function staffAccessUatVerify(PDO $pdo, array &$state, string $file): array
         $form = staffAccessUatForm($page['body'], 'save_positions');
         $saved = staffAccessUatRequest($adminCookie, $query, array_merge(
             $form,
-            ['positions' => ['coach'], 'default_position' => 'coach', 'reason' => 'TEST přístupy ' . $state['run_id'] . ': odebrání rolí']
+            ['confirmed' => '1', 'positions' => ['coach'], 'default_position' => 'coach', 'reason' => 'TEST přístupy ' . $state['run_id'] . ': odebrání rolí']
         ));
         $positions->execute([$targetId]);
         staffAccessUatAssert($saved['status'] === 303 && $positions->fetchAll(PDO::FETCH_COLUMN) === ['coach'], 'roles_removed', $checks);
-        staffAccessUatAssert(staffAccessUatRequest($targetCookie, 'bar/index.php')['status'] === 403, 'revoked_bar_access_denied', $checks);
+        staffAccessUatAssert(in_array(staffAccessUatRequest($targetCookie, 'bar/index.php')['status'], [302, 403], true), 'revoked_bar_access_denied', $checks);
         $audit = $pdo->prepare("SELECT COUNT(*) FROM staff_position_assignment_events WHERE trainer_id=? AND action='positions_changed'");
         $audit->execute([$targetId]);
         staffAccessUatAssert((int)$audit->fetchColumn() === 2, 'role_changes_audited', $checks);

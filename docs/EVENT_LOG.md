@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 10. 12. 2026 · Vlastník schválil KIS-SYSTEM-ADMIN-01 včetně hranice delegované pozice a produkčního vydání po úspěšných kontrolách. [Návrh a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
 - 10. 12. 2026 · Analýza KIS-SYSTEM-ADMIN-01 hotová. Stávající databázový grant a pozice mají odlišný dosah. [Návrh ke schválení a ověření](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 
 - 10. 12. 2026 · Zahájena analýza KIS-SYSTEM-ADMIN-01. [Rozsah a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).

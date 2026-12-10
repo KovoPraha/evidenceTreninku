@@ -49,6 +49,7 @@ function barCutoverGrantAdministrator(PDO $pdo, int $targetId): array
     barActor($pdo, 'manage_permissions');
     $pdo->beginTransaction();
     try {
+        staffAccessLock($pdo);
         $suffix = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
         $ids = array_unique([$targetId, (int)($_SESSION['trener_id'] ?? 0)]);
         sort($ids, SORT_NUMERIC);

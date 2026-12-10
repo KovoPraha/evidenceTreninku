@@ -30,6 +30,7 @@ function barTestDatabase(): PDO
     $pdo->exec('DELETE FROM staff_user_positions');
     $pdo->exec("INSERT INTO staff_user_positions(trainer_id,position_code,is_default) VALUES"
         . "(1,'system_admin',1),(2,'bar_operator',1),(3,'bar_admin',1),(4,'coach',1)");
+    $pdo->exec("INSERT INTO staff_superadmins(trainer_id,reason) VALUES(1,'LOCALHOST permission actor')");
     return $pdo;
 }
 

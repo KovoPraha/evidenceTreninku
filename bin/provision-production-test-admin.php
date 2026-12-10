@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 function kisProductionTestAdminRequire(string $relativePath): void
@@ -17,7 +18,7 @@ function kisProductionTestAdminRequire(string $relativePath): void
 }
 
 kisProductionTestAdminRequire('includes/password_security.php');
-kisProductionTestAdminRequire('includes/staff_workspaces.php');
+kisProductionTestAdminRequire('includes/staff_access_management.php');
 
 const KIS_PRODUCTION_TEST_ADMIN_EMAIL = 'tester.spravce@velocota.com';
 
@@ -147,6 +148,7 @@ function kisProductionTestAdminUpsert(PDO $pdo, array $settings): array
     $driver = (string)$pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
     $pdo->beginTransaction();
     try {
+        staffAccessLock($pdo);
         $select = 'SELECT id FROM treneri WHERE LOWER(TRIM(email))=? ORDER BY id';
         if ($driver === 'mysql') {
             $select .= ' FOR UPDATE';

@@ -9,9 +9,9 @@
       "title": "Přidělování role Správce systému",
       "primary": true,
       "role": "plan",
-      "status": "CONCEPT",
+      "status": "IN_PROGRESS",
       "registry": "KIS-SYSTEM-ADMIN-01",
-      "disposition": "Analýza a návrh čekají na schválení vlastníka.",
+      "disposition": "Schválený návrh a implementace v PR #612.",
       "evidence": []
     },
     {

@@ -285,7 +285,9 @@ jobs:
           retention-days: 14
 
       - name: Ověřit pracovní pozice a superadmin audit na MariaDB
-        run: php tests/Support/StaffWorkspaceMariaDbSmoke.php
+        run: |
+          php tests/Support/StaffWorkspaceMariaDbSmoke.php
+          php tests/Support/StaffSystemAdminMariaDbRace.php
 
       - name: Ověřit oddělený trenérský pilot na migrovaném schématu
         run: php tests/Support/TrainerPilotMariaDbSmoke.php

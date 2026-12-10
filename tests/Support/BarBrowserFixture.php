@@ -51,6 +51,7 @@ imagedestroy($image);
 $insert = $pdo->prepare("INSERT INTO treneri(id,jmeno,email,heslo,role,aktivni,session_version) VALUES(?,?,?,?,'trener',1,1)");
 $insert->execute([7001, 'LOCALHOST Bar System', 'bar.system@example.invalid', password_hash('LOCALHOST-System-Only-123!', PASSWORD_DEFAULT)]);
 $insert->execute([7003, 'LOCALHOST Bar Admin', 'bar.admin@example.invalid', password_hash('LOCALHOST-BarAdmin-Only-123!', PASSWORD_DEFAULT)]);
+$pdo->exec("INSERT INTO staff_superadmins(trainer_id,reason) VALUES(7001,'LOCALHOST permission actor')");
 $pdo->exec("INSERT INTO staff_user_positions(trainer_id,position_code,is_default) VALUES(7001,'system_admin',1),(7003,'bar_admin',1)");
 $source = ['categories' => [['id' => 41, 'nazev' => 'LOCALHOST Nápoje']],
     'products' => [['id' => 91, 'kategorie_id' => 41, 'nazev' => 'LOCALHOST Čaj', 'popis' => 'Pouze syntetický testovací katalog.', 'cena' => '35.00',

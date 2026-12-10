@@ -1,12 +1,12 @@
 # KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-10. 12. 2026 · KONCEPT. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
+10. 12. 2026 · ROZPRACOVÁNO. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
 Větev `codex/kis-spravce-systemu-20261210`, základ `origin/main` `cfc1bd9d`,
 izolované worktree `C:/Users/Marek/.codex/worktrees/kis-spravce-systemu-20261210/evidencePavel`.
 
 Vlastník požaduje nejprve analýzu účtů, autorizace a dostupnosti administrace a návrh k odsouhlasení.
 Akceptací tohoto kroku je doložený model rolí, vysvětlení omezení, popis datového a oprávňovacího dopadu a návrh testů.
-Závislost další etapy: schválení vlastníka. Implementace, migrace, změny ostrých účtů, nasazení a provozní přejímka čekají.
+Závislost vydání: úspěšné kontroly a potvrzený existující aktivní správce. Produkční změny skutečných účtů jsou samostatný krok.
 Předchozí související práce: [ROLE01](ACCESS_OVERVIEW_2026-11-07.md).
 
 ## Dnešní stav a příčina
@@ -100,7 +100,17 @@ nejvyšší role. Stávající explicitní granty zůstávají platné.
    Existující granty ani přiřazení nasazením nepřepisovat. Produkční nasazení a případná
    první cílená změna skutečného účtu jsou samostatné provozní kroky.
 
-## Ověření a stav etap
+## Implementace a ověření
+
+- Oba editory pracovních účtů sdílejí jednu cestu změny úrovně v Pracovních účtech.
+  Lidé a přístupy spravují konkrétní pozice a nabízejí přímý odkaz na změnu úrovně vybraného účtu.
+- Vyhrazené změny znovu ověřují aktéra v databázi, kontrolují aktivní účet, verzi relace, kontext a explicitní grant.
+  Globální prahy a osobní oprávnění vlastní spotřeby baru mají samostatný serverový guard.
+- Nejvyšší úroveň používá stávající schéma. Před nasazením a po aktivaci proběhne souhrnná kontrola aktivních grantů a delegací pouze pro čtení.
+- Místní MariaDB 10.4.32 PASS. Dvě paralelní odebrání společného oprávnění se serializovala.
+  Jedno proběhlo, druhé bylo odmítnuto, zůstal jeden aktivní správce a jeden audit odebrání.
+- Místní preflight pro produkční postup PASS na syntetické DB. Ověřil existující aktivní grant s přihlašovacími údaji a jednu samostatnou delegaci.
+
 
 | Ověření | Stav / podmínka |
 | --- | --- |
@@ -108,9 +118,9 @@ nejvyšší role. Stávající explicitní granty zůstávají platné.
 | Syntetické volání existujících `roleAtLeast` a pracovních pozic bez DB, PHP CLI 8.2.12 | PASS 3 případy: `admin` v trenérském kontextu, explicitní systémová pozice bez grantu, superadmin v trenérském kontextu a možnost přepnutí do finance. Žádný případ nepoužívá čtvrtý kompatibilní práh. |
 | Nový účet a povýšení existujícího, opětovné přihlášení, přístup ke všem relevantním pracovním pozicím a relevantním administrativním funkcím | NOT RUN. Syntetická MariaDB, přihlášený prohlížeč přes běžné formuláře a kontrola uloženého grantu a relace. |
 | Udělení a odebrání administrátorských práv, role, pozice, konfigurace přístupů a audit | NOT RUN. Ověřit oba editory, uložení i reset prahů, přímé serverové omezení pro admina a delegovanou pozici, potvrzení/CSRF, změnu relace a audit kdo–komu–kdy včetně rollbacku při selhání auditu. |
-| Poslední aktivní správce | NOT RUN. Ověřit odebrání grantu, snížení role, deaktivaci, neaktivního držitele a dvě souběžné změny v samostatných DB transakcích. |
+| Poslední aktivní správce | MariaDB 10.4.32 PASS pro souběh, integrační testy pokrývají také neaktivního držitele a odhlášení. |
 | Regrese nižších rolí a delegací | NOT RUN. Porovnat před/po pro existující trenéry, správce, adminy, superadminy, jednotlivé delegované pozice a přihlášení v KIS, bookingu a SSO. Zachovat doménová omezení. |
-| Implementace, migrace, merge implementace, chráněné vydání a přihlášené produkční UAT | NOT RUN. Další krok je schválení mapování úrovní a hranice delegované systémové pozice vlastníkem. |
+| Implementace, migrace, merge implementace, chráněné vydání a přihlášené produkční UAT | NOT RUN. Další krok je dokončení kontrol přesného headu, merge a samostatný chráněný deploy. |
 
-Dokumentační předání: [draft PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612).
+Pracovní předání a implementace: [PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612).
 Kontroly `php tools/check-current-docs.php` a `git diff --check` prošly.

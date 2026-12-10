@@ -15,7 +15,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
         $id = filter_var($_POST['trainer_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $action = $_POST['action'] ?? null;
-        if ($id === false || !in_array($action, ['grant', 'revoke'], true) || !is_string($_POST['reason'] ?? null)) {
+        if ($id === false || !in_array($action, ['grant', 'revoke'], true)
+            || !is_string($_POST['reason'] ?? null) || ($_POST['confirmed'] ?? null) !== '1') {
             throw new InvalidArgumentException('Vyberte účet, operaci a důvod.');
         }
         barSetConsumptionPermission($pdo, $id, $action === 'grant', $_POST['reason']);
@@ -54,6 +55,8 @@ $accounts = $pdo->query('SELECT t.id,t.jmeno,t.aktivni,p.trainer_id AS consumpti
         </select>
         <label class="form-label" for="bar-reason">Důvod změny</label>
         <input class="form-control mb-3" id="bar-reason" name="reason" minlength="5" maxlength="1000" required>
+        <label class="form-check mb-3"><input class="form-check-input" type="checkbox" name="confirmed" value="1" required>
+        <span class="form-check-label">Potvrzuji změnu přístupu</span></label>
         <div class="d-flex gap-2">
             <button class="btn btn-primary" name="action" value="grant">Povolit vlastní spotřebu</button>
             <button class="btn btn-outline-danger" name="action" value="revoke">Odebrat oprávnění</button>

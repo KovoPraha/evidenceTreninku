@@ -31,6 +31,7 @@ try {
         throw new RuntimeException('Bar schema verification failed.');
     }
     $pdo->exec("INSERT INTO staff_user_positions(trainer_id,position_code,is_default) VALUES(1,'system_admin',1),(2,'bar_operator',1)");
+    $pdo->exec("INSERT INTO staff_superadmins(trainer_id,reason) VALUES(1,'LOCALHOST permission actor')");
     $_SESSION = ['trener_id' => 1, 'trener_session_version' => 1, 'staff_active_position' => 'system_admin'];
     if (!barSetConsumptionPermission($pdo, 2, true, 'LOCALHOST isolated grant')
         || barSetConsumptionPermission($pdo, 2, true, 'LOCALHOST repeated grant')) {

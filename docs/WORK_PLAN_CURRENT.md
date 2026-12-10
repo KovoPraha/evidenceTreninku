@@ -2,7 +2,7 @@
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-KIS-SYSTEM-ADMIN-01 · KONCEPT. Analýza hotová, návrh čeká na schválení vlastníka. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
 
 ## TRAINING-PLAN-COACHES-01
 

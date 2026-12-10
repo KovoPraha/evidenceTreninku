@@ -67,7 +67,8 @@ final class StaffAccountRenameTest extends TestCase
     {
         $pdo = $this->database();
         try {
-            \staffAccountRename($pdo, 2, 999, 'Nové jméno', 'Oprava jména.');
+            $pdo->exec("CREATE TRIGGER reject_staff_audit BEFORE INSERT ON staff_account_events BEGIN SELECT RAISE(ABORT, 'audit unavailable'); END");
+            \staffAccountRename($pdo, 2, 1, 'Nové jméno', 'Oprava jména.');
             self::fail('Missing audit actor must fail.');
         } catch (\StaffAccountLifecycleException) {
             self::assertFalse($pdo->inTransaction());
@@ -101,6 +102,9 @@ final class StaffAccountRenameTest extends TestCase
         $pdo->exec('INSERT INTO training_assignment VALUES(2)');
         $migration = require dirname(__DIR__, 2) . '/migrations/20260822180000_staff_account_events.php';
         $migration['up']($pdo);
+        $migration = require dirname(__DIR__, 2) . '/migrations/20260821150000_staff_workspaces.php';
+        $migration['up']($pdo);
+        $_SESSION = ['trener_id' => 1, 'trener_session_version' => 1, 'staff_active_position' => 'system_admin', 'staff_is_superadmin' => true];
         return $pdo;
     }
 }

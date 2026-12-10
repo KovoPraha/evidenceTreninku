@@ -25,6 +25,7 @@ function barAcceptanceSeed(PDO $pdo, string $workspace): array
             ->execute([$id, 'LOCALHOST Restore ' . $name, 'bar-restore-' . $id . '@example.invalid', password_hash('LOCALHOST-Only-Not-A-Real-Account!', PASSWORD_DEFAULT), 'trener']);
         $pdo->prepare('INSERT INTO staff_user_positions(trainer_id,position_code,is_default) VALUES(?,?,1)')->execute([$id, $position]);
     }
+    $pdo->exec("INSERT INTO staff_superadmins(trainer_id,reason) VALUES(97001,'LOCALHOST permission actor')");
     $login(97001, 'system_admin');
     barSetConsumptionPermission($pdo, 97002, true, 'LOCALHOST explicit restore grant');
     $login(97003, 'bar_admin');

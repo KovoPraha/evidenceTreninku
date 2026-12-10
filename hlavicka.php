@@ -932,7 +932,7 @@ if (count($staff_available) > 1):
      htmlspecialchars((string)($staff_active['icon'] ?? 'person-workspace'))
     ?> me-1"></i><?=
 
-        staffIsSuperadmin() ? 'Superadmin · ' : ''
+        staffIsSuperadmin() ? 'Nejvyšší role · ' : ''
     ?><?=
      htmlspecialchars((string)($staff_active['short_label'] ?? 'Pozice'))
 
