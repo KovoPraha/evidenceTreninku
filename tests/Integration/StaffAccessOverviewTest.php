@@ -49,10 +49,10 @@ final class StaffAccessOverviewTest extends TestCase
         self::assertSame([4], array_column(\staffAccessOverviewFilter($accounts, 'zaneta@example.test', 'coach', ''), 'id'));
         self::assertSame([3], array_column(\staffAccessOverviewFilter($accounts, '#3', 'bar', ''), 'id'));
         self::assertSame([6], array_column(\staffAccessOverviewFilter($accounts, '', '', 'inactive'), 'id'));
-        self::assertSame([5], array_column(\staffAccessOverviewFilter($accounts, '', 'superadmin', ''), 'id'));
+        self::assertSame([5, 1], array_column(\staffAccessOverviewFilter($accounts, '', 'superadmin', ''), 'id'));
         self::assertSame([3], array_column(\staffAccessOverviewFilter($accounts, '', 'own_consumption', ''), 'id'));
         self::assertSame([7], array_column(\staffAccessOverviewFilter($accounts, '', 'unassigned', 'active'), 'id'));
-        self::assertSame([5], array_column(\staffAccessOverviewFilter($accounts, '', 'catalog_manager', 'active'), 'id'));
+        self::assertSame([5, 1], array_column(\staffAccessOverviewFilter($accounts, '', 'catalog_manager', 'active'), 'id'));
         self::assertSame([], \staffAccessOverviewFilter($accounts, '', 'invalid-role', ''));
     }
 

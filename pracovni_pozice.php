@@ -101,7 +101,7 @@ function staffDashboardH(mixed $value): string
                 <p class="mb-0 text-white-50"><?= staffDashboardH($active['description']) ?></p>
             </div>
             <?php if (staffIsSuperadmin()): ?>
-                <span class="badge text-bg-warning text-dark fs-6 align-self-start align-self-lg-center"><i class="bi bi-shield-lock me-1"></i>Superadmin · aktivní kontext</span>
+                <span class="badge text-bg-warning text-dark fs-6 align-self-start align-self-lg-center"><i class="bi bi-shield-lock me-1"></i>Správce systému · aktivní kontext</span>
             <?php endif; ?>
         </div>
     </section>

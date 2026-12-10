@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -36,7 +37,7 @@ final class AuthWiringTest extends TestCase
         self::assertStringContainsString('trainer_password_unique_match', $trainer);
         self::assertStringContainsString('fetchAll(PDO::FETCH_ASSOC)', $trainer);
         self::assertStringNotContainsString('(jmeno = ? OR email = ?) LIMIT 1', $trainer);
-        self::assertStringContainsString("LOWER(TRIM(email))=? AND id<>?", $this->source('sprava_treneru.php'));
+        self::assertStringContainsString("LOWER(TRIM(email))=? AND id<>?", $this->source('includes/staff_account_lifecycle.php'));
         self::assertStringContainsString(
             "Neplatné přihlašovací jméno / email nebo heslo.",
             $trainer
@@ -164,7 +165,8 @@ final class AuthWiringTest extends TestCase
         $migrator = $this->source('bin/migrate-trainer-passwords.php');
 
         self::assertStringContainsString('staffAccountSetActive', $management);
-        self::assertStringContainsString('CASE WHEN role <> ?', $management);
+        self::assertStringContainsString('staffAccountSave', $management);
+        self::assertStringContainsString('staffAccessRevokeSessions($pdo, $id)', $this->source('includes/staff_account_lifecycle.php'));
         self::assertStringNotContainsString(
             'UPDATE treneri SET heslo = ?, session_version',
             $login

@@ -425,6 +425,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Ověřit existující přístup Správce systému před aktivací
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          production_retry_capture "${SSH[@]}" "php '$RELEASE_DIR/bin/verify-staff-system-access.php'" > /tmp/staff-system-access-before.json
+          jq -e '.ok == true and .read_only == true and .active_with_local_credentials > 0' /tmp/staff-system-access-before.json >/dev/null
+          cat /tmp/staff-system-access-before.json
+
       - name: Aktivovat ověřený release
         run: |
           SSH=(ssh -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$SSH_USER@$SSH_HOST")
@@ -525,6 +534,15 @@ jobs:
             exit 1
           fi
           echo "✅ Konfigurace klíče není dostupná přes HTTP ($KOD)."
+
+      - name: Ověřit přístupy Správce systému po aktivaci
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          production_retry_capture "${SSH[@]}" "php '$REMOTE_DIR/bin/verify-staff-system-access.php'" > /tmp/staff-system-access-after.json
+          jq -e '.ok == true and .read_only == true' /tmp/staff-system-access-after.json >/dev/null
+          cat /tmp/staff-system-access-after.json
 
       - name: HTTP smoke test bez tajného tokenu
         run: |

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -31,7 +32,7 @@ final class PasswordSecurityTest extends TestCase
         $root = dirname(__DIR__, 2);
         foreach ([
             'booking/registrace.php',
-            'sprava_treneru.php',
+            'includes/staff_account_lifecycle.php',
             'includes/child_access.php',
             'includes/password_reset.php',
             'includes/localhost_acceptance_hub.php',

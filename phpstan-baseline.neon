@@ -2115,12 +2115,6 @@ parameters:
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
-			count: 5
-			path: nastaveni_opravneni.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
 			count: 7
 			path: nastaveni_story.php
 
@@ -2543,12 +2537,6 @@ parameters:
 			identifier: variable.undefined
 			count: 5
 			path: sprava_sportovist.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 14
-			path: sprava_treneru.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'

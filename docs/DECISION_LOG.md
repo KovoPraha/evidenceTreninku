@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-10-KIS-SYSTEM-ADMIN
+
+PŘIJATO 10. 12. 2026 vlastníkem KIS. Návrh využije stávající explicitní grant a doplnit ho do založení i editace účtu. Čtvrtá hodnota v legacy enumu by rozšířila paralelní model a vyžadovala změnu přihlašování, doménových kontrol i kompatibilních integrací. Volba ochrání dosavadní přístupy s výslovnou výjimkou vyhrazených změn pro případné delegované systémové účty. [Varianty, hranice a akceptace](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
 ## D2026-12-08-01 — trenéři konkrétního termínu
 
 Vedoucí sportu spravuje obsazení. Dosavadní povinný trenér zůstává v plánu, další jsou ve vazební tabulce. Termín, soupiska a rezervace se sdílí, bez přepisu starších řádků. [Rozsah a akceptace](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).

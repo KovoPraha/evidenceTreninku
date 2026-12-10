@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-system-admin-20261210",
+      "path": "docs/KIS_SPRAVCE_SYSTEMU_2026-12-10.md",
+      "title": "Přidělování role Správce systému",
+      "primary": true,
+      "role": "plan",
+      "status": "IN_PROGRESS",
+      "registry": "KIS-SYSTEM-ADMIN-01",
+      "disposition": "Schválený návrh a implementace v PR #612.",
+      "evidence": []
+    },
+    {
       "id": "PL-training-plan-coaches-results-20261208",
       "path": "docs/verification/training-plan-coaches-20261208/RESULTS.md",
       "title": "Více trenérů konkrétního tréninku",

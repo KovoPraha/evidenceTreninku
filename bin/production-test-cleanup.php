@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
@@ -15,6 +16,7 @@ if ($confirm !== 'DEAKTIVOVAT' || $appRoot === false || !is_file($appRoot . '/co
 
 require $appRoot . '/config.php';
 require_once $appRoot . '/includes/uat_roster_cleanup.php';
+require_once $appRoot . '/includes/staff_access_management.php';
 foreach (['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS'] as $constant) {
     if (!defined($constant)) {
         fwrite(STDERR, "production_test_cleanup_missing_database_configuration\n");
@@ -35,6 +37,7 @@ $pdo = new PDO(
 
 $pdo->beginTransaction();
 try {
+    staffAccessLock($pdo);
     $ids = $pdo->prepare(
         'SELECT id FROM verejni_uzivatele WHERE LOWER(TRIM(email)) IN (?,?) AND aktivni=1 FOR UPDATE'
     );
@@ -102,6 +105,9 @@ try {
             $adminPublicDeactivated = $linkedUpdate->rowCount();
         }
         if ((int)$adminRow['aktivni'] === 1) {
+            if (staffAccessSnapshot($pdo, $adminId)['superadmin']) {
+                staffAccessAssertOtherActiveSuperadmin($pdo, $adminId);
+            }
             $adminUpdate = $pdo->prepare(
                 'UPDATE treneri SET aktivni=0,session_version=session_version+1 WHERE id=? AND aktivni=1'
             );

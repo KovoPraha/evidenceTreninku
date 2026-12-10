@@ -1,5 +1,11 @@
 # Deník událostí projektu
 
+- 10. 12. 2026 · Vlastník schválil KIS-SYSTEM-ADMIN-01 včetně hranice delegované pozice a produkčního vydání po úspěšných kontrolách. [Návrh a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
+- 10. 12. 2026 · Analýza KIS-SYSTEM-ADMIN-01 hotová. Stávající databázový grant a pozice mají odlišný dosah. [Návrh ke schválení a ověření](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
+- 10. 12. 2026 · Zahájena analýza KIS-SYSTEM-ADMIN-01. [Rozsah a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
 - 8. 12. 2026 · Vlastník schválil opravy CI, sloučení a produkční vydání TRAINING-PLAN-COACHES-01 po zelených kontrolách. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
 - 8. 12. 2026 · Zahájen [vývoj přiřazení více trenérů](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) ve vlastním worktree.

@@ -24,7 +24,7 @@ if (!isset($trainers, $visibleTrainers, $accessGroups, $definitions, $search, $r
                     <option value="<?= staffAdminH($code) ?>" <?= $roleFilter === $code ? 'selected' : '' ?>><?= staffAdminH($position['label']) ?></option>
                 <?php endforeach; ?></optgroup>
                 <optgroup label="Zvláštní přístupy">
-                    <?php foreach (['superadmin' => 'Superadmin', 'own_consumption' => 'Vlastní spotřeba baru', 'unassigned' => 'Bez pracovní pozice'] as $code => $label): ?>
+                    <?php foreach (['superadmin' => 'Správce systému (nejvyšší role)', 'own_consumption' => 'Vlastní spotřeba baru', 'unassigned' => 'Bez pracovní pozice'] as $code => $label): ?>
                     <option value="<?= $code ?>" <?= $roleFilter === $code ? 'selected' : '' ?>><?= $label ?></option>
                     <?php endforeach; ?>
                 </optgroup>
@@ -39,7 +39,7 @@ if (!isset($trainers, $visibleTrainers, $accessGroups, $definitions, $search, $r
     </div>
 </form>
 <p class="small text-muted" id="access-legend">Zobrazeno <?= count($visibleTrainers) ?> z <?= count($trainers) ?> pracovních účtů.
-    Hvězdička ★ označuje výchozí pozici. Superadmin má dostupné všechny role; vlastní spotřeba baru vyžaduje zvláštní povolení.
+    Hvězdička ★ označuje výchozí pozici. Správce systému s nejvyšším oprávněním má dostupné všechny pracovní pozice; vlastní spotřeba baru vyžaduje zvláštní povolení.
     Deaktivovaný účet se nemůže přihlásit, přidělené role zůstávají evidované.
     Soukromé profily svěřenců se řídí také trenérským rozsahem.</p>
 <div class="d-md-none mb-4" id="access-cards" aria-describedby="access-legend">
@@ -52,7 +52,7 @@ if (!isset($trainers, $visibleTrainers, $accessGroups, $definitions, $search, $r
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                     <span class="badge <?= (int)$account['aktivni'] === 1 ? 'text-bg-success' : 'text-bg-secondary' ?>"><?= (int)$account['aktivni'] === 1 ? 'Aktivní' : 'Deaktivovaný' ?></span>
                     <span class="small text-muted">#<?= (int)$account['id'] ?></span>
-                    <?php if ($account['superadmin']): ?><span class="badge text-bg-warning">Superadmin</span><?php endif; ?>
+                    <?php if ($account['superadmin']): ?><span class="badge text-bg-warning">Správce systému</span><?php endif; ?>
                 </div>
                 <a class="btn btn-outline-primary w-100 mb-3"
                     href="?<?= staffAdminH(http_build_query([
@@ -117,7 +117,7 @@ if (!isset($trainers, $visibleTrainers, $accessGroups, $definitions, $search, $r
                         <?= staffAdminH($definitions[$code]['label']) ?><?= $account['default_position'] === $code ? ' ★' : '' ?></span>
                 <?php endforeach; ?><?php if (!$hasRole): ?><span class="text-muted" aria-label="Žádná role">—</span><?php endif; ?></td>
             <?php endforeach; ?>
-            <td><?php if ($account['superadmin']): ?><span class="badge text-bg-warning mb-1">Superadmin</span><?php endif; ?>
+            <td><?php if ($account['superadmin']): ?><span class="badge text-bg-warning mb-1">Správce systému</span><?php endif; ?>
                 <?php if ($account['own_consumption']): ?><span class="badge text-bg-info text-wrap">Vlastní spotřeba baru povolena</span>
                 <?php else: ?><span class="small text-muted d-block">Vlastní spotřeba nepovolena</span><?php endif; ?></td>
             <td><a class="btn btn-sm btn-outline-primary"

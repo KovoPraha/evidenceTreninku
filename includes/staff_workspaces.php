@@ -720,7 +720,9 @@ function staffPositionMenuGroups(string $position, bool $isLocal): array
     foreach ($definition['groups'] as $group) {
         $items = array_values(array_filter(
             $group['items'],
-            static fn (array $item): bool => $isLocal || empty($item['local_only'])
+            static fn (array $item): bool => ($isLocal || empty($item['local_only']))
+                && (!isset($_SESSION['trener_id']) || staffIsSuperadmin()
+                    || !in_array($item['route'], ['nastaveni_opravneni.php', 'bar/permissions.php'], true))
         ));
         if ($items === []) {
             continue;
@@ -827,7 +829,7 @@ function staffRouteOwner(string $route): ?string
 function staffLegacyPositions(string $role): array
 {
     return match ($role) {
-        'admin' => staffPositionCodes(),
+        'admin' => array_values(array_diff(staffPositionCodes(), ['system_admin'])),
         'hlavni' => ['coach','sports_lead','registrar','program_coordinator'],
         default => ['coach'],
     };

@@ -1,0 +1,126 @@
+# KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
+
+10. 12. 2026 · ROZPRACOVÁNO. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
+Větev `codex/kis-spravce-systemu-20261210`, základ `origin/main` `cfc1bd9d`,
+izolované worktree `C:/Users/Marek/.codex/worktrees/kis-spravce-systemu-20261210/evidencePavel`.
+
+Vlastník požaduje nejprve analýzu účtů, autorizace a dostupnosti administrace a návrh k odsouhlasení.
+Akceptací tohoto kroku je doložený model rolí, vysvětlení omezení, popis datového a oprávňovacího dopadu a návrh testů.
+Závislost vydání: úspěšné kontroly a potvrzený existující aktivní správce. Produkční změny skutečných účtů jsou samostatný krok.
+Předchozí související práce: [ROLE01](ACCESS_OVERVIEW_2026-11-07.md).
+
+## Dnešní stav a příčina
+
+Analýza kódu na `cfc1bd9d`. Stejný commit uvádí úspěšný
+[produkční deploy z 8. 12.](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48112040214).
+Aktuální přiřazení v produkční databázi ani přihlášená produkční stránka se v této etapě neověřovaly.
+
+| Vrstva | Co rozhoduje dnes |
+| --- | --- |
+| Kompatibilní role | `treneri.role` má hodnoty `trener`, `hlavni`, `admin`. Stejné tři prahy má `opravneni.min_role`. [Referenční schéma](../database/local-demo-schema.sql), [definice prahů](../includes/auto_migrace.php). |
+| Pracovní pozice | `staff_positions` definuje agendy, `staff_user_positions` přiřazuje dostupné pozice a výchozí pozici. Pozice `system_admin` se zobrazuje jako „Správce systému“. Existuje přidělení této jedné pozice bez globálního oprávnění. [Registr, navigace a serverová kontrola tras](../includes/staff_workspaces.php). |
+| Nejvyšší oprávnění | Záznam `staff_superadmins` dovolí aktivnímu pracovnímu účtu přepínat do všech pracovních pozic. Superadmin pracuje v jednom kontextu, s pravidly konkrétní agendy. Už dnes lze oprávnění přidělit existujícímu účtu přes **Správce systému → Lidé a přístupy → Udělit superadmina**. Historická migrace ho při svém běhu přiřadila tehdy aktivním `admin`; současný výběr `admin` nic takového neprovádí. [Editor](../sprava_pracovnich_pozic.php), [historická migrace](../migrations/20260821150000_staff_workspaces.php). |
+| Formulář pracovních účtů | Výběr, serverový allowlist, SQL i označení role pracují jen s kompatibilní trojicí. Nový účet při dostupných tabulkách vždy dostane pouze pozici `coach`, i při volbě `admin`. Změna kompatibilní role současné pozice ani grant superadmina neupraví. [Pracovní účty](../sprava_treneru.php). |
+| Přihlášení a průběh relace | Login načte aktivní účet, ověří heslo, vytvoří relaci s `session_version` a načte kompatibilní roli, prahy, pozice a grant. Při dalším požadavku `db.php` ověří identitu/verzi a obnoví autorizaci z DB před centrální kontrolou trasy. Přihlašovací cesty zahrnují též booking a kompatibilní SSO. [Login](../login.php), [booking](../booking/prihlaseni.php), [SSO](../auth/sso_bridge.php), [bootstrap](../db.php), [relace](../includes/auth_session.php). |
+| Kontrola funkcí a menu | `roleAtLeast()` porovnává jen tři úrovně, při existenci pracovního kontextu podle efektivní legacy role aktivní pozice. Správce systému v pozici trenéra proto funguje jako trenér. `canAccess()` ověřuje registrovaný legacy práh, trasy kontroluje registr vlastníků a delegací, služby mají další doménové a datové podmínky. Menu a přepínač pozic odrážejí aktivní kontext. [Legacy kontrola](../includes/funkce.php), [navigace](../hlavicka.php), [pracovní rozcestník](../pracovni_pozice.php). |
+| Nastavení oprávnění | `nastaveni_opravneni.php` upravuje starší prahy, nikoli přiřazení pracovních pozic, a v POST přijímá tři hodnoty. Dnes kombinuje předběžnou kontrolu `roleAtLeast('admin')` s následným centrálním požadavkem na aktivní `system_admin`. Uložení ani reset prahů nemají vlastní transakční audit. [Nastavení oprávnění](../nastaveni_opravneni.php). |
+
+Změny pracovních účtů zaznamenává `staff_account_events` (aktér, cíl, čas, důvod a stav před/po),
+změny pozic a superadmina `staff_position_assignment_events`. V pracovních účtech
+se běžný účet a audit při vytvoření/úpravě zapisují odděleně. Odebrání superadmina počítá všechny
+granty včetně neaktivních a počítá je před transakcí. Deaktivace účet zamyká, ale
+počet zbývajících aktivních superadminů nekontroluje. Změna kompatibilní role nebo hesla
+zvyšuje verzi relace, změna grantu ji dnes nezvyšuje. [Životní cyklus](../includes/staff_account_lifecycle.php),
+[editor přístupů](../sprava_pracovnich_pozic.php), [audit účtů](../migrations/20260822180000_staff_account_events.php).
+
+## Doporučená hierarchie
+
+| Výběr v pracovním účtu | Uložení a navržené výchozí přístupy pro nová přiřazení |
+| --- | --- |
+| Trenér | `trener`, pozice Trenér. |
+| Správce | `hlavni`, navíc Vedoucí sportu, Registrář členů a KIS a Koordinátor programů a sportovišť. |
+| Administrátor | `admin`, navíc Správce katalogu e-shopu a Zákaznická péče a objednávky. Finance, bar, TV a další odborné agendy se delegují jednotlivě. Samotné `admin` nedává správu systémových oprávnění. |
+| Správce systému | Kompatibilní `admin` a explicitní grant v `staff_superadmins`. Zpřístupní všechny pracovní pozice a vyhrazenou správu účtů, rolí, přístupů a systémových oprávnění. Nadále platí doménová potvrzení a zvláštní osobní povolení, například pro vlastní spotřebu baru. |
+
+Čtyři volby vyjadřují úroveň pracovního účtu. Skutečné oprávnění ke konkrétní agendě dál určuje
+pracovní pozice a její pravidla. U existujících účtů se před volbou ukáže uložená úroveň i skutečné
+pozice. Stávající členství se při vydání nepřepočítá. Při výslovné změně úrovně formulář předloží
+změny pracovních pozic k potvrzení a označí, které další pozice správce chce ponechat. Databáze
+dnes nerozlišuje původ pozice z balíčku od ruční delegace. Při odebrání nejvyšší úrovně se proto
+potvrdí cílová nižší úroveň i ponechané delegace. Při obyčejné úpravě údajů se pozice nepřepisují.
+
+### Hranice kompatibility ke schválení
+
+Běžný `admin` bez výslovné delegace nejvyšší správu nedostane. Účet s explicitní pracovní pozicí
+`system_admin` bez grantu si zachová delegovanou provozní správu, například diagnostiku,
+systémový audit a běžnou obsluhu neprivilegovaných účtů. Vyhrazené budou změny úrovní
+a přístupů, změny globálních prahů a správa privilegovaných účtů, včetně změn jejich
+přihlašovacích údajů. Jestliže delegovaný účet některou z těchto operací dnes dělá,
+přesune se k nejvyšší roli. Před vydáním ověřit počty a typy těchto delegací pouze čtením.
+Pokud se mají zachovat i uvedené citlivé zápisy pro konkrétní delegované uživatele,
+vlastník musí rozhodnout o jejich výslovné delegaci a její hranici nebo o cíleném přidělení
+nejvyšší role. Stávající explicitní granty zůstávají platné.
+
+## Návrh implementace po schválení
+
+1. **Jeden zdroj nejvyššího oprávnění.** Vytvořit společnou serverovou službu pro uložení
+   účtu, auditované povýšení/odebrání a ovlivňující životní cyklus. Znovu použít
+   `staff_superadmins`, `staff_user_positions` a obě auditní tabulky. Čtvrtá hodnota formuláře
+   se přeloží na existující grant. Schéma enumů ani historickou migraci měnit netřeba.
+   Pro zámek lze použít existující stabilní řádek `staff_positions.code='system_admin'`;
+   DDL, plošná konverze a automatické přidávání grantů se v této variantě neplánují.
+2. **Stejná pravidla pro každý vstup.** `sprava_treneru.php` při vytvoření i editaci
+   zobrazí 4 úrovně oprávněnému aktérovi. `sprava_pracovnich_pozic.php` použije tutéž službu
+   a konzistentní označení. Vyhrazené operace vyžadují aktivní identitu, správný kontext
+   a aktuální explicitní grant. Ověřit i přidělení/odebrání pozic, aktivaci a deaktivaci
+   privilegovaných účtů a změny hesla, e-mailu a jiných prostředků převzetí účtu.
+   Validace proběhne i při přímém GET/POST podle operace. Citlivé zápisy vyžadují CSRF,
+   důvod a výslovné potvrzení. Projít produktivní službu ručního přístupu a oddělené
+   provisioning/úklidové nástroje, aby přímý zásah do grantu nebo stavu neobcházel
+   ochranu posledního aktivního správce.
+3. **Atomický zápis a revokace.** Operace měnící grant nebo způsobující ztrátu aktivního
+   správce musejí získat tentýž zámek ve stejném pořadí, potom znovu načíst aktéra,
+   cíl a počet ostatních použitelných aktivních držitelů. Odebrání nebo deaktivaci
+   posledního odmítnout, souběžné změny serializovat. U neaktivního účtu musí být stav zřetelný
+   a nepočítá se jako náhrada. Změny účtu, přiřazení, verze relace a audit uložit v jedné transakci.
+   Audit obsahuje aktéra, cíl, čas, důvod a skutečnou změnu před/po. Změna oprávnění vynutí nové
+   přihlášení dotčené pracovní identity. Opakování shodné operace nesmí založit další účet,
+   přepsat údaje o původním udělení grantu ani vykázat další skutečné povýšení. Stav s nulou
+   aktivních držitelů řešit jednotlivým ověřeným provozním postupem po souhlasu vlastníka.
+4. **Pracovní kontext, menu a prahy.** `includes/staff_workspaces.php`, přehled přístupů,
+   `hlavicka.php` a pracovní rozcestník použijí společnou informaci o nejvyšší roli.
+   `nastaveni_opravneni.php` načte aktuální autorizaci před kontrolou a auditovaně uloží změny
+   prahů nebo reset v jedné transakci. Povolené pozice a funkce vyhrazené pro nejvyšší roli
+   určuje server. `roleAtLeast()` ponechá kompatibilní význam v nižších třech úrovních.
+   `includes/auth_session.php` a přihlašovací cesty prověřit zejména pro obnovení grantu,
+   kontrolu aktivního účtu a revokaci. U `admin` se nedovolí plošné dědění všech
+   pracovních pozic jako náhrada za databázový grant.
+5. **Vydání.** Před nasazením porovnat počty grantů a přiřazení bez osobních údajů, ověřit
+   nejméně jednoho použitelného existujícího správce a zkontrolovat delegované pozice.
+   Existující granty ani přiřazení nasazením nepřepisovat. Produkční nasazení a případná
+   první cílená změna skutečného účtu jsou samostatné provozní kroky.
+
+## Implementace a ověření
+
+- Oba editory pracovních účtů sdílejí jednu cestu změny úrovně v Pracovních účtech.
+  Lidé a přístupy spravují konkrétní pozice a nabízejí přímý odkaz na změnu úrovně vybraného účtu.
+- Vyhrazené změny znovu ověřují aktéra v databázi, kontrolují aktivní účet, verzi relace, kontext a explicitní grant.
+  Globální prahy a osobní oprávnění vlastní spotřeby baru mají samostatný serverový guard.
+- Nejvyšší úroveň používá stávající schéma. Před nasazením a po aktivaci proběhne souhrnná kontrola aktivních grantů a delegací pouze pro čtení.
+- Místní MariaDB 10.4.32 PASS. Dvě paralelní odebrání společného oprávnění se serializovala.
+  Jedno proběhlo, druhé bylo odmítnuto, zůstal jeden aktivní správce a jeden audit odebrání.
+- Místní preflight pro produkční postup PASS na syntetické DB. Ověřil existující aktivní grant s přihlašovacími údaji a jednu samostatnou delegaci.
+
+
+| Ověření | Stav / podmínka |
+| --- | --- |
+| Statická kontrola modelu, přihlašování, správy účtů, oprávnění a navigace | PASS na `cfc1bd9d`. [CI základní verze](https://github.com/KovoPraha/evidenceTreninku/pull/607), 27 úspěšných kontrol. |
+| Syntetické volání existujících `roleAtLeast` a pracovních pozic bez DB, PHP CLI 8.2.12 | PASS 3 případy: `admin` v trenérském kontextu, explicitní systémová pozice bez grantu, superadmin v trenérském kontextu a možnost přepnutí do finance. Žádný případ nepoužívá čtvrtý kompatibilní práh. |
+| Nový účet a povýšení existujícího, opětovné přihlášení, přístup ke všem relevantním pracovním pozicím a relevantním administrativním funkcím | NOT RUN. Syntetická MariaDB, přihlášený prohlížeč přes běžné formuláře a kontrola uloženého grantu a relace. |
+| Udělení a odebrání administrátorských práv, role, pozice, konfigurace přístupů a audit | NOT RUN. Ověřit oba editory, uložení i reset prahů, přímé serverové omezení pro admina a delegovanou pozici, potvrzení/CSRF, změnu relace a audit kdo–komu–kdy včetně rollbacku při selhání auditu. |
+| Poslední aktivní správce | MariaDB 10.4.32 PASS pro souběh, integrační testy pokrývají také neaktivního držitele a odhlášení. |
+| Regrese nižších rolí a delegací | NOT RUN. Porovnat před/po pro existující trenéry, správce, adminy, superadminy, jednotlivé delegované pozice a přihlášení v KIS, bookingu a SSO. Zachovat doménová omezení. |
+| Implementace, migrace, merge implementace, chráněné vydání a přihlášené produkční UAT | NOT RUN. Další krok je dokončení kontrol přesného headu, merge a samostatný chráněný deploy. |
+
+Pracovní předání a implementace: [PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612).
+Kontroly `php tools/check-current-docs.php` a `git diff --check` prošly.

@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
+
+KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+
 ## TRAINING-PLAN-COACHES-01
 
 K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.

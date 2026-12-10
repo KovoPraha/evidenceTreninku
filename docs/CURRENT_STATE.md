@@ -1,5 +1,7 @@
 # Aktuální stav projektu
 
+KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+
 TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
 KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Ruční založení osoby má ověřený jednosloupcový formulář a je předané v [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606). [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).

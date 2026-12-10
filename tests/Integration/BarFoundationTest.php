@@ -105,7 +105,7 @@ final class BarFoundationTest extends TestCase
         $pdo = \barTestDatabase();
         \barTestLogin(1, 'system_admin');
         \barActor($pdo, 'manage_permissions');
-        $pdo->exec('DELETE FROM staff_user_positions WHERE trainer_id=1');
+        $pdo->exec('DELETE FROM staff_superadmins WHERE trainer_id=1');
         try {
             \barSetConsumptionPermission($pdo, 2, true, 'LOCALHOST stale authority');
             self::fail('A stale actor authorized a grant.');

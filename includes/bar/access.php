@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/staff_workspaces.php';
+require_once dirname(__DIR__) . '/staff_access_management.php';
 require_once __DIR__ . '/time.php';
 
 /** Actor snapshots are never authorization credentials: each service rechecks the live DB. */
@@ -46,8 +46,8 @@ function barActor(PDO $pdo, string $capability, bool $lock = false): array
         $query->execute([$position]);
         $assigned = (bool)$query->fetchColumn();
     }
-    if (!$assigned) {
-        throw new DomainException('Pracovní oprávnění bylo odebráno.');
+    if (!$assigned || ($capability === 'manage_permissions' && !$super)) {
+        throw new DomainException('Pracovní oprávnění k této operaci není dostupné.');
     }
     if ($capability === 'own_consumption') {
         $query = $pdo->prepare("SELECT trainer_id FROM kis_bar_permissions WHERE trainer_id=? AND permission_code='own_consumption'" . $suffix);
@@ -77,6 +77,7 @@ function barSetConsumptionPermission(PDO $pdo, int $targetId, bool $enabled, str
     }
     $pdo->beginTransaction();
     try {
+        staffAccessLock($pdo);
         // All grant mutations lock the same user rows in a deterministic order, including the actor.
         $ids = array_unique([$targetId, (int)($_SESSION['trener_id'] ?? 0)]);
         sort($ids, SORT_NUMERIC);

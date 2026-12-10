@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/imported_account_activation.php';
 require_once __DIR__ . '/password_security.php';
 require_once __DIR__ . '/staff_email_policy.php';
+require_once __DIR__ . '/staff_access_management.php';
 
 /** Read-only preview. A submission obtains fresh locked data before linking. */
 function accountOwnerReview(PDO $pdo, int $accountId): array
@@ -51,12 +52,24 @@ function accountOwnerVerifyAndLink(PDO $pdo, int $accountId, int $trainerId, str
     }
     $pdo->beginTransaction();
     try {
+        $workspaceAvailable = staffWorkspaceTablesAvailable($pdo);
+        if ($workspaceAvailable) {
+            staffAccessLock($pdo);
+        }
         $review = accountOwnerReview($pdo, $accountId);
         if ($review['reason'] !== '') {
             throw new ImportedAccountActivationException($review['reason']);
         }
         if ((int)$review['staff'][0]['id'] !== $trainerId || $review['email'] !== mb_strtolower(trim($address), 'UTF-8')) {
             throw new ImportedAccountActivationException('Údaje nesouhlasí s ověřenou dvojicí účtů.');
+        }
+        if ($workspaceAvailable && staffAccessHasGrant($pdo, $trainerId)) {
+            $actor = staffAccessAccount($pdo, $actorId);
+            if ((int)($_SESSION['trener_id'] ?? 0) !== $actorId || $actor === null || (int)$actor['aktivni'] !== 1
+                || (int)$actor['session_version'] !== (int)($_SESSION['trener_session_version'] ?? 0)
+                || !staffAccessHasGrant($pdo, $actorId)) {
+                throw new ImportedAccountActivationException('Tento privilegovaný pracovní účet smí propojit pouze Správce systému.');
+            }
         }
         $q = $pdo->prepare('SELECT heslo FROM treneri WHERE id=?');
         $q->execute([$trainerId]);

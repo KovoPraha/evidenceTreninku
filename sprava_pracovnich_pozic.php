@@ -18,30 +18,8 @@ function staffAdminH(mixed $value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
-function staffAdminSnapshot(PDO $pdo, int $trainerId): array
-{
-    $statement = $pdo->prepare('SELECT position_code,is_default FROM staff_user_positions WHERE trainer_id=? ORDER BY position_code');
-    $statement->execute([$trainerId]);
-    $positions = $statement->fetchAll(PDO::FETCH_ASSOC);
-    $super = $pdo->prepare('SELECT 1 FROM staff_superadmins WHERE trainer_id=?');
-    $super->execute([$trainerId]);
-    return ['positions' => $positions, 'superadmin' => (bool)$super->fetchColumn()];
-}
-function staffAdminRecordEvent(PDO $pdo, int $targetId, int $actorId, string $action, array $before, array $after, string $reason): void
-{
-    $statement = $pdo->prepare('INSERT INTO staff_position_assignment_events(trainer_id,actor_trainer_id,action,before_json,after_json,reason) VALUES(?,?,?,?,?,?)');
-    $statement->execute([
-        $targetId,
-        $actorId,
-        $action,
-        json_encode($before, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-        json_encode($after, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-        mb_substr(trim($reason), 0, 1000, 'UTF-8'),
-    ]);
-}
-
 $definitions = staffPositionDefinitions();
-$validCodes = array_fill_keys(staffPositionCodes(), true);
+$canManageAccess = staffIsSuperadmin();
 $actorId = (int)$_SESSION['trener_id'];
 $errors = [];
 
@@ -80,7 +58,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             }
 
             if ($action === 'set_consumption') {
-                if (!in_array($_POST['enabled'] ?? null, ['0', '1'], true)) {
+                if (!in_array($_POST['enabled'] ?? null, ['0', '1'], true) || ($_POST['confirmed'] ?? null) !== '1') {
                     throw new InvalidArgumentException('Vyberte platný stav oprávnění.');
                 }
                 barSetConsumptionPermission($pdo, (int)$targetId, $_POST['enabled'] === '1', $reason);
@@ -90,67 +68,24 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 exit;
             }
 
-            if ($action === 'save_positions') {
-                $positions = array_values(array_unique(array_map('strval', (array)($_POST['positions'] ?? []))));
-                if ($positions === [] || array_filter($positions, static fn (string $code): bool => !isset($validCodes[$code])) !== []) {
-                    throw new InvalidArgumentException('Účet musí mít alespoň jednu platnou pracovní pozici.');
+            if ($action === 'save_positions' || $action === 'remove_position') {
+                $positions = $_POST['positions'] ?? [];
+                $default = $_POST['default_position'] ?? '';
+                $remove = $action === 'remove_position' ? ($_POST['position_code'] ?? '') : null;
+                if (!is_array($positions) || !is_string($default) || ($remove !== null && !is_string($remove))) {
+                    throw new InvalidArgumentException('Vyberte platné pracovní pozice.');
                 }
-                $default = (string)($_POST['default_position'] ?? '');
-                if (!in_array($default, $positions, true)) {
-                    throw new InvalidArgumentException('Výchozí pozice musí být mezi přiřazenými.');
-                }
-
-                $before = staffAdminSnapshot($pdo, (int)$targetId);
-                $pdo->beginTransaction();
-                $pdo->prepare('DELETE FROM staff_user_positions WHERE trainer_id=?')->execute([(int)$targetId]);
-                $insert = $pdo->prepare('INSERT INTO staff_user_positions(trainer_id,position_code,is_default,assigned_by_trainer_id) VALUES(?,?,?,?)');
-                foreach ($positions as $code) {
-                    $insert->execute([(int)$targetId, $code, $code === $default ? 1 : 0, $actorId]);
-                }
-                $after = staffAdminSnapshot($pdo, (int)$targetId);
-                staffAdminRecordEvent($pdo, (int)$targetId, $actorId, 'positions_changed', $before, $after, $reason);
-                $pdo->commit();
-                if ((int)$targetId === $actorId) {
-                    staffWorkspaceRefreshSession($pdo, $actorId);
-                }
-                $_SESSION['flash_success'] = 'Pracovní pozice byly auditovaně uloženy.';
-                header('Location: sprava_pracovnich_pozic.php?trainer_id=' . (int)$targetId, true, 303);
-                exit;
-            }
-
-            if ($action === 'remove_position') {
-                $positionCode = (string)($_POST['position_code'] ?? '');
-                if (!isset($validCodes[$positionCode])) {
-                    throw new InvalidArgumentException('Vyberte platnou pracovní pozici.');
-                }
-                $before = staffAdminSnapshot($pdo, (int)$targetId);
-                $assignedCodes = array_column($before['positions'], 'position_code');
-                if (!in_array($positionCode, $assignedCodes, true)) {
-                    throw new InvalidArgumentException('Tato pracovní pozice už není přiřazená.');
-                }
-                if (count($assignedCodes) <= 1) {
-                    throw new InvalidArgumentException('Poslední pracovní pozici nelze odebrat. Pokud už člověk nemá mít přístup, deaktivujte celý pracovní účet níže.');
-                }
-                $pdo->beginTransaction();
-                $pdo->prepare('DELETE FROM staff_user_positions WHERE trainer_id=? AND position_code=?')->execute([(int)$targetId, $positionCode]);
-                $remaining = array_values(array_filter($before['positions'], static fn (array $row): bool => (string)$row['position_code'] !== $positionCode));
-                $hasDefault = false;
-                foreach ($remaining as $row) {
-                    if ((int)$row['is_default'] === 1) {
-                        $hasDefault = true;
-                    }
-                }
-                if (!$hasDefault) {
-                    $pdo->prepare('UPDATE staff_user_positions SET is_default=CASE WHEN position_code=? THEN 1 ELSE 0 END WHERE trainer_id=?')
-                        ->execute([(string)$remaining[0]['position_code'], (int)$targetId]);
-                }
-                $after = staffAdminSnapshot($pdo, (int)$targetId);
-                staffAdminRecordEvent($pdo, (int)$targetId, $actorId, 'position_removed', $before, $after, $reason);
-                $pdo->commit();
-                if ((int)$targetId === $actorId) {
-                    staffWorkspaceRefreshSession($pdo, $actorId);
-                }
-                $_SESSION['flash_success'] = 'Pracovní pozice „' . ($definitions[$positionCode]['label'] ?? $positionCode) . '“ byla odebrána. Historie zůstala zachována.';
+                $changed = staffAccessChangePositions(
+                    $pdo,
+                    (int)$targetId,
+                    $actorId,
+                    $positions,
+                    $default,
+                    $reason,
+                    ($_POST['confirmed'] ?? null) === '1',
+                    $remove
+                );
+                $_SESSION['flash_success'] = $changed ? 'Pracovní pozice byly auditovaně uloženy.' : 'Pracovní pozice se nezměnily.';
                 header('Location: sprava_pracovnich_pozic.php?trainer_id=' . (int)$targetId, true, 303);
                 exit;
             }
@@ -165,43 +100,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 exit;
             }
 
-            if ($action === 'set_superadmin') {
-                if (!staffIsSuperadmin()) {
-                    throw new InvalidArgumentException('Superadmina smí měnit pouze jiný superadmin.');
-                }
-                if (($_POST['confirm_superadmin'] ?? '') !== '1') {
-                    throw new InvalidArgumentException('Citlivou změnu je nutné výslovně potvrdit.');
-                }
-                $enabled = ($_POST['enabled'] ?? '') === '1';
-                $before = staffAdminSnapshot($pdo, (int)$targetId);
-                if (!$enabled && $before['superadmin']) {
-                    $count = (int)$pdo->query('SELECT COUNT(*) FROM staff_superadmins')->fetchColumn();
-                    if ($count <= 1) {
-                        throw new InvalidArgumentException('Nelze odebrat posledního superadmina.');
-                    }
-                }
-                $pdo->beginTransaction();
-                if ($enabled) {
-                    $driver = (string)$pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
-                    $statement = $pdo->prepare($driver === 'mysql'
-                        ? 'INSERT INTO staff_superadmins(trainer_id,granted_by_trainer_id,reason) VALUES(?,?,?) '
-                            . 'ON DUPLICATE KEY UPDATE granted_by_trainer_id=VALUES(granted_by_trainer_id),granted_at=CURRENT_TIMESTAMP,reason=VALUES(reason)'
-                        : 'INSERT INTO staff_superadmins(trainer_id,granted_by_trainer_id,reason) VALUES(?,?,?) '
-                            . 'ON CONFLICT(trainer_id) DO UPDATE SET granted_by_trainer_id=excluded.granted_by_trainer_id,granted_at=CURRENT_TIMESTAMP,reason=excluded.reason');
-                    $statement->execute([(int)$targetId, $actorId, $reason]);
-                } else {
-                    $pdo->prepare('DELETE FROM staff_superadmins WHERE trainer_id=?')->execute([(int)$targetId]);
-                }
-                $after = staffAdminSnapshot($pdo, (int)$targetId);
-                staffAdminRecordEvent($pdo, (int)$targetId, $actorId, $enabled ? 'superadmin_granted' : 'superadmin_revoked', $before, $after, $reason);
-                $pdo->commit();
-                if ((int)$targetId === $actorId) {
-                    staffWorkspaceRefreshSession($pdo, $actorId);
-                }
-                $_SESSION['flash_success'] = $enabled ? 'Superadmin byl auditovaně udělen.' : 'Superadmin byl auditovaně odebrán.';
-                header('Location: sprava_pracovnich_pozic.php?trainer_id=' . (int)$targetId, true, 303);
-                exit;
-            }
             throw new InvalidArgumentException('Neznámá změna pracovních pozic.');
         } catch (Throwable $exception) {
             if ($pdo->inTransaction()) {
@@ -210,6 +108,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $known = $exception instanceof InvalidArgumentException || $exception instanceof StaffAccountLifecycleException
                 || $exception instanceof DomainException;
             $errors[] = $known ? $exception->getMessage() : 'Změnu se nepodařilo bezpečně uložit.';
+            if ($exception instanceof DomainException) {
+                http_response_code(403);
+            }
             if (!$known) {
                 error_log('Staff position management failed: ' . $exception->getMessage());
             }
@@ -236,7 +137,12 @@ foreach ($trainers as $trainer) {
         $selected = $trainer;
     }
 }
-$snapshot = $selected ? staffAdminSnapshot($pdo, $selectedId) : ['positions' => [], 'superadmin' => false];
+$snapshot = $selected ? staffAccessSnapshot($pdo, $selectedId) : ['positions' => [], 'superadmin' => false];
+$canManageTarget = $selected && ($canManageAccess || !staffAccessIsPrivileged(
+    $selected['role'],
+    $snapshot['superadmin'],
+    array_column($snapshot['positions'], 'position_code')
+));
 $assigned = array_column($snapshot['positions'], 'position_code');
 $default = '';
 foreach ($snapshot['positions'] as $row) {
@@ -297,16 +203,21 @@ Všechny pracovní účty a jejich role pro trenérské funkce, e-shop, bar a da
 <div class="card-body">
 
 <h2 class="h5">Přístupy: <?= staffAdminH($selected['jmeno']) ?></h2>
-<p class="text-muted">Zaškrtněte role, které má člověk mít, zvolte výchozí pozici a uložte změnu s důvodem.
-Člověk mezi přidělenými pozicemi přepíná v rozcestníku.</p>
+<p class="text-muted">Přidělené pracovní pozice jsou dostupné v přepínači pracovního kontextu.</p>
 <?php if ($snapshot['superadmin']): ?>
-<div class="alert alert-warning">Tento účet je superadmin a má dostupné všechny pracovní pozice.
-Odebrání zaškrtnutí role jeho přístup neomezí, dokud mu níže neodeberete superadmina.</div>
+<div class="alert alert-warning">Tento účet má roli Správce systému a může přepnout do všech pozic. Jednotlivá přiřazení se uplatní po změně na nižší roli.</div>
 <?php endif; ?>
 
 <h2 class="h5">
 Pracovní pozice</h2>
 
+<?php if (!$canManageAccess): ?>
+<ul>
+<?php foreach ($snapshot['positions'] as $assignment): ?>
+<li><?= staffAdminH($definitions[$assignment['position_code']]['label'] ?? $assignment['position_code']) ?></li>
+<?php endforeach; ?>
+</ul>
+<?php else: ?>
 <form method="post" class="row g-3">
 <?= csrf_field() ?><input type="hidden" name="action" value="save_positions">
 <input type="hidden" name="trainer_id" value="<?= $selectedId ?>">
@@ -340,6 +251,8 @@ Důvod změny</label>
 </div>
 
 <div class="col-12">
+<label class="form-check mb-2"><input class="form-check-input" name="confirmed" value="1" type="checkbox" required>
+<span class="form-check-label">Potvrzuji změnu přístupů</span></label>
 <button class="btn btn-success">
 Uložit pracovní pozice</button>
 </div>
@@ -364,6 +277,8 @@ onsubmit="return confirm('Opravdu odebrat tuto pracovní pozici?');">
 <input type="hidden" name="trainer_id" value="<?= $selectedId ?>">
 <input type="hidden" name="position_code" value="<?= staffAdminH($positionCode) ?>">
 <input class="form-control form-control-sm" name="reason" minlength="5" maxlength="1000" required placeholder="Důvod odebrání">
+<label class="form-check"><input class="form-check-input" name="confirmed" value="1" type="checkbox" required>
+<span class="form-check-label">Potvrdit odebrání</span></label>
 <button class="btn btn-sm btn-outline-danger" <?= count($snapshot['positions']) <= 1 ? 'disabled title="Poslední pozici nelze odebrat; deaktivujte účet."' : '' ?>>
 <i class="bi bi-person-dash me-1">
 </i>
@@ -371,7 +286,9 @@ Odebrat pozici</button>
 </form>
 </div>
 <?php endforeach; ?></div>
+<?php endif; ?>
 
+<?php if ($canManageTarget): ?>
 <div class="border rounded p-3 <?= (int)$selected['aktivni'] === 1 ? 'border-danger-subtle bg-danger-subtle' : 'border-success-subtle bg-success-subtle' ?>">
 <h2 class="h5">
 <?= (int)$selected['aktivni'] === 1 ? 'Ukončit přístup do systému' : 'Obnovit přístup do systému' ?></h2>
@@ -403,6 +320,8 @@ Důvod změny</label>
 </div>
 </div>
 
+<?php endif; ?>
+<?php if ($canManageAccess): ?>
 <div class="card border-0 shadow-sm mb-4"><div class="card-body">
 <h2 class="h5">Vlastní spotřeba baru</h2>
 <p class="small text-muted">Povoluje odběr bez tržby. Člověk musí mít také barovou roli a aktivní účet.
@@ -414,11 +333,16 @@ Samotný superadmin ani administrátor baru toto zvláštní povolení nenahrazu
 <input type="hidden" name="enabled" value="<?= $selected['own_consumption'] ? '0' : '1' ?>">
 <div class="col-md-8"><label class="form-label" for="consumption-reason">Důvod změny vlastní spotřeby</label>
 <input class="form-control" id="consumption-reason" name="reason" minlength="5" maxlength="1000" required></div>
-<div class="col-md-4"><button class="btn <?= $selected['own_consumption'] ? 'btn-outline-danger' : 'btn-outline-primary' ?>"
+<div class="col-md-4">
+<label class="form-check"><input class="form-check-input" name="confirmed" value="1" type="checkbox" required>
+<span class="form-check-label">Potvrdit změnu přístupu</span></label>
+<button class="btn <?= $selected['own_consumption'] ? 'btn-outline-danger' : 'btn-outline-primary' ?>"
 <?= (int)$selected['aktivni'] !== 1 && !$selected['own_consumption'] ? 'disabled' : '' ?>>
 <?= $selected['own_consumption'] ? 'Odebrat vlastní spotřebu' : 'Povolit vlastní spotřebu' ?></button></div>
 </form></div></div>
+<?php endif; ?>
 
+<?php if ($canManageTarget): ?>
 <details class="card border-0 shadow-sm mb-4" <?= $renameAttempt ? 'open' : '' ?>>
 <summary class="card-header bg-white">Změnit jméno pracovního účtu</summary>
 <div class="card-body"><form method="post" class="row g-3">
@@ -431,40 +355,15 @@ Samotný superadmin ani administrátor baru toto zvláštní povolení nenahrazu
 <div class="col-12"><button class="btn btn-success" type="submit">Uložit jméno</button></div>
 </form></div></details>
 
-<div class="card <?= $snapshot['superadmin'] ? 'border-warning' : 'border-0' ?> shadow-sm">
-<div class="card-body">
-<h2 class="h5">
-<i class="bi bi-shield-lock me-2 text-warning">
-</i>
-Superadmin</h2>
-<p class="small text-muted">
-Superadmin může přepnout do všech pozic, ale stále vidí vždy jen jeden rozcestník. Tuto schopnost smí změnit pouze jiný superadmin.</p>
-
-<div class="alert <?= $snapshot['superadmin'] ? 'alert-warning' : 'alert-secondary' ?> py-2">
-Aktuální stav: <strong>
-<?= $snapshot['superadmin'] ? 'superadmin' : 'běžný pracovní účet' ?></strong>
-</div>
-
-<?php if (staffIsSuperadmin()): ?><form method="post" class="row g-2 align-items-end">
-<?= csrf_field() ?><input type="hidden" name="action" value="set_superadmin">
-<input type="hidden" name="trainer_id" value="<?= $selectedId ?>">
-<input type="hidden" name="enabled" value="<?= $snapshot['superadmin'] ? '0' : '1' ?>">
-<div class="col-md-7">
-<label class="form-label">
-Důvod citlivé změny</label>
-<input class="form-control" name="reason" minlength="5" maxlength="1000" required>
-</div>
-<div class="col-md-5">
-<label class="form-check mb-2">
-<input class="form-check-input" type="checkbox" name="confirm_superadmin" value="1" required>
- Potvrzuji citlivou změnu</label>
-<button class="btn <?= $snapshot['superadmin'] ? 'btn-outline-danger' : 'btn-warning' ?> w-100">
-<?= $snapshot['superadmin'] ? 'Odebrat superadmina' : 'Udělit superadmina' ?></button>
-</div>
-</form>
 <?php endif; ?>
-</div>
-</div>
+<?php if ($canManageAccess): ?>
+<div class="card border-0 shadow-sm">
+<div class="card-body">
+<h2 class="h5">Úroveň pracovního účtu</h2>
+<p>Aktuální úroveň: <strong><?= staffAdminH(staffAccountRoles()[$snapshot['superadmin'] ? 'superadmin' : $selected['role']]) ?></strong></p>
+<a class="btn btn-outline-primary" href="sprava_treneru.php?id=<?= $selectedId ?>#trener-form">Změnit roli pracovního účtu</a>
+</div></div>
+<?php endif; ?>
 
 <?php endif; ?></section>
 </div>

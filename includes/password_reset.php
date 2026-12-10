@@ -6,6 +6,7 @@ require_once __DIR__ . '/one_time_token.php';
 require_once __DIR__ . '/child_access.php';
 require_once __DIR__ . '/auth_mail_outbox.php';
 require_once __DIR__ . '/staff_email_policy.php';
+require_once __DIR__ . '/staff_access_management.php';
 require_once __DIR__ . '/existing_email_trust.php';
 
 final class PasswordResetException extends RuntimeException
@@ -269,6 +270,14 @@ function passwordResetConsume(PDO $pdo, string $token, string $newPassword, ?int
             $deliveryEmail = $reset['delivery_email'] ?? null;
             $update->execute([$newHash, (int)$reset['target_id'], $firstPassword ? 0 : 1, $deliveryEmail, $deliveryEmail]);
             if ($trainerId !== null) {
+                if (staffWorkspaceTablesAvailable($pdo)) {
+                    $staff = staffAccessAccount($pdo, (int)$trainerId);
+                    if (staffAccessHasGrant($pdo, (int)$trainerId)
+                        && ($staff === null || strcasecmp(trim((string)$staff['email']), trim((string)$accountRow['email'])) !== 0)) {
+                        $pdo->rollBack();
+                        return null;
+                    }
+                }
                 $trainerUpdate = $pdo->prepare(
                     'UPDATE treneri SET heslo=?,session_version=session_version+1 WHERE id=? AND aktivni=1'
                 );
