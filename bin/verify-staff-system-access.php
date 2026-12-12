@@ -9,14 +9,30 @@ if (PHP_SAPI !== 'cli') {
 
 require_once dirname(__DIR__) . '/includes/password_security.php';
 
+$appHost = getenv('APP_HOST');
+if (!is_string($appHost) || !preg_match('/\A[a-z0-9.-]+(?::\d+)?\z/i', $appHost)) {
+    fwrite(STDERR, "Inventura systémových přístupů vyžaduje APP_HOST.\n");
+    exit(2);
+}
+$_SERVER['HTTP_HOST'] = $appHost;
+$_SERVER['SERVER_NAME'] = (string)preg_replace('/:\d+$/', '', $appHost);
+
+$step = 'configuration';
 try {
     require dirname(__DIR__) . '/config.php';
+    foreach (['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS'] as $setting) {
+        if (!defined($setting)) {
+            throw new RuntimeException('Missing database configuration.');
+        }
+    }
+    $step = 'connection';
     $pdo = new PDO(
         'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
         DB_USER,
         DB_PASS,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]
     );
+    $step = 'inventory';
     $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
     $grants = $pdo->query(
         'SELECT t.aktivni,t.email,t.heslo FROM staff_superadmins s JOIN treneri t ON t.id=s.trainer_id'
@@ -37,9 +53,13 @@ try {
         )->fetchColumn(),
     ];
     $pdo->exec('ROLLBACK');
-    echo json_encode($result, JSON_THROW_ON_ERROR) . PHP_EOL;
-    exit($result['ok'] ? 0 : 1);
+    $report = json_encode($result, JSON_THROW_ON_ERROR) . PHP_EOL;
+    if (!$result['ok']) {
+        fwrite(STDERR, $report);
+        exit(1);
+    }
+    echo $report;
 } catch (Throwable) {
-    fwrite(STDERR, "Inventuru systémových přístupů se nepodařilo ověřit.\n");
+    fwrite(STDERR, "Inventuru systémových přístupů se nepodařilo ověřit ($step).\n");
     exit(1);
 }

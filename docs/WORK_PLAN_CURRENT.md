@@ -6,7 +6,7 @@ K OVĚŘENÍ po schválené implementaci. Android APK přímo z KIS, iOS přes S
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+KIS-SYSTEM-ADMIN-01 · SLOUČENO. První běh skončil před aktivací. Po kontrole opravy předání produkčního hostitele zopakovat vydání. [Postup a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
 
 ## TRAINING-PLAN-COACHES-01
 

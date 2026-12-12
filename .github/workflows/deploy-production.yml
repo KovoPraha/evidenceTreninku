@@ -410,7 +410,7 @@ jobs:
           diagnoseMedicalReadIndexesMain();
           EOF
           production_retry "${SCP[@]}" /tmp/run-medical-index-after.php "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/run-medical-index-after-$GITHUB_RUN_ID.php"
-          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/run-medical-index-after-$GITHUB_RUN_ID.php'" > /tmp/medical-index-after.json
+          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/run-medical-index-after-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-staff-system-access-before-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-staff-system-access-after-$GITHUB_RUN_ID.php'" > /tmp/medical-index-after.json
           jq -e '.ok == true and .read_only == true and .inventory.covering_index != null' /tmp/medical-index-after.json >/dev/null
           cat /tmp/medical-index-after.json
 
@@ -430,7 +430,13 @@ jobs:
           set -euo pipefail
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
-          production_retry_capture "${SSH[@]}" "php '$RELEASE_DIR/bin/verify-staff-system-access.php'" > /tmp/staff-system-access-before.json
+          cat > /tmp/run-staff-system-access-before.php <<EOF
+          <?php
+          putenv('APP_HOST=$APP_HOST');
+          require '$RELEASE_DIR/bin/verify-staff-system-access.php';
+          EOF
+          production_retry "${SCP[@]}" /tmp/run-staff-system-access-before.php "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/run-staff-system-access-before-$GITHUB_RUN_ID.php"
+          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/run-staff-system-access-before-$GITHUB_RUN_ID.php'" > /tmp/staff-system-access-before.json
           jq -e '.ok == true and .read_only == true and .active_with_local_credentials > 0' /tmp/staff-system-access-before.json >/dev/null
           cat /tmp/staff-system-access-before.json
 
@@ -540,7 +546,13 @@ jobs:
           set -euo pipefail
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
-          production_retry_capture "${SSH[@]}" "php '$REMOTE_DIR/bin/verify-staff-system-access.php'" > /tmp/staff-system-access-after.json
+          cat > /tmp/run-staff-system-access-after.php <<EOF
+          <?php
+          putenv('APP_HOST=$APP_HOST');
+          require '$REMOTE_DIR/bin/verify-staff-system-access.php';
+          EOF
+          production_retry "${SCP[@]}" /tmp/run-staff-system-access-after.php "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/run-staff-system-access-after-$GITHUB_RUN_ID.php"
+          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/run-staff-system-access-after-$GITHUB_RUN_ID.php'" > /tmp/staff-system-access-after.json
           jq -e '.ok == true and .read_only == true' /tmp/staff-system-access-after.json >/dev/null
           cat /tmp/staff-system-access-after.json
 
@@ -585,12 +597,12 @@ jobs:
           "${SSH[@]}" "rm -f -- '$RELEASE_DIR/config.php' '$DEPLOY_BASE/run-club-catalog-import.php' '$DEPLOY_BASE/run-private-http-probe.php' '$DEPLOY_BASE/run-private-storage.php' '$DEPLOY_BASE/provision-production-private-storage.php'"
           rm -f /tmp/run-club-catalog-import.php /tmp/run-private-http-probe.php /tmp/private-http-probe.json /tmp/run-private-storage.php /tmp/private-storage-result.json
 
-      - name: Odstranit vlastní indexové diagnostické soubory
+      - name: Odstranit dočasné diagnostické soubory
         if: always()
         continue-on-error: true
         run: |
           if [ -n "${SSH_HOST:-}" ] && [ -n "${SSH_USER:-}" ] && [ -n "${SSH_PORT:-}" ]; then
             source .github/scripts/production-ssh-retry.sh
             production_ssh_init
-            production_retry "${SSH[@]}" "rm -f -- '$DEPLOY_BASE/medical-read-index-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/medical-read-index-definition-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-medical-index-before-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-medical-index-after-$GITHUB_RUN_ID.php'"
+            production_retry "${SSH[@]}" "rm -f -- '$DEPLOY_BASE/medical-read-index-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/medical-read-index-definition-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-medical-index-before-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-medical-index-after-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-staff-system-access-before-$GITHUB_RUN_ID.php' '$DEPLOY_BASE/run-staff-system-access-after-$GITHUB_RUN_ID.php'"
           fi

@@ -1,7 +1,7 @@
 # Aktuální session handoff
 
 KIS-WIDGET-01 · K OVĚŘENÍ v draft PR #614. Zbývá klubový podpis APK a přejímka na telefonech před aktivací. [Návrh](KIS_MOBILNI_WIDGETY_2026-12-12.md).
-KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+KIS-SYSTEM-ADMIN-01 · SLOUČENO. Čtecí inventura musí dostat produkční hostitel. Po kontrole opravy zopakovat schválené vydání. [Postup a důkazy](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
 TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
 KIS-MANUAL-PERSON-01 K OVĚŘENÍ · Jeden údaj na řádek při šířce 390, 768 i 1 280 px a syntetické předvyplnění PASS. Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606), po schválení vydání klubová přejímka. [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026).
 KIS-MOBILE-01 · Po zeleném CI [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučit, vydat a ověřit živý web. [Plán](KIS_MOBILNI_AUDIT_2026-12-08.md), [Ověření](verification/kis-mobile-20261208/RESULTS.md).
