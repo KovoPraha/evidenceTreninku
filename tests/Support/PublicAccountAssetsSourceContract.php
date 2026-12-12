@@ -10,9 +10,9 @@ $root = dirname(__DIR__, 2);
 $base = '01b2ca386a221f34ed6300148192c9af2cf4e7d9';
 // Revisions with intentionally changed forms. The asset profiles still check rendered output and duplicate CSS.
 $reviewed = [
-    'prihlaseni.php' => ['c92d6bd39c1204a365410defe95fd253cf6ad203f21e3b984c7ebe412c6d8669', 'KIS-MANUAL-ACCESS-01'],
+    'prihlaseni.php' => ['1c473745dc2d8d2ab74980416ab40c4f6b14e5af431e1585a49453b33c53f976', 'KIS-WIDGET-01'],
     'registrace.php' => ['126dd6505194d8a0bb6fe9a5f83250bf456394cadfb65bc580c0f64ab34627f4', 'UI-UX-AUDIT-01'],
-    'sportovec_prihlaseni.php' => ['ab7d0778422b9d1ebd4d92e0806dfb47917407dd32505fa54acad46c639150f4', 'KIS-MANUAL-ACCESS-01'],
+    'sportovec_prihlaseni.php' => ['69b8dafdd8e3d4bdcd8c4a311739b215ec2b803f9ac06012530377214c1d1a2b', 'KIS-WIDGET-01'],
     'zapomenute_heslo.php' => ['9159f5bea9cce91b07d97653509f5149a873763a98fdd5e8006d3cd8bc57e223', 'AUTH-MAIL-04'],
 ];
 $duplicate = '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"';

@@ -1,6 +1,6 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
-**ROZPRACOVÁNO, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil autonomní implementaci obou klientů s Android distribucí mimo Google Play. Produkční vydání, klubový podpis a přejímka na telefonech jsou samostatné kroky. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
+**IMPLEMENTACE K OVĚŘENÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil autonomní implementaci obou klientů s Android distribucí mimo Google Play. Produkční vydání, klubový podpis a přejímka na telefonech jsou samostatné kroky. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
 
 Pracovní větev `codex/kis-mobile-widgets-concept-20261212`, základ `13fd4776`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-widgets-20261212/evidencePavel`. Souvisí s [mobilním webem KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) a [účastí na tréninku a náhradami](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md). Společný zdroj dat a pravidel zůstává v KIS.
 
@@ -101,7 +101,7 @@ Zápis využije pravidla `trainingRsvpSave()`. Očekávanou verzi porovnat pod z
 | 3. Zprávy a rozměry | Ověřit zobrazení na třech velikostech, CZ popisky, barvy a přístupnost, dlouhé názvy, prázdný seznam a starou cache. Oznámení cílené na osobu či skupinu otevře správný přihlášený detail a zcela se skryje ostatním. Pokud se přidá přečtení, prokázat shodu s webem a ověřit, že obnovení nic neoznačí. |
 | 4. Klubový pilot | Malá skupina dobrovolníků s rodičovskou a sportovní identitou, zařízení obou platforem. Instalace podle návodu, běžné změny ve schváleném testovacím kontextu, odvolání ztraceného zařízení, upgrade skriptu a aplikace, pomoc při chybě. Samostatně zapsat technické ověření, schválení vydání, aktivaci a lidskou přejímku. |
 
-Před prototypem odsouhlasit výchozí Kalendář a výběr dítěte po instancích, význam „Nevím“ a hranici u existujících náhrad, první zdroj členských oznámení pro rodiče i sportovce a distribuční kanál Androidu. Před klubovým pilotem ověřit, že přehled ve všech velikostech nabízí stejné významy stavů. Prototyp musí ověřit konkrétní dostupnost interaktivity, instalace a bezpečného uložení v obou klientských prostředích dřív, než se na ně naváže zápis do KIS.
+Přejímka na telefonech ověří instalaci, párování, rychlou změnu stavu a výchozí rozložení. Ověřit zobrazení zpráv podle skutečných dětských a rodičovských účtů a instalaci i aktualizaci stejnojmenného podepsaného APK z KIS.
 
 ## Výsledky této etapy
 
@@ -119,3 +119,14 @@ Před prototypem odsouhlasit výchozí Kalendář a výběr dítěte po instanc�
 - Od kořene repozitáře sestavit Android příkazem `mobile/android/gradlew -p mobile/android assembleDebug assembleRelease lintDebug`, na Windows `mobile\android\gradlew.bat -p mobile/android assembleDebug assembleRelease lintDebug`. Požadavkem je JDK 17+ a Android SDK 35. Minimum telefonu je Android 8 (API 26). Výstup `mobile/android/app/build/outputs/apk/` obsahuje lokální debug APK s odděleným ID a nepodepsaný distribuční APK. Při novém vydání zvednout `versionCode`.
 - Správce vydání podepíše připravený release APK klubovým klíčem pomocí `apksigner sign`, ověří `apksigner verify --print-certs`, spočítá SHA-256 a uloží soubor mimo webroot. Klíč, balíčky a hesla patří mimo Git. Nasazení očekává `KIS_WIDGET_APK_PATH`, `KIS_WIDGET_APK_SHA256` a `KIS_WIDGET_APK_VERSION`. Při stahování KIS porovná obsah s nakonfigurovaným hashem. Běžné aktualizace podepsat stejným klíčem.
 - KIS rozhraní k pilotu aktivuje `KIS_WIDGET_ENABLED=1`. Přímý zápis přes widget se spravuje zvlášť pomocí `KIS_WIDGET_RSVP_ENABLED=1`. Pro zápis chce KIS potvrzený rozsah při spárování telefonu. Před nasazením a aktivací doložit migraci, zápis i odvolání a povolit pouze schválený pilot. Webová stránka zobrazí Android odkaz až po přidání balíčku.
+
+## Ověření implementace 12. 12. 2026
+
+| Výsledek | Důkaz a rozsah |
+| --- | --- |
+| PASS · PHP cílené kontroly | 67 testů a 7 320 tvrzení pokrylo migrace, schéma a zálohu, anonymní ochrany, styky veřejných stránek, RSVP a plánovač. Statická analýza PHPStan a styl prošly. |
+| PASS · HTTP v izolaci | 13 kontrol se stavovým fixture SQLite. Zahrnuto odmítnutí bez přístupu a vadného formátu, párovací žádost bez tajemství v URL, zákaz čtení před schválením, schválení s CSRF, zobrazení autorizovaných položek, zápis Nevím, konflikt staré verze, skrytí cizí zprávy a odvolání. |
+| PASS · Android 35 | Gradle Wrapper, sestavení debug i release a lint. V emulátoru instalace aktualizovaného APK, konfigurace v galerii launcheru, uložení a vykreslení na ploše. První běh odkryl chybějící oprávnění síťově podmíněného plánování. Po doplnění oprávnění proběhl opakovaný test bez pádu a je registrována periodická úloha. |
+| PASS · iOS simulace skriptu | Osm scénářů s lokální náhradou rozhraní Scriptable. Zobrazení, malá velikost, Nevím, staré tlačítko po výměně profilu, režim offline, odvolání a druhý profil. Simulace neověřuje běh v oficiální aplikaci. |
+| PASS · dokumentace a veřejné přihlášení | `php tools/check-current-docs.php`, kontrola whitespace a `PublicAccountAssetsSourceContract.php`. Změněné přihlašovací cesty zachovávají kontrolované lokální návraty a existující přípravu webových aktiv. |
+| NOT RUN · klubová přejímka a distribuce | Fyzický Android/iPhone, import Scriptable a přímá akce na iPhonu, skutečný klubový podpis a aktualizace APK, vydání webu, produkční aktivace. [Draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614) je cesta k revizi, nikoli nasazení. |
