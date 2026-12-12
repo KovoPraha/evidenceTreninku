@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
-PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) je sloučen v PR #617 a nasazen. Doklad vydání ve větvi `codex/kis-widget-guide-release-proof-20261212` v izolovaném worktree. Další krok je přihlášená přejímka vlastníkem na obou telefonech, zatím NOT RUN.
+PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) je sloučen v PR #617 a nasazen. Doklad a scénáře v PR #618 z větve `codex/kis-widget-guide-release-proof-20261212` v izolovaném worktree. Další krok je [přihlášená přejímka na telefonech](TESTER_KIS_WIDGETY_2026-12-12.md), zatím NOT RUN.
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 

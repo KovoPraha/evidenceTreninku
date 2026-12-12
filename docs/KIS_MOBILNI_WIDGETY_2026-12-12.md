@@ -155,10 +155,7 @@ Samostatný chráněný krok zveřejní ověřený APK pro přihlášené uživa
 
 ### Postup přejímky
 
-1. Na telefonu otevřít [Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php) a přihlásit se členským nebo rodičovským účtem. Na Androidu stáhnout a otevřít podepsaný APK 0.1.0. Na iPhonu nainstalovat [Scriptable](https://apps.apple.com/cz/app/scriptable/id1405459188) a otevřít [skript KIS](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js) podle pokynů na instalační stránce.
-2. Spustit párování v klientu, v KIS potvrdit šestimístný kód a vybrat profil. Pro test účasti udělit tomuto zařízení oprávnění měnit účast. Dokončit párování v klientu a přidat widget na plochu.
-3. Na každé platformě ověřit Kalendář, Zprávy a Přehled včetně otevření detailu. U tréninku vybraného pro přejímku ověřit volbu účasti a porovnat stav s webem KIS. Na iPhonu ověřit i přechod přes Scriptable po klepnutí na volbu.
-4. V KIS odpojit zkušební zařízení a po obnově widgetu ověřit, že musí znovu projít párováním.
+Vlastník požádal o podklad pro testery dostupný v repozitáři. Vývoj KIS předá v PR #618 [instalaci a testovací scénáře](TESTER_KIS_WIDGETY_2026-12-12.md) s očekávanými výsledky a šablonou hlášení. Výsledky skutečných telefonů se doplní až po provedení testů.
 
 ## Návod přímo v KIS
 

@@ -9,10 +9,25 @@
       "title": "Widgety pro Android a iOS",
       "primary": true,
       "role": "plan",
-      "status": "IN_PROGRESS",
+      "status": "PARTIAL",
       "registry": "KIS-WIDGET-01",
-      "disposition": "Schválená implementace, Android APK z KIS.",
-      "evidence": []
+      "disposition": "Produkční pilot a webový návod vydány. Přejímka na telefonech otevřená.",
+      "evidence": [
+        "docs/TESTER_KIS_WIDGETY_2026-12-12.md"
+      ]
+    },
+    {
+      "id": "PL-kis-widget-tester-20261212",
+      "path": "docs/TESTER_KIS_WIDGETY_2026-12-12.md",
+      "title": "Widgety KIS — scénáře pro testery",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-WIDGET-01",
+      "disposition": "Instalace, scénáře pro fyzické telefony a zápis výsledků.",
+      "evidence": [
+        "docs/KIS_MOBILNI_WIDGETY_2026-12-12.md"
+      ]
     },
     {
       "id": "PL-kis-system-admin-20261210",
