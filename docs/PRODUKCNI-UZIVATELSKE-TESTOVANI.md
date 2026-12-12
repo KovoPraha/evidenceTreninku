@@ -1,5 +1,10 @@
 # Produkční uživatelské testování
 
+## Role Správce systému
+
+[Scénáře pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery)
+pokrývají zobrazení role, hranici delegované pozice a změny nad izolovanými účty.
+
 ## Současné navázání — 6. 11. 2026
 
 Aktuální vstup pro neprogramátorskou testerku je [sjednocený balíček](testing/chatgpt-tester-20261105/README.md)

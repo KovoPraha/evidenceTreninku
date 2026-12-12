@@ -2,7 +2,7 @@
 
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Aktivace widgetů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) a [vydání návodu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) PASS. [Návod v KIS po přihlášení](https://kis.kovopraha.cz/booking/widgety.php#instalace), [scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md) a [důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka otevřená.
 
-KIS-SYSTEM-ADMIN-01 · SLOUČENO. [První vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48560756437) skončilo před aktivací při čtecí kontrole přístupů. [Oprava a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
+KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. [Deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828) na `180ea053`, [navazující deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) na `ef0c8e90` PASS. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 

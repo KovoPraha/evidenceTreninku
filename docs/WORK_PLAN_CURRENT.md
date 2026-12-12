@@ -6,7 +6,7 @@ PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod pří
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-KIS-SYSTEM-ADMIN-01 · SLOUČENO. První běh skončil před aktivací. Po kontrole opravy předání produkčního hostitele zopakovat vydání. [Postup a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Implementace, audit, izolované prohlížečové scénáře a vydání PASS. Další krok je přihlášená čtecí přejímka. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). Vlastník schválení zadavatel KIS. [Předání testerům v PR #615](https://github.com/KovoPraha/evidenceTreninku/pull/615).
 
 ## TRAINING-PLAN-COACHES-01
 

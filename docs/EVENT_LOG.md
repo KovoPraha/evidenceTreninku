@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
+
 - 12. 12. 2026 · Připraven [podklad pro testery widgetů](TESTER_KIS_WIDGETY_2026-12-12.md) s instalačními kroky, scénáři přejímky a očekávanými výsledky. [Dokumentační PR #618](https://github.com/KovoPraha/evidenceTreninku/pull/618).
 
 - 12. 12. 2026 · [Návod k widgetům](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) z PR #617 je nasazen na stránce Widgety KIS. [Produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866), ověření chráněné stránky a skriptu PASS.
