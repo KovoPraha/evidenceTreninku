@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · KIS-SYSTEM-ADMIN-01. Opravena konfigurace čtecí kontroly po zastavení prvního produkčního běhu před aktivací. [Důkaz a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
+
 - 10. 12. 2026 · Vlastník schválil KIS-SYSTEM-ADMIN-01 včetně hranice delegované pozice a produkčního vydání po úspěšných kontrolách. [Návrh a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 
 - 10. 12. 2026 · Analýza KIS-SYSTEM-ADMIN-01 hotová. Stávající databázový grant a pozice mají odlišný dosah. [Návrh ke schválení a ověření](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
