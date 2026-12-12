@@ -4,7 +4,12 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/includes/session_security.php';
 app_session_start();
 if (!isset($_SESSION['sportovec_pristup_id'])) {
-    header('Location: sportovec_prihlaseni.php');
+    require_once dirname(__DIR__) . '/includes/booking_return.php';
+    $query = is_string($_SERVER['QUERY_STRING'] ?? null) ? $_SERVER['QUERY_STRING'] : '';
+    $anchor = (int)($_GET['rsvp_plan'] ?? 0);
+    $destination = bookingAthleteDestination('muj_sport.php' . ($query === '' ? '' : '?' . $query)
+        . ($anchor > 0 ? '#training-rsvp-' . $anchor : ''));
+    header('Location: sportovec_prihlaseni.php' . ($destination === 'muj_sport.php' ? '' : '?redirect=' . rawurlencode($destination)));
     exit;
 }
 require_once dirname(__DIR__) . '/db.php';
@@ -13,6 +18,7 @@ require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
 require_once dirname(__DIR__) . '/includes/shop_welcome_guides.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
+$widgetEnabled = defined('KIS_WIDGET_ENABLED') ? constant('KIS_WIDGET_ENABLED') === true : getenv('KIS_WIDGET_ENABLED') === '1';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
 require_once dirname(__DIR__) . '/includes/calendar_ui.php';
 
@@ -264,6 +270,11 @@ endif;
         <h1 class="h4 mb-1"><?=
  childPageH($person['jmeno'] . ' ' . $person['prijmeni'])
 ?></h1>
+<?php
+if ($widgetEnabled) {
+    echo '    <a href="widgety.php" class="btn btn-outline-primary btn-sm mb-2">Widgety a zprávy KIS</a>' . "\n";
+}
+?>
         <div class="text-muted small d-flex flex-wrap align-items-center gap-2">
             <span>Datum narození: <?=
  childPageH(childPageDateLabel($person['narozeni'] ?: null))
@@ -420,10 +431,11 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?>" name="response" value="going">Zúčastním se</button><button class="btn btn-sm <?=
 
                     $response === 'not_going' ? 'btn-secondary' : 'btn-outline-secondary'
-    ?>" name="response" value="not_going">Nezúčastním se</button></div></form></div></div></div><?php
+    ?>" name="response" value="not_going">Nezúčastním se</button><?php if ($widgetEnabled): ?><button class="btn btn-sm <?= $response === 'maybe' ? 'btn-primary' : 'btn-outline-primary' ?>"
+        name="response" value="maybe">Nevím</button><?php endif; ?></div></form></div></div></div><?php
 endforeach;
 
-        ?></div><?php
+?></div><?php
     endif;
 ?>
     </div></section>

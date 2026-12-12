@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="10dp"
+    android:background="@drawable/kis_background">
+
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="KIS Widget" android:textColor="@color/kis_accent" android:textStyle="bold"
+        android:textSize="13sp" android:maxLines="1" />
+    <TextView android:id="@+id/profile" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/kis_secondary" android:textSize="11sp" android:maxLines="1" />
+    <LinearLayout android:id="@+id/items" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" />
+    <TextView android:id="@+id/feedback" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/kis_secondary" android:textSize="11sp" android:maxLines="2" />
+</LinearLayout>

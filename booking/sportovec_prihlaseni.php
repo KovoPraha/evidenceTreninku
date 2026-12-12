@@ -18,8 +18,11 @@ function childLoginH(mixed $value): string
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+require_once dirname(__DIR__) . '/includes/booking_return.php';
+$destination = bookingAthleteDestination($_POST['redirect'] ?? $_GET['redirect'] ?? null);
+
 if (isset($_SESSION['sportovec_pristup_id'])) {
-    header('Location: muj_sport.php');
+    header('Location: ' . $destination);
     exit;
 }
 
@@ -63,7 +66,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 app_session_mark_authenticated();
                 auth_session_bind_child((int)$account['id'], (int)$account['session_version']);
                 $_SESSION['sportovec_pristup_jmeno'] = $account['jmeno'] . ' ' . $account['prijmeni'];
-                header('Location: muj_sport.php', true, 303);
+                header('Location: ' . $destination, true, 303);
                 exit;
             }
         } catch (InvalidArgumentException $exception) {
@@ -93,6 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             : 'Zobrazíte vlastní tréninky, soupisky, události a platby.' ?></p>
         <?php foreach ($errors as $error): ?><div class="alert alert-danger"><?= childLoginH($error) ?></div><?php endforeach; ?>
         <form method="post">
+            <input type="hidden" name="redirect" value="<?= childLoginH($destination) ?>">
             <?= csrf_field() ?>
             <div class="mb-3"><label for="athlete-login" class="form-label">Přihlašovací jméno</label><input id="athlete-login" class="form-control" name="login" value="<?=
             childLoginH(is_string($_POST['login'] ?? null) ? $_POST['login'] : '') ?>" autocomplete="username" required autofocus></div>

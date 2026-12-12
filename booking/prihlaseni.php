@@ -161,7 +161,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p class="text-center small"><a href="zapomenute_heslo.php">Zapomenuté heslo</a></p>
                 <p class="text-center small"><a href="znovu_overit_email.php?redirect=<?=rawurlencode($registrationReturn)?>">Ověřovací e-mail nedorazil?</a></p>
                 <p class="text-center small mb-0">
-                    Máte od klubu samostatný sportovní přístup? <a href="sportovec_prihlaseni.php">Přihlaste se sportovním účtem</a>
+                    Máte od klubu samostatný sportovní přístup? <a href="sportovec_prihlaseni.php<?= bookingAthleteDestination($requestedReturn) === 'muj_sport.php'
+    ? '' : '?redirect=' . rawurlencode(bookingAthleteDestination($requestedReturn)) ?>">Přihlaste se sportovním účtem</a>
                 </p>
             <?php endif; ?>
         </div>

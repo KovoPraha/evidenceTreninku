@@ -22,9 +22,10 @@ $newCases = array_values($newCases);
 // Makeup, AUTH-MAIL-04/05, KIS-ACCESS-STATUS-01 and external payments add seven migration rows.
 // WA-ROSTER-01 adds three tables in one migration. TV-SCHEDULE-01 adds two migrations without new tables.
 // Shared-coach migration is present on both sides; TRAINING-TELEGRAM-01 adds one table and migration.
-$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 19
+// KIS-WIDGET-01 adds one device table and one migration.
+$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 20
     // Product guides add two tables and one migration after the first-visit columns.
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 13;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 14;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

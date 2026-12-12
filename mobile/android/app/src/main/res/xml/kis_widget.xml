@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="116dp"
+    android:minHeight="94dp"
+    android:minResizeWidth="116dp"
+    android:minResizeHeight="94dp"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/kis_widget"
+    android:configure="cz.kovopraha.kis.widgets.SetupActivity"
+    android:widgetFeatures="reconfigurable"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

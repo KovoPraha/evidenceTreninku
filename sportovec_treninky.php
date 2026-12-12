@@ -239,39 +239,8 @@ try {
 // 7) Oznámení
 $oznameni = [];
 try {
-    $stmtPS = $pdo->prepare("SELECT DISTINCT podskupina_id FROM sportovec_podskupina WHERE sportovec_id = ?");
-    $stmtPS->execute([$sportovec_id]);
-    $podskupinyIds = array_map('intval', $stmtPS->fetchAll(PDO::FETCH_COLUMN));
-
-    $skupinyIds = [];
-    if (!empty($podskupinyIds)) {
-        $in = implode(',', array_fill(0, count($podskupinyIds), '?'));
-        $stmtG = $pdo->prepare("SELECT DISTINCT skupina_id FROM podskupiny WHERE id IN ($in)");
-        $stmtG->execute($podskupinyIds);
-        $skupinyIds = array_map('intval', $stmtG->fetchAll(PDO::FETCH_COLUMN));
-    }
-
-    $whereParts = ["(ot.target_type = 'sportovec' AND ot.target_id = ?)"];
-    $params     = [$sportovec_id];
-
-    if (!empty($podskupinyIds)) {
-        $whereParts[] = "(ot.target_type = 'podskupina' AND ot.target_id IN (" . implode(',', array_fill(0, count($podskupinyIds), '?')) . "))";
-        $params = array_merge($params, $podskupinyIds);
-    }
-    if (!empty($skupinyIds)) {
-        $whereParts[] = "(ot.target_type = 'skupina' AND ot.target_id IN (" . implode(',', array_fill(0, count($skupinyIds), '?')) . "))";
-        $params = array_merge($params, $skupinyIds);
-    }
-
-    $stO = $pdo->prepare("
-        SELECT DISTINCT o.*
-        FROM oznameni o
-        JOIN oznameni_targets ot ON ot.oznameni_id = o.id
-        WHERE (" . implode(' OR ', $whereParts) . ")
-        ORDER BY o.datum DESC, o.id DESC LIMIT 50
-    ");
-    $stO->execute($params);
-    $oznameni = $stO->fetchAll(PDO::FETCH_ASSOC);
+    require_once __DIR__ . '/includes/kis_member_announcements.php';
+    $oznameni = kisMemberAnnouncements($pdo, $sportovec_id);
 } catch (PDOException $e) {
 }
 

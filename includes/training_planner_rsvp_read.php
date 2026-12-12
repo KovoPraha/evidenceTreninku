@@ -119,8 +119,9 @@ final class TrainingPlannerRsvpRead
                 $q->execute($chunk);
                 foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
                     $id = (int)$row['plan_id'];
-                    if (isset($eligible[$id][(int)$row['sportovec_id']]) && in_array($row['response'], ['going', 'not_going'], true)) {
-                        $result[$id][$row['response']]++;
+                    if (isset($eligible[$id][(int)$row['sportovec_id']]) && in_array($row['response'], ['going', 'not_going', 'maybe'], true)) {
+                        $state = (string)$row['response'];
+                        $result[$id][$state] = ($result[$id][$state] ?? 0) + 1;
                         $result[$id]['pending']--;
                     }
                 }

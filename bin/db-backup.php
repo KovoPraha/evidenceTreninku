@@ -469,6 +469,7 @@ const EVIDENCE_TABLES = [
     'club_payment_returns',
 
     'oznameni_targets',
+    'kis_widget_devices',
     'payments',
     'password_reset_tokens',
     'existing_email_trust',

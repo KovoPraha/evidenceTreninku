@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-mobile-widgets-20261212",
+      "path": "docs/KIS_MOBILNI_WIDGETY_2026-12-12.md",
+      "title": "Widgety pro Android a iOS",
+      "primary": true,
+      "role": "plan",
+      "status": "IN_PROGRESS",
+      "registry": "KIS-WIDGET-01",
+      "disposition": "Schválená implementace, Android APK z KIS.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-system-admin-20261210",
       "path": "docs/KIS_SPRAVCE_SYSTEMU_2026-12-10.md",
       "title": "Přidělování role Správce systému",
