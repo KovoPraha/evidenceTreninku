@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) PASS. Rozpracován [návod k instalaci přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka na telefonech otevřená.
+KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Aktivace widgetů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) a [vydání návodu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) PASS. [Návod v KIS po přihlášení](https://kis.kovopraha.cz/booking/widgety.php#instalace), [scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md) a [důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka otevřená.
 
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. [Deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828) na `180ea053`, [navazující deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) na `ef0c8e90` PASS. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 

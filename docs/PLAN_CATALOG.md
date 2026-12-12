@@ -17,7 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
-| PL-kis-mobile-widgets-20261212 | [Widgety pro Android a iOS](KIS_MOBILNI_WIDGETY_2026-12-12.md) | IN_PROGRESS / KIS-WIDGET-01 | Schválená implementace, Android APK z KIS. |
+| PL-kis-mobile-widgets-20261212 | [Widgety pro Android a iOS](KIS_MOBILNI_WIDGETY_2026-12-12.md) | PARTIAL / KIS-WIDGET-01 | Produkční pilot a návod vydány. [Scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md), přejímka na telefonech otevřená. |
 | PL-kis-system-admin-20261210 | [Přidělování role Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | NASAZENO / KIS-SYSTEM-ADMIN-01, přihlášená přejímka otevřená | [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). |
 | PL-kis-mobile-audit-20261208 | [Audit a zlepšení mobilního KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) | PARTIAL / KIS-MOBILE-01 | Audit a první úpravy v revizi. [Ověření](verification/kis-mobile-20261208/RESULTS.md). |
 | PL-training-telegram-20261201 | [KIS integrace klubového asistenta a Rickyho](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) | IN_PROGRESS / TRAINING-TELEGRAM-01 | Přímý platný zápis a oddělené Ricky read implementovány; probíhají testy, provoz NOT RUN. |
