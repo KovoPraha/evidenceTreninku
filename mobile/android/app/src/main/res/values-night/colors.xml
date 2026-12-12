@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kis_background">#172333</color>
+    <color name="kis_text">#FFFFFF</color>
+    <color name="kis_secondary">#B8C7D9</color>
+    <color name="kis_accent">#92C5FD</color>
+</resources>

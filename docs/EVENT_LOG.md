@@ -1,6 +1,20 @@
 # Deník událostí projektu
 
-- 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura před i po aktivaci a anonymní živé přístupy PASS. Přihlášená produkční přejímka otevřená. [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
+- 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
+
+- 12. 12. 2026 · Na žádost vlastníka doplněn [návod k instalaci a párování přímo na webu KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Izolované HTTP ověření obou variant prošlo, produkční vydání následuje.
+
+- 12. 12. 2026 · KIS-WIDGET-01 aktivován na produkci. Ověřen podepsaný Android APK 0.1.0, dostupnost skriptu pro iPhone, vyžádání přihlášení a odezva aktivního API. [Aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097), [důkazy a otevřená přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md#produkční-výsledek).
+
+- 12. 12. 2026 · KIS-WIDGET-01 sloučen a [web nasazen s migrací](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970). [První aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48981425888) se zastavila při čtení otisku podpisu APK nástrojem z Android Build Tools 37.0.0. [Plán opravy](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
+
+- 12. 12. 2026 · Vlastník schválil vydání KIS-WIDGET-01 na produkci pro vlastní přejímku. [Plán](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
+
+- 12. 12. 2026 · KIS-WIDGET-01 připraven k revizi. Společné párování, profily, zápis Budu/Nebudu/Nevím, iOS Scriptable a Android APK mimo Play. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md), [draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614).
+
+- 12. 12. 2026 · Vlastník schválil autonomní implementaci KIS-WIDGET-01 s APK z webu mimo Google Play. [Plán](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+
+- 12. 12. 2026 · KIS-WIDGET-01 zahájen jako koncept obou nových klientů. Dokončen čtecí audit KIS, dostupných stromů Riki a platformní dokumentace. K revizi připraveny varianty, párování, návrhy velikostí a plán přejímky. [Návrh a otevřené kroky](KIS_MOBILNI_WIDGETY_2026-12-12.md), [draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614).
 
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01. Opravena konfigurace čtecí kontroly po zastavení prvního produkčního běhu před aktivací. [Důkaz a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
 

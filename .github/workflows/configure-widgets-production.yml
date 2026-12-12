@@ -1,0 +1,128 @@
+name: Zpřístupnit widgety KIS na produkci
+
+on:
+  workflow_dispatch:
+    inputs:
+      potvrzeni:
+        description: Pro spuštění napište ZAPNOUT-WIDGETY
+        required: true
+        type: string
+      verze:
+        description: Verze podepsaného APK
+        required: true
+        type: string
+      apk_sha256:
+        description: SHA-256 podepsaného APK
+        required: true
+        type: string
+      podpis_sha256:
+        description: SHA-256 podpisového certifikátu APK
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkce-kis
+  cancel-in-progress: false
+
+jobs:
+  zverejnit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 12
+    env:
+      APP_HOST: "${{ vars.KIS_APP_HOST }}"
+      REMOTE_DIR: "${{ vars.KIS_REMOTE_DIR }}"
+      CONFIRMATION: "${{ inputs.potvrzeni }}"
+      APK_VERSION: "${{ inputs.verze }}"
+      APK_SHA256: "${{ inputs.apk_sha256 }}"
+      CERT_SHA256: "${{ inputs.podpis_sha256 }}"
+      DEPLOY_BASE: data/.kis-deploy
+      BACKUPS: data/.kis-backups/config
+    steps:
+      - name: Ověřit potvrzení a cílový hosting
+        run: |
+          set -euo pipefail
+          [[ "$CONFIRMATION" == ZAPNOUT-WIDGETY && "$APP_HOST" == kis.kovopraha.cz ]]
+          [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]]
+          case "$REMOTE_DIR" in /*|*..*|*/./*|./*|*/.) exit 1 ;; esac
+          [[ "$APK_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$APK_SHA256" =~ ^[a-f0-9]{64}$ && "$CERT_SHA256" =~ ^[a-f0-9]{64}$ ]]
+
+      - name: Stáhnout nástroje z hlavní větve
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Připravit Android Build Tools 35.0.0
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [[ ! -x "$sdk/build-tools/35.0.0/apksigner" || ! -x "$sdk/build-tools/35.0.0/aapt" ]]; then
+            sdkmanager --sdk_root="$sdk" 'build-tools;35.0.0'
+          fi
+
+      - name: Ověřit balíček a chráněné SSH
+        env:
+          APK_GZIP_BASE64: "${{ secrets.KIS_WIDGET_APK_GZIP_BASE64 }}"
+          SSH_HOST: "${{ secrets.SSH_HOST }}"
+          SSH_PORT_SECRET: "${{ secrets.SSH_PORT }}"
+          SSH_USER: "${{ secrets.SSH_USER }}"
+          SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}"
+          SSH_KNOWN_HOSTS: "${{ secrets.SSH_KNOWN_HOSTS }}"
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${APK_GZIP_BASE64:?Chybí podepsaný APK}" "${SSH_HOST:?}" "${SSH_USER:?}" "${SSH_PRIVATE_KEY:?}" "${SSH_KNOWN_HOSTS:?}"
+          printf '%s' "$APK_GZIP_BASE64" | base64 --decode | gzip --decompress > "$RUNNER_TEMP/kis-widget.apk"
+          printf '%s  %s\n' "$APK_SHA256" "$RUNNER_TEMP/kis-widget.apk" | sha256sum --check
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          build_tools="$sdk/build-tools/35.0.0"
+          "$build_tools/apksigner" verify --print-certs "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-cert.txt"
+          grep -Fx "Signer #1 certificate SHA-256 digest: $CERT_SHA256" "$RUNNER_TEMP/kis-widget-cert.txt"
+          "$build_tools/aapt" dump badging "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-badging.txt"
+          grep -F "package: name='cz.kovopraha.kis.widgets'" "$RUNNER_TEMP/kis-widget-badging.txt" | grep -F "versionName='$APK_VERSION'"
+          port="${SSH_PORT_SECRET:-22}"
+          if ! [[ "$port" =~ ^[0-9]{1,5}$ ]] || (( 10#$port < 1 || 10#$port > 65535 )); then exit 1; fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+          if [[ "$port" == 22 ]]; then host_key="$SSH_HOST"; else host_key="[$SSH_HOST]:$port"; fi
+          ssh-keygen -F "$host_key" -f ~/.ssh/known_hosts >/dev/null
+          {
+            echo "SSH_HOST=$SSH_HOST"
+            echo "SSH_PORT=$port"
+            echo "SSH_USER=$SSH_USER"
+          } >> "$GITHUB_ENV"
+
+      - name: Předlet a aktivace APK, párování a účasti
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          script='assets/widgets/ios/KIS-Widget.js'
+          script_sha="$(sha256sum "$script" | cut -d' ' -f1)"
+          curl --fail --silent --show-error --compressed --retry 3 "https://$APP_HOST/$script" -o "$RUNNER_TEMP/kis-widget-live.js"
+          printf '%s  %s\n' "$script_sha" "$RUNNER_TEMP/kis-widget-live.js" | sha256sum --check
+          suffix="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          helper="configure-widgets-$suffix.php"
+          production_retry "${SSH[@]}" "set -eu; umask 077; test -s '$REMOTE_DIR/config.php'; mkdir -p '$DEPLOY_BASE/widgets' '$BACKUPS'; chmod 700 '$DEPLOY_BASE/widgets' '$BACKUPS'"
+          production_retry "${SCP[@]}" bin/configure-production-widgets.php "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/$helper"
+          production_retry "${SCP[@]}" "$RUNNER_TEMP/kis-widget.apk" "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/widgets/pending-$suffix.apk"
+          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/$helper' '$REMOTE_DIR' '$BACKUPS' '$suffix' '$APK_SHA256' '$APK_VERSION' '$script_sha'" | tee "$RUNNER_TEMP/widget-production-result.json"
+          jq -e --arg sha "$APK_SHA256" --arg version "$APK_VERSION" '.ok and .migration_read_check and (.apk_sha256 == $sha) and (.version == $version)' "$RUNNER_TEMP/widget-production-result.json"
+          production_retry "${SSH[@]}" "rm -f '$DEPLOY_BASE/$helper' '$DEPLOY_BASE/widgets/pending-$suffix.apk'"
+
+      - name: Ověřit veřejné odpovědi a předání na přihlášení
+        run: |
+          set -euo pipefail
+          root="https://$APP_HOST/booking"
+          api_status="$(curl --silent --show-error --retry 3 -o "$RUNNER_TEMP/kis-widget-api.json" -w '%{http_code}' "$root/widget_api.php?action=dashboard")"
+          [[ "$api_status" == 401 ]]
+          jq -e '.error | type == "string"' "$RUNNER_TEMP/kis-widget-api.json"
+          download_status="$(curl --silent --show-error --retry 3 -D "$RUNNER_TEMP/kis-widget-headers.txt" -o /dev/null -w '%{http_code}' "$root/widgety.php?download=android")"
+          [[ "$download_status" == 302 || "$download_status" == 303 ]]
+          grep -Ei '^location: (prihlaseni\.php|/booking/prihlaseni\.php|https://kis\.kovopraha\.cz/booking/prihlaseni\.php)\?' "$RUNNER_TEMP/kis-widget-headers.txt"
+          echo "Widgety KIS aktivní. APK $APK_VERSION, SHA-256 $APK_SHA256."

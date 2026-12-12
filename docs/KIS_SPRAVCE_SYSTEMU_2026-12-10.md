@@ -9,7 +9,38 @@ Akceptací tohoto kroku je doložený model rolí, vysvětlení omezení, popis 
 Závislost vydání: úspěšné kontroly a potvrzený existující aktivní správce. Produkční změny skutečných účtů jsou samostatný krok.
 Předchozí související práce: [ROLE01](ACCESS_OVERVIEW_2026-11-07.md).
 
-## Dnešní stav a příčina
+## Postup pro testery
+
+Přihlášená přejímka je otevřená. Na produkčním KIS zatím proveďte pouze kontroly
+bez ukládání v účtech, které máte pro testování k dispozici. Běh
+`48986912866` byl nasazen s `uat_schvaleno=false`. Pro scénáře se zápisem
+použijte izolovaná testovací data a samostatné pracovní účty. [Produkční KIS](https://kis.kovopraha.cz/)
+· [Poslední ověřený deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866)
+· [Místní testování](localhost-testovani.md)
+
+### Kontroly bez ukládání v produkci
+
+| ID | Přihlášení a kroky | Očekávaný výsledek |
+| --- | --- | --- |
+| SYS-01 | Jako Správce systému přepněte na pracovní pozici **Správce systému**. Otevřete **Pracovní účty → Přidat účet**, potom použijte **Upravit** u existujícího účtu. | V obou formulářích nabízí pole **Role** volby **Trenér**, **Správce**, **Administrátor** a **Správce systému**. U existujícího účtu je předvolená jeho aktuální role. |
+| SYS-02 | V pozici **Správce systému** otevřete **Lidé a přístupy**, vyberte pracovní účet a použijte **Změnit roli pracovního účtu**. V nabídce pozice otevřete také **Legacy oprávnění**. | Odkaz otevře stejný formulář **Upravit pracovní účet** se správným účtem. Stránka **Nastavení oprávnění** zobrazí tabulku prahů. |
+| SYS-03 | Přihlaste se jako běžný Administrátor a zvolte jednu z jeho přidělených pracovních pozic. Zkuste otevřít **Pracovní účty** a **Nastavení oprávnění** přímými odkazy. | Správa systémových přístupů zůstane nepřístupná. [Pracovní účty](https://kis.kovopraha.cz/sprava_treneru.php) · [Nastavení oprávnění](https://kis.kovopraha.cz/nastaveni_opravneni.php) |
+| SYS-04 | Přihlaste se jako uživatel s delegovanou pracovní pozicí **Správce systému**, který nemá nejvyšší roli. Přepněte na tuto pozici a otevřete **Pracovní účty** a **Lidé a přístupy**. | Pracovní účty jsou dostupné v rámci delegace. Pole **Role** v dostupném formuláři je pouze pro čtení, tlačítko **Změnit roli pracovního účtu** chybí a **Nastavení oprávnění** je nepřístupné. |
+
+### Zápisové kontroly v izolovaném prostředí
+
+| ID | Kroky | Očekávaný výsledek |
+| --- | --- | --- |
+| SYS-05 | Jako Správce systému založte nový testovací účet. Vyplňte jméno, e-mail a heslo, zvolte **Správce systému**, uveďte **Důvod změny**, zaškrtněte potvrzení a uložte. V samostatném profilu prohlížeče se přihlaste novým účtem. | Účet se zobrazí s rolí **Správce systému** a v přepínači má dostupné všechny pracovní pozice. |
+| SYS-06 | U aktivního testovacího účtu nejprve založte přihlášenou relaci v jiném profilu prohlížeče. Z účtu Správce systému jej povyšte, v původní relaci obnovte stránku a přihlaste se znovu. Potom snižte roli zpět a výslovně zvolte pozice, které se mají ponechat. Zopakujte obnovení stránky. | Při každé změně role si původní relace vyžádá nové přihlášení. Po povýšení jsou dostupné všechny pozice. Po odebrání odpovídají práva cílové roli a vybraným delegacím. V auditu lze dohledat aktéra, cíl, čas, důvod a stav před a po změně. |
+| SYS-07 | Použijte oddělenou testovací databázi s jedním aktivním držitelem nejvyšší role. Z jeho účtu zkuste snížit vlastní roli přes **Pracovní účty**. | KIS odmítne odebrání přístupu poslednímu aktivnímu Správci systému. Po obnovení stránky má stejnou roli a stále otevře **Nastavení oprávnění**. |
+
+Ke každému scénáři zapište ID, prostředí, testovanou verzi nebo běh nasazení,
+roli a aktivní pracovní pozici, čas a výsledek **PASS**, **FAIL** nebo **NOT RUN**.
+U chyby přidejte kroky a očekávaný a skutečný výsledek. Snímky ořízněte na ovládací
+prvky a hlášky, osobní údaje a přihlašovací údaje do hlášení nevkládejte.
+
+## Stav před změnou a příčina
 
 Analýza kódu na `cfc1bd9d`. Stejný commit uvádí úspěšný
 [produkční deploy z 8. 12.](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48112040214).
@@ -33,7 +64,7 @@ počet zbývajících aktivních superadminů nekontroluje. Změna kompatibilní
 zvyšuje verzi relace, změna grantu ji dnes nezvyšuje. [Životní cyklus](../includes/staff_account_lifecycle.php),
 [editor přístupů](../sprava_pracovnich_pozic.php), [audit účtů](../migrations/20260822180000_staff_account_events.php).
 
-## Doporučená hierarchie
+## Schválená hierarchie
 
 | Výběr v pracovním účtu | Uložení a navržené výchozí přístupy pro nová přiřazení |
 | --- | --- |
@@ -156,5 +187,9 @@ změny rolí skutečných účtů ani novou migraci schématu.
 Produkční `index.php` a následně `login.php` odpověděly HTTP 200.
 Anonymní `sprava_treneru.php`, `sprava_pracovnich_pozic.php` a `nastaveni_opravneni.php`
 vrátily HTTP 302 na přihlášení. Přihlášená přejímka na produkci zůstává otevřená.
+
+Navazující [produkční běh 48986912866](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866)
+na `ef0c8e90` 12. 12. rovněž prošel aktivací, oběma inventurami a HTTP 200.
+Obě inventury znovu evidovaly 5 aktivních správců a 1 samostatnou systémovou delegaci.
 
 Místní cílená sada PHP původní implementace PASS, 225 testů a 10 005 assertions. Kompletní lokální Windows běh má tři platformní pády testů tréninkového bota kvůli POSIX režimu souboru, symlinkům a `/dev/null`. Linux CI je zelené. Kontroly dokumentace, stylu a diffu prošly.

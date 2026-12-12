@@ -1,8 +1,12 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-WIDGET-01 — widgety pro Android a iOS
+
+PRODUKČNÍ PILOT AKTIVNÍ. Vydání a migrace PASS, párování a volitelný zápis účasti zapnuté, Android APK 0.1.0 a skript pro iOS k dispozici. Vlastníci zadavatel KIS a vývoj KIS. Ve větvi `codex/kis-widget-production-verification-20261212` doplnit [návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) a nasadit ho. Přihlášená přejímka na obou telefonech NOT RUN.
+
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Implementace, audit a izolované prohlížečové scénáře PASS. Vydání a anonymní živé kontroly PASS. Vlastník schválení zadavatel KIS, zůstává přihlášená produkční přejímka. [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Implementace, audit, izolované prohlížečové scénáře a vydání PASS. Další krok je přihlášená čtecí přejímka. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). Vlastník schválení zadavatel KIS. [Předání testerům v PR #615](https://github.com/KovoPraha/evidenceTreninku/pull/615).
 
 ## TRAINING-PLAN-COACHES-01
 

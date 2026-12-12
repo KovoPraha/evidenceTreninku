@@ -790,7 +790,12 @@ $oldestPendingDate = $pendingSummary['oldest_date'];
                                         <span class="badge text-bg-success"><?= (int)$rsvpSummary['going']
                                     ?> ano</span>
                                         <span class="badge text-bg-secondary"><?= (int)$rsvpSummary['not_going']
-                                    ?> ne</span>
+                                    ?> ne</span><?php
+                                    if (!empty($rsvpSummary['maybe'])) {
+                                        echo "\n" . '                                        <span class="badge text-bg-primary">' . (int)$rsvpSummary['maybe'] . ' neví</span>';
+                                    }
+                                    echo "\n";
+                                    ?>
                                         <span class="badge text-bg-warning"><?= (int)$rsvpSummary['pending']
                                     ?> bez odpovědi</span>
                                     </div>

@@ -9,7 +9,7 @@ require_once __DIR__ . '/club_finance.php';
 require_once __DIR__ . '/roster_hierarchy.php';
 require_once __DIR__ . '/participant_write_authorization.php';
 
-final class TrainingRsvpException extends RuntimeException
+class TrainingRsvpException extends RuntimeException
 {
 }
 
@@ -47,7 +47,7 @@ function trainingRsvpEligibleMemberIds(PDO $pdo, int $planId, string $date): arr
 }
 
 /** @param list<int> $personIds @return list<array<string,mixed>> */
-function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from, string $to): array
+function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from, string $to, bool $includeRevision = false): array
 {
     $start = DateTimeImmutable::createFromFormat('!Y-m-d', $from);
     $end = DateTimeImmutable::createFromFormat('!Y-m-d', $to);
@@ -86,7 +86,8 @@ function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from,
     }
     $planIds = array_keys($plans);
     $planMarks = implode(',', array_fill(0, count($planIds), '?'));
-    $rsvpStmt = $pdo->prepare("SELECT id,plan_id,sportovec_id,response,member_note,responded_at FROM training_rsvps WHERE plan_id IN ($planMarks) AND sportovec_id IN ($personMarks)");
+    $revision = $includeRevision ? ',(SELECT MAX(e.id) FROM training_rsvp_events e WHERE e.rsvp_id=training_rsvps.id) AS last_change' : '';
+    $rsvpStmt = $pdo->prepare("SELECT id,plan_id,sportovec_id,response,member_note,responded_at$revision FROM training_rsvps WHERE plan_id IN ($planMarks) AND sportovec_id IN ($personMarks)");
     $rsvpStmt->execute([...$planIds, ...$personIds]);
     $rsvps = [];
     foreach ($rsvpStmt->fetchAll(PDO::FETCH_ASSOC) as $rsvp) {
@@ -114,7 +115,7 @@ function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from,
                 'team_name_snapshot' => min($entry['names']),
                 'rsvp_id' => $rsvp['id'] ?? null,'response' => $rsvp['response'] ?? null,
                 'member_note' => $rsvp['member_note'] ?? null,'responded_at' => $rsvp['responded_at'] ?? null,
-            ];
+            ] + ($includeRevision ? ['widget_last_change' => (int)($rsvp['last_change'] ?? 0)] : []);
         }
     }
     usort($result, static fn (array $a, array $b): int => [$a['datum'],$a['cas_od'],$a['plan_id'],$a['prijmeni'],$a['jmeno']] <=> [$b['datum'],$b['cas_od'],$b['plan_id'],$b['prijmeni'],$b['jmeno']]);
@@ -164,17 +165,28 @@ function trainingRsvpCalendarRange(DateTimeImmutable $month): array
     return ['from' => $from->format('Y-m-d'), 'to' => $month->modify('last day of this month')->format('Y-m-d')];
 }
 
-/** @return array{id:int,changed:bool,response:string,makeup_eligible:bool|null,makeup_reason:string|null} */
-function trainingRsvpSave(PDO $pdo, int $planId, int $sportovecId, string $response, string $actorType, int $actorId, string $note = ''): array
-{
-    if ($planId < 1 || $sportovecId < 1 || $actorId < 1 || !in_array($response, ['going','not_going'], true) || !in_array($actorType, ['account','athlete'], true)) {
+/**
+ * @param (callable(array<string,mixed>, ?array<string,mixed>): void)|null $beforeWrite
+ * @return array{id:int,changed:bool,response:string,makeup_eligible:bool|null,makeup_reason:string|null}
+ */
+function trainingRsvpSave(
+    PDO $pdo,
+    int $planId,
+    int $sportovecId,
+    string $response,
+    string $actorType,
+    int $actorId,
+    ?string $note = '',
+    ?callable $beforeWrite = null
+): array {
+    if ($planId < 1 || $sportovecId < 1 || $actorId < 1 || !in_array($response, ['going','not_going','maybe'], true) || !in_array($actorType, ['account','athlete'], true)) {
         throw new InvalidArgumentException('Neplatná odpověď k tréninku.');
     }
     if (!trainingRsvpHasTables($pdo, ['training_rsvps','training_rsvp_events'])) {
         throw new TrainingRsvpException('Potvrzování tréninků zatím není dostupné.');
     }
-    $note = trim($note);
-    if (mb_strlen($note, 'UTF-8') > 500) {
+    $note = $note === null ? null : trim($note);
+    if ($note !== null && mb_strlen($note, 'UTF-8') > 500) {
         throw new InvalidArgumentException('Poznámka pro trenéra může mít nejvýše 500 znaků.');
     }
     if ($actorType === 'account') {
@@ -233,6 +245,14 @@ function trainingRsvpSave(PDO $pdo, int $planId, int $sportovecId, string $respo
         if (!participantWriteCanActFor($pdo, $actorType, $actorId, $sportovecId)) {
             throw new TrainingRsvpException('K tomuto sportovnímu profilu nemáte oprávnění.');
         }
+        if ($response === 'maybe' && $from === 'not_going' && ($before['makeup_excused_at'] ?? null) !== null) {
+            throw new TrainingRsvpException('U tohoto tréninku už je evidovaná omluva pro náhradu. Její změnu vyřešte s klubem.');
+        }
+        if ($beforeWrite !== null) {
+            $beforeWrite($eligibleTraining, $before ?: null);
+        }
+        // Quick actions preserve the latest web note inside the plan lock.
+        $note ??= (string)($before['member_note'] ?? '');
         $changed = $from !== $response || ($before && (string)$before['member_note'] !== $note);
         if ($before) {
             if ($changed) {
@@ -335,7 +355,7 @@ function trainingRsvpPlanOverview(PDO $pdo, int $planId): array
     }, $statement->fetchAll(PDO::FETCH_ASSOC));
 }
 
-/** @param list<int> $planIds @return array<int,array{expected:int,going:int,not_going:int,pending:int}> */
+/** @param list<int> $planIds @return array<int,array{expected:int,going:int,not_going:int,pending:int,maybe?:int}> */
 function trainingRsvpPlanSummaries(PDO $pdo, array $planIds): array
 {
     $ids = array_values(array_unique(array_filter(array_map('intval', $planIds), static fn (int $id): bool => $id > 0)));
@@ -348,12 +368,13 @@ function trainingRsvpPlanSummaries(PDO $pdo, array $planIds): array
         $expected = count($rows);
         $going = count(array_filter($rows, static fn (array $row): bool => $row['response'] === 'going'));
         $notGoing = count(array_filter($rows, static fn (array $row): bool => $row['response'] === 'not_going'));
+        $maybe = count(array_filter($rows, static fn (array $row): bool => $row['response'] === 'maybe'));
         $result[$planId] = [
             'expected' => $expected,
             'going' => $going,
             'not_going' => $notGoing,
-            'pending' => max(0, $expected - $going - $notGoing),
-        ];
+            'pending' => max(0, $expected - $going - $notGoing - $maybe),
+        ] + ($maybe > 0 ? ['maybe' => $maybe] : []);
     }
     return $result;
 }
@@ -363,6 +384,7 @@ function trainingRsvpLabel(?string $response): string
     return match ($response) {
         'going' => 'Zúčastním se',
         'not_going' => 'Nezúčastním se',
+        'maybe' => 'Nevím',
         default => 'Bez odpovědi',
     };
 }

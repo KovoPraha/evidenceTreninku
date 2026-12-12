@@ -1,6 +1,8 @@
 # Aktuální stav projektu
 
-KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. [PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612) a [#613](https://github.com/KovoPraha/evidenceTreninku/pull/613), [deploy 48968470828](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828) SUCCESS na `180ea053` 12. 12. Čtecí inventury 5 aktivních správců a 1 delegace před i po, živé HTTP PASS. [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
+KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) PASS. Rozpracován [návod k instalaci přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka na telefonech otevřená.
+
+KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. [Deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828) na `180ea053`, [navazující deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) na `ef0c8e90` PASS. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Integration;
@@ -8,24 +9,38 @@ use PHPUnit\Framework\TestCase;
 use TrainingRsvpException;
 
 require_once dirname(__DIR__, 2) . '/includes/training_rsvp.php';
+require_once dirname(__DIR__, 2) . '/includes/kis_widget_read.php';
 
 final class TrainingRsvpTest extends TestCase
 {
+    private string|false $widgetPreviousBaseUrl;
+
+    protected function setUp(): void
+    {
+        $this->widgetPreviousBaseUrl = getenv('APP_BASE_URL');
+    }
+
+    protected function tearDown(): void
+    {
+        putenv($this->widgetPreviousBaseUrl === false
+            ? 'APP_BASE_URL'
+            : 'APP_BASE_URL=' . $this->widgetPreviousBaseUrl);
+    }
     public function testRevokedGuardianCannotReadOrChangeExistingExcuseButChildAccessRemainsIndependent(): void
     {
         $pdo = $this->database();
-        \trainingRsvpSave($pdo,100,10,'not_going','account',100,'Původní omluva.');
+        \trainingRsvpSave($pdo, 100, 10, 'not_going', 'account', 100, 'Původní omluva.');
         $before = $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC);
         $pdo->exec("UPDATE account_person_roles SET status='revoked',valid_to=CURRENT_TIMESTAMP WHERE id=1");
-        self::assertSame([],\trainingRsvpUpcomingForAccount($pdo,100,date('Y-m-d'),date('Y-m-d',strtotime('+30 days'))));
+        self::assertSame([], \trainingRsvpUpcomingForAccount($pdo, 100, date('Y-m-d'), date('Y-m-d', strtotime('+30 days'))));
         try {
-            \trainingRsvpSave($pdo,100,10,'going','account',100,'Nesmí projít.');
+            \trainingRsvpSave($pdo, 100, 10, 'going', 'account', 100, 'Nesmí projít.');
             self::fail('Revoked guardian can still modify attendance response.');
         } catch (TrainingRsvpException) {
-            self::assertSame($before,$pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC));
+            self::assertSame($before, $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC));
         }
-        self::assertCount(1,\trainingRsvpUpcomingForChild($pdo,500,date('Y-m-d'),date('Y-m-d',strtotime('+30 days'))));
-        self::assertTrue(\trainingRsvpSave($pdo,100,10,'going','athlete',500)['changed']);
+        self::assertCount(1, \trainingRsvpUpcomingForChild($pdo, 500, date('Y-m-d'), date('Y-m-d', strtotime('+30 days'))));
+        self::assertTrue(\trainingRsvpSave($pdo, 100, 10, 'going', 'athlete', 500)['changed']);
     }
 
     public function testGuardianAndAthleteCanAnswerOnlyForTheirUpcomingRosterTraining(): void
@@ -135,6 +150,116 @@ final class TrainingRsvpTest extends TestCase
         self::assertSame($current->format('Y-m'), \trainingRsvpCalendarMonth('invalid')->format('Y-m'));
         $range = \trainingRsvpCalendarRange($current);
         self::assertSame($current->modify('last day of this month')->format('Y-m-d'), $range['to']);
+    }
+
+    public function testWidgetPairingProjectsOnlyTheChosenProfileAndRevokesOnSecurityReset(): void
+    {
+        $pdo = $this->widgetDatabase();
+        $now = time();
+        $pair = \kisWidgetStartPairing($pdo, 'ios', $now);
+        self::assertStringNotContainsString($pair['credential'], $pair['approval_url']);
+        self::assertNotSame($pair['credential'], $pdo->query('SELECT credential_hash FROM kis_widget_devices')->fetchColumn());
+        self::assertNull(\kisWidgetDevice($pdo, $pair['credential'], $now, true)['approved_at']);
+        $wrongCode = $pair['code'] === '000000' ? '111111' : '000000';
+        self::assertFalse(\kisWidgetApprove($pdo, $pair['id'], $wrongCode, 'public', 100, 1, 10, true, $now));
+        self::assertFalse(\kisWidgetApprove($pdo, $pair['id'], $pair['code'], 'public', 100, 1, 11, true, $now));
+        self::assertTrue(\kisWidgetApprove($pdo, $pair['id'], $pair['code'], 'public', 100, 1, 10, true, $now));
+        self::assertFalse(\kisWidgetApprove($pdo, $pair['id'], $pair['code'], 'public', 101, 1, 11, true, $now));
+
+        $device = \kisWidgetDevice($pdo, $pair['credential'], $now);
+        $dashboard = \kisWidgetDashboard($pdo, $device, 'overview', 5, 3);
+        self::assertSame('Anna Členka', $dashboard['profile']);
+        self::assertSame(['Budoucí trénink', 'Veřejný závod'], array_column($dashboard['events'], 'title'));
+        self::assertSame(['Zpráva Anně', 'Skupina'], array_column($dashboard['messages'], 'title'));
+        self::assertStringContainsString('sportovni_prehled.php?mesic=', $dashboard['events'][0]['url']);
+        self::assertStringNotContainsString('interní', json_encode($dashboard, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+
+        \kisWidgetRevoke($pdo, $pair['id'], 'public', 101, $now);
+        self::assertCount(1, \kisWidgetDevicesForOwner($pdo, 'public', 100, $now));
+        $pdo->exec('UPDATE verejni_uzivatele SET session_version=2 WHERE id=100');
+        $this->expectException(\KisWidgetAccessException::class);
+        \kisWidgetDevice($pdo, $pair['credential'], $now);
+    }
+
+    public function testWidgetWritesAreIdempotentPreserveNotesAndRejectAnOlderOppositeAnswer(): void
+    {
+        $pdo = $this->widgetDatabase();
+        $previousFlag = getenv('KIS_WIDGET_RSVP_ENABLED');
+        putenv('KIS_WIDGET_RSVP_ENABLED=1');
+        try {
+            $pair = \kisWidgetStartPairing($pdo, 'android', time());
+            self::assertTrue(\kisWidgetApprove($pdo, $pair['id'], $pair['code'], 'child', 500, 1, 10, true, time()));
+            $device = \kisWidgetDevice($pdo, $pair['credential'], time());
+            \trainingRsvpSave($pdo, 100, 10, 'going', 'account', 100, 'Přijdu později.');
+            $prague = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Prague'));
+            $event = \kisWidgetCalendar($pdo, $device, $prague, 1)[0];
+            self::assertSame(['going', 'not_going', 'maybe'], $event['actions']);
+            self::assertSame('maybe', \kisWidgetRespond($pdo, $pair['credential'], $device, 100, 'maybe', $event['revision'])['response']);
+            self::assertFalse(\kisWidgetRespond($pdo, $pair['credential'], $device, 100, 'maybe', $event['revision'])['changed']);
+            self::assertSame('Přijdu později.', $pdo->query('SELECT member_note FROM training_rsvps')->fetchColumn());
+            self::assertSame(['expected' => 1, 'going' => 0, 'not_going' => 0, 'pending' => 0, 'maybe' => 1], \trainingRsvpPlanSummaries($pdo, [100])[100]);
+            self::assertSame(2, (int)$pdo->query('SELECT COUNT(*) FROM training_rsvp_events')->fetchColumn());
+
+            try {
+                \kisWidgetRespond($pdo, $pair['credential'], $device, 100, 'going', $event['revision']);
+                self::fail('Older widget state overwrote a newer answer.');
+            } catch (\KisWidgetConflictException) {
+                self::assertSame('maybe', $pdo->query('SELECT response FROM training_rsvps')->fetchColumn());
+            }
+
+            // Revocation between dashboard and write is enforced inside the domain transaction.
+            \kisWidgetRevoke($pdo, $pair['id'], 'child', 500, time());
+            $this->expectException(\KisWidgetAccessException::class);
+            \kisWidgetRespond($pdo, $pair['credential'], $device, 100, 'maybe', $event['revision']);
+        } finally {
+            putenv($previousFlag === false ? 'KIS_WIDGET_RSVP_ENABLED' : 'KIS_WIDGET_RSVP_ENABLED=' . $previousFlag);
+        }
+    }
+
+    public function testMaybeDoesNotWithdrawAnExcuseWithMakeupEligibility(): void
+    {
+        $pdo = $this->database();
+        $pdo->exec('ALTER TABLE training_rsvps ADD COLUMN makeup_excused_at TEXT');
+        \trainingRsvpSave($pdo, 100, 10, 'not_going', 'account', 100, 'Omluva.');
+        $pdo->exec("UPDATE training_rsvps SET makeup_excused_at=CURRENT_TIMESTAMP");
+        try {
+            \trainingRsvpSave($pdo, 100, 10, 'maybe', 'account', 100);
+            self::fail('An existing excuse with a replacement was withdrawn.');
+        } catch (TrainingRsvpException $exception) {
+            self::assertStringContainsString('náhradu', $exception->getMessage());
+        }
+        self::assertSame('not_going', $pdo->query('SELECT response FROM training_rsvps')->fetchColumn());
+        self::assertSame(1, (int)$pdo->query('SELECT COUNT(*) FROM training_rsvp_events')->fetchColumn());
+    }
+
+    private function widgetDatabase(): PDO
+    {
+        putenv('APP_BASE_URL=https://kis.example.test');
+        $pdo = $this->database();
+        $pdo->exec('ALTER TABLE verejni_uzivatele ADD COLUMN session_version INTEGER NOT NULL DEFAULT 1');
+        $pdo->exec('ALTER TABLE planovane_treninky ADD COLUMN sportoviste_id INTEGER');
+        $pdo->exec('CREATE TABLE sportovist(id INTEGER PRIMARY KEY,nazev TEXT)');
+        $pdo->exec('CREATE TABLE oznameni(id INTEGER PRIMARY KEY,nazev TEXT,datum TEXT,obsah_html TEXT)');
+        $pdo->exec('CREATE TABLE oznameni_targets(oznameni_id INTEGER,target_type TEXT,target_id INTEGER)');
+        $pdo->exec('CREATE TABLE sportovec_podskupina(sportovec_id INTEGER,podskupina_id INTEGER)');
+        $pdo->exec('CREATE TABLE podskupiny(id INTEGER PRIMARY KEY,skupina_id INTEGER)');
+        $pdo->exec("INSERT INTO oznameni VALUES(1,'Zpráva Anně','2026-01-03','<b>Vzkaz</b>'),(2,'Cizí zpráva','2026-01-02','interní'),(3,'Skupina','2026-01-01','Skupinový obsah')");
+        $pdo->exec("INSERT INTO oznameni_targets VALUES(1,'sportovec',10),(2,'sportovec',11),(3,'skupina',66)");
+        $pdo->exec('INSERT INTO podskupiny VALUES(67,66)');
+        $pdo->exec('INSERT INTO sportovec_podskupina VALUES(10,67)');
+        $pdo->exec('CREATE TABLE club_events(id INTEGER PRIMARY KEY,name TEXT,visibility TEXT,activity_kind TEXT,status TEXT,planning_status TEXT)');
+        $pdo->exec('CREATE TABLE club_event_sessions(id INTEGER PRIMARY KEY,event_id INTEGER,starts_at TEXT,location TEXT,status TEXT)');
+        $pdo->exec('CREATE TABLE club_event_registrations(id INTEGER PRIMARY KEY,event_id INTEGER,sportovec_id INTEGER,status TEXT)');
+        $pdo->exec("INSERT INTO club_events VALUES(1,'Veřejný závod','public','race','open','confirmed'),(2,'Interní závod','staff','race','open','confirmed')");
+        $day = (new \DateTimeImmutable('+10 days', new \DateTimeZone('Europe/Prague')))->format('Y-m-d') . ' 10:00:00';
+        $schedule = $pdo->prepare("INSERT INTO club_event_sessions VALUES(?,?,?,'Místo','scheduled')");
+        $schedule->execute([1, 1, $day]);
+        $schedule->execute([2, 2, $day]);
+        $migration = require dirname(__DIR__, 2) . '/migrations/20261212120000_kis_widget_devices.php';
+        $migration['up']($pdo);
+        $migration['up']($pdo);
+        self::assertTrue($migration['verify']($pdo));
+        return $pdo;
     }
 
     private function database(bool $applyMigration = true): PDO

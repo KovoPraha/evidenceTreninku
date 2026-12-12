@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="3dp">
+    <TextView android:id="@+id/item_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/kis_text" android:textStyle="bold" android:textSize="13sp"
+        android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/item_detail" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/kis_secondary" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+    <LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:visibility="gone">
+        <TextView android:id="@+id/going" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:textColor="@color/kis_accent" android:textStyle="bold" android:text="Budu" />
+        <TextView android:id="@+id/not_going" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:textColor="@color/kis_accent" android:textStyle="bold" android:text="Nebudu" />
+            <TextView android:id="@+id/maybe" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:textColor="@color/kis_accent" android:textStyle="bold" android:text="Nevím" />
+    </LinearLayout>
+</LinearLayout>
