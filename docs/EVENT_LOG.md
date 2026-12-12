@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · Vlastník schválil vydání KIS-WIDGET-01 na produkci pro vlastní přejímku. [Plán](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
+
 - 12. 12. 2026 · KIS-WIDGET-01 připraven k revizi. Společné párování, profily, zápis Budu/Nebudu/Nevím, iOS Scriptable a Android APK mimo Play. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md), [draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614).
 
 - 12. 12. 2026 · Vlastník schválil autonomní implementaci KIS-WIDGET-01 s APK z webu mimo Google Play. [Plán](KIS_MOBILNI_WIDGETY_2026-12-12.md).

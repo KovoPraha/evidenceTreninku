@@ -1,6 +1,6 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
-**IMPLEMENTACE K OVĚŘENÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil autonomní implementaci obou klientů s Android distribucí mimo Google Play. Produkční vydání, klubový podpis a přejímka na telefonech jsou samostatné kroky. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
+**PŘÍPRAVA PRODUKČNÍHO PILOTU, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil autonomní implementaci obou klientů s Android distribucí mimo Google Play. Produkční vydání, klubový podpis a přejímka na telefonech jsou samostatné kroky. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
 
 Pracovní větev `codex/kis-mobile-widgets-concept-20261212`, základ `13fd4776`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-widgets-20261212/evidencePavel`. Souvisí s [mobilním webem KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) a [účastí na tréninku a náhradami](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md). Společný zdroj dat a pravidel zůstává v KIS.
 
@@ -131,3 +131,11 @@ Přejímka na telefonech ověří instalaci, párování, rychlou změnu stavu a
 | PASS · iOS simulace skriptu | Osm scénářů s lokální náhradou rozhraní Scriptable. Zobrazení, malá velikost, Nevím, staré tlačítko po výměně profilu, režim offline, odvolání a druhý profil. Simulace neověřuje běh v oficiální aplikaci. |
 | PASS · dokumentace a veřejné přihlášení | `php tools/check-current-docs.php`, kontrola whitespace a `PublicAccountAssetsSourceContract.php`. Změněné přihlašovací cesty zachovávají kontrolované lokální návraty a existující přípravu webových aktiv. |
 | NOT RUN · klubová přejímka a distribuce | Fyzický Android/iPhone, import Scriptable a přímá akce na iPhonu, skutečný klubový podpis a aktualizace APK, vydání webu, produkční aktivace. [Draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614) je cesta k revizi, nikoli nasazení. |
+
+## Schválený produkční pilot
+
+Vlastník 12. 12. 2026 schválil produkční vydání obou klientů k vlastnímu testu. Nejprve opravit čtyři kontroly MariaDB (HTML rodinného přehledu při vypnutých widgetech a schématická očekávání výkonových porovnání). Po kontrolách sloučit widgety, nasadit přes chráněný workflow s vypnutými nesouvisejícími vstupy a ověřit migraci. První Android APK podepsat samostatným klíčem balíčku KIS. Klíč a jeho heslo zůstávají v chráněném úložišti vlastníka mimo Git a hosting.
+
+Samostatný chráněný krok zveřejní ověřený APK pro přihlášené uživatele a aktivuje párování, čtení a volitelný zápis účasti v rozsahu schváleném jednotlivým uživatelem. Ověřit skript přes veřejný HTTPS GET, vyžádání přihlášení u instalace, dostupnost API a podpis i SHA-256 APK. Produkční zápis účasti provede vlastník sám na telefonech.
+
+- Podepsaný pilotní balíček 0.1.0, cz.kovopraha.kis.widgets. APK SHA-256 4853c0122df25bc52230a6f3e4ab12e8714046978a7a82291b600a75e97fb2cf, certifikát SHA-256 895469fb6e8d937b21b502e304e8b0e2fd361fb18447cd8d6e92cfd020b49841. Po ověření podpisu a názvu je balíček připravený v chráněném vstupu workflow. Při dalším sestavení použít původní klíč pod účtem správce vydání; před širší distribucí potvrdit předání zálohy podpisového klíče a obnovitelnost.

@@ -6,7 +6,7 @@
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/kis_backup"
-        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:icon="@drawable/kis_icon"
         android:label="KIS Widget"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">

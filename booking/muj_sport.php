@@ -18,6 +18,7 @@ require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
 require_once dirname(__DIR__) . '/includes/shop_welcome_guides.php';
 require_once dirname(__DIR__) . '/includes/training_rsvp.php';
+$widgetEnabled = defined('KIS_WIDGET_ENABLED') ? constant('KIS_WIDGET_ENABLED') === true : getenv('KIS_WIDGET_ENABLED') === '1';
 require_once dirname(__DIR__) . '/includes/club_finance.php';
 require_once dirname(__DIR__) . '/includes/calendar_ui.php';
 
@@ -269,9 +270,11 @@ endif;
         <h1 class="h4 mb-1"><?=
  childPageH($person['jmeno'] . ' ' . $person['prijmeni'])
 ?></h1>
-        <?php if (getenv('KIS_WIDGET_ENABLED') === '1' || (defined('KIS_WIDGET_ENABLED') && KIS_WIDGET_ENABLED === true)): ?>
-        <a href="widgety.php" class="btn btn-outline-primary btn-sm mb-2">Widgety a zprávy KIS</a>
-        <?php endif; ?>
+<?php
+if ($widgetEnabled) {
+    echo '    <a href="widgety.php" class="btn btn-outline-primary btn-sm mb-2">Widgety a zprávy KIS</a>' . "\n";
+}
+?>
         <div class="text-muted small d-flex flex-wrap align-items-center gap-2">
             <span>Datum narození: <?=
  childPageH(childPageDateLabel($person['narozeni'] ?: null))
@@ -428,11 +431,11 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?>" name="response" value="going">Zúčastním se</button><button class="btn btn-sm <?=
 
                     $response === 'not_going' ? 'btn-secondary' : 'btn-outline-secondary'
-    ?>" name="response" value="not_going">Nezúčastním se</button><button class="btn btn-sm <?= $response === 'maybe' ? 'btn-primary' : 'btn-outline-primary' ?>"
-        name="response" value="maybe">Nevím</button></div></form></div></div></div><?php
+    ?>" name="response" value="not_going">Nezúčastním se</button><?php if ($widgetEnabled): ?><button class="btn btn-sm <?= $response === 'maybe' ? 'btn-primary' : 'btn-outline-primary' ?>"
+        name="response" value="maybe">Nevím</button><?php endif; ?></div></form></div></div></div><?php
 endforeach;
 
-        ?></div><?php
+?></div><?php
     endif;
 ?>
     </div></section>
