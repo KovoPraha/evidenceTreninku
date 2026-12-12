@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
-WEB NASAZEN, AKTIVACE ČEKÁ. [Widgety sloučené v PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614), vydání a migrace PASS. Android APK přímo z KIS, iOS přes Scriptable. Oprava aktivace ve větvi `codex/kis-widget-release-proof-20261212` v izolovaném worktree. Vlastníci zadavatel KIS a vývoj KIS. Další krok je zopakovat aktivaci s ověřovačem 35.0.0. Klubová přejímka NOT RUN. [Plán a důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
+PRODUKČNÍ PILOT AKTIVNÍ. Vydání a migrace PASS, párování a volitelný zápis účasti zapnuté, Android APK 0.1.0 a skript pro iOS k dispozici. Vlastníci zadavatel KIS a vývoj KIS. Doklad předání ve větvi `codex/kis-widget-production-verification-20261212` v izolovaném worktree. Další krok je přihlášená přejímka vlastníkem na obou telefonech, zatím NOT RUN. [Plán a důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#produkční-výsledek).
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 

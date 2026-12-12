@@ -1,6 +1,6 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
-**PŘÍPRAVA PRODUKČNÍHO PILOTU, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil autonomní implementaci obou klientů s Android distribucí mimo Google Play. Produkční vydání, klubový podpis a přejímka na telefonech jsou samostatné kroky. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
+**PRODUKČNÍ PILOT AKTIVNÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil implementaci a produkční vydání obou klientů s Android distribucí mimo Google Play. Přihlášená přejímka na telefonech zůstává otevřená. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios), [produkční výsledek](#produkční-výsledek).
 
 Pracovní větev `codex/kis-mobile-widgets-concept-20261212`, základ `13fd4776`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-widgets-20261212/evidencePavel`. Souvisí s [mobilním webem KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) a [účastí na tréninku a náhradami](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md). Společný zdroj dat a pravidel zůstává v KIS.
 
@@ -130,7 +130,7 @@ Přejímka na telefonech ověří instalaci, párování, rychlou změnu stavu a
 | PASS · Android 35 | Gradle Wrapper, sestavení debug i release a lint. V emulátoru instalace aktualizovaného APK, konfigurace v galerii launcheru, uložení a vykreslení na ploše. První běh odkryl chybějící oprávnění síťově podmíněného plánování. Po doplnění oprávnění proběhl opakovaný test bez pádu a je registrována periodická úloha. |
 | PASS · iOS simulace skriptu | Osm scénářů s lokální náhradou rozhraní Scriptable. Zobrazení, malá velikost, Nevím, staré tlačítko po výměně profilu, režim offline, odvolání a druhý profil. Simulace neověřuje běh v oficiální aplikaci. |
 | PASS · dokumentace a veřejné přihlášení | `php tools/check-current-docs.php`, kontrola whitespace a `PublicAccountAssetsSourceContract.php`. Změněné přihlašovací cesty zachovávají kontrolované lokální návraty a existující přípravu webových aktiv. |
-| NOT RUN · klubová přejímka a distribuce | Fyzický Android/iPhone, import Scriptable a přímá akce na iPhonu, skutečný klubový podpis a aktualizace APK, vydání webu, produkční aktivace. [Draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614) je cesta k revizi, nikoli nasazení. |
+| NOT RUN před vydáním · klubová přejímka a distribuce | Fyzický Android/iPhone, import Scriptable, přímá akce na iPhonu, distribuce APK a produkční aktivace. Aktuální stav uvádí [produkční výsledek](#produkční-výsledek). |
 
 ## Schválený produkční pilot
 
@@ -143,3 +143,19 @@ Samostatný chráněný krok zveřejní ověřený APK pro přihlášené uživa
 - PASS · [PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614) prošel 27 kontrolami a byl sloučen jako `3165ac069cfd89027770adf0fbc292fb53c4b7d1`. [Produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970) prošlo včetně migrace a HTTP smoke testu. Soubor pro iPhone je dostupný přes HTTPS.
 - FAIL · [První pokus o aktivaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48981425888) ověřil SHA-256 APK a zastavil se v předsunuté kontrole před připojením k hostingu. Výpis nástroje `apksigner` z Android Build Tools 37.0.0 má změněné označení otisku certifikátu. Oprava používá vydání 35.0.0 ověřené při podpisu. Další krok je opakování aktivace po kontrolách a sloučení opravy. [Dokumentace apksigner](https://developer.android.com/tools/apksigner).
 - Dočasný soubor při atomické výměně konfigurace má název začínající tečkou. Webserver tyto soubory blokuje podle kořenového `.htaccess`, zatímco soubor zůstává na stejném souborovém systému jako cílová konfigurace.
+
+## Produkční výsledek
+
+| Ověření | Stav a důkaz |
+| --- | --- |
+| Produkční web a migrace | PASS. Webové vydání `3165ac06` prošlo testy, ověřením zálohy, migrací a HTTP smoke testem. [Nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970). |
+| Aktivace distribuce, párování a účasti | PASS 12. 12. 2026 v 15:09 SEČ. Oprava [PR #616](https://github.com/KovoPraha/evidenceTreninku/pull/616) sloučena jako `8124a4b6`. Workflow ověřil podpis a identitu balíčku Android, SHA-256 obou klientů a čitelnost schématu produkční databáze. Provedl ověřenou zálohu a atomickou výměnu nastavení s `KIS_WIDGET_ENABLED` a `KIS_WIDGET_RSVP_ENABLED` a potvrdil SHA-256 souboru APK v soukromém úložišti. [Aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097). |
+| Veřejné HTTPS po aktivaci | PASS. Skript pro iPhone odpověděl HTTP 200 a stažené bajty odpovídaly hlavní větvi, SHA-256 `60223449eb6512cb28aee23c3776df8b50112f016b928c8a357a99ef9d9a4e0e`. API přehledu bez tokenu vrátilo HTTP 401 s chybou JSON. Instalační stránka i odkaz na APK bez relace vrátily HTTP 303 na členské přihlášení s návratem na instalaci. [Skript](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js), [instalace](https://kis.kovopraha.cz/booking/widgety.php). |
+| Přejímka na zařízeních | NOT RUN. Stažení APK s přihlášeným účtem, instalace na vlastním Androidu, import do Scriptable na iPhonu, autorizovaná data a zápis účasti v produkci čekají na vlastníka. Produkční účast během vydání nikdo jménem vlastníka neměnil. |
+
+### Postup přejímky
+
+1. Na telefonu otevřít [Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php) a přihlásit se členským nebo rodičovským účtem. Na Androidu stáhnout a otevřít podepsaný APK 0.1.0. Na iPhonu nainstalovat [Scriptable](https://apps.apple.com/cz/app/scriptable/id1405459188) a otevřít [skript KIS](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js) podle pokynů na instalační stránce.
+2. Spustit párování v klientu, v KIS potvrdit šestimístný kód a vybrat profil. Pro test účasti udělit tomuto zařízení oprávnění měnit účast. Dokončit párování v klientu a přidat widget na plochu.
+3. Na každé platformě ověřit Kalendář, Zprávy a Přehled včetně otevření detailu. U tréninku vybraného pro přejímku ověřit volbu účasti a porovnat stav s webem KIS. Na iPhonu ověřit i přechod přes Scriptable po klepnutí na volbu.
+4. V KIS odpojit zkušební zařízení a po obnově widgetu ověřit, že musí znovu projít párováním.
