@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · KIS-WIDGET-01 zahájen jako koncept obou nových klientů. Dokončen čtecí audit KIS, dostupných stromů Riki a platformní dokumentace. K revizi připraveny varianty, párování, návrhy velikostí a plán přejímky. [Návrh a otevřené kroky](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+
 - 10. 12. 2026 · Vlastník schválil KIS-SYSTEM-ADMIN-01 včetně hranice delegované pozice a produkčního vydání po úspěšných kontrolách. [Návrh a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 
 - 10. 12. 2026 · Analýza KIS-SYSTEM-ADMIN-01 hotová. Stávající databázový grant a pozice mají odlišný dosah. [Návrh ke schválení a ověření](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).

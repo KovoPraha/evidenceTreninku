@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-12-KIS-WIDGET
+
+KONCEPT k odsouhlasení zadavatelem KIS. Výslovné zadání požaduje oba klienty. Návrh vývoje sdílí v KIS data, oprávnění a zápis účasti a nabízí režimy Kalendář, Zprávy a Přehled v jednom klientu na platformu. Důvodem je jednoduchá instalace a samostatné rozložení pro malou plochu. Přímá akce v Scriptable má oporu v aktuální dokumentaci. O povolených rodinách widgetu a použitelnosti rozhodne prototyp. Výslovné „Nevím“ má dopady do omluv, náhrad a součtů, před jeho schválením vyjasnit přechody. [Varianty, důvody a akceptace](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+
 ## D2026-12-10-KIS-SYSTEM-ADMIN
 
 PŘIJATO 10. 12. 2026 vlastníkem KIS. Návrh využije stávající explicitní grant a doplnit ho do založení i editace účtu. Čtvrtá hodnota v legacy enumu by rozšířila paralelní model a vyžadovala změnu přihlašování, doménových kontrol i kompatibilních integrací. Volba ochrání dosavadní přístupy s výslovnou výjimkou vyhrazených změn pro případné delegované systémové účty. [Varianty, hranice a akceptace](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).

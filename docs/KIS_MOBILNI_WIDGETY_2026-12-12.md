@@ -1,0 +1,111 @@
+# KIS-WIDGET-01 — widgety pro Android a iOS
+
+**KONCEPT k odsouhlasení, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Zadání schvaluje analýzu a návrh obou nových klientů. Po odsouhlasení konceptu může následovat prototyp. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios).
+
+Pracovní větev `codex/kis-mobile-widgets-concept-20261212`, základ `13fd4776`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-widgets-20261212/evidencePavel`. Souvisí s [mobilním webem KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) a [účastí na tréninku a náhradami](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md). Společný zdroj dat a pravidel zůstává v KIS.
+
+## Doporučení k odsouhlasení
+
+- **Jeden klient na platformu, tři režimy** — Kalendář, Zprávy a Přehled. Výchozí střední velikost otevře Kalendář. Uživatel může na jednu plochu přidat Kalendář i Zprávy s jediným párováním. Přehled má smysl hlavně ve velké velikosti.
+- **Rodič a sportovec jako první uživatelé** — rodič s více dětmi při nastavení zvolí profil konkrétního widgetu, případně přidá další instanci. Profil je u akce viditelný. Nabídnout přepnutí nebo samostatný widget pro druhé dítě. Pracovní role trenérů a administrativy mají vlastní agendy a vyžadují zvláštní návrh.
+- **Jedno klepnutí u běžného tréninku** — volby Budu a Nebudu dostupné přímo tam, kde je lze pohodlně odlišit. Potvrzení až po odpovědi KIS. Trénink se otevře přes název, závod přes „Detail“ nebo „Přihlásit na webu“. Rozšíření o výslovné „Nevím“ má vlastní etapové ověření, protože zasahuje webové součty, omluvy a náhrady.
+- **Jedna instalační stránka v KIS** — dvě platformní větve, společné přihlášení a obrazovka „Připojená zařízení“. Android přes Google Play, iPhone přes Scriptable a jeden skript. Mobilní web slouží zároveň jako dostupná cesta pro uživatele bez widgetu.
+
+| Varianta | Přínos a důsledek |
+| --- | --- |
+| Dva oddělené skripty nebo balíčky | Samostatné režimy se snadno pojmenují. Zdvojují distribuci, párovací toky, chyby a aktualizace. |
+| Jeden vždy kombinovaný widget | Rovnou ukáže obě agendy, ve střední a malé velikosti rychle ubere místo termínům a ovládání. |
+| Jedna aplikace nebo skript s režimy | Doporučeno. Jedno párování, více instancí, vhodné rozložení podle velikosti. Každý klient udržuje vlastní vykreslení a sdílí kontrakt KIS. |
+
+## Zjištění ve zdrojích KIS a Riki
+
+| Oblast | Co použít a co doplnit |
+| --- | --- |
+| KIS klienti | Ve stromu KIS jsou webový manifest a service worker pro Web Push. KIS Android widget nemá. Android klient i skript se navrhují jako nové. Webový manifest vytvoří vstup na plochu, systémový App Widget dodává Android aplikace. [Manifest KIS](../manifest.json), [service worker](../sw.js), [Android App Widget](https://developer.android.com/develop/ui/compose/glance/create-app-widget). |
+| Riki | Uživatel popsal obdobnou funkci z projektu Riki. V dostupných výchozích větvích `riki-nanoclaw`, `riki-p2163-e-shop`, `riki-demo69` a `riki-autonomy-demo` nebyl v inventuře stromů nalezen Android manifest, Gradle/Kotlin ani cesta widgetu. Zjištění platí pro tyto stromy. Při dodání přesného repozitáře, větve nebo složky ověřit UX, konfiguraci a možnosti převzetí. Známé napojení KIS na Rickyho je služební integrace s odlišným rozsahem. K realizaci widgetů není potřeba. [Integrace Ricky/KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md), [služební API](../training_bot_api.php). |
+| Osobní tréninky | `trainingRsvpUpcomingForAccount/Child()` už čtou termíny a odpovědi podle identity a platnosti soupisky v den tréninku. Navázat na stejnou projekci a připojit místo konání. Výchozí limit je pět, řadí se od nejbližšího, deduplikuje se termín pro jednu osobu a přidá se stabilní odkaz do správného měsíce a řádku webu. [Čtení a zápis RSVP](../includes/training_rsvp.php), [sportovec](../booking/muj_sport.php), [rodina](../booking/sportovni_prehled.php). |
+| Klubové akce a závody | Rodinný kalendář už skládá data z přihlášek a akcí cílených na soupisky. Prověřit výběr typu a přístup pro sportovní identitu zvlášť. Převzít kontrolu viditelnosti a přihlášky KIS, včetně stavu čekací listiny nebo platby. Do widgetu vybírat sportovní akce. Technické položky rodinného kalendáře, například platby a administrativní termíny, nejsou součástí výběru. Registraci, souhlasy a platbu řeší web. [Rodinný kalendář](../includes/family_calendar_feed.php), [viditelnost akcí](../includes/club_calendar.php), [web klubových akcí](../booking/klubovy_kalendar.php). |
+| Klubové zprávy | `oznameni` a `oznameni_targets` mají cílení na sportovce, podskupinu a skupinu. Stávající čtení ve `sportovec_treninky.php` používá legacy vazby a výpis v plánovači má jiný účel. Ověřit konkrétní pravidla pro staré skupiny a nové soupisky a vyčlenit společnou autorizovanou projekci pro členský web i widget. Zobrazit název, datum a volitelný zkrácený prostý text. Pro přesné otevření ověřit členskou trasu nebo doplnit autorizovaný detail podle ID. Členské potvrzení přečtení se v prověřených cestách nedoložilo. Pracovní zvoneček má vlastní `read_at` pro trenéry. První verze nabídne datum, zvýraznění skutečně nepřečtených až po případném zavedení jednotného stavu ve webu. Samotné načtení widgetu nikdy nic neoznačí jako přečtené. [Zdroj oznámení](../sportovec_treninky.php), [správa](../oznameni.php), [pracovní upozornění](../includes/staff_notifications.php). |
+| Přístupy | Dvě existující identity mají různý význam a vlastní kontrolu revokace. Pro rodinu ověřené vazby, pro sportovní přístup jediná osoba. Soukromý ICS má použitelný vzor pro vydání, hash a odvolání, ale jeho URL token patří výhradně exportu. [Relace](../includes/auth_session.php), [rodinné vazby](../includes/family_portal.php), [sportovní přístup](../includes/child_access.php), [kalendářové klíče](../includes/family_calendar_feed.php). |
+
+## Ovládání účasti
+
+1. **Android** — Kotlin a Jetpack Glance. Tlačítko spustí `ActionCallback` pro konkrétní termín a profil. Síť mimo receiver, jednorázová úloha s krátkou životností, výsledek překreslí widget. Pravidelné čtení přes WorkManager. Minimum periodické práce je 15 minut, reálný běh řídí systém. [Glance akce](https://developer.android.com/develop/ui/compose/glance/user-interaction), [WorkManager](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest).
+2. **iOS** — aktuální Scriptable 1.8.5, interaktivní ovládání uvedeno v historii 1.8.1. Na iOS 17+ u podporované rodiny `addButton()` spustí nakonfigurovaný skript přímo ve widgetu, kde `args.widgetAction.id` určí akci. Skript počká na odpověď, uloží potřebný výsledek a Scriptable widget obnoví. Tři diskrétní stavy odpovídají tlačítkům, přepínač je dvoustavový. Periodické `refreshAfterDate` stanoví nejdřívější čas obnovy. Prototyp ověří rodiny widgetu, oprávnění Keychain a síť v akci, správné překreslení po zápisu i režim bez sítě. [App Store a historie verzí](https://apps.apple.com/cz/app/scriptable/id1405459188), [ListWidget](https://scriptable.app/docs/reference/listwidget/), [parametry a akce](https://scriptable.app/docs/reference/args/).
+3. **Záložní cesta** — klepnutí otevře přímo konkrétní trénink v kompaktním webovém potvrzení, druhé zvolí stav. Při platné webové relaci jsou to dva kroky. Po případném přihlášení je návrat do stejné položky. Alternativní cesta, kde je skript už k dispozici, otevře konkrétní volbu ve Scriptable a vyžádá výslovné potvrzení. URL zvenčí vždy pouze otevírá detail nebo nabídku akcí. V malém iOS widgetu je pro odkazy jeden cíl na celý widget. Aktuální Scriptable v obchodě vyžaduje iOS 17, pro starší telefony lze nabídnout přímý webový vstup. [Odkazy na widgetu](https://scriptable.app/docs/reference/widgettext/), [Scriptable URL schéma](https://scriptable.app/docs/reference/urlscheme/).
+4. **„Nevím“ a náhrady** — KIS umí uložit `going` a `not_going`. Neodpovězený stav vzniká absencí odpovědi. Doporučený model pro třetí volbu je explicitní `maybe`, viditelné označení „Nevím“ a samostatné rozlišení „Bez odpovědi“. Dosavadní sloupce RSVP a auditu jsou textové. Změnu potřebují validace, webové formuláře, popisky, trenérské součty, exporty a všechna pravidla, která dnes pracují se dvěma hodnotami. „Nevím“ nikoho nepřihlásí a nezaloží nárok na náhradu. Přechod z „Nebudu“ může odebrat dosavadní omluvu a ovlivnit související náhradu. Dokud je tato situace neověřená nebo vyžaduje doplnění, otevřít web s reálným stavem. Uživatelský pilot musí výslovně schválit, co se stane s už rezervovanou náhradou. [Zápis a audit](../includes/training_rsvp.php), [typy a migrace](../migrations/20261007120000_training_rsvps.php), [plán náhrad](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md).
+5. **Výsledek a chyby** — zobrazit serverem potvrzený stav a krátké „Uloženo“. Při změně na webu, vypršení platnosti nebo přesunu termínu znovu načíst stav a popsat důvod. V offline režimu ukázat čas posledního načtení, zápis nepředstírat a nenechávat čekat na pozdější připojení. U „Nebudu“ odkázat na úplný detail omluvy a náhrad. Zapsat jen účast, existující poznámka zůstává při rychlé akci zachována pod stejným zámkem. Závodní přihlášky ani trenérská docházka se touto akcí nemění.
+
+## Návrh vzhledu
+
+Rozložení je společné podle šířky a výšky. Android měří dostupný prostor launcheru, iOS použije rodinu widgetu. Typ se odliší slovem i ikonou, odpověď slovem a zvýrazněním. Podporovat světlou a tmavou plochu, zvýšenou velikost písma a čtení pořadí VoiceOver/TalkBack. Zprávy ve výchozím nastavení jen s titulkem a datem, náhled na přání. Soukromý obsah v první verzi patří na domovskou plochu. Rodinám nabídnout variantu bez názvu dítěte a místa, pokud používají sdílený telefon. TV, upozornění zámku a administrativní data mimo tento koncept.
+
+| Velikost | Kalendář | Zprávy | Přehled |
+| --- | --- | --- | --- |
+| Malý | Jeden nejbližší termín, čas, typ a stav, celá plocha otevře detail. | Nejnovější titulek s datem. | Nejbližší termín a vstup do přehledu KIS, druhý obsah má prostor až ve větší velikosti. |
+| Střední | Nejbližší trénink s ovládáním, pod ním další 1–2 termíny se stavem. | Dva až tři titulky a data, samostatné odkazy tam, kde to podporuje platforma. | Nejbližší termín a jedna zpráva, primární akce podle prostoru. |
+| Velký | Výchozích pět termínů v kompaktních řádcích, plná ovládací řada u nejbližšího. U dalších podle místa a ověření ergonomie, jinak odkaz na konkrétní termín. | Tři až pět zpráv, u první volitelný náhled. | Tři termíny a dvě zprávy, rychlá účast u nejbližšího. |
+
+Uživatel může omezit kalendář na 1–5 položek a zprávy na 1–5. Malému a střednímu zobrazení zůstane limit daný skutečně dostupným místem. Výchozí Zprávy zobrazují 3 položky a Kalendář 5. Android nabízí formulář pro každou instanci. Na iOS skript při spuštění otevře nastavení, kde si uživatel pojmenuje předvolbu a zvolí profil i počty. V Edit Widget poté stačí vybrat skript a případně zadat krátký název předvolby (například „zpravy“). Bez parametru se použije základní Kalendář. Všechny příklady používají smyšlený obsah.
+
+```text
+KALENDÁŘ · velký                    ZPRÁVY · střední
+Osobní kalendář                     Přesun tréninku do haly     12. 12.
+Trénink · po 14. 12.  17:00         Zimní rozpis                 9. 12.
+Dráha · Motol                 ›     Všechny zprávy                   ›
+[Budu ✓] [Nebudu] [Nevím]
+16. 12.  16:00  Trénink · Bez odpovědi
+19. 12.  10:00  Závod · Detail ›
+
+PŘEHLED · velký                     KALENDÁŘ · malý
+Nejbližší · Po 17:00                 Po 14. 12. · 17:00
+Dráha · Motol                 ›     Trénink · Dráha
+[Budu ✓] [Nebudu] [Nevím]            Budu ✓
+Další termíny                  ›     Detail                         ›
+Zprávy  Přesun tréninku        ›
+```
+
+## Jeden malý kontrakt uvnitř KIS
+
+Názvy tras jsou pracovní. Přehled sloučí požadovaný režim do jednoho síťového čtení. Doménové služby a databáze KIS zůstanou společné pro všechny vstupy. Změny interního modelu se promítnou jen přes verzovanou projekci.
+
+| Operace | Koncept kontraktu |
+| --- | --- |
+| `GET …/widgets/v1/dashboard` | Bearer, volitelně ověřený profil, režim a omezené počty. Výstup `generated_at`, klubová zóna, dostupné režimy, ID a typ termínu, začátek včetně offsetu nebo datum, název, volitelné místo, stav, konkrétní povolené akce, verze stavu a ověřené HTTPS odkazy. U zpráv ID, datum, titulek a nepovinný prostý náhled. Bez čísel účtů, soupisek ostatních, plateb a poznámek k omluvám. Odkazy server generuje z povolených tras. |
+| `POST …/widgets/v1/rsvp` | Bearer s oprávněním zápisu, konkrétní trénink a oprávněný profil, absolutní stav, očekávaná verze a klíč opakování. Server odpoví kanonickým stavem nebo chybou. Souběžná změna dostane konflikt a nové čtení. Opakování shodné operace vrátí stejný výsledek bez druhého zápisu a opakování staršího požadavku nepřepíše novější volbu. Kontrola i evidence opakování uvnitř stejné transakce jako doménový zápis. |
+| Párování a odvolání | Vydání a vyzvednutí požadavku přes HTTPS POST, schválení a odvolání v existující přihlášené webové relaci s CSRF. Přehled zařízení v účtu vede platformu, uživatelský název, platnost, poslední použití a akci odvolání. |
+
+Zápis využije pravidla `trainingRsvpSave()`. Očekávanou verzi porovnat pod zámkem před změnou, včetně kontroly přeplánování. Oprávnění zařízení i profilu ověřit na serveru i u opakovaného požadavku, včetně odebrání vazby nebo revokace při čekání na zápis. Stejná úprava doménové cesty musí zachovat dosavadní webové chování a audit i při současné akci rodiče a sportovce. Přesný detail webu může potřebovat tenkou autorizovanou trasu, která po přihlášení otevře správný profil a měsíc. GET a veřejné odkazy vykreslují obsah.
+
+### Párování a omezení přístupu
+
+1. Skript nebo Android aplikace na pokyn uživatele otevře KIS v prohlížeči. Klient dostane od serveru krátkodobý párovací identifikátor pro web a samostatný tajný doklad k vyzvednutí, který zůstane v klientu. Přihlášený uživatel v KIS vidí typ zařízení, účet, profil a rozsah, pak jednou schválí. Porovnání krátkého kódu použít jako ověření správného zařízení a jako náhradní cestu. Pro iPhone vyzkoušet návrat do Scriptable a dokončení ze spuštěného skriptu, případně tlačítko „Dokončit spárování“. Android může použít ověřený App Link omezený na párovací trasu. [Vzory schválení zařízení](https://www.rfc-editor.org/rfc/rfc8628), [Android App Links](https://developer.android.com/training/app-links/about).
+2. Vypršení požadavku v minutách, jednorázové atomické vyzvednutí, omezené pokusy, vazba na konkrétní instalaci. Server vrátí odvolatelný token jen klientovi při vyzvednutí. V URL jdou pouze údaje k otevření schvalovací stránky bez oprávnění token vyzvednout. Uživatelské heslo zpracuje pouze web KIS. Nepřidávat nové trvalé přihlašovací údaje uživatele.
+3. Neprůhledný náhodný token uložit na serveru jako účelově oddělený hash a posílat jen v HTTPS `Authorization`. Na iPhonu použít Scriptable Keychain, na Androidu šifrované lokální uložení s klíčem v Android Keystore. Ověřit dostupnost v pozadí a chování při obnově telefonu. Cache minimální, lokální a bez synchronizace mezi zařízeními. [Scriptable Keychain](https://scriptable.app/docs/reference/keychain/), [Android Keystore](https://developer.android.com/privacy-and-security/keystore).
+4. Rozsah pouze čtení kalendáře a členských zpráv, volitelně změna tréninkové odpovědi. Token nese typ uživatele, identitu zařízení a schválený rozsah profilů. Na každý požadavek se posuzuje současná platnost účtu, vazeb a rozsahu. Navržená platnost pilota 90 dní s jednoduchým opětovným potvrzením. Odvolání zařízení, zneplatnění účtu a bezpečnostní reset zneplatní příslušný přístup. Audit eviduje zařízení, aktéra, výsledek a změnu, bez tokenů. Server může odděleně vypnout RSVP a celé widgetové rozhraní. Při odmítnutí přístupu klient smaže soukromou cache. Už vykreslený snímek plochy zmizí při dalším běhu klienta, případně po odebrání widgetu.
+
+## Distribuce, aktualizace a provoz
+
+- **iPhone** — odkaz z KIS na Scriptable, poté „Stáhnout KIS widget“, import vydaného skriptu, otevření „Připojit KIS“, výběr Scriptable widgetu v galerii plochy a přiřazení skriptu. Prověřit sdílený export a import ze Safari/Souborů s iCloudem i bez něj. Oficiální URL schéma nabízí `/add`, `/open` a `/run`. Dokumentace neuvádí vzdálený import konkrétního souboru jedním odkazem z webu. Záloha je vytvořit skript přes `/add` a jednou vložit připravený zdroj, bez kopírování tajemství. Parametr Scriptable je nutný pouze při volbě dalšího režimu nebo instance. Pro běžnou instalaci nabídnout výchozí režim a krátký ilustrovaný postup. Český App Store uvádí 16+. U účtů dětí je dostupnost podle rodinných nastavení podmínkou pilotu, rodičovský telefon a autorizovaný mobilní web zůstávají dostupnou cestou. [Scriptable v App Store](https://apps.apple.com/cz/app/scriptable/id1405459188), [Soubory](https://scriptable.app/docs/reference/filemanager/), [schéma Scriptable](https://scriptable.app/docs/reference/urlscheme/), [přidání widgetu podle Apple](https://support.apple.com/en-us/118610).
+- **Android** — malá podepsaná aplikace pro spárování, konfiguraci a widget, vlastníkem balíčku je klub. Doporučené interní testování v Google Play a podle rozsahu uzavřený klubový pilot. Instalace a aktualizace z obchodu obejdou povolování neznámých zdrojů. Aplikace požádá launcher o připnutí widgetu, případně nabídne postup ručně. Předpokladem je přístup ke klubovému Play Console, distribučnímu podpisu a testovacím zařízením. Dohodnout minimální Android po zjištění zařízení pilotu. [Testovací kanály Google Play](https://support.google.com/googleplay/android-developer/answer/9845334), [připnutí Glance](https://developer.android.com/develop/ui/compose/glance/pin-in-app).
+- **Aktualizace** — server vrací data a dostupné funkce přes stabilní `v1`. Změny popisků a dostupnosti plynou ze serveru, klient respektuje podporované volby. Na iOS držet malý stabilní skript s vydáváním označených verzí na doméně KIS a upozorněním na nutnou aktualizaci. Ověřit výměnu skriptu při zachování párování, jména a existujících widgetů. Při významné změně uživatel potvrdí aktualizaci skriptu. Provozní skript nespouští stažený programový kód. Android aktualizuje Play.
+- **Obnova obsahu** — výchozí návrh požádat o periodické načtení přibližně po 30–60 minutách a aktualizovat po zápisu nebo ruční obnově. Interval doladit podle měření obou systémů a serverové zátěže. Zobrazit čas posledního úspěšného načtení, odlišit offline stav a po omezené době soukromý obsah skrýt. Při krátké nedostupnosti podržet poslední dostupný stav. Při návratu ověřit platnost profilu. Sdílené cache a analytika neukládají soukromé odpovědi.
+
+## Etapy a přejímka
+
+| Etapa po odsouhlasení | Výsledek a podmínka pokračování |
+| --- | --- |
+| 0. Technický prototyp se smyšlenými daty | Skutečný iPhone s aktuálním Scriptable, druhé zařízení na nejnižší podporované verzi, Android alespoň na dvou launcherech a s různými rozměry. Prokázat čtení a zápis jedním klepnutím, aktualizaci textu, funkční detail a náhradní postup. Změřit počet kroků a čas od čerstvé instalace s iCloudem i bez něj a bez vypnutí bezpečnostních nastavení. Prověřit možnost instalace pod rodinným účtem. Porovnat Riki po dodání přesného odkazu. |
+| 1. Čtecí vrstva a spárování | Jeden KIS zdroj, dvě identity, jedna instalace s více widgety. Ověřit dvě děti a dva přihlášené účty, zrušené vazby, platnost členství v den termínu, vyloučené soukromé skupiny, souběh více soupisek, stavy a viditelnost akcí, vypršení a opakování párování, odvolání zařízení, přesný přechod na web po přihlášení. Srovnat výsledky webu s JSON. |
+| 2. Změny účasti | KIS web i oba klienti přebírají stejný výsledek Budu/Nebudu. Ověřit zachování existující poznámky, platnost před/po začátku v klubové zóně, finance a omluvu, náhradu, souběžnou změnu na webu, dvojklik, timeout po dokončeném zápisu, zamítnutí bez oprávnění, přesun a zrušení lekce. Pro „Nevím“ ověřit zvolenou doménovou změnu preventivně na všech čteních, exportech a náhradách před jejím zapnutím. |
+| 3. Zprávy a rozměry | Ověřit zobrazení na třech velikostech, CZ popisky, barvy a přístupnost, dlouhé názvy, prázdný seznam a starou cache. Oznámení cílené na osobu či skupinu otevře správný přihlášený detail a zcela se skryje ostatním. Pokud se přidá přečtení, prokázat shodu s webem a ověřit, že obnovení nic neoznačí. |
+| 4. Klubový pilot | Malá skupina dobrovolníků s rodičovskou a sportovní identitou, zařízení obou platforem. Instalace podle návodu, běžné změny ve schváleném testovacím kontextu, odvolání ztraceného zařízení, upgrade skriptu a aplikace, pomoc při chybě. Samostatně zapsat technické ověření, schválení vydání, aktivaci a lidskou přejímku. |
+
+Před prototypem odsouhlasit výchozí Kalendář a výběr dítěte po instancích, význam „Nevím“ a hranici u existujících náhrad, první zdroj členských oznámení pro rodiče i sportovce a distribuční kanál Androidu. Před klubovým pilotem ověřit, že přehled ve všech velikostech nabízí stejné významy stavů. Prototyp musí ověřit konkrétní dostupnost interaktivity, instalace a bezpečného uložení v obou klientských prostředích dřív, než se na ně naváže zápis do KIS.
+
+## Výsledky této etapy
+
+- **PASS · čtecí audit** — aktuální `origin/main` `13fd4776`, zdroje KIS výše, dostupné stromy Riki podle inventury a primární dokumentace Scriptable/Apple/Android k 12. 12. 2026.
+- **PASS · dokumentace** — `php tools/check-current-docs.php`, kontrola 21 místních odkazů konceptu, `git diff --check` a `git diff --cached --check`.
+- **NOT RUN · Riki na cílovém zařízení, nový klient a runtime** — přesný zdroj obdobné funkce Riki se nepodařilo určit. Interaktivita je doložena dokumentací. Export/import, obnovy, podpora pro rodinné účty, Keychain při akci a UX na skutečném zařízení čekají na schválený prototyp.
+- **NOT RUN · implementace, merge, vydání, aktivace a klubová přejímka** — předání pouze konceptu k revizi. Stav provozu se vede v [CURRENT](CURRENT_STATE.md).
