@@ -117,6 +117,7 @@ $devices = kisWidgetDevicesForOwner($pdo, $type, $id, $now);
 <?php publicShellNav(); ?>
 <main class="container py-4">
   <h1>Widgety KIS</h1>
+  <?php if ($pair === '' && $messageId === 0): ?><p><a href="#instalace">Návod k instalaci a párování</a></p><?php endif; ?>
   <?php if ($feedback !== ''): ?><p class="alert alert-info" role="status"><?= kisWidgetH($feedback) ?></p><?php endif; ?>
   <?php if ($pending !== null): ?>
   <section class="card card-body mb-4">
@@ -169,23 +170,66 @@ $devices = kisWidgetDevicesForOwner($pdo, $type, $id, $now);
     <?php endforeach; ?>
   </section>
 
-  <section class="mb-4">
-    <h2 class="h4">Instalace</h2>
-    <h3 class="h5">Android</h3>
-    <?php if ($hasApk): ?>
-    <p><a class="btn btn-outline-primary" href="?download=android">Stáhnout KIS Widget pro Android</a></p>
-    <p>Verze <?= kisWidgetH($apkVersion) ?> · SHA-256 <code><?= kisWidgetH($apkDigest) ?></code></p>
-    <p>Otevřete stažený APK a potvrďte instalaci. Pokud Android požádá o povolení, povolte instalaci pro použitý prohlížeč.
-      V aplikaci KIS Widget propojte účet a přidejte widget na plochu.</p>
-    <?php else: ?><p>Podepsaný instalační balíček pro Android teď není k dispozici.</p><?php endif; ?>
-    <h3 class="h5">iPhone</h3>
-    <p>Nainstalujte <a href="https://apps.apple.com/cz/app/scriptable/id1405459188">Scriptable</a>.
-      Stáhněte skript a otevřete jej v Scriptable. Pokud iOS nabídne pouze soubor, vytvořte v Scriptable skript
-      „KIS Widget“ a vložte jeho obsah. Spusťte skript, propojte KIS a na ploše přiřaďte widgetu Scriptable tento skript.</p>
-    <a class="btn btn-outline-primary" href="../assets/widgets/ios/KIS-Widget.js" download>Stáhnout skript pro iPhone</a>
+  <section class="mb-4" aria-labelledby="instalace">
+    <h2 class="h4" id="instalace">Návod k instalaci a párování</h2>
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-lg-6">
+        <div class="card card-body h-100">
+          <h3 class="h5">Android</h3>
+          <?php if ($hasApk): ?>
+          <p><a class="btn btn-outline-primary" href="?download=android">Stáhnout KIS Widget pro Android</a></p>
+          <ol class="mb-2">
+            <li>Otevřete stažený soubor APK. Pokud telefon požádá o povolení, povolte instalaci z prohlížeče,
+              ve kterém jste soubor stáhli, a potvrďte instalaci.</li>
+            <li>Otevřete aplikaci <strong>KIS Widget</strong>, klepněte na <strong>Připojit KIS</strong>
+              a postupujte podle <a href="#parovani">pokynů k párování</a>.</li>
+            <li>Po spárování klepněte v aplikaci na <strong>Přidat widget na plochu</strong>. Pokud se nabídka neotevře,
+              podržte prst na volném místě na ploše a v nabídce <strong>Widgety</strong> vyberte <strong>KIS Widget</strong>.</li>
+            <li>Vyberte profil a režim <strong>Kalendář</strong>, <strong>Zprávy</strong> nebo <strong>Přehled</strong>.
+              Klepněte na <strong>Uložit widget</strong>.</li>
+          </ol>
+          <p class="small text-break mb-0">Verze <?= kisWidgetH($apkVersion) ?> · SHA-256 <code><?= kisWidgetH($apkDigest) ?></code></p>
+          <?php else: ?><p class="mb-0">Podepsaný instalační balíček pro Android teď není k dispozici.</p><?php endif; ?>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="card card-body h-100">
+          <h3 class="h5">iPhone</h3>
+          <p><a class="btn btn-outline-primary" href="../assets/widgets/ios/KIS-Widget.js" download>Stáhnout skript pro iPhone</a></p>
+          <ol class="mb-0">
+            <li>Nainstalujte <a href="https://apps.apple.com/cz/app/scriptable/id1405459188">Scriptable z App Storu</a> a stáhněte skript KIS.</li>
+            <li>V aplikaci Soubory u staženého skriptu zvolte <strong>Sdílet</strong> a vyberte <strong>Scriptable</strong>,
+              pokud je v nabídce. Jinak v Scriptable vytvořte přes <strong>+</strong> skript <strong>KIS Widget</strong>
+              a vložte do něj celý text staženého souboru.</li>
+            <li>Spusťte skript v Scriptable, pro první widget vyberte <strong>Profil 1</strong> a klepněte na
+              <strong>Otevřít KIS</strong>. Pokračujte podle <a href="#parovani">pokynů k párování</a>.</li>
+            <li>Podržte prst na ploše, klepněte na <strong>Upravit</strong> a <strong>Přidat widget</strong>.
+              Vyberte <strong>Scriptable</strong> a pro první použití zvolte střední velikost.</li>
+            <li>Podržte přidaný widget, zvolte <strong>Upravit widget</strong> a v poli <strong>Script</strong> vyberte skript KIS.
+              Prázdné pole <strong>Parameter</strong> zobrazí kalendář. Pro zprávy zadejte <code>messages</code>,
+              pro kombinovaný přehled <code>overview</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h5" id="parovani">Jak propojit telefon s účtem KIS</h3>
+    <ol>
+      <li>Na schvalovací stránce v prohlížeči se přihlaste, opište šestimístný kód z telefonu
+        a v poli <strong>Profil ve widgetu</strong> vyberte správného sportovce.</li>
+      <li>Pokud chcete měnit účast z widgetu a formulář tuto možnost nabízí, ponechte povolení zaškrtnuté.
+        Potvrďte tlačítkem <strong>Připojit zařízení</strong>.</li>
+      <li>Na Androidu se vraťte do aplikace KIS Widget. Na iPhonu se vraťte do Scriptable a spusťte skript znovu.
+        Pak klepněte na <strong>Dokončit párování</strong>.</li>
+    </ol>
+    <p>Pokud kód vyprší, spusťte v telefonu nové párování. Přístup můžete kdykoli zrušit v části <a href="#zarizeni">Připojená zařízení</a>.</p>
+
+    <h3 class="h5">Jak potvrdit účast</h3>
+    <p>U nejbližšího tréninku mohou být podle velikosti widgetu k dispozici volby <strong>Budu</strong>, <strong>Nebudu</strong>
+      a <strong>Nevím</strong>. Pokud je widget nezobrazuje, klepněte na název tréninku a změňte účast v KIS.</p>
   </section>
-  <section class="mb-4">
-    <h2 class="h4">Připojená zařízení</h2>
+  <section class="mb-4" aria-labelledby="zarizeni">
+    <h2 class="h4" id="zarizeni">Připojená zařízení</h2>
     <?php if ($devices === []): ?><p>Žádné aktivní zařízení.</p><?php endif; ?>
     <?php foreach ($devices as $device): ?>
     <form method="post" action="widgety.php" class="card card-body mb-2">

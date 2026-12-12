@@ -159,3 +159,12 @@ Samostatný chráněný krok zveřejní ověřený APK pro přihlášené uživa
 2. Spustit párování v klientu, v KIS potvrdit šestimístný kód a vybrat profil. Pro test účasti udělit tomuto zařízení oprávnění měnit účast. Dokončit párování v klientu a přidat widget na plochu.
 3. Na každé platformě ověřit Kalendář, Zprávy a Přehled včetně otevření detailu. U tréninku vybraného pro přejímku ověřit volbu účasti a porovnat stav s webem KIS. Na iPhonu ověřit i přechod přes Scriptable po klepnutí na volbu.
 4. V KIS odpojit zkušební zařízení a po obnově widgetu ověřit, že musí znovu projít párováním.
+
+## Návod přímo v KIS
+
+Vlastník požádal o návod na produkčním webu. Vývoj KIS rozšíří existující instalační sekci na [stránce Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php) dostupné po přihlášení. Na stejné stránce zůstanou tlačítka ke stažení. Stručné kroky mají vysvětlit instalaci na Androidu a iPhonu, společné párování, přidání na plochu a první použití.
+
+Změna navazuje na doklad vydání ve větvi `codex/kis-widget-production-verification-20261212` v izolovaném worktree. Akceptace zahrnuje vykreslení obou postupů v přihlášeném stavu, zachování instalačních odkazů a nasazení na produkci. Fyzická přejímka klientů pokračuje podle výše uvedeného postupu.
+
+- PASS · Izolované HTTP se syntetickým přihlášením a databází SQLite. Stránka vykreslila oba návody i jejich odkazy. Se zapnutým stahováním prošel ověřený přenos podepsaného APK, po odebrání konfigurace balíčku se zobrazila informace o nedostupnosti a postup pro iPhone zůstal dostupný. Před přihlášením stahování vrací 303 na přihlášení.
+- Názvy ovládacích prvků byly ověřeny v Android klientu a ve skriptu KIS. Postup galerie widgetů vychází z návodů [Apple](https://support.apple.com/cs-cz/118610) a [Google pro Pixel](https://support.google.com/pixelphone/answer/2781850?hl=cs-cz).
