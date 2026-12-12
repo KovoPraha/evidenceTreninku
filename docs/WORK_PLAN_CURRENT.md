@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
-PRODUKČNÍ PILOT AKTIVNÍ. Vydání a migrace PASS, párování a volitelný zápis účasti zapnuté, Android APK 0.1.0 a skript pro iOS k dispozici. Vlastníci zadavatel KIS a vývoj KIS. Ve větvi `codex/kis-widget-production-verification-20261212` doplnit [návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) a nasadit ho. Přihlášená přejímka na obou telefonech NOT RUN.
+PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) je sloučen v PR #617 a nasazen. Doklad vydání ve větvi `codex/kis-widget-guide-release-proof-20261212` v izolovaném worktree. Další krok je přihlášená přejímka vlastníkem na obou telefonech, zatím NOT RUN.
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
