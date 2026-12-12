@@ -125,6 +125,7 @@ Přejímka na telefonech ověří instalaci, párování, rychlou změnu stavu a
 | Výsledek | Důkaz a rozsah |
 | --- | --- |
 | PASS · PHP cílené kontroly | 67 testů a 7 320 tvrzení pokrylo migrace, schéma a zálohu, anonymní ochrany, styky veřejných stránek, RSVP a plánovač. Statická analýza PHPStan a styl prošly. |
+| PASS s omezením · širší běh PHPUnit | Windows, PHP 8.2.12, celkem 2 649 testů, 62 319 tvrzení, 8 přeskočených. Tři starší testy TrainingBot byly z běhu vyjmuty po potvrzení místní nepodpory unixových práv, symlinku a /dev/null. |
 | PASS · HTTP v izolaci | 13 kontrol se stavovým fixture SQLite. Zahrnuto odmítnutí bez přístupu a vadného formátu, párovací žádost bez tajemství v URL, zákaz čtení před schválením, schválení s CSRF, zobrazení autorizovaných položek, zápis Nevím, konflikt staré verze, skrytí cizí zprávy a odvolání. |
 | PASS · Android 35 | Gradle Wrapper, sestavení debug i release a lint. V emulátoru instalace aktualizovaného APK, konfigurace v galerii launcheru, uložení a vykreslení na ploše. První běh odkryl chybějící oprávnění síťově podmíněného plánování. Po doplnění oprávnění proběhl opakovaný test bez pádu a je registrována periodická úloha. |
 | PASS · iOS simulace skriptu | Osm scénářů s lokální náhradou rozhraní Scriptable. Zobrazení, malá velikost, Nevím, staré tlačítko po výměně profilu, režim offline, odvolání a druhý profil. Simulace neověřuje běh v oficiální aplikaci. |
