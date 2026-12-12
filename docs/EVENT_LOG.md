@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · Připraven [podklad pro testery widgetů](TESTER_KIS_WIDGETY_2026-12-12.md) s instalačními kroky, scénáři přejímky a očekávanými výsledky. [Dokumentační PR #618](https://github.com/KovoPraha/evidenceTreninku/pull/618).
+
+- 12. 12. 2026 · [Návod k widgetům](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) z PR #617 je nasazen na stránce Widgety KIS. [Produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866), ověření chráněné stránky a skriptu PASS.
+
 - 12. 12. 2026 · Na žádost vlastníka doplněn [návod k instalaci a párování přímo na webu KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Izolované HTTP ověření obou variant prošlo, produkční vydání následuje.
 
 - 12. 12. 2026 · KIS-WIDGET-01 aktivován na produkci. Ověřen podepsaný Android APK 0.1.0, dostupnost skriptu pro iPhone, vyžádání přihlášení a odezva aktivního API. [Aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097), [důkazy a otevřená přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md#produkční-výsledek).
