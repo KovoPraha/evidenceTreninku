@@ -262,6 +262,25 @@ final class DeployWorkflowContractTest extends TestCase
         }
     }
 
+    public function testSystemAccessInventoryUsesTheProductionHostBeforeAndAfterActivation(): void
+    {
+        $workflow = $this->source('.github/workflows/deploy-production.yml');
+        $inventory = $this->source('bin/verify-staff-system-access.php');
+        $before = strpos($workflow, '- name: Ověřit existující přístup Správce systému před aktivací');
+        $activation = strpos($workflow, '- name: Aktivovat ověřený release');
+        $after = strpos($workflow, '- name: Ověřit přístupy Správce systému po aktivaci');
+        self::assertIsInt($before);
+        self::assertIsInt($activation);
+        self::assertIsInt($after);
+        self::assertLessThan($activation, $before);
+        self::assertGreaterThan($activation, $after);
+        self::assertStringContainsString("putenv('APP_HOST=\$APP_HOST');", substr($workflow, $before, $activation - $before));
+        self::assertStringContainsString("putenv('APP_HOST=\$APP_HOST');", substr($workflow, $after, 900));
+        self::assertStringContainsString("getenv('APP_HOST')", $inventory);
+        self::assertStringContainsString("\$_SERVER['HTTP_HOST'] = \$appHost;", $inventory);
+        self::assertStringContainsString('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY', $inventory);
+    }
+
     public function testPreflightDoesNotRequireFilesFromTheIncomingReleaseDirectly(): void
     {
         $preflight = $this->source('bin/deploy-preflight.php');

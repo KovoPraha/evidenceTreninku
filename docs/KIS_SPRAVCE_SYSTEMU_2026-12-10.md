@@ -1,6 +1,6 @@
 # KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-10. 12. 2026 · ROZPRACOVÁNO. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
+12. 12. 2026 · SLOUČENO / OPRAVA VYDÁNÍ. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
 Větev `codex/kis-spravce-systemu-20261210`, základ `origin/main` `cfc1bd9d`,
 izolované worktree `C:/Users/Marek/.codex/worktrees/kis-spravce-systemu-20261210/evidencePavel`.
 
@@ -116,11 +116,19 @@ nejvyšší role. Stávající explicitní granty zůstávají platné.
 | --- | --- |
 | Statická kontrola modelu, přihlašování, správy účtů, oprávnění a navigace | PASS na `cfc1bd9d`. [CI základní verze](https://github.com/KovoPraha/evidenceTreninku/pull/607), 27 úspěšných kontrol. |
 | Syntetické volání existujících `roleAtLeast` a pracovních pozic bez DB, PHP CLI 8.2.12 | PASS 3 případy: `admin` v trenérském kontextu, explicitní systémová pozice bez grantu, superadmin v trenérském kontextu a možnost přepnutí do finance. Žádný případ nepoužívá čtvrtý kompatibilní práh. |
-| Nový účet a povýšení existujícího, opětovné přihlášení, přístup ke všem relevantním pracovním pozicím a relevantním administrativním funkcím | NOT RUN. Syntetická MariaDB, přihlášený prohlížeč přes běžné formuláře a kontrola uloženého grantu a relace. |
-| Udělení a odebrání administrátorských práv, role, pozice, konfigurace přístupů a audit | NOT RUN. Ověřit oba editory, uložení i reset prahů, přímé serverové omezení pro admina a delegovanou pozici, potvrzení/CSRF, změnu relace a audit kdo–komu–kdy včetně rollbacku při selhání auditu. |
+| Vytvoření správce, povýšení existujícího a nové přihlášení | PASS. Chrome a izolovaná MariaDB, běžné formuláře, KIS i rezervace. Přepnutí a reprezentativní trasa HTTP 200 ve všech 11 pracovních pozicích. |
+| Role, pozice, prahy a audit | PASS. V Chrome editor Pracovních účtů i vstup přes Lidé a přístupy, povýšení a odebrání, auditované uložení a reset prahů, zamítnutí administrátora a delegovaného účtu. PHP integrace pokryla revokaci relace, znovuověření aktéra a rollback při chybě auditu. |
 | Poslední aktivní správce | MariaDB 10.4.32 PASS pro souběh, integrační testy pokrývají také neaktivního držitele a odhlášení. |
-| Regrese nižších rolí a delegací | NOT RUN. Porovnat před/po pro existující trenéry, správce, adminy, superadminy, jednotlivé delegované pozice a přihlášení v KIS, bookingu a SSO. Zachovat doménová omezení. |
-| Implementace, migrace, merge implementace, chráněné vydání a přihlášené produkční UAT | NOT RUN. Další krok je dokončení kontrol přesného headu, merge a samostatný chráněný deploy. |
+| Regrese nižších rolí a delegací | PASS na syntetické MariaDB pro přihlášeného trenéra, správce a administrátora a provozní stránku delegované systémové pozice. Produkční externí SSO a lidská přejímka NOT RUN. |
+| Integrované kontroly, sloučení a schéma | [PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612) 13/13 PASS na `6dcdc2f4`; [Linux CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48557845380): 2 648 testů, 62 276 assertions, další 3 testy režimů úložiště, MariaDB 10.3 a 11.4. Merge `13fd4776`. Žádná nová migrace. |
 
-Pracovní předání a implementace: [PR #612](https://github.com/KovoPraha/evidenceTreninku/pull/612).
-Kontroly `php tools/check-current-docs.php` a `git diff --check` prošly.
+## Produkční vydání
+
+První [běh 48560756437](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48560756437)
+10. 12. na `13fd4776` prošel zálohou, kontrolou migrací a variabilních symbolů.
+Přístupová inventura skončila před aktivací s chybou. Nová diagnostika byla spuštěna
+bez předání produkčního hostitele do konfigurace. Aktivace a následný test se přeskočily.
+Oprava z 12. 12. zavádí ověřený způsob předání `APP_HOST` pro obě inventury a uvádí fázi
+selhání bez citlivých údajů. Předaktivní kontrola a režim pouze pro čtení zůstávají.
+
+Místní cílená sada PHP PASS, 225 testů a 10 005 assertions. Kompletní lokální Windows běh má tři platformní pády testů tréninkového bota kvůli POSIX režimu souboru, symlinkům a `/dev/null`. Linux CI je zelené. Kontroly dokumentace, stylu a diffu prošly.

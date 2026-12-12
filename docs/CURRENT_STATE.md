@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
+KIS-SYSTEM-ADMIN-01 · SLOUČENO. [První vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48560756437) skončilo před aktivací při čtecí kontrole přístupů. [Oprava a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
 
 TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).
 
