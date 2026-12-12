@@ -130,5 +130,12 @@ Přístupová inventura skončila před aktivací s chybou. Nová diagnostika by
 bez předání produkčního hostitele do konfigurace. Aktivace a následný test se přeskočily.
 Oprava z 12. 12. zavádí ověřený způsob předání `APP_HOST` pro obě inventury a uvádí fázi
 selhání bez citlivých údajů. Předaktivní kontrola a režim pouze pro čtení zůstávají.
+Syntetická MariaDB prokázala úspěšný běh s explicitním hostitelem a odmítnutí bez něj.
+
+Kontrolu [PR #613](https://github.com/KovoPraha/evidenceTreninku/pull/613) následně zastavil
+[nový audit závislostí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48966462618/job/150607243567).
+V rozsahu nutném k vydání byly v `composer.lock` aktualizovány
+`guzzlehttp/guzzle` 7.17.5, `guzzlehttp/psr7` 2.13.7, `smalot/pdfparser` 2.15.0
+a vyžádaný `guzzlehttp/promises` 2.6.2.
 
 Místní cílená sada PHP PASS, 225 testů a 10 005 assertions. Kompletní lokální Windows běh má tři platformní pády testů tréninkového bota kvůli POSIX režimu souboru, symlinkům a `/dev/null`. Linux CI je zelené. Kontroly dokumentace, stylu a diffu prošly.
