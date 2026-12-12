@@ -39,7 +39,7 @@ function kisPersistWidgetConfig(string $config, string $old, string $new, string
     }
     $suffix = gmdate('Ymd-His') . '-' . bin2hex(random_bytes(6));
     $backup = $backupDir . '/config-widgets-' . $suffix . '.php';
-    $staged = $config . '.widgets-' . $suffix . '.tmp';
+    $staged = dirname($config) . '/.config-widgets-' . $suffix . '.tmp';
     if (!is_dir($backupDir) || file_put_contents($backup, $old, LOCK_EX) !== strlen($old)
         || !chmod($backup, 0600) || hash_file('sha256', $backup) !== hash('sha256', $old)) {
         throw new RuntimeException('Private config backup verification failed.');

@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-WIDGET-01 · PŘÍPRAVA VYDÁNÍ po schválení vlastníkem. [PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614), opravy CI a ověření Android APK. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+KIS-WIDGET-01 · WEB NASAZEN, AKTIVACE ČEKÁ. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970) prošlo včetně migrace. [První aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48981425888) se zastavila v ověření podpisu APK. [Oprava a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
 
 KIS-SYSTEM-ADMIN-01 · SLOUČENO. [První vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48560756437) skončilo před aktivací při čtecí kontrole přístupů. [Oprava a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
 

@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · KIS-WIDGET-01 sloučen a [web nasazen s migrací](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48980947970). [První aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48981425888) se zastavila při čtení otisku podpisu APK nástrojem z Android Build Tools 37.0.0. [Plán opravy](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
+
 - 12. 12. 2026 · Vlastník schválil vydání KIS-WIDGET-01 na produkci pro vlastní přejímku. [Plán](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
 
 - 12. 12. 2026 · KIS-WIDGET-01 připraven k revizi. Společné párování, profily, zápis Budu/Nebudu/Nevím, iOS Scriptable a Android APK mimo Play. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md), [draft PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614).

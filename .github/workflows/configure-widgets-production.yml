@@ -55,6 +55,13 @@ jobs:
       - name: Stáhnout nástroje z hlavní větve
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Připravit Android Build Tools 35.0.0
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [[ ! -x "$sdk/build-tools/35.0.0/apksigner" || ! -x "$sdk/build-tools/35.0.0/aapt" ]]; then
+            sdkmanager --sdk_root="$sdk" 'build-tools;35.0.0'
+          fi
+
       - name: Ověřit balíček a chráněné SSH
         env:
           APK_GZIP_BASE64: "${{ secrets.KIS_WIDGET_APK_GZIP_BASE64 }}"
@@ -70,11 +77,10 @@ jobs:
           printf '%s' "$APK_GZIP_BASE64" | base64 --decode | gzip --decompress > "$RUNNER_TEMP/kis-widget.apk"
           printf '%s  %s\n' "$APK_SHA256" "$RUNNER_TEMP/kis-widget.apk" | sha256sum --check
           sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          verifier="$(find "$sdk/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          test -x "$verifier"
-          "$verifier" verify --print-certs "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-cert.txt"
+          build_tools="$sdk/build-tools/35.0.0"
+          "$build_tools/apksigner" verify --print-certs "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-cert.txt"
           grep -Fx "Signer #1 certificate SHA-256 digest: $CERT_SHA256" "$RUNNER_TEMP/kis-widget-cert.txt"
-          "$(dirname "$verifier")/aapt" dump badging "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-badging.txt"
+          "$build_tools/aapt" dump badging "$RUNNER_TEMP/kis-widget.apk" > "$RUNNER_TEMP/kis-widget-badging.txt"
           grep -F "package: name='cz.kovopraha.kis.widgets'" "$RUNNER_TEMP/kis-widget-badging.txt" | grep -F "versionName='$APK_VERSION'"
           port="${SSH_PORT_SECRET:-22}"
           if ! [[ "$port" =~ ^[0-9]{1,5}$ ]] || (( 10#$port < 1 || 10#$port > 65535 )); then exit 1; fi
