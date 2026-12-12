@@ -52,7 +52,7 @@ Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produ
 
 ## WA-ROSTER-01
 
-WA-CAMP-FIX-01 · [Oprava detailu a výsledky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění). Obě role, obě soustředění, odkaz a dekódovaný QR v detailu 4/4 PASS. Vydání schváleno.
+WA-CAMP-FIX-01 · [Oprava detailu a výsledky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění). Obě role a obě testovací soustředění 4/4 PASS. [PR #589](https://github.com/KovoPraha/evidenceTreninku/pull/589) sloučen, [produkční nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47434142677) `4f619b8b` dokončeno. Produkční kalendář 200, anonymní odkaz a QR 4× 403.
 
 WA-CAMP-UAT-01 · Před opravou [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
 
