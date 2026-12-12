@@ -8,7 +8,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
-| PL-kis-system-admin-20261210 | [Přidělování role Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | plan / IN_PROGRESS | KIS-SYSTEM-ADMIN-01 |
+| PL-kis-system-admin-20261210 | [Přidělování role Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | plan / PARTIAL | KIS-SYSTEM-ADMIN-01 |
 | PL-kis-mobile-audit-20261208 | [Audit a zlepšení mobilního KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) | plan / PARTIAL | KIS-MOBILE-01 |
 | PL-training-telegram-20261201 | [KIS integrace klubového asistenta a Rickyho](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) | IN_PROGRESS / TRAINING-TELEGRAM-01 | Přímý platný zápis a oddělené Ricky read implementovány; probíhají testy, provoz NOT RUN. |
 | PL-whatsapp-roster-20261203 | [návrh skupin WhatsApp](WHATSAPP_SKUPINY_2026-12-03.md) | plan / PARTIAL | WA-ROSTER-01 |

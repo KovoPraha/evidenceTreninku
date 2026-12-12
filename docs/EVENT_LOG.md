@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura před i po aktivaci a anonymní živé přístupy PASS. Přihlášená produkční přejímka otevřená. [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
+
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01. Opravena konfigurace čtecí kontroly po zastavení prvního produkčního běhu před aktivací. [Důkaz a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání).
 
 - 10. 12. 2026 · Vlastník schválil KIS-SYSTEM-ADMIN-01 včetně hranice delegované pozice a produkčního vydání po úspěšných kontrolách. [Návrh a postup](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).

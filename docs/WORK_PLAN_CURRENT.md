@@ -2,7 +2,7 @@
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-KIS-SYSTEM-ADMIN-01 · SLOUČENO. První běh skončil před aktivací. Po kontrole opravy předání produkčního hostitele zopakovat vydání. [Postup a výsledky](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#produkční-vydání). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
+KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Implementace, audit a izolované prohlížečové scénáře PASS. Vydání a anonymní živé kontroly PASS. Vlastník schválení zadavatel KIS, zůstává přihlášená produkční přejímka. [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). Větev codex/kis-spravce-systemu-20261210, vlastník schválení zadavatel KIS.
 
 ## TRAINING-PLAN-COACHES-01
 

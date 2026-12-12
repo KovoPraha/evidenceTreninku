@@ -9,9 +9,9 @@
       "title": "Přidělování role Správce systému",
       "primary": true,
       "role": "plan",
-      "status": "IN_PROGRESS",
+      "status": "PARTIAL",
       "registry": "KIS-SYSTEM-ADMIN-01",
-      "disposition": "Schválený návrh a implementace v PR #612.",
+      "disposition": "Nasazeno 12. 12. 2026. Přihlášená produkční přejímka otevřená.",
       "evidence": []
     },
     {

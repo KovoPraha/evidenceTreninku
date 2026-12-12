@@ -1,6 +1,6 @@
 # KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
-12. 12. 2026 · SLOUČENO / OPRAVA VYDÁNÍ. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
+12. 12. 2026 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Vlastník schválil hierarchii, vyhrazené operace, implementaci, testování, sloučení a produkční vydání po úspěšných kontrolách. Vlastník schválení: zadavatel KIS. Vlastník práce: vývoj KIS.
 Větev `codex/kis-spravce-systemu-20261210`, základ `origin/main` `cfc1bd9d`,
 izolované worktree `C:/Users/Marek/.codex/worktrees/kis-spravce-systemu-20261210/evidencePavel`.
 
@@ -138,4 +138,23 @@ V rozsahu nutném k vydání byly v `composer.lock` aktualizovány
 `guzzlehttp/guzzle` 7.17.5, `guzzlehttp/psr7` 2.13.7, `smalot/pdfparser` 2.15.0
 a vyžádaný `guzzlehttp/promises` 2.6.2.
 
-Místní cílená sada PHP PASS, 225 testů a 10 005 assertions. Kompletní lokální Windows běh má tři platformní pády testů tréninkového bota kvůli POSIX režimu souboru, symlinkům a `/dev/null`. Linux CI je zelené. Kontroly dokumentace, stylu a diffu prošly.
+### Ověřené nasazení 12. 12. 2026
+
+[PR #613](https://github.com/KovoPraha/evidenceTreninku/pull/613) prošel 11/11 kontrolami a byl
+sloučen na `180ea0531d9ad8475c71abf3b974bb3bf8837a22`. Po změně závislostí místní
+`composer audit --locked` prošel bez bezpečnostních hlášení a cílený PHP běh prošel
+70 testy a 719 assertions. [Linux CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48966814313)
+ověřilo i MariaDB 10.3 a 11.4.
+
+[Chráněný produkční běh 48968470828](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828)
+na uvedeném SHA skončil SUCCESS ve 12:28:59 SEČ. Prošly záloha, migrace bez čekajících položek
+a ověření variabilních symbolů. Kód byl aktivován ve 12:28:42 SEČ.
+Obě čtecí inventury vrátily shodně 5 aktivních grantů z celkem 5, všechny s údaji
+pro místní přihlášení, a 1 aktivní samostatnou systémovou delegaci. Vydání nezahrnovalo
+změny rolí skutečných účtů ani novou migraci schématu.
+
+Produkční `index.php` a následně `login.php` odpověděly HTTP 200.
+Anonymní `sprava_treneru.php`, `sprava_pracovnich_pozic.php` a `nastaveni_opravneni.php`
+vrátily HTTP 302 na přihlášení. Přihlášená přejímka na produkci zůstává otevřená.
+
+Místní cílená sada PHP původní implementace PASS, 225 testů a 10 005 assertions. Kompletní lokální Windows běh má tři platformní pády testů tréninkového bota kvůli POSIX režimu souboru, symlinkům a `/dev/null`. Linux CI je zelené. Kontroly dokumentace, stylu a diffu prošly.
