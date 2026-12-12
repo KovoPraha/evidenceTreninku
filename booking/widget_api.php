@@ -20,7 +20,7 @@ function kisWidgetReply(int $status, array $data): never
 function kisWidgetRequestBody(): array
 {
     if (strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''), 2)[0])) !== 'application/json') {
-        kisWidgetReply(415, ['error' => 'Požadavek musí být JSON.']);
+        kisWidgetReply(415, ['error' => 'Nepodporovaný formát požadavku.']);
     }
     $input = file_get_contents('php://input', false, null, 0, 4097);
     if (!is_string($input) || strlen($input) > 4096) {
