@@ -4,7 +4,12 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/includes/session_security.php';
 app_session_start();
 if (!isset($_SESSION['sportovec_pristup_id'])) {
-    header('Location: sportovec_prihlaseni.php');
+    require_once dirname(__DIR__) . '/includes/booking_return.php';
+    $query = is_string($_SERVER['QUERY_STRING'] ?? null) ? $_SERVER['QUERY_STRING'] : '';
+    $anchor = (int)($_GET['rsvp_plan'] ?? 0);
+    $destination = bookingAthleteDestination('muj_sport.php' . ($query === '' ? '' : '?' . $query)
+        . ($anchor > 0 ? '#training-rsvp-' . $anchor : ''));
+    header('Location: sportovec_prihlaseni.php' . ($destination === 'muj_sport.php' ? '' : '?redirect=' . rawurlencode($destination)));
     exit;
 }
 require_once dirname(__DIR__) . '/db.php';
@@ -264,6 +269,9 @@ endif;
         <h1 class="h4 mb-1"><?=
  childPageH($person['jmeno'] . ' ' . $person['prijmeni'])
 ?></h1>
+        <?php if (getenv('KIS_WIDGET_ENABLED') === '1' || (defined('KIS_WIDGET_ENABLED') && KIS_WIDGET_ENABLED === true)): ?>
+        <a href="widgety.php" class="btn btn-outline-primary btn-sm mb-2">Widgety a zprávy KIS</a>
+        <?php endif; ?>
         <div class="text-muted small d-flex flex-wrap align-items-center gap-2">
             <span>Datum narození: <?=
  childPageH(childPageDateLabel($person['narozeni'] ?: null))
@@ -420,7 +428,8 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?>" name="response" value="going">Zúčastním se</button><button class="btn btn-sm <?=
 
                     $response === 'not_going' ? 'btn-secondary' : 'btn-outline-secondary'
-    ?>" name="response" value="not_going">Nezúčastním se</button></div></form></div></div></div><?php
+    ?>" name="response" value="not_going">Nezúčastním se</button><button class="btn btn-sm <?= $response === 'maybe' ? 'btn-primary' : 'btn-outline-primary' ?>"
+        name="response" value="maybe">Nevím</button></div></form></div></div></div><?php
 endforeach;
 
         ?></div><?php

@@ -39,6 +39,7 @@ function anonymousPublicRoutes(): array
         'booking/stripe_webhook.php' => 'Provider callback; signature verified separately.',
         'booking/sumup_webhook.php' => 'Provider callback; server-side payment retrieval.',
         'booking/treninky.php' => 'Published training schedule.',
+        'booking/widget_api.php' => 'Only rate-limited pairing initiation is public; device proof is required for data and RSVP.',
         'booking/velodrom.php' => 'Public velodrome offers; reservations require account.',
         'booking/verejny_kalendar.php' => 'Published calendar feed.',
         'booking/zapomenute_heslo.php' => 'Password reset request.',

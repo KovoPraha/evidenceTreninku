@@ -2,7 +2,7 @@
 
 ## D2026-12-12-KIS-WIDGET
 
-KONCEPT k odsouhlasení zadavatelem KIS. Výslovné zadání požaduje oba klienty. Návrh vývoje sdílí v KIS data, oprávnění a zápis účasti a nabízí režimy Kalendář, Zprávy a Přehled v jednom klientu na platformu. Důvodem je jednoduchá instalace a samostatné rozložení pro malou plochu. Přímá akce v Scriptable má oporu v aktuální dokumentaci. O povolených rodinách widgetu a použitelnosti rozhodne prototyp. Výslovné „Nevím“ má dopady do omluv, náhrad a součtů, před jeho schválením vyjasnit přechody. [Varianty, důvody a akceptace](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+PŘIJATO vlastníkem KIS 12. 12. 2026. Oba klienty implementovat autonomně. Android se distribuuje podepsaným APK z webu KIS kvůli jednoduché klubové distribuci. Návrh vývoje sdílí v KIS data, oprávnění a zápis účasti a nabízí režimy Kalendář, Zprávy a Přehled v jednom klientu na platformu. Důvodem je jednoduchá instalace a samostatné rozložení pro malou plochu. Přímá akce v Scriptable má oporu v aktuální dokumentaci. O povolených rodinách widgetu a použitelnosti rozhodne prototyp. Vývoj zavedl výslovné „Nevím“ oddělené od stavu Bez odpovědi. Přechod, který by odstranil omluvu uznanou pro náhradu, server zastaví. Tím se zachovají stávající nároky v pilotu. [Varianty, důvody a akceptace](KIS_MOBILNI_WIDGETY_2026-12-12.md).
 
 ## D2026-12-10-KIS-SYSTEM-ADMIN
 

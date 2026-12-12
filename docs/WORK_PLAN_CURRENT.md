@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
-KONCEPT k odsouhlasení. Vlastníci zadavatel KIS a vývoj KIS. Větev `codex/kis-mobile-widgets-concept-20261212`, oddělený worktree z `13fd4776`. [Návrh, zjištění a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md). Závislosti jsou doménové čtení a RSVP KIS, mobilní web, Android distribuce a Scriptable. Další krok je odsouhlasení rozsahu, poté prototyp na zařízeních. Implementace, vydání a klubová přejímka NOT RUN.
+K OVĚŘENÍ po schválené implementaci. Android APK přímo z KIS, iOS přes Scriptable. Vlastníci zadavatel KIS a vývoj KIS. Větev `codex/kis-mobile-widgets-concept-20261212`, oddělený worktree z `13fd4776`. [Návrh, zjištění a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md). Závislosti jsou doménové čtení a RSVP KIS, mobilní web, Android distribuce a Scriptable. Společné API i klienti připraveni k revizi. Další krok je ověření na zařízeních a ověření klubového APK před distribucí. Vydání a klubová přejímka NOT RUN.
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 

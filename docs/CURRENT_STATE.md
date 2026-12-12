@@ -1,6 +1,6 @@
 # Aktuální stav projektu
 
-KIS-WIDGET-01 · KONCEPT k odsouhlasení pro Android a Scriptable. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md).
+KIS-WIDGET-01 · K OVĚŘENÍ. Implementace Androidu z APK a iOS přes Scriptable v draft PR #614, vydání otevřené. [Návrh a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md).
 
 KIS-SYSTEM-ADMIN-01 · ROZPRACOVÁNO. Vlastník schválil návrh, implementaci, testy, merge a vydání po úspěšných kontrolách. [Zjištění a plán](KIS_SPRAVCE_SYSTEMU_2026-12-10.md).
 

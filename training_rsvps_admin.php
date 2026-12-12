@@ -178,6 +178,9 @@ include __DIR__ . '/hlavicka.php';
                 <span class="badge text-bg-secondary">Nezúčastní se <?=
  (int)$summary['not_going']
 ?></span>
+                <?php if (!empty($summary['maybe'])): ?>
+                <span class="badge text-bg-primary">Neví <?= (int)$summary['maybe'] ?></span>
+                <?php endif; ?>
                 <span class="badge text-bg-warning">Bez odpovědi <?=
  (int)$summary['pending']
 ?></span>

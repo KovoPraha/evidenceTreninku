@@ -211,3 +211,8 @@ if (!defined('KIS_UAT_WINDOW_END') && is_string($uatWindowEnd) && trim($uatWindo
 defined('MONTHLY_MEMBERSHIP_AUTOMATION_ENABLED') || define('MONTHLY_MEMBERSHIP_AUTOMATION_ENABLED', getenv('MONTHLY_MEMBERSHIP_AUTOMATION_ENABLED')
     === '1');
 defined('MONTHLY_MEMBERSHIP_MAIL_ENABLED') || define('MONTHLY_MEMBERSHIP_MAIL_ENABLED', getenv('MONTHLY_MEMBERSHIP_MAIL_ENABLED') === '1');
+
+// KIS widget pilot. Vydání APK ukáže pouze konfigurovaný soubor s ověřeným SHA-256.
+// KIS_WIDGET_APK_PATH, KIS_WIDGET_APK_SHA256 a KIS_WIDGET_APK_VERSION nastavte na hostingu. APK patří mimo webroot.
+defined('KIS_WIDGET_ENABLED') || define('KIS_WIDGET_ENABLED', getenv('KIS_WIDGET_ENABLED') === '1');
+defined('KIS_WIDGET_RSVP_ENABLED') || define('KIS_WIDGET_RSVP_ENABLED', getenv('KIS_WIDGET_RSVP_ENABLED') === '1');

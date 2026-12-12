@@ -15,3 +15,6 @@ migrations/20261021200000_shop_packeta_manual_products.php text eol=lf
 migrations/20261024200000_payment_variable_symbol_index_repair.php text eol=lf
 migrations/20261208110000_training_plan_coaches.php text eol=lf
 docs/verification/final-system-20261024/accountant-sample/* -text
+
+mobile/android/gradlew text eol=lf
+migrations/20261212120000_kis_widget_devices.php text eol=lf

@@ -9,9 +9,9 @@
       "title": "Widgety pro Android a iOS",
       "primary": true,
       "role": "plan",
-      "status": "CONCEPT",
+      "status": "IN_PROGRESS",
       "registry": "KIS-WIDGET-01",
-      "disposition": "Společný kontrakt KIS a dvě klientská řešení k odsouhlasení. Technický prototyp NOT RUN.",
+      "disposition": "Schválená implementace, Android APK z KIS.",
       "evidence": []
     },
     {
