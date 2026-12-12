@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
-PŘÍPRAVA VYDÁNÍ pro schválený produkční pilot. Android APK přímo z KIS, iOS přes Scriptable. Vlastníci zadavatel KIS a vývoj KIS. Větev `codex/kis-mobile-widgets-concept-20261212`, oddělený worktree z `13fd4776`. [Návrh, zjištění a přejímka](KIS_MOBILNI_WIDGETY_2026-12-12.md). Závislosti jsou doménové čtení a RSVP KIS, mobilní web, Android distribuce a Scriptable. Společné API i klienti připraveni k revizi. Další krok jsou opravy MariaDB CI, produkční migrace a samostatná aktivace stahování a párování. Vydání a klubová přejímka NOT RUN.
+WEB NASAZEN, AKTIVACE ČEKÁ. [Widgety sloučené v PR #614](https://github.com/KovoPraha/evidenceTreninku/pull/614), vydání a migrace PASS. Android APK přímo z KIS, iOS přes Scriptable. Oprava aktivace ve větvi `codex/kis-widget-release-proof-20261212` v izolovaném worktree. Vlastníci zadavatel KIS a vývoj KIS. Další krok je zopakovat aktivaci s ověřovačem 35.0.0. Klubová přejímka NOT RUN. [Plán a důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).
 
 ## KIS-SYSTEM-ADMIN-01 — přidělování role Správce systému
 
