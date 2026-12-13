@@ -1,5 +1,5 @@
 # Aktuální session handoff
-KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
+KIS-ADMIN-UX-01 · NASAZENO · PŘIHLÁŠENÁ PŘEJÍMKA OTEVŘENÁ · [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) v main na `cf6348b9`. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) · [Plán](KIS_ADMIN_UX_2026-12-13.md) · [Postup pro test](verification/kis-admin-ux-20261213/aplikace.md).
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. Další krok je přihlášená přejímka na Androidu a iPhonu podle [scénářů pro testery](TESTER_KIS_WIDGETY_2026-12-12.md). [Doklady vydání](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis).
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Ke kontrole jsou připravené čtecí produkční scénáře a zápisové scénáře pro izolovaná data. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).

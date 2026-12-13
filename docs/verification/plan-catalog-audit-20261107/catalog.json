@@ -11,11 +11,12 @@
       "role": "plan",
       "status": "IN_PROGRESS",
       "registry": "KIS-ADMIN-UX-01",
-      "disposition": "Schválena implementace a produkční vydání.",
+      "disposition": "Implementace v main, otevřená přejímka vlastníkem.",
       "evidence": [
         "docs/verification/kis-admin-ux-20261213/mapa.md",
         "docs/verification/kis-admin-ux-20261213/pozice.md",
-        "docs/verification/kis-admin-ux-20261213/zalozky.html"
+        "docs/verification/kis-admin-ux-20261213/zalozky.html",
+        "docs/verification/kis-admin-ux-20261213/aplikace.md"
       ]
     },
     {

@@ -66,3 +66,22 @@ Záložka ukazuje připravenou část aktuální stránky. Je-li formulář samo
 | system_admin | `sprava_pracovnich_pozic.php` | Seznam pracovníků · Přidat účet · Pravidla přístupu |
 | system_admin | `kis_manual_access_admin.php` | Vyhledat účet · Historie e-mailů |
 | system_admin | `provozni_prehled_admin.php` | K řešení · Odesílání · Historie změn · Diagnostika |
+
+## Konečné ověření kódu
+
+[PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) · 15 z 15 kontrol PASS na `189ac30d`. [PHPUnit a MariaDB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141788628) včetně 2 656 testů, 62 907 kontrol, integrace a profily pro 10.3 i 11.4. [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141788702), [Chrome](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141788674), [pracovní stránky](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141788642), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141788636) a [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49141783426) PASS. Lokálně po opravách znovu prošlo 39 vstupů a 111 záložek včetně šířky celého dokumentu do 360 px na každé aktivní záložce.
+
+## Ověření vydání
+
+13. 12. 2026 · [Vydání 49143079841](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) z `cf6348b93e2abea69598cafab4fa59ebc6a2933d` po [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). Shodný strom se zkontrolovanou hlavou PR `28cd4d7fac8c1abf47d34a915e539efed3573af4`. Bez dodatečného importu kroužků a bez schválení UAT.
+
+- PASS předletová kontrola, vytvoření i ověření zálohy, migrace, zachování variabilních symbolů, kontrola správce před aktivací a po ní, aktivace a HTTP test.
+- PASS anonymní GET na kis.kovopraha.cz. Úvod 200. Pracovní rozcestník, evidence členů, karta člena, historie e-mailů, skupiny a soupisky i přístupy sportovců vrátily 302 na přihlášení.
+- PASS veřejné soubory 200, SHA-256 odpovídají sloučenému kódu.
+
+| Soubor | SHA-256 |
+|---|---|
+| `assets/workspace-tabs.js?v=1213e` | `b23796faedd16d59609853f2c2f5436251eaaeffd07cad5a5e441e84146430ed` |
+| `assets/workspace-tabs.css?v=1213e` | `6198cf1a574be271500ff20f0969d552e02495b47b9d98af72b08a15dd2655d7` |
+
+**NOT RUN** produkční přihlášení a přejímka vlastníkem. [Začít v KIS](https://kis.kovopraha.cz/pracovni_pozice.php). Přihlášené scénáře výše proběhly s cvičnými daty lokálně. Výsledek neprokazuje doručení žádného konkrétního e-mailu.

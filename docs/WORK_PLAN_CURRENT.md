@@ -2,7 +2,7 @@
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
-CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
+NASAZENO · PŘIHLÁŠENÁ PŘEJÍMKA OTEVŘENÁ · [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) v main na `cf6348b9`. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) · [Plán](KIS_ADMIN_UX_2026-12-13.md) · [Postup pro test](verification/kis-admin-ux-20261213/aplikace.md). Vývoj KIS, `codex/kis-admin-ux-release-20261213`, worktree `kis-admin-ux-1213/evidencePavel`. Další krok je přejímka vlastníkem.
 
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 

@@ -1,12 +1,12 @@
 # Jak zjednodušit administraci KIS
 
-KIS-ADMIN-UX-01 · 13. 12. 2026 · SCHVÁLENO · Implementace rozpracovaná.
+KIS-ADMIN-UX-01 · 13. 12. 2026 · IMPLEMENTOVÁNO · Přihlášená přejímka vlastníkem otevřená.
 Vlastník návrhu je vývoj KIS, o prioritách rozhoduje vlastník klubu.
 [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md) · [Deník](EVENT_LOG.md).
 
 Vlastník schválil realizaci všech částí i nasazení pro svůj test. Původní návrh a jeho ověření níže jsou podkladem. Aktuální výsledky evidujeme na konci dokumentu.
 Větev `codex/kis-admin-ux-20261213`, worktree `kis-admin-ux-1213/evidencePavel`,
-základ `origin/main` na `d5ef90ad`. Větev pushnuta, [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) otevřený bez merge.
+základ `origin/main` na `d5ef90ad`. Větev pushnuta, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) sloučený do main na `cf6348b9`.
 
 **První změna má odstranit rozhodnutí, která dnes zbytečně dělá pracovník.** Při telefonátu o hesle otevře člena. KIS ukáže, co se stalo s poslední žádostí. Správce nemusí vybírat mezi „Ověření a obnova“, „Fronta e-mailů“, „Stav komunikace“ a „Ruční přístup do KIS“. Vystavení dočasného hesla se nabídne zvlášť až po ověření totožnosti a oprávnění.
 
@@ -183,11 +183,11 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - **PASS, samostatná ukázka záložek 13. 12.** Playwright CLI v Chrome při 1 280 × 800 a 360 × 730 px. Na obou šířkách otevřeno všech 26 záložek osmi stránek dvou pozic, vždy jeden aktivní panel a žádný přesah stránky doprava. Přepnutí myší a návrat šipkou v evidenci členů zachovaly stejný vstupní prvek, rozepsané jméno a filtr. V testu před přepnutím, po něm i po návratu byl posun dokumentu na počítači 38 px a horní okraj záložek 135,5 px, na mobilní šířce 375 px a 19,5 px. Rozdíl 0 px. Po úvodním načtení 0 síťových požadavků. Technický test ukázky nedokládá chování nasazeného KIS.
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.
 
-**Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Dalším krokem je rozhodnutí vlastníka o první etapě.
+**Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Po tomto původním předání vlastník schválil celý návrh.
 
 ## Realizace a vydání
 
-13. 12. 2026 · ROZPRACOVÁNO · Vývoj KIS. Vlastník schválil návrh, implementaci a následné vydání. Platí uvedená větev a PR. Postup zahrnuje sdílenou nabídku, záložky a orientaci na pracovních stránkách, zpřesnění úkonů, omezenou kontrolu pošty a návaznosti pozic. Ověřit obsah mapy, zachování práv, návraty a rozepsané údaje na izolovaných příkladech. Po testech a zeleném CI sloučit, vydat z main chráněným postupem bez importu a bez označení UAT za schválené, ověřit vydání. Přejímku provádí vlastník.
+13. 12. 2026 · Zadání realizace · Vývoj KIS. Vlastník schválil návrh, implementaci a následné vydání. Platí uvedená větev a PR. Postup zahrnuje sdílenou nabídku, záložky a orientaci na pracovních stránkách, zpřesnění úkonů, omezenou kontrolu pošty a návaznosti pozic. Ověřit obsah mapy, zachování práv, návraty a rozepsané údaje na izolovaných příkladech. Po testech a zeleném CI sloučit, vydat z main chráněným postupem bez importu a bez označení UAT za schválené, ověřit vydání. Přejímku provádí vlastník.
 
 ### Průběžná kontrola aplikace
 
@@ -201,3 +201,9 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 [Ověření aplikace, seznam skutečných záložek a scénáře pro vlastníka](verification/kis-admin-ux-20261213/aplikace.md). [Oblasti](../includes/workspace_areas.php) řídí rozcestník i nabídku. [Přepínání](../assets/workspace-tabs.js) pracuje s již vykreslenými prvky. Samostatné cíle se otevírají výslovným odkazem z panelu. Zápisy zůstávají na původních serverových akcích. [Omezená historie](../includes/workspace_mail.php) spojuje vlastní přístup sportovce a platnou schválenou vazbu na sebe. Žádosti bez vazby, včetně rodiče, vyžadují celou referenci. Ochrana platí i při ručním vyvolání adresy.
 
 U členů je filtr kontrol prohlídek podle data další kontroly oddělený od skutečného konce platnosti. Výběr k výdeji pracuje s načtenými výsledky. Změny popisků a předání v některých starších šablonách používají JavaScript. Při vypnutém skriptování se tam zachovává původní znění. Původní adresy a validační pravidla zůstávají. Stav vydání eviduje [CURRENT](CURRENT_STATE.md).
+
+### Předání po sloučení
+
+13. 12. 2026 · Vývoj KIS · evidence ve větvi `codex/kis-admin-ux-release-20261213` ze sloučeného `cf6348b9`, stejný worktree. Vlastníkem schválené vydání spuštěno po ověření shodného stromu s hlavou PR `189ac30d`. Všech 15 kontrol PASS. Odkaz na vydání a stav přejímky u [položky KIS-ADMIN-UX-01 v CURRENT](CURRENT_STATE.md).
+
+Ověření vydání dokončeno. [Výsledky včetně mezí kontroly](verification/kis-admin-ux-20261213/aplikace.md#ověření-vydání). K přejímce zůstávají zejména srozumitelnost popisků, práce na skutečném telefonu a postup na konkrétních případech. Záložka mění viditelnost. Odkaz na další agendu nebo filtr historie otevírá nový výsledek na serveru.
