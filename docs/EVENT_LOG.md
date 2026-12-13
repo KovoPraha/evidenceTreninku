@@ -782,3 +782,7 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Doplněna poslední chybějící navigace u přístupů sportovců, kontrola tří záložek PASS.
 
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Po průchodu na telefonu opraven přesah původních voleb u objednávek, akcí a kroužků. Opakovaná kontrola šířky 360 px PASS v simulaci.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) sloučen po 15 kontrolách, spuštěno [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) z `cf6348b9`.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) PASS, [ověření](verification/kis-admin-ux-20261213/aplikace.md#ověření-vydání) PASS. Přihlášená přejímka otevřená.

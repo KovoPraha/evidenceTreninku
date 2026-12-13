@@ -4347,3 +4347,7 @@ P11: [celé HTTP/browser a další kroky](SESSION_HANDOFF_FULL_HTTP_PERFORMANCE_
 ## 7. 11. 2026 — zdravotní stavový filtr #381
 
 [Plán](MEDICAL_STATE_READ_PERFORMANCE_2026-11-07.md), [finální důkazy](verification/medical-state-read-performance-20261107/RESULTS.md), [provozní předání](verification/medical-state-release-20261107/RESULTS.md), [session](SESSION_HANDOFF_MEDICAL_STATE_2026-11-07.md). #381/938e9c50 a deploy42405912779 SUCCESS. Parita12CI/oběDB/2160HTTP/208Chrome, celý GET100k Platné1062,80→519,94ms. Původní hledání/datum/osoba/transakce, malá pevná režie a meze v protokolu. WIP zachovaný; přihlášené UAT/rows examined/mobil/souběh a K0.2 otevřené. Další deploy neopakovat.
+
+## 13. 12. 2026 · KIS-ADMIN-UX-01
+
+[Plán](KIS_ADMIN_UX_2026-12-13.md) · [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) · [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) · [Doklady a přejímka](verification/kis-admin-ux-20261213/aplikace.md). Ověřeno technické vydání, osobní přejímka samostatně.
