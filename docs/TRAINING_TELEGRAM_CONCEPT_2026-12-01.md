@@ -420,3 +420,11 @@ automatické oslovování, rodičovský pohled a rozsah viditelnosti dotazů.
 
 Čtecí porovnání zdrojů KIS a klubového asistenta provedeno. Vývoj, funkční
 testy, napojení Intervals, nahrávání, pilot, nasazení a lidská přejímka NOT RUN.
+
+Větev pushnuta, [draft PR #624](https://github.com/KovoPraha/evidenceTreninku/pull/624) otevřen, bez merge do main.
+Na `7d28128b` lokálně PASS pro `git diff --check` a `php tools/check-current-docs.php`
+(74 řádků CURRENT, 6 728 odkazů, 108 archivních bloků, 0 chyb).
+GitHub kontrola dokumentace PASS, kompletní CI při zápisu běží.
+Modelová ukázka v diskusi má ověřené přechody návrh → potvrzení → odvolání
+a výsledky kontroly včetně absence pomocí simulace v Node. Jde o demonstraci
+pravidel bez uložení do KIS. Ověření přihlášených rolí a telefonu NOT RUN.

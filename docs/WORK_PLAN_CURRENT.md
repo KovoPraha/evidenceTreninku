@@ -8,7 +8,7 @@ worktree `Documents/Codex/kis-coach-notebook-20261213`. Jen rozbor a návrh.
 Individuální plány v Intervals, společné v KIS, vlastní knihy a články.
 Další krok je projít modelový diktát a určit způsob potvrzení a sdílení.
 Závislosti zahrnují svěření sportovce, oddělení soukromých poznámek a dostupnost
-zdrojů. Implementace, pilot a aktivace NOT RUN.
+zdrojů. [draft PR #624](https://github.com/KovoPraha/evidenceTreninku/pull/624) zveřejněn, bez merge. Implementace, pilot a aktivace NOT RUN.
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
