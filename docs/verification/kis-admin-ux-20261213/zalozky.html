@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>KIS • Ukázka práce se záložkami</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#172e42;--deep:#124357;--edge:#b2c3cf;--tint:#e2ebf0;--accent:#10695d}
+body{margin:0;color:var(--ink);background:#f2f5f7;font:16px/1.5 system-ui,sans-serif}
+header{background:#152c41;color:white}
+header>div,main{max-width:1180px;margin:auto;padding:16px 24px}
+header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:21px}header b span{color:#8fddc9}header small{display:block;color:#d9e8ef}
+header select{margin-left:10px}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:34px;padding-top:30px}
+button,input,select{font:inherit;line-height:1.35;color:var(--ink);border:1px solid var(--edge);background:white;min-height:44px;padding:9px 13px;border-radius:7px;max-width:100%}
+button,select{cursor:pointer}
+button{font-weight:600}button:hover{background:#edf4f6}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #ca761a;outline-offset:2px;z-index:5}
+nav button{display:block;text-align:left;width:100%;margin-bottom:5px;border-color:transparent;background:transparent}
+nav button:hover{background:#fff}
+nav [aria-current=page]{color:#104c45;background:#d9efe8;border-color:#accfc4}
+nav strong{display:block;text-transform:uppercase;letter-spacing:1px;font-size:13px;margin:6px 12px 14px;color:#496377}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.25;margin:0 0 19px;letter-spacing:-.7px}
+h2{font-size:21px;line-height:1.3;margin:0 0 14px}
+p{margin:8px 0 15px}
+.tabs{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;isolation:isolate;padding-left:4px}
+.tabs button{position:relative;padding:12px 22px 11px;background:var(--tint);border-radius:11px 15px 0 0;border-bottom:0;margin-left:-4px;box-shadow:2px -1px 3px #20334212;margin-top:3px}
+.tabs button:hover{background:#c9dbe5}
+.tabs [aria-selected=true]{z-index:2;background:var(--deep);color:white;border-color:var(--deep);box-shadow:3px -2px 6px #152b4222}
+.tabs button:focus-visible{z-index:4;outline-offset:-3px}
+.sheet{background:white;border:1px solid var(--edge);border-top:4px solid var(--deep);border-radius:0 0 12px 12px;box-shadow:0 5px 14px #1d40500a;padding:clamp(14px,3vw,28px);min-height:max(440px,calc(100vh - 260px));overflow-wrap:anywhere}
+.sheet>label{display:block;margin:12px 0;font-weight:600;font-size:15px}
+.sheet input,.sheet select{display:block;width:100%;max-width:480px;margin-top:5px;font-weight:400}
+.row{border-top:1px solid #d5e0e6;padding:14px 0}
+.list{margin-top:18px}
+small,.muted{color:#496175;font-size:14px}
+.row small{display:block}
+.action{color:var(--accent);border-color:#9cbbb8}
+.tip{padding:14px 16px;background:#eef6f5;border-left:4px solid var(--accent);margin-top:20px}
+footer{margin-top:18px;font-size:14px;color:#526779}
+@media(max-width:820px){
+ main{display:block;padding:15px}header>div{padding:12px 15px}
+ header label,header select{display:block;width:100%;margin:0}
+ nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+ nav strong{display:none}nav button{width:auto;border-color:#c5d3dc;background:white;font-size:14px;padding:6px 9px;margin:0}
+ .tabs button{padding:10px 11px;font-size:14px;flex:1 1 auto}
+ .sheet{min-height:max(430px,calc(100vh - 110px))}h1{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header><div><div><b><span>KIS</span> &nbsp; Správa klubu</b><small>Ukázka se smyšlenými údaji • bez ukládání a odesílání</small></div>
+<label>Pracovní pozice<select id="position"><option>Registrář členů a KIS</option><option>Správce systému</option></select></label></div></header>
+<main><nav aria-label="Pracovní nabídka"><strong>Moje práce</strong></nav><div id="work">
+<section data-position="0" hidden><h1>Evidence členů</h1><div class="tabs" role="tablist" aria-label="Evidence členů">
+<button type="button" role="tab" id="t0-0" aria-controls="p0-0">Seznam lidí</button>
+<button type="button" role="tab" id="t0-1" aria-controls="p0-1">Přidat osobu</button>
+<button type="button" role="tab" id="t0-2" aria-controls="p0-2">K prověření</button>
+</div>
+<div class="sheet" id="p0-0" role="tabpanel" aria-labelledby="t0-0" tabindex="0" hidden><label>Najít člena<input autocomplete="off" id="find"></label><small>Vyberte jméno pro kontrolu poslední žádosti o heslo.</small><div id="member" hidden class="tip" aria-live="polite"><h2></h2><p></p><button id="close">Zavřít podrobnosti</button></div><div class="list"><div class="row" data-member="Sportovec 01" data-status="Žádost se do fronty nedostala. E-mail nevznikl. Zkontrolujte typ účtu a referenci žádosti."><button class="action" data-open>Sportovec 01</button><small>Ukázková soupiska A</small></div><div class="row" data-member="Sportovec 02" data-status="Poštovní server zprávu přijal. Doručení do schránky není potvrzené."><button class="action" data-open>Sportovec 02</button><small>Ukázková soupiska A</small></div><div class="row" data-member="Sportovec 03" data-status="V dostupné historii není žádost o nové heslo. Ověřte referenci žádosti."><button class="action" data-open>Sportovec 03</button><small>Ukázková soupiska A</small></div></div><p id="empty" hidden>Takového člena v ukázce nemáme.</p></div>
+<div class="sheet" id="p0-1" role="tabpanel" aria-labelledby="t0-1" tabindex="0" hidden><p>Vyzkoušejte si rozepsat jméno, přepnout na seznam a vrátit se.</p><label>Jméno<input autocomplete="off" id="given"></label><label>Příjmení<input autocomplete="off" id="surname"></label><label>Rok narození<input autocomplete="off" id="year"></label><p class="tip">V KIS by před založením osoby následovala kontrola shod. Přepnutí záložky nic nezaloží.</p></div>
+<div class="sheet" id="p0-2" role="tabpanel" aria-labelledby="t0-2" tabindex="0" hidden><div class="row"><div><b>Možná shoda údajů</b><small>Před založením další osoby zkontrolujte již vedený účet.</small></div></div><div class="row"><div><b>Končící prohlídky</b><small>Ukázková soupiska A • 2 osoby</small></div></div></div>
+</section>
+<section data-position="0" hidden><h1>Žádosti a přihlášky</h1><div class="tabs" role="tablist" aria-label="Žádosti a přihlášky">
+<button type="button" role="tab" id="t1-0" aria-controls="p1-0">K vyřízení</button>
+<button type="button" role="tab" id="t1-1" aria-controls="p1-1">Papírové přihlášky</button>
+<button type="button" role="tab" id="t1-2" aria-controls="p1-2">První návštěvy</button>
+</div>
+<div class="sheet" id="p1-0" role="tabpanel" aria-labelledby="t1-0" tabindex="0" hidden><div class="row"><div><b>Přihláška 01</b><small>Chybí výběr soupisky. Účet už je propojen.</small></div></div></div>
+<div class="sheet" id="p1-1" role="tabpanel" aria-labelledby="t1-1" tabindex="0" hidden><label>Číslo přihlášky<input autocomplete="off" id="paper"></label><label>Poznámka k podkladům<input autocomplete="off" id="paper-note"></label></div>
+<div class="sheet" id="p1-2" role="tabpanel" aria-labelledby="t1-2" tabindex="0" hidden><div class="row"><div><b>Přihláška 02</b><small>Po přijetí zbývá domluvit první termín.</small></div></div></div>
+</section>
+<section data-position="0" hidden><h1>Skupiny a soupisky</h1><div class="tabs" role="tablist" aria-label="Skupiny a soupisky">
+<button type="button" role="tab" id="t2-0" aria-controls="p2-0">Přehled</button>
+<button type="button" role="tab" id="t2-1" aria-controls="p2-1">Nová skupina či soupiska</button>
+<button type="button" role="tab" id="t2-2" aria-controls="p2-2">Zařadit soupisku do skupiny</button>
+<button type="button" role="tab" id="t2-3" aria-controls="p2-3">Historie</button>
+</div>
+<div class="sheet" id="p2-0" role="tabpanel" aria-labelledby="t2-0" tabindex="0" hidden><div class="row"><div><b>Skupina mládeže</b><small>Soupiska A • 3 členové</small></div></div><div class="row"><div><b>Bez skupiny</b><small>Soupiska B</small></div></div></div>
+<div class="sheet" id="p2-1" role="tabpanel" aria-labelledby="t2-1" tabindex="0" hidden><label>Co chcete založit?<select><option>Soupisku</option><option>Skupinu</option></select></label><label>Název<input autocomplete="off" id="team"></label></div>
+<div class="sheet" id="p2-2" role="tabpanel" aria-labelledby="t2-2" tabindex="0" hidden><label>Skupina<select><option>Skupina mládeže</option></select></label><label>Soupiska<select><option>Soupiska B</option></select></label><label>Platí od<input autocomplete="off" id="since"></label><p class="tip">Tento postup zařazuje celou soupisku do skupiny. Jednotlivce zařadíte z jeho karty.</p></div>
+<div class="sheet" id="p2-3" role="tabpanel" aria-labelledby="t2-3" tabindex="0" hidden><div class="row"><div><b>Soupiska A</b><small>Zařazena do skupiny mládeže od 1. září.</small></div></div></div>
+</section>
+<section data-position="0" hidden><h1>Historie e-mailů</h1><div class="tabs" role="tablist" aria-label="Historie e-mailů">
+<button type="button" role="tab" id="t3-0" aria-controls="p3-0">Vše</button>
+<button type="button" role="tab" id="t3-1" aria-controls="p3-1">Obnova hesla</button>
+<button type="button" role="tab" id="t3-2" aria-controls="p3-2">Odeslané</button>
+<button type="button" role="tab" id="t3-3" aria-controls="p3-3">Bez e-mailu</button>
+</div>
+<div class="sheet" id="p3-0" role="tabpanel" aria-labelledby="t3-0" tabindex="0" hidden><div class="row"><div><b>Sportovec 01 • obnova hesla</b><small>Žádost se do fronty nedostala. E-mail nevznikl. Zkontrolujte typ účtu a referenci žádosti.</small></div></div><div class="row"><div><b>Sportovec 02 • obnova hesla</b><small>Poštovní server zprávu přijal. Doručení do schránky není potvrzené.</small></div></div></div>
+<div class="sheet" id="p3-1" role="tabpanel" aria-labelledby="t3-1" tabindex="0" hidden><div class="row"><div><b>Sportovec 01</b><small>Žádost se do fronty nedostala. E-mail nevznikl. Zkontrolujte typ účtu a referenci žádosti.</small></div></div><div class="row"><div><b>Sportovec 02</b><small>Poštovní server zprávu přijal. Doručení do schránky není potvrzené.</small></div></div></div>
+<div class="sheet" id="p3-2" role="tabpanel" aria-labelledby="t3-2" tabindex="0" hidden><div class="row"><div><b>Sportovec 02</b><small>Poštovní server zprávu přijal. Doručení do schránky není potvrzené.</small></div></div></div>
+<div class="sheet" id="p3-3" role="tabpanel" aria-labelledby="t3-3" tabindex="0" hidden><div class="row"><div><b>Sportovec 01</b><small>Žádost se do fronty nedostala. E-mail nevznikl. Zkontrolujte typ účtu a referenci žádosti.</small></div></div></div>
+</section>
+<section data-position="0" hidden><h1>Nastavení a importy</h1><div class="tabs" role="tablist" aria-label="Nastavení a importy">
+<button type="button" role="tab" id="t4-0" aria-controls="p4-0">Souhlasy</button>
+<button type="button" role="tab" id="t4-1" aria-controls="p4-1">Importy</button>
+<button type="button" role="tab" id="t4-2" aria-controls="p4-2">Starší evidence</button>
+</div>
+<div class="sheet" id="p4-0" role="tabpanel" aria-labelledby="t4-0" tabindex="0" hidden><div class="row"><div><b>Registrační text</b><small>Poslední zveřejněné znění</small></div></div></div>
+<div class="sheet" id="p4-1" role="tabpanel" aria-labelledby="t4-1" tabindex="0" hidden><div class="row"><div><b>Převod členů</b><small>Zkontrolovat shody před převodem.</small></div></div></div>
+<div class="sheet" id="p4-2" role="tabpanel" aria-labelledby="t4-2" tabindex="0" hidden><div class="row"><div><b>Původní skupiny</b><small>Starší členění je oddělené od aktuálních soupisek.</small></div></div></div>
+</section>
+<section data-position="1" hidden><h1>Pracovníci a oprávnění</h1><div class="tabs" role="tablist" aria-label="Pracovníci a oprávnění">
+<button type="button" role="tab" id="t5-0" aria-controls="p5-0">Seznam pracovníků</button>
+<button type="button" role="tab" id="t5-1" aria-controls="p5-1">Přidat účet</button>
+<button type="button" role="tab" id="t5-2" aria-controls="p5-2">Pravidla přístupu</button>
+</div>
+<div class="sheet" id="p5-0" role="tabpanel" aria-labelledby="t5-0" tabindex="0" hidden><div class="row"><div><b>Pracovník 01</b><small>Trenér • aktivní účet</small></div></div><div class="row"><div><b>Pracovník 02</b><small>Správce systému • pouze svěřené činnosti</small></div></div></div>
+<div class="sheet" id="p5-1" role="tabpanel" aria-labelledby="t5-1" tabindex="0" hidden><label>Jméno pracovníka<input autocomplete="off" id="staff-name"></label><label>Pracovní e-mail<input autocomplete="off" id="staff-email"></label></div>
+<div class="sheet" id="p5-2" role="tabpanel" aria-labelledby="t5-2" tabindex="0" hidden><p class="tip">Pravidla starších funkcí může upravit jen správce s nejvyšším oprávněním.</p></div>
+</section>
+<section data-position="1" hidden><h1>Pomoc s přihlášením</h1><div class="tabs" role="tablist" aria-label="Pomoc s přihlášením">
+<button type="button" role="tab" id="t6-0" aria-controls="p6-0">Vyhledat účet</button>
+<button type="button" role="tab" id="t6-1" aria-controls="p6-1">Historie e-mailů</button>
+</div>
+<div class="sheet" id="p6-0" role="tabpanel" aria-labelledby="t6-0" tabindex="0" hidden><label>Název účtu<input autocomplete="off" id="account"></label></div>
+<div class="sheet" id="p6-1" role="tabpanel" aria-labelledby="t6-1" tabindex="0" hidden><div class="row"><div><b>Obnova hesla</b><small>Žádost se do fronty nedostala. E-mail nevznikl. Zkontrolujte typ účtu a referenci žádosti.</small></div></div><div class="row"><div><b>Obnova hesla</b><small>Poštovní server zprávu přijal. Doručení do schránky není potvrzené.</small></div></div></div>
+</section>
+<section data-position="1" hidden><h1>Kontrola provozu</h1><div class="tabs" role="tablist" aria-label="Kontrola provozu">
+<button type="button" role="tab" id="t7-0" aria-controls="p7-0">K řešení</button>
+<button type="button" role="tab" id="t7-1" aria-controls="p7-1">Odesílání</button>
+<button type="button" role="tab" id="t7-2" aria-controls="p7-2">Historie změn</button>
+<button type="button" role="tab" id="t7-3" aria-controls="p7-3">Diagnostika</button>
+</div>
+<div class="sheet" id="p7-0" role="tabpanel" aria-labelledby="t7-0" tabindex="0" hidden><div class="row"><div><b>Kontrola zprávy</b><small>Jeden požadavek vyžaduje ověření.</small></div></div></div>
+<div class="sheet" id="p7-1" role="tabpanel" aria-labelledby="t7-1" tabindex="0" hidden><div class="row"><div><b>Čeká na odeslání</b><small>0 zpráv</small></div></div></div>
+<div class="sheet" id="p7-2" role="tabpanel" aria-labelledby="t7-2" tabindex="0" hidden><div class="row"><div><b>Pracovní účet</b><small>Změna pozice • ukázka</small></div></div></div>
+<div class="sheet" id="p7-3" role="tabpanel" aria-labelledby="t7-3" tabindex="0" hidden><p class="tip">Ukázka není připojená k provozním systémům.</p></div>
+</section>
+<footer>Vyzkoušejte záložky myší nebo šipkami na klávesnici. Rozepsané údaje zůstanou v tomto okně až do obnovení stránky. Používejte pouze cvičné údaje.</footer>
+</div></main>
+<script>
+const menu=document.querySelector('nav'), role=document.querySelector('#position');
+const pages=[...document.querySelectorAll('section')];
+function selectTab(page,idx,focus=false){
+ const tabs=page.querySelectorAll('[role=tab]');
+ tabs.forEach((tab,i)=>{
+   tab.setAttribute('aria-selected',String(i===idx));
+   tab.tabIndex=i===idx?0:-1;
+   document.getElementById(tab.getAttribute('aria-controls')).hidden=i!==idx;
+ });
+ if(focus) tabs[idx].focus({preventScroll:true});
+}
+function openPage(page){
+ pages.forEach(p=>{
+   p.hidden=p!==page;
+   p.link.hidden=Number(p.dataset.position)!==role.selectedIndex;
+   if(p===page)p.link.setAttribute('aria-current','page');
+   else p.link.removeAttribute('aria-current');
+ });
+}
+for(const page of pages){
+ const link=document.createElement('button');
+ link.textContent=page.querySelector('h1').textContent;
+ link.onclick=()=>openPage(page);menu.append(link);page.link=link;
+ const tabs=page.querySelectorAll('[role=tab]');
+ tabs.forEach((b,i)=>{
+   b.onclick=()=>selectTab(page,i,true);
+   b.onkeydown=e=>{
+     const n=tabs.length;
+     const target={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+     if(target!==undefined){e.preventDefault();selectTab(page,target,true)}
+   };
+ });
+ selectTab(page,0);
+}
+role.onchange=()=>openPage(pages.find(p=>Number(p.dataset.position)===role.selectedIndex));
+role.onchange();
+const find=document.getElementById('find'),people=[...document.querySelectorAll('[data-member]')];
+find.oninput=()=>{
+ const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ people.forEach(r=>r.hidden=!norm(r.dataset.member).includes(norm(find.value.trim())));
+ document.getElementById('empty').hidden=people.some(p=>!p.hidden);
+};
+for(const button of document.querySelectorAll('[data-open]')){
+ button.onclick=()=>{
+  const row=button.closest('[data-member]'), panel=document.getElementById('member');
+  panel.querySelector('h2').textContent=row.dataset.member+' · Přihlášení a e-maily';
+  panel.querySelector('p').textContent=row.dataset.status;
+  panel.hidden=false;
+ };
+}
+document.getElementById('close').onclick=()=>document.getElementById('member').hidden=true;
+</script>
+</body></html>

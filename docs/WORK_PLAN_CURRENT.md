@@ -2,7 +2,7 @@
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
-KONCEPT · 39 vstupů a úpravy popisků v [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Další krok je rozhodnutí vlastníka o pilotu evidence členů a právech k historii pošty. Bez implementace.
+KONCEPT · Záložky a kontrola návazností 11 pozic v [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Ukázka PASS. K rozhodnutí pilot členů a soupisek. Přihlášené ověření odkazů a práv otevřené. Bez implementace.
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 

@@ -13,6 +13,47 @@ základ `origin/main` na `d5ef90ad`. Větev pushnuta, [draft PR #620](https://gi
 
 [Mapa všech 153 dnešních položek a jejich dalšího použití](verification/kis-admin-ux-20261213/mapa.md)
 
+## Levé menu podle pozice, záložky podle úkolu
+
+[Vyzkoušet kartotékové záložky](verification/kis-admin-ux-20261213/zalozky.html) · [Návrh pro všech 39 vstupů](verification/kis-admin-ux-20261213/mapa.md) · [Kontrola návazností všech 11 pozic](verification/kis-admin-ux-20261213/pozice.md)
+
+**Vlevo vybírám oblast práce. Nahoře hned vidím, co v ní mohu dělat.** U více samostatných úkolů se zobrazí vedle sebe kartotékové záložky s mírně překrytými okraji. Vybraná je tmavší, před ostatními a přímo navazuje na obsah. Zachovat název pozice, zvýraznit vybranou položku vlevo a v detailu vždy uvést, koho nebo čeho se týká. Stránku s jediným úkolem otevřít rovnou.
+
+### Co si vyzkoušet
+
+Soubor `zalozky.html` otevřete přímo v prohlížeči. Ve výchozí pozici registráře napište na záložce **Přidat osobu** cvičné jméno. Přepněte na **Seznam lidí**, do hledání zadejte „01“ a otevřete výsledek poslední žádosti. Vraťte se na **Přidat osobu**. Jméno zůstane vyplněné. Zkuste i **Skupiny a soupisky** a přepnutí pracovní pozice na **Správce systému**. Ukázka má dvě modelové pozice, osm stránek a 26 záložek. Používá výhradně smyšlené údaje, nic neukládá na server. Přepínač ukazuje různé nabídky, nesimuluje ověřování práv.
+
+| Po otevření | Záložky nahoře | Co zůstane až u vybraného záznamu |
+|---|---|---|
+| Evidence členů | **Seznam lidí** · Přidat osobu · K prověření | Oprava konkrétních údajů, vazby na rodiče, přihlášení, zařazení a změna stavu. |
+| Skupiny a soupisky | **Přehled** · Nová skupina či soupiska · Zařadit soupisku do skupiny · Historie | Výběr soupisky zpřístupní členy, zprávy a WhatsApp. V přehledu ponechat i filtr bez skupiny. |
+| Žádosti a přihlášky | **K vyřízení** · Papírové přihlášky · První návštěvy | Konkrétní žádost ukáže hotové kroky a první chybějící krok. |
+| Pracovníci a oprávnění | **Seznam pracovníků** · Přidat účet · Pravidla přístupu | U účtu jen dostupné změny podle oprávnění správce. |
+| Členské příspěvky | **Předpisy** · Nový předpis · Plány a tarify · Upomínky | Potvrdit platbu, opravit či zrušit až na vybraném předpisu ve správném stavu. |
+
+**Záložka pouze ukazuje obsah.** „Přidat osobu“ otevře prázdný formulář nebo rozpracovaný návrh. Člověk vznikne až výslovným uložením. Stejně tak změna stavu patří k vybrané osobě. Například **Ukončit členství**, **Odebrat ze soupisky** a **Deaktivovat pracovní účet** mají různé důsledky. Nezavádět univerzální „Smazat člověka“. Před potvrzením ukázat jméno, datum a dopad konkrétní změny.
+
+### Co dnes na stránkách překáží
+
+- [Správa sportovců](../sprava_sportovcu.php) obsahuje [založení osoby](../includes/sportovec_creation_view.php) nad filtrem a výpisem. [Editor](../includes/sportovec_editor_view.php) je až za seznamem. „Přidat osobu“ a tužka vedou na různé kotvy. Výchozí seznam zachová filtr a stránku. Založení bude viditelné jako vedlejší záložka, úprava otevře vybraného člověka.
+- [Karta člena](../sportovec_karta.php) už používá záložky Přehled, KIS a platby, Sport, Poznámky a Historie. Na ni navázat. V detailu nahradit horní záložky seznamu sadou pro vybraného člověka a nabídnout **Zpět na seznam**. Nevrstvit dvě řady navigace nad sebe. Sloučit čtení a úpravu téže oblasti, například v **Údajích člena**. Vazby a přihlášení, soupisky, platby a historii ponechat rozlišitelné. Zachovat i sport a poznámky.
+- [Skupiny a soupisky](../kis_roster_hierarchy_admin.php) současně ukazují založení, přiřazení, případný náhled dopadu, nezařazené soupisky a historii. Náhled a potvrzení tvoří jediný postup v **Zařadit soupisku do skupiny**. Po otevření historie zůstane rozepsané přiřazení beze změny. Ukončení vazby nabídnout u příslušného řádku.
+- [Pošta](../mail_admin.php) může být otevřená jak ze seznamu zpráv, tak od člena. V obou případech má stejný výklad stavů. U člena je omezená na oprávněný případ. Funkce skryté kopie není záložka pro běžné dohledání. „Obnova hesla“ zahrne také žádosti bez zprávy. Jde o záměrný překryv s filtrem „Bez e-mailu“.
+
+### Podmínky přepínání
+
+1. Server při otevření sestaví všechny **povolené** panely aktuální stránky, jejich formuláře a první stránku výsledků. JavaScript mění pouze viditelnost a označení výběru. Nesestavuje formuláře znovu, neodesílá požadavek a nepoužívá skok na kotvu. Zachovat hodnoty, výběr řádků, filtr, stránkování a vnitřní posun každého seznamu. Výšku obsahu řešit tak, aby i při kratším panelu zůstala lišta na stejném místě.
+2. Přepnutí záložky nesmí načítat ani ukládat data. Výslovné hledání v databázi, přechod na další stránku výsledků, otevření jiného člena nebo uložení jsou samostatné operace. Předem načíst obsah aktuální stránky v jejím povoleném rozsahu. Nepřenášet celé databázové seznamy, data jiných osob mimo výběr, soukromé přílohy ani údaje vyžadující doložení důvodu. Skrytý panel není ochrana údajů.
+3. Po chybě otevřít správný panel s rozepsanými hodnotami, hlášením a označením chybného pole. Po úspěchu uvést, co se změnilo. Ostatní rozpracované formuláře zachovat. Před přechodem na jinou osobu, odchodem ze stránky nebo přepnutím pozice řešit neuložené údaje. Nepřenášet je do cizího kontextu.
+4. Existující odkazy na vytvoření a úpravu osoby zachovat. Při vstupu otevřou příslušný panel bez následného skoku. Stejně se mají chovat odkazy z upozornění. Bez JavaScriptu zůstanou dostupné pojmenované oddíly a běžné formuláře.
+5. Ovládání myší, dotykem i klávesnicí. Vybraný panel určit pomocí `aria-selected`, každou záložku spojit s panelem a podporovat šipky, Home a End. Na telefonu umožnit zalomení bez neviditelných voleb za okrajem. Aktivní stav zachovat i při ovládání klávesnicí.
+
+### Má se pracovník přepínat?
+
+Při běžném úkolu má v jedné pozici vidět potřebné podklady, provést oprávněný krok a vrátit se k případu. Pokud odpovědnost přechází na jiného pracovníka, zobrazit **co je hotovo, kdo má pokračovat a co zbývá**. Do jiné pozice přechází člověk jen vědomě při převzetí jiné odpovědnosti. Dvě cesty ke stejnému výsledku mohou pomoci, dvě samostatné verze téže změny by zvyšovaly nejistotu.
+
+[Kontrola návazností](verification/kis-admin-ux-20261213/pozice.md) našla shodu všech 153 položek menu s registrem. Uvnitř stránek ale vybrala 12 situací k přihlášenému ověření, například odkaz hospodáře na členskou kartu registráře. První pilot má pokrýt evidenci členů a soupisky včetně zachování formuláře, kroku z žádosti, návratu a historie obnovy hesla. Potom ověřit vrácení zboží a peněz na jednom případu se třemi pozicemi.
+
 ## Co zjednodušit jako první
 
 1. **Odstranit zbytečné volby.** Název člověka už otevírá kartu, druhý odkaz na tutéž kartu v řádku je zbytečný. Naopak odlišnou akci s tužkou pojmenovat **Upravit osobní údaje**. [Seznam osob](../sprava_sportovcu.php).
@@ -140,6 +181,7 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - **PASS, inventura kódu.** V PHP CLI načteny `staffPositionDefinitions()`, `staffPositionPrimaryMenuGroups($code, false)` a `staffPositionAdvancedMenuGroups($code, false)` s modelovou pracovní relací s nejvyšším oprávněním i bez něj. Pro všech 11 pozic celkem 31 hlavních a 122 dalších výskytů, 135 různých cest před přesměrováním. Jeden člověk vidí nabídku aktivní pozice. Delegovaný správce má 3 + 6, bez nastavení starších oprávnění a zvláštního povolení baru.
 - **PASS, kontrola rozsahu.** Všech 246 cest registru vlastníků existuje. Mimo menu jsou i podřízené formuláře, exporty, obslužné adresy a starší odkazy. Zkontrolovány cíle položek, titulky, přesměrování a vybrané navazující formuláře včetně dvou kořenových stránek `*admin*.php` mimo registr, [pošty](../mail_admin.php) a [celoroční nabídky](../club_program_year_offer_admin.php). Počet sdílených cest sám o sobě neudává počet duplicitních akcí.
 - **NAHRAZENO.** Původní ukázka v `a67a7532` ponechávala 151 voleb. Po upřesnění vlastníka ji nahrazuje slovní návrh omezení voleb, revize konkrétních ovládacích prvků a mapa postupů. Testy původní ukázky nedokládají použitelnost této revize.
+- **PASS, samostatná ukázka záložek 13. 12.** Playwright CLI v Chrome při 1 280 × 800 a 360 × 730 px. Na obou šířkách otevřeno všech 26 záložek osmi stránek dvou pozic, vždy jeden aktivní panel a žádný přesah stránky doprava. Přepnutí myší a návrat šipkou v evidenci členů zachovaly stejný vstupní prvek, rozepsané jméno a filtr. V testu před přepnutím, po něm i po návratu byl posun dokumentu na počítači 38 px a horní okraj záložek 135,5 px, na mobilní šířce 375 px a 19,5 px. Rozdíl 0 px. Po úvodním načtení 0 síťových požadavků. Technický test ukázky nedokládá chování nasazeného KIS.
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.
 
 **Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Dalším krokem je rozhodnutí vlastníka o první etapě.

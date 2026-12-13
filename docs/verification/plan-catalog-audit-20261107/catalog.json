@@ -13,13 +13,37 @@
       "registry": "KIS-ADMIN-UX-01",
       "disposition": "Návrh navigace a názvů, bez schválení implementace.",
       "evidence": [
-        "docs/verification/kis-admin-ux-20261213/mapa.md"
+        "docs/verification/kis-admin-ux-20261213/mapa.md",
+        "docs/verification/kis-admin-ux-20261213/pozice.md",
+        "docs/verification/kis-admin-ux-20261213/zalozky.html"
       ]
     },
     {
       "id": "PL-kis-admin-ux-map-20261213",
       "path": "docs/verification/kis-admin-ux-20261213/mapa.md",
       "title": "Mapa pracovních nabídek KIS",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-ADMIN-UX-01",
+      "disposition": "Podklad návrhu bez připojení k provozu.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-admin-ux-tabs-20261213",
+      "path": "docs/verification/kis-admin-ux-20261213/zalozky.html",
+      "title": "Ukázka předem načtených záložek",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-ADMIN-UX-01",
+      "disposition": "Podklad návrhu bez připojení k provozu.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-admin-ux-flows-20261213",
+      "path": "docs/verification/kis-admin-ux-20261213/pozice.md",
+      "title": "Kontrola návazností pozic KIS",
       "primary": false,
       "role": "reference",
       "status": "SUPPORT",

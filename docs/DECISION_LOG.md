@@ -2,6 +2,8 @@
 
 ## D2026-12-13-KIS-ADMIN-UX
 
+Vlastník upřesnil dvoustupňové ovládání. Levé menu podle pozice, nahoře kartotékové záložky souvisejících činností. Přepnutí má zachovat práci a polohu. Prověřit, kde je nutné předání a kde pouze chybí cesta. Jde o návrh bez změny práv. [Návrh](KIS_ADMIN_UX_2026-12-13.md).
+
 KONCEPT. Na pokyn vlastníka vycházet z úkolu pracovníka. Obnovu hesla hledá u člena. Vývoj navrhuje společnou historii s místními vstupy a samostatnými právy pro zásahy. Přesun celého nástroje s kontrolními kopiemi k členům by míchal dohledání a odesílání. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Implementace k rozhodnutí. Vlastník upřesnil prioritu jednoduchosti ovládání. Původní seskupení 151 položek nepřinášelo dostatečnou redukci. Nahradit je malým počtem vstupů a konkrétními úkony až u vybraného záznamu.
 
 ## D2026-12-12-KIS-WIDGET-PILOT

@@ -4,9 +4,18 @@
 
 Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou v nabídce pouze tučně uvedené vstupy. Zbytek se nabídne na popsaném místě podle stavu a oprávnění. Poslední sloupec je pracovní slovník pro úpravy, není to další seznam odkazů pro uživatele. H znamená dnešní hlavní nabídku, D další nástroje.
 
+První tabulka u každé pozice navrhuje horní záložky. První je výchozí. Lomítko odděluje záložky. Kde se pracuje na jediné věci, otevírá se přímo. Pro konkrétního člena, nabídku či objednávku použít detail místo dalšího patra záložek. Viditelnost závisí na oprávnění. Překročení hranice pozice řeší [kontrola návazností](pozice.md).
+
 ## Trenér
 
 **Tréninky · Sportovci a soupisky · Akce a rezervace · Moje výkazy**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Tréninky | Plán / Zapsat trénink / Docházka / Historie |
+| Sportovci a soupisky | Moji sportovci / Svěřené soupisky / Historie tréninků |
+| Akce a rezervace | Klubové akce / Sportoviště / Individuální lekce |
+| Moje výkazy | Přehled / Zapsat činnost / Odměny |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -33,6 +42,13 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 
 **Tréninky · Trenéři a svěřenci · Závody a výkony · Výkazy trenérů**
 
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Tréninky | Plán / Docházka / Uzavřené tréninky |
+| Trenéři a svěřenci | Trenéři / Svěření sportovci / K dořešení |
+| Závody a výkony | Závody / Měření / Kontrola údajů |
+| Výkazy trenérů | Výkazy / Odměny |
+
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
 | H | Sportovní provoz | [Všechny tréninky](../../../sprava_vsech_treninku.php) | Tréninky | seznam tréninků | Všechny tréninky |
@@ -54,6 +70,14 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Registrář členů a KIS
 
 **Evidence členů · Žádosti a přihlášky · Skupiny a soupisky · Historie e-mailů · Nastavení a importy**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Evidence členů | Seznam lidí / Přidat osobu / K prověření |
+| Žádosti a přihlášky | K vyřízení / Papírové přihlášky / První návštěvy |
+| Skupiny a soupisky | Přehled / Nová skupina či soupiska / Zařadit soupisku do skupiny / Historie |
+| Historie e-mailů | Vše / Obnova hesla / Odeslané / Bez e-mailu |
+| Nastavení a importy | Souhlasy / Importy / Starší evidence |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -86,6 +110,12 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 
 **Kroužky · Klubové akce · Sportoviště a rezervace**
 
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Kroužky | Nabídky / Vypsat kroužek / Omluvy a náhrady / Podmínky |
+| Klubové akce | Přehled / Přidat akci / Termíny |
+| Sportoviště a rezervace | Kalendář / Kurzy a lekce / Sportoviště |
+
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
 | H | Kroužky | [Kroužky](../../../club_program_offers_admin.php) | Kroužky | seznam nabídek | Kroužky |
@@ -102,6 +132,12 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Správce katalogu e-shopu
 
 **Produkty · Ceny a slevy · Sklad**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Produkty | Seznam / Přidat produkt / Hromadné úpravy |
+| Ceny a slevy | Ceník / Ceny pro soupisky / Kupóny |
+| Sklad | Zásoby / Skladové doklady / Inventura / Vratky |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -123,6 +159,13 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 
 **Objednávky · Prodej na místě · Vratky a reklamace · Historie e-mailů**
 
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Objednávky | Seznam / K výdeji / Po splatnosti / K dořešení |
+| Prodej na místě | Přímo prodej bez záložek |
+| Vratky a reklamace | Přehled / Přijmout zboží / Výměny |
+| Historie e-mailů | Vše / Obnova hesla / Odeslané / Bez e-mailu |
+
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
 | H | Objednávky | [Objednávky](../../../eshop_orders_admin.php) | Objednávky | seznam objednávek | Objednávky |
@@ -142,6 +185,15 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Hospodář a platby
 
 **Platby · Členské příspěvky · Doklady a účetnictví · Výdaje a odměny · Vozidla a události · Nastavení plateb a dokladů**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Platby | Přehled / Párování s bankou / Platby mimo KIS / K dořešení |
+| Členské příspěvky | Předpisy / Nový předpis / Plány a tarify / Upomínky |
+| Doklady a účetnictví | Doklady / Opravy a vratky / Pokladna / Exporty |
+| Výdaje a odměny | Výdaje / Zálohy / Výkazy a odměny / Kredity |
+| Vozidla a události | Vozidla / Jízdy / Události |
+| Nastavení plateb a dokladů | Klub a banka / Způsoby platby / Číselné řady / Podmínky přihlášek |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -183,6 +235,10 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 
 **Program vysílání**
 
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Program vysílání | Program / Termíny vysílání |
+
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
 | H | TV vysílání | [TV programy](../../../tv_programs_admin.php) | Program vysílání | přímo program | Programy a termíny vysílání |
@@ -190,6 +246,12 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Obsluha baru
 
 **Pokladna · Moje kasa · Vlastní spotřeba**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Pokladna | Přímo prodej, nabídka stánku jako náhled |
+| Moje kasa | Přímo stav a uzávěrka směny |
+| Vlastní spotřeba | Přímo zápis spotřeby pro oprávněnou obsluhu |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -201,6 +263,12 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Administrátor baru
 
 **Sklad a faktury · Sortiment baru · Směny a pokladna**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Sklad a faktury | Zásoby / Faktury / Účetní podklady |
+| Sortiment baru | Položky / Nabídky / Kategorie / Nastavení |
+| Směny a pokladna | Směny / Pokladna / Moje kasa / Vlastní spotřeba |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
@@ -219,6 +287,12 @@ Každá dnešní položka má v tabulce svou cestu. Pro každou pozici zůstanou
 ## Správce systému
 
 **Pracovníci a oprávnění · Pomoc s přihlášením · Kontrola provozu**
+
+| Vstup vlevo | Co je vidět nahoře po otevření |
+|---|---|
+| Pracovníci a oprávnění | Seznam pracovníků / Přidat účet / Pravidla přístupu |
+| Pomoc s přihlášením | Vyhledat účet / Historie e-mailů |
+| Kontrola provozu | K řešení / Odesílání / Historie změn / Diagnostika |
 
 | Dnes | Skupina | Odkaz ve zdroji | Nový vstup | Kdy a kde | Srozumitelný název |
 |---|---|---|---|---|---|
