@@ -1,5 +1,41 @@
 # Ověřovací a obnovovací e-maily
 
+## AUTH-MAIL-06 — nedoručená obnova a dohledání pošty (13. 12. 2026)
+
+**HOTOVO — čtecí diagnostika a navigace.** Vlastník Marek / vývoj KIS. Větev
+`codex/kis-mail-delivery-20261213`, izolovaný worktree
+`kis-mail-delivery-20261213/evidencePavel` z main `d5ef90ad`.
+Rozsah je čtecí diagnostika hlášené obnovy a ověření navigace. Přijetí
+transportem a skutečné doručení se evidují zvlášť. Závislostí pro konkrétní
+žádost je přístup ke stránce Veškerá pošta s administrátorskou rolí.
+Akceptace je doložená cesta v menu a dohledaný stav žádosti nebo přesně
+popsaná překážka dalšího ověření. [Registr](WORK_PLAN_CURRENT.md#auth-mail-05--společná-administrace-e-mailů-24-11-2026).
+
+Výsledek 13. 12. 2026:
+
+- PASS, revize zdrojů `d5ef90ad`. V pracovním rozcestníku je pošta v pozici
+  **Zákaznická péče a objednávky → Další agendy a nástroje → Komunikace →
+  Ověření a obnova**. Odkaz přesměruje na [Veškerou poštu](https://kis.kovopraha.cz/mail_admin.php).
+  V záložní navigaci je odkaz pod **Administrace → E-shop → Veškerá pošta**.
+  Primární menu agendy Členové a KIS položku neobsahuje.
+- PASS, čtecí [stav produkce](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49131692330)
+  v 17:04 SEČ. Poslední běh rodičovského cronu byl úspěšný a fronta
+  `auth_mail_outbox` měla 0 čekajících, 0 zpracovávaných, 0 selhaných,
+  49 přijatých transportem a 2 zrušené zprávy. Jde o souhrn fronty.
+- PASS, po novém přihlášení vlastníka ověřeno živé menu a přehled pro
+  přesnou adresu. Audit našel dvě veřejné žádosti `rejected / not_eligible`,
+  obě bez zařazení a s nulou pokusů. Žádný z těchto e-mailů nevznikl.
+- PASS, přihlášená kontrola našla veřejný účet na zadanou adresu jako
+  neaktivní s ověřeným e-mailem a na kartě sportovce samostatné přihlašovací
+  jméno a uznanou adresu. `passwordResetResolveTarget()` při shodě na
+  veřejný účet zkouší obnovu tohoto účtu. Hledání sportovce podle e-mailu
+  pokračuje jen tehdy, když veřejný účet na adrese neexistuje. V tomto
+  případě neaktivní veřejný účet na e-mailové žádosti sportovce zabránil
+  výběru správného typu účtu.
+- Pro obnovu sportovního účtu lze zadat přihlašovací jméno z karty sportovce.
+  Tím se vybere samostatný účet a uplatní se jeho podmínky obnovy. NOT RUN,
+  odeslání nové žádosti. Přístupové údaje a stav účtů se neměnily.
+
 ## AUTH-TRAINER-72H
 
 Vlastník Marek dne 4. 12. 2026 schválil 72 hodin pro nově vydané trenérské odkazy, testy, chráněné nasazení a jedno adresné odeslání po vydání. Větev `codex/trainer-reset-72h-20261204`, samostatný worktree `kis-trainer-reset-72h-20261204`.
