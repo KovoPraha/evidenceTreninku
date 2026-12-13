@@ -195,3 +195,9 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - PASS na 360 a 1 280 px pro přepínání panelů evidence, žádostí a soupisek. Posun lišty 0 px, zachován formulář. Registráři odmítnut POST pošty, trenérovi i GET (403). Kartu člena ještě zkrátit nad záložkami. Ověřit síťové požadavky po úplném načtení.
 - Odchylka v popisu opakování. U selhané přístupové zprávy může služba znovu použít platný odkaz. Nový odkaz slibujeme pouze u dříve odeslané zprávy.
 - Composer audit původní větve blokovala verze masterminds/html5 2.11.0. Cílená aktualizace na 2.13.0 i audit PASS, stejný soubor již obsahuje souběžná změna #621.
+
+### Realizace pro předání k testu
+
+[Ověření aplikace, seznam skutečných záložek a scénáře pro vlastníka](verification/kis-admin-ux-20261213/aplikace.md). [Oblasti](../includes/workspace_areas.php) řídí rozcestník i nabídku. [Přepínání](../assets/workspace-tabs.js) pracuje s již vykreslenými prvky. Samostatné cíle se otevírají výslovným odkazem z panelu. Zápisy zůstávají na původních serverových akcích. [Omezená historie](../includes/workspace_mail.php) spojuje vlastní přístup sportovce a platnou schválenou vazbu na sebe. Žádosti bez vazby, včetně rodiče, vyžadují celou referenci. Ochrana platí i při ručním vyvolání adresy.
+
+U členů je filtr kontrol prohlídek podle data další kontroly oddělený od skutečného konce platnosti. Výběr k výdeji pracuje s načtenými výsledky. Změny popisků a předání v některých starších šablonách používají JavaScript. Při vypnutém skriptování se tam zachovává původní znění. Původní adresy a validační pravidla zůstávají. Stav vydání eviduje [CURRENT](CURRENT_STATE.md).

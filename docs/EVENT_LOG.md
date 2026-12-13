@@ -774,3 +774,5 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.
 
 13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · První testy aplikace v izolované kopii prošly. Převzít souběžný main a dokončit návaznosti před vydáním.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Místní přepínání 39 vstupů a 111 záložek PASS. Převzat main #621, opraveny nálezy z prvního CI.

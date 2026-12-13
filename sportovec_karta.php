@@ -31,7 +31,7 @@ function money($v): string
 }
 
 header('Cache-Control: no-store, private');
-$activeTab = in_array($_GET['tab'] ?? '', ['prehled','kis','sport','poznamky','historie'], true) ? $_GET['tab'] : 'prehled';
+$activeTab = in_array($_GET['tab'] ?? '', ['prehled','prihlaseni','kis','sport','poznamky','historie'], true) ? $_GET['tab'] : 'prehled';
 
 $sportovecId = (int)($_GET['sportovec_id'] ?? $_GET['id'] ?? 0);
 if ($sportovecId <= 0) {
@@ -206,11 +206,12 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
         .timeline-item { position:relative; margin-bottom:1rem; }
         .timeline-item:before { content:""; position:absolute; left:-1.45rem; top:.2rem; width:.7rem; height:.7rem; border-radius:50%; background:#0d6efd; }
     </style>
+    <noscript><style nonce="<?=h(app_csp_nonce())?>">.tab-content>.tab-pane{display:block!important;opacity:1!important}</style></noscript>
 </head>
 <body>
 <?php include __DIR__ . '/hlavicka.php'; ?>
 <div class="container py-4" style="max-width:1280px;">
-<?= personStateSummaryHtml(personStateSummary($pdo, $sportovecId)) ?>
+
     <?php if (!empty($_SESSION['flash_success'])): ?>
         <div class="alert alert-success"><?= h($_SESSION['flash_success']);
         unset($_SESSION['flash_success']); ?></div>
@@ -232,8 +233,8 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
             </div>
             <div class="d-flex gap-2 flex-wrap">
                 <span class="badge <?= h($status['class']) ?> fs-6"><?= h($status['label']) ?><?= $status['manual'] ? ' ručně' : '' ?></span>
-                <a href="sprava_sportovcu.php?edit_id=<?= (int)$sportovecId ?>#edit-card" class="btn btn-outline-light btn-sm">Upravit údaje</a>
-                <a href="sprava_sportovcu.php" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Správa</a>
+                <a href="sprava_sportovcu.php?edit_id=<?= (int)$sportovecId ?>#edit-card" class="btn btn-outline-light btn-sm">Upravit osobní údaje</a>
+                <a href="sprava_sportovcu.php" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Zpět na seznam</a>
                 <a href="sportovec_detail.php?id=<?= (int)$sportovecId ?>" class="btn btn-outline-light btn-sm"><i class="bi bi-eye"></i> Starý detail</a>
                 <?php if (!empty($sportovec['id'])): ?>
                     <a href="sportovec_treninky.php?id=<?= (int)$sportovec['id'] ?>
@@ -245,6 +246,19 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
         </div>
     </div>
 
+    <ul class="nav nav-tabs mb-3"  role="tablist">
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'prehled' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#prehled" type="button">Údaje člena</button></li>
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'prihlaseni' ? 'active' : '' ?>"
+            data-bs-toggle="tab" data-bs-target="#prihlaseni" type="button">Přihlášení a e-maily</button></li>
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'kis' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#kis" type="button">KIS a platby</button></li>
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'sport' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#sport" type="button">Sport</button></li>
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'poznamky' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#poznamky" type="button">Poznámky</button></li>
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'historie' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#historie" type="button">Historie</button></li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade <?= $activeTab === 'prehled' ? 'show active' : '' ?>" id="prehled">
+<?= personStateSummaryHtml(personStateSummary($pdo, $sportovecId)) ?>
     <?php if ($financeBalance !== null):?>
 
     <div class="alert <?=$paymentStatus['code'] === 'overdue' ? 'alert-warning' : 'alert-light'?>
@@ -284,18 +298,7 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
         <div class="col-6 col-lg-3"><div class="metric"><div class="val"><?= d($sportovec['kis_posledni_sync'] ?? null) ?></div><div class="text-muted small">Poslední KIS sync</div></div></div>
     </div>
 
-    <?php require_once __DIR__ . '/includes/workspace_mail.php'; ?>
-    <?php workspacePersonMailPanel($pdo, $sportovecId); ?>
-    <ul class="nav nav-tabs mb-3"  role="tablist">
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'prehled' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#prehled" type="button">Údaje člena</button></li>
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'kis' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#kis" type="button">KIS a platby</button></li>
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'sport' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#sport" type="button">Sport</button></li>
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'poznamky' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#poznamky" type="button">Poznámky</button></li>
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'historie' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#historie" type="button">Historie</button></li>
-    </ul>
 
-    <div class="tab-content">
-        <div class="tab-pane fade <?= $activeTab === 'prehled' ? 'show active' : '' ?>" id="prehled">
             <div class="row g-3">
                 <div class="col-lg-7">
                     <div class="card section-card">
@@ -317,18 +320,6 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
                         <div class="card-body">
                             <p class="mb-2"><?= sportovecStatusBadge($sportovec) ?></p>
                             <p class="text-muted small"><?= h($status['reason']) ?></p>
-                            <?php if ($athleteAccess): ?>
-
-                            <p class="small mb-2">Přihlášení sportovce: <code>
-                            <?= h($athleteAccess['login_name']) ?>
-
-                            </code> · <?= $athleteAccess['active'] ? 'aktivní' : 'čeká na první heslo nebo je vypnuté' ?>
-
-                            <?php if ($athleteAccess['email_state'] === 'trusted'): ?>
-                             · současná adresa uznaná vlastníkem<?php endif; ?>
-                            . <a href="booking/zapomenute_heslo.php">Otevřít formulář pro nové heslo</a>
-                            </p>
-                            <?php endif; ?>
                             <form method="post" class="row g-2">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="action" value="set_status">
@@ -362,6 +353,22 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
             </div>
         </div>
 
+        <div class="tab-pane fade <?= $activeTab === 'prihlaseni' ? 'show active' : '' ?>" id="prihlaseni">
+            <?php require_once __DIR__ . '/includes/workspace_mail.php'; ?>
+            <?php workspacePersonMailPanel($pdo ?? throw new LogicException('Chybí databáze.'), $sportovecId); ?>
+                            <?php if ($athleteAccess): ?>
+
+                            <p class="small mb-2">Přihlášení sportovce: <code>
+                            <?= h($athleteAccess['login_name']) ?>
+
+                            </code> · <?= $athleteAccess['active'] ? 'aktivní' : 'čeká na první heslo nebo je vypnuté' ?>
+
+                            <?php if ($athleteAccess['email_state'] === 'trusted'): ?>
+                             · současná adresa uznaná vlastníkem<?php endif; ?>
+                            . <a href="booking/zapomenute_heslo.php">Otevřít formulář pro nové heslo</a>
+                            </p>
+                            <?php endif; ?>
+        </div>
         <div class="tab-pane fade <?= $activeTab === 'kis' ? 'show active' : '' ?>" id="kis">
             <div class="card section-card">
                 <div class="card-header bg-white fw-semibold">KIS stav a soupisky</div>

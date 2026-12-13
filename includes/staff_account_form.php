@@ -6,7 +6,7 @@ function staffRenderAccountForm(?array $selected = null, int|false $selectedId =
 {
     $actorIsSuperadmin = staffIsSuperadmin();
     $roleLabels = staffAccountRoles();
-    $positionLabels = array_column(staffPositionDefinitions(), 'label', 'code');
+    $positionLabels = array_map(static fn (array $definition): string => $definition['label'], staffPositionDefinitions());
     $esc = static fn (mixed $value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     ?>
   <section class="card shadow-sm" id="trener-form">
@@ -14,7 +14,9 @@ function staffRenderAccountForm(?array $selected = null, int|false $selectedId =
     <?php if ($selectedId !== false && $selected === null): ?>
       <p class="card-body mb-0">Vybraný účet není k dispozici k úpravě.</p>
     <?php else: ?>
-      <form method="post" action="sprava_treneru.php" class="card-body row g-3">
+      <form data-labels="<?= $esc(json_encode($positionLabels, JSON_THROW_ON_ERROR)) ?>"
+            data-current="<?= $esc(implode(',', ($selected['level'] ?? '') === 'superadmin' ? staffPositionCodes() : ($selected['positions'] ?? []))) ?>"
+            method="post" action="sprava_treneru.php"  class="card-body row g-3">
         <?= csrf_field() ?>
         <input type="hidden" name="akce" value="save">
         <input type="hidden" name="id" value="<?= (int)($selected['id'] ?? 0) ?>">
@@ -44,10 +46,12 @@ function staffRenderAccountForm(?array $selected = null, int|false $selectedId =
           <?php if ($actorIsSuperadmin): ?>
             <select name="role" id="trener-role" class="form-select">
               <?php foreach ($roleLabels as $code => $label): ?>
-                <option value="<?= $esc($code) ?>" <?= ($selected['level'] ?? 'trener') === $code ? 'selected' : '' ?>><?= $esc($label) ?></option>
+                <option data-grants="<?= $esc(implode(',', $code === 'superadmin' ? staffPositionCodes() : staffAccountRolePositions($code))) ?>"
+                        value="<?= $esc($code) ?>"  <?= ($selected['level'] ?? 'trener') === $code ? 'selected' : '' ?>><?= $esc($label) ?></option>
               <?php endforeach; ?>
             </select>
           <?php else: ?>
+            <input type="hidden" name="role" value="<?= $esc($selected['level'] ?? 'trener') ?>">
             <input id="trener-role" class="form-control" value="<?= $esc($roleLabels[$selected['level'] ?? 'trener']) ?>" readonly>
           <?php endif; ?>
         </div>
@@ -88,7 +92,7 @@ function staffRenderAccountForm(?array $selected = null, int|false $selectedId =
         </div>
         <div class="col-12 d-flex gap-2">
           <button type="submit" class="btn btn-success">
-            <?= $selected ? 'Uložit údaje účtu a změnu role' : 'Založit pracovní účet' ?>
+            <?= $selected ? 'Uložit údaje účtu a změnu role' : 'Vytvořit pracovní účet' ?>
           </button>
           <?php if ($selected): ?><a href="sprava_pracovnich_pozic.php?trainer_id=<?= (int)$selected['id'] ?>#uprava-pristupu" class="btn btn-outline-secondary">Zavřít úpravu</a><?php endif; ?>
         </div>

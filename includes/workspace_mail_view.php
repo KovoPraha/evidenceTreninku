@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/ui_shell.php';
+
 function workspaceMailFilters(array $filters, bool $full, int $person): void
 {
     $views = ['' => 'Vše', 'reset' => 'Obnova hesla', 'sent' => 'Odeslané', 'unsent' => 'Bez e-mailu'];
@@ -42,6 +44,7 @@ function workspaceMailReadOnly(PDO $pdo, array $filters): void
     <!doctype html><html lang="cs"><head>
       <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Historie e-mailů · KIS</title>
+      <?php appUiAssets(); ?>
     </head><body>
     <?php include dirname(__DIR__) . '/hlavicka.php'; ?>
     <main class="container py-4">
@@ -49,7 +52,7 @@ function workspaceMailReadOnly(PDO $pdo, array $filters): void
       <p><?=staffActivePositionIs('registrar') ? 'Přihlášení členů a veřejných účtů' : 'Přihlášení pracovníků'?> · pouze ke čtení.
       Pro opakování předejte referenci odpovědnému správci.</p>
       <?php if ($person && staffActivePositionIs('registrar')): ?>
-      <p><a href="sportovec_karta.php?sportovec_id=<?=$person?>">Zpět na kartu člena #<?=$person?></a>
+      <p><a href="sportovec_karta.php?sportovec_id=<?=$person?>&amp;tab=prihlaseni">Zpět na kartu člena #<?=$person?></a>
         · Posledních 50 zpráv vlastního účtu. U rodiče nebo žádosti bez zprávy použijte referenci.</p>
       <?php endif; ?>
       <form method="get" class="d-flex gap-2 flex-wrap align-items-end">

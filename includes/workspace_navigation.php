@@ -82,3 +82,24 @@ function workspaceSearchTerms(): array
         'member_payer_receipts_admin.php' => 'platba sourozenců děti',
     ];
 }
+
+/** The fulfillment desk only needs the issuing status, never the invoice or its contents. */
+function workspaceOrderDocumentStatus(PDO $pdo, int $order): string
+{
+    if (!staffActivePositionIs('order_operator') || $order < 1) {
+        return '';
+    }
+    try {
+        $query = $pdo->prepare("SELECT status FROM accounting_documents WHERE source_type='order' AND source_id=? ORDER BY id DESC LIMIT 1");
+        $query->execute([$order]);
+        return match ($query->fetchColumn()) {
+            'issued' => 'Doklad byl vystaven.',
+            'draft' => 'Doklad je rozpracovaný.',
+            'failed' => 'Vystavení dokladu selhalo.',
+            'void' => 'Doklad byl zrušen.',
+            default => 'Vystavení dokladu není doloženo.',
+        };
+    } catch (PDOException $e) {
+        return 'Stav dokladu se nepodařilo ověřit.';
+    }
+}

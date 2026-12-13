@@ -7,6 +7,18 @@ require_once __DIR__ . '/workspace_navigation.php';
 
 function appAdminSidebar(string $position, string $route, bool $isLocal): void
 {
+    global $pdo;
+    $document = '';
+    if (isset($pdo) && $pdo instanceof PDO && $position === 'order_operator') {
+        $order = match ($route) {
+            'eshop_assisted_sale_admin.php' => (int)($_SESSION['assisted_last_order']['id'] ?? 0),
+            'eshop_fulfillment_admin.php' => (int)($_GET['order_id'] ?? $_POST['order_id'] ?? 0),
+            default => 0,
+        };
+        if ($order > 0) {
+            $document = workspaceOrderDocumentStatus($pdo, $order);
+        }
+    }
     $areas = workspaceMenu($position, $isLocal);
     $active = workspaceParentRoute($route);
     $aliases = workspaceSearchTerms();
@@ -23,11 +35,12 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
     }
     $nonce = publicShellH(app_csp_nonce());
     ?>
-    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213a">
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213b">
     <script nonce="<?=$nonce?>">document.body.classList.add('app-admin-shell');</script>
-    <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213a"></script>
+    <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213b"></script>
     <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appAdminSidebar" aria-label="Pracovní nabídka"
-      data-post="<?=in_array($_POST['action'] ?? '', ['create','preview','enqueue'], true) ? 'new' : ''?>" data-position="<?=publicShellH($position)?>" data-route="<?=publicShellH($route)?>">
+      data-post="<?=in_array($_POST['action'] ?? '', ['create','preview','enqueue'], true) ? 'new' : ''?>"
+      data-document="<?=publicShellH($document)?>" data-position="<?=publicShellH($position)?>" data-route="<?=publicShellH($route)?>">
       <div class="offcanvas-header"><strong>Pracovní nabídka</strong>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appAdminSidebar" aria-label="Zavřít nabídku"></button>
       </div>
@@ -53,9 +66,13 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
           <?php foreach ($areas as $title => $items): ?>
           <h2><?=publicShellH($title)?></h2>
               <?php foreach ($items as $item): ?>
-          <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl($item['route']))?>" data-terms="<?=publicShellH($terms[$item['route']])?>"><?=publicShellH($item['label'])?></a>
+          <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl($item['route']))?>"
+            data-description="<?=publicShellH($item['description'] ?? '')?>" data-terms="<?=publicShellH($terms[$item['route']])?>"><?=publicShellH($item['label'])?></a>
               <?php endforeach; ?>
           <?php endforeach; ?>
+          <?php if ($position === 'finance_manager' && canAccess('jizdy')): ?>
+          <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl('jizdy/seznam.php'))?>" data-terms="Vozidla kniha jízd">Kniha jízd</a>
+          <?php endif; ?>
         </details>
         <?php if ($position === 'registrar' && isset($terms['roster_whatsapp_admin.php'])): ?>
         <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl('roster_whatsapp_admin.php'))?>">WhatsApp soupisek</a>
