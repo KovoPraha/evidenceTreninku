@@ -29,7 +29,7 @@ final class UxAccessibilityWiringTest extends TestCase
     {
         $calendar = (string)file_get_contents($this->root . 'booking/kalendar.php');
         $claims = (string)file_get_contents($this->root . 'booking/moje_osoby.php');
-        $athleteLogin = (string)file_get_contents($this->root . 'booking/sportovec_prihlaseni.php');
+        $athleteLogin = (string)file_get_contents($this->root . 'booking/prihlaseni.php');
 
         self::assertStringContainsString('for="calendar-sportoviste"', $calendar);
         self::assertStringContainsString('aria-label="Předchozí měsíc"', $calendar);
@@ -38,8 +38,8 @@ final class UxAccessibilityWiringTest extends TestCase
             self::assertStringContainsString('for="' . $id . '"', $claims);
             self::assertStringContainsString('id="' . $id . '"', $claims);
         }
-        self::assertStringContainsString('for="athlete-login"', $athleteLogin);
-        self::assertStringContainsString('for="athlete-password"', $athleteLogin);
+        self::assertStringContainsString('for="login-email"', $athleteLogin);
+        self::assertStringContainsString('for="login-password"', $athleteLogin);
     }
 
     public function testPublicNavigationTouchTargetsAndReportedEmptyStatesStayActionable(): void

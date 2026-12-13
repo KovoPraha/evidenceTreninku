@@ -5,9 +5,9 @@ Produkční pilot běží od 12. 12. 2026. **Přihlášená přejímka na fyzick
 ## Instalace a propojení
 
 1. Na telefonu otevřete stránku **Widgety KIS**, přihlaste se členským nebo rodičovským účtem s ověřeným sportovním profilem a klepněte na **Návod k instalaci a párování**. [Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php).
-2. **Android** — stáhněte podepsaný APK **0.1.0** přímo z KIS, otevřete ho a potvrďte instalaci. V aplikaci **KIS Widget** klepněte na **Připojit KIS**. [Stažení APK po přihlášení](https://kis.kovopraha.cz/booking/widgety.php?download=android).
+2. **Android** — stáhněte podepsaný APK **0.1.1** přímo z KIS, otevřete ho a potvrďte instalaci. V aplikaci **KIS Widget** klepněte na **Připojit KIS**. [Stažení APK po přihlášení](https://kis.kovopraha.cz/booking/widgety.php?download=android).
 3. **iPhone** — nainstalujte Scriptable a stáhněte skript z KIS. Otevřete ho přes sdílení do Scriptable, pokud je v nabídce, nebo vytvořte skript **KIS Widget** a vložte celý text souboru. Spusťte skript, vyberte **Profil 1** a klepněte na **Otevřít KIS**. [Scriptable v App Storu](https://apps.apple.com/cz/app/scriptable/id1405459188) · [Skript KIS](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js).
-4. V prohlížeči opište šestimístný kód z telefonu, ověřte jméno vybraného profilu a klepněte na **Připojit zařízení**. Pro zápisový scénář povolte změnu účasti z widgetu. Na Androidu se vraťte do aplikace KIS Widget. Na iPhonu znovu spusťte skript ve Scriptable. Potom zvolte **Dokončit párování**.
+4. V přihlášeném KIS otevřete **Widgety**, opište šestimístný kód a zvolte **Ověřit kód**. Kód platí 10 minut. Můžete také použít odkaz z telefonu. Při přihlášení zadejte e-mail nebo přihlašovací jméno sportovce. Potom ověřte jméno vybraného profilu a klepněte na **Připojit zařízení**. Pro zápisový scénář povolte změnu účasti z widgetu. Na Androidu se vraťte do aplikace KIS Widget. Na iPhonu znovu spusťte skript ve Scriptable. Potom zvolte **Dokončit párování**.
 5. Na Androidu použijte **Přidat widget na plochu** a uložte výběr profilu a režimu. Na iPhonu přidejte střední widget **Scriptable**, podržte ho, zvolte **Upravit widget** a vyberte skript KIS. Prázdné pole **Parameter** zobrazí Kalendář, `messages` Zprávy a `overview` Přehled.
 
 ## Co ověřit na každé platformě

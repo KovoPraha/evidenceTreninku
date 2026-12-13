@@ -63,6 +63,8 @@ if (($_GET['download'] ?? '') === 'android' && $hasApk && ($_SERVER['REQUEST_MET
     exit;
 }
 $feedback = '';
+$manualPair = $pair === '' && !isset($_GET['pair']) && $messageId === 0;
+$confirmedCode = '';
 $pending = $pair !== '' ? kisWidgetPendingPair($pdo, $pair, $now) : null;
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $action = $_POST['action'] ?? '';
@@ -70,10 +72,37 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!is_string($csrf) || !csrf_verify($csrf)) {
         http_response_code(403);
         $feedback = 'Platnost formuláře vypršela. Otevřete jej znovu.';
-    } elseif ($action === 'approve' && $pending !== null) {
+    } elseif ($action === 'find' && $manualPair) {
+        unset($_SESSION['widget_pair_check']);
         $code = is_string($_POST['code'] ?? null) ? trim($_POST['code']) : '';
+        $ip = auth_rate_limit_request_ip();
+        $owner = $type . ':' . $id;
+        $allowed = auth_rate_limit_reserve_attempt($pdo, 'widget_find', $owner, $ip);
+        $found = $allowed ? kisWidgetPairByCode($pdo, $code, $now) : null;
+        if ($found !== null) {
+            $pair = $found;
+            $pending = kisWidgetPendingPair($pdo, $pair, $now);
+            $_SESSION['widget_pair_check'] = ['owner' => $owner, 'id' => $pair, 'code' => $code];
+            $confirmedCode = $code;
+            auth_rate_limit_record_success($pdo, 'widget_find', $owner, $ip);
+        } else {
+            $feedback = $allowed ? 'Kód není platný nebo jednoznačný. Spusťte nové párování v telefonu.'
+                : 'Příliš mnoho pokusů. Zkuste to znovu za 15 minut.';
+        }
+    } elseif ($action === 'approve' && ($pending !== null || $manualPair)) {
+        $code = is_string($_POST['code'] ?? null) ? trim($_POST['code']) : '';
+        if ($manualPair) {
+            $check = $_SESSION['widget_pair_check'] ?? null;
+            unset($_SESSION['widget_pair_check']);
+            if (is_array($check) && $check['owner'] === $type . ':' . $id
+                && $check['id'] === ($_POST['confirmed_pair'] ?? null)
+                && kisWidgetPairByCode($pdo, $check['code'], $now) === $check['id']) {
+                $pair = $check['id'];
+                $code = $check['code'];
+            }
+        }
         $person = (int)($_POST['person'] ?? 0);
-        $allowed = auth_rate_limit_reserve_attempt($pdo, 'widget_approve', $pair, auth_rate_limit_request_ip());
+        $allowed = $pair !== '' && auth_rate_limit_reserve_attempt($pdo, 'widget_approve', $pair, auth_rate_limit_request_ip());
         if ($allowed && kisWidgetApprove(
             $pdo,
             $pair,
@@ -119,18 +148,38 @@ $devices = kisWidgetDevicesForOwner($pdo, $type, $id, $now);
   <h1>Widgety KIS</h1>
   <?php if ($pair === '' && $messageId === 0): ?><p><a href="#instalace">Návod k instalaci a párování</a></p><?php endif; ?>
   <?php if ($feedback !== ''): ?><p class="alert alert-info" role="status"><?= kisWidgetH($feedback) ?></p><?php endif; ?>
-  <?php if ($pending !== null): ?>
+  <?php if ($manualPair && $pair === '' && $profiles !== []): ?>
+  <section class="card card-body mb-4">
+    <h2 class="h4">Připojit telefon</h2>
+    <p>V aplikaci spusťte párování a kód opište sem. Platí 10 minut. Pokud se otevře nové okno, můžete ho zavřít.</p>
+    <form method="post" action="widgety.php">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="find">
+      <label class="form-label" for="pair-code">Kód z telefonu</label>
+      <div class="input-group" style="max-width:25rem">
+        <input id="pair-code" class="form-control" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <button type="submit" class="btn btn-primary">Ověřit kód</button>
+      </div>
+    </form>
+  </section>
+  <?php endif; ?>
+  <?php if (($manualPair || $pending !== null) && $profiles === []): ?>
+  <p>Tento účet zatím nemá ověřený sportovní profil.
+    <a href="prihlaseni.php?sportovec=1&amp;redirect=<?= rawurlencode($return) ?>">Přihlásit se jako sportovec</a></p>
+  <?php elseif ($pending !== null): ?>
   <section class="card card-body mb-4">
     <h2 class="h4">Připojit <?= $pending['platform'] === 'ios' ? 'iPhone' : 'Android' ?></h2>
-    <p>Potvrďte jen zařízení, na kterém jste právě spustili párování. Opište šestimístný kód z telefonu.</p>
-    <?php if ($profiles === []): ?>
-    <p>Tento účet zatím nemá ověřený sportovní profil.</p>
-    <?php else: ?>
+    <p>Potvrďte jen svůj telefon, na kterém jste právě spustili párování.</p>
     <form method="post">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="approve">
+      <?php if ($confirmedCode !== ''): ?>
+      <input type="hidden" name="confirmed_pair" value="<?= kisWidgetH($pair) ?>">
+      <p>Zkontrolujte kód na telefonu <strong><?= kisWidgetH($confirmedCode) ?></strong>.</p>
+      <?php else: ?>
       <label class="form-label" for="widget-code">Kód z telefonu</label>
       <input class="form-control mb-3" id="widget-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      <?php endif; ?>
       <label class="form-label" for="widget-person">Profil ve widgetu</label>
       <select class="form-select mb-3" id="widget-person" name="person">
         <?php foreach ($profiles as $person => $name): ?><option value="<?= $person ?>"><?= kisWidgetH($name) ?></option><?php endforeach; ?>
@@ -142,10 +191,10 @@ $devices = kisWidgetDevicesForOwner($pdo, $type, $id, $now);
       <?php endif; ?>
       <button class="btn btn-primary" type="submit">Připojit zařízení</button>
     </form>
-    <?php endif; ?>
+    <a class="mt-2" href="widgety.php">Zadat jiný kód</a>
   </section>
   <?php elseif ($pair !== '' && $feedback === ''): ?>
-  <p>Platnost párování vypršela nebo již proběhlo. Pokračujte v telefonu.</p>
+  <p>Platnost párování vypršela nebo již proběhlo. <a href="widgety.php">Zadat nový kód</a></p>
   <?php endif; ?>
 
   <section class="mb-4" id="zpravy">
@@ -215,7 +264,8 @@ $devices = kisWidgetDevicesForOwner($pdo, $type, $id, $now);
 
     <h3 class="h5" id="parovani">Jak propojit telefon s účtem KIS</h3>
     <ol>
-      <li>Na schvalovací stránce v prohlížeči se přihlaste, opište šestimístný kód z telefonu
+      <li>Na této stránce opište šestimístný kód z telefonu, klepněte na <strong>Ověřit kód</strong>
+        nebo použijte přímo odkaz z aplikace
         a v poli <strong>Profil ve widgetu</strong> vyberte správného sportovce.</li>
       <li>Pokud chcete měnit účast z widgetu a formulář tuto možnost nabízí, ponechte povolení zaškrtnuté.
         Potvrďte tlačítkem <strong>Připojit zařízení</strong>.</li>

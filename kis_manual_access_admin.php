@@ -59,7 +59,7 @@ $search = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 100) : 
 $results = [];
 $manualAccessTarget = null;
 $isAthlete = $kind === 'child';
-$loginPage = $isAthlete ? 'booking/sportovec_prihlaseni.php' : 'booking/prihlaseni.php';
+$loginPage = $isAthlete ? 'booking/prihlaseni.php?sportovec=1' : 'booking/prihlaseni.php';
 if ($isAthlete) {
     $select = 'SELECT a.id,a.login_key AS identifier,a.login_name AS display_login,a.active,a.session_version,'
         . 'p.jmeno,p.prijmeni,NULL AS trener_id,NULL AS email_overeno '

@@ -60,6 +60,22 @@ function kisWidgetPendingPair(PDO $pdo, string $id, int $now): ?array
     return is_array($row) ? $row : null;
 }
 
+// A short code can be entered in an already signed-in browser. Reject
+// collisions, including codes just used by another phone.
+function kisWidgetPairByCode(PDO $pdo, string $code, int $now): ?string
+{
+    if (preg_match('/^[0-9]{6}$/D', $code) !== 1) {
+        return null;
+    }
+    $query = $pdo->prepare('SELECT id FROM kis_widget_devices WHERE verification_code=? AND pairing_expires_at>? LIMIT 2');
+    $query->execute([$code, $now - 3600]);
+    $ids = $query->fetchAll(PDO::FETCH_COLUMN);
+    if (count($ids) !== 1 || kisWidgetPendingPair($pdo, (string)$ids[0], $now) === null) {
+        return null;
+    }
+    return (string)$ids[0];
+}
+
 /** @return array<int,string> */
 function kisWidgetProfiles(PDO $pdo, string $type, int $id): array
 {
