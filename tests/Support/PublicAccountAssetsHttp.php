@@ -54,6 +54,13 @@ foreach (range(-4, 16) as $round) {
         $rt['base_url'] = 'http://127.0.0.1:' . ($variant === 'before' ? 18099 : 18100);
         foreach ($cases as $case => $path) {
             $response = fullHttpRequest($rt, $output, 'account-' . $variant, $path);
+            if (str_starts_with($case, 'athlete')) {
+                $target = 'prihlaseni.php?sportovec=1&redirect=muj_sport.php' . ($case === 'athlete-temporary' ? '&docasne=1' : '');
+                if ($response['status'] !== 303 || ($response['headers']['location'] ?? '') !== $target) {
+                    throw new RuntimeException('Unexpected legacy login redirect.');
+                }
+                $response = fullHttpRequest($rt, $output, 'account-' . $variant, '/booking/' . $target);
+            }
             $body = $response['body'];
             if ($response['status'] !== 200 || preg_match('/Fatal error|Warning:/', $body)) {
                 throw new RuntimeException('Account route failed: ' . $case . ':' . $response['status']);

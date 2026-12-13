@@ -29,7 +29,7 @@ if (!$checkLink) {
         csrf_verify((string)($_POST['csrf_token'] ?? ''))
     );
     if ($success && $targetType === 'child') {
-        $loginUrl = 'sportovec_prihlaseni.php';
+        $loginUrl = 'prihlaseni.php?sportovec=1';
     }
     if ($success) {
         auth_session_clear_identity('public');

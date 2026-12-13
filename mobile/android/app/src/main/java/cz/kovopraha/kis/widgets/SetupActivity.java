@@ -68,15 +68,12 @@ public final class SetupActivity extends Activity {
             button(paired ? "Připojit jiný profil" : "Připojit KIS", () -> runNetwork(() -> {
                 JSONObject pair = KisApi.request("pair", "", new JSONObject().put("platform", "android"));
                 store.pending(pair);
-                return () -> {
-                    show("");
-                    open(pair.optString("approval_url"));
-                };
+                return () -> show("");
             }));
         } else {
             text("Párovací kód " + pending.optString("code"), 22);
-            text("Opište kód na stránce KIS a vraťte se sem. Párování dokončíte tlačítkem níže.", 15);
-            button("Otevřít KIS s párovacím kódem", () -> open(pending.optString("approval_url")));
+            text("V přihlášeném KIS otevřete Widgety a zadejte tento kód. Platí 10 minut. Po potvrzení zařízení se vraťte sem.", 15);
+            button("Otevřít párování v prohlížeči", () -> open(pending.optString("approval_url")));
             button("Dokončit párování", () -> runNetwork(() -> {
                 String credential = pending.getString("credential");
                 JSONObject result = KisApi.request("status", credential, null);

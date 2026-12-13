@@ -181,6 +181,23 @@ final class TrainingRsvpTest extends TestCase
         \kisWidgetDevice($pdo, $pair['credential'], $now);
     }
 
+    public function testWidgetCodeInSignedInBrowserMustBeUniquePendingAndUnexpired(): void
+    {
+        $pdo = $this->widgetDatabase();
+        $now = time();
+        $first = \kisWidgetStartPairing($pdo, 'android', $now);
+        $pdo->exec("UPDATE kis_widget_devices SET verification_code='001234'");
+        self::assertSame($first['id'], \kisWidgetPairByCode($pdo, '001234', $now));
+        self::assertNull(\kisWidgetPairByCode($pdo, '1234', $now));
+        self::assertNull(\kisWidgetPairByCode($pdo, '001234', $now + 600));
+        \kisWidgetStartPairing($pdo, 'ios', $now);
+        $pdo->exec("UPDATE kis_widget_devices SET verification_code='001234'");
+        self::assertNull(\kisWidgetPairByCode($pdo, '001234', $now));
+        self::assertTrue(\kisWidgetApprove($pdo, $first['id'], '001234', 'child', 500, 1, 10, false, $now));
+        self::assertNull(\kisWidgetPairByCode($pdo, '001234', $now));
+        self::assertFalse(\kisWidgetApprove($pdo, $first['id'], '001234', 'child', 500, 1, 10, true, $now));
+    }
+
     public function testWidgetWritesAreIdempotentPreserveNotesAndRejectAnOlderOppositeAnswer(): void
     {
         $pdo = $this->widgetDatabase();

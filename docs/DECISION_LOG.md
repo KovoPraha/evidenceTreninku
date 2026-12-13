@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-13-KIS-WIDGET-02
+
+[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) využije existující párovací kód i v přihlášeném okně. Jediný formulář zachová samostatné identity a jejich oprávnění. Adresa u dvou profilů sama o sobě nedokládá právo k žádnému z nich.
+
 ## D2026-12-12-KIS-WIDGET-PILOT
 
 Vlastník schválil produkční vydání pro vlastní test. Nasazení kódu a migrace předchází chráněné aktivaci stahování a párování. APK se podepisuje samostatným klíčem KIS uloženým u vlastníka a instaluje přímo z KIS. [Pilot](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).

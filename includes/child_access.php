@@ -255,6 +255,35 @@ function childAccessChangeState(
     }
 }
 
+/**
+ * Resolve both identifiers to one rate-limit key. Keep literal logins
+ * (including those containing @) ahead of contact aliases.
+ */
+function childAccessLoginKey(PDO $pdo, string $identifier): ?string
+{
+    $identifier = strtolower(trim($identifier));
+    if (!filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+        return $identifier;
+    }
+    $direct = $pdo->prepare('SELECT login_key FROM child_access_accounts WHERE login_key=?');
+    $direct->execute([$identifier]);
+    if ($direct->fetchColumn() !== false) {
+        return $identifier;
+    }
+
+    require_once __DIR__ . '/existing_email_trust.php';
+    $query = $pdo->prepare(
+        'SELECT a.id,a.login_key FROM child_access_accounts a JOIN sportovci s ON s.id=a.sportovec_id '
+        . 'WHERE a.active=1 AND LOWER(TRIM(s.email))=? LIMIT 2'
+    );
+    $query->execute([$identifier]);
+    $rows = $query->fetchAll(PDO::FETCH_ASSOC);
+    if (count($rows) !== 1 || !athleteEmailTrustCanReset($pdo, (int)$rows[0]['id'], $identifier)) {
+        return null;
+    }
+    return (string)$rows[0]['login_key'];
+}
+
 /** @return array<string,mixed>|null */
 function childAccessAuthenticate(PDO $pdo, string $login, string $password): ?array
 {

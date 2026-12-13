@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Integration;
@@ -105,7 +106,7 @@ final class ChildAccessTest extends TestCase
         $pdo->exec('CREATE TABLE training_closure_revisions(id INTEGER,training_id INTEGER,actual_date TEXT,snapshot_json TEXT,version INTEGER,closed_at TEXT,closed_by INTEGER)');
         $insert = $pdo->prepare('INSERT INTO training_closure_revisions VALUES(?,?,?, ?,?,CURRENT_TIMESTAMP,1)');
         foreach ([[1, 1, [10], 1], [2, 1, [11], 2], [3, 2, [11], 1]] as [$id, $trainingId, $participants, $version]) {
-            $insert->execute([$id, $trainingId, '2026-08-01', json_encode(['training_id'=>$trainingId, 'participant_ids'=>$participants]), $version]);
+            $insert->execute([$id, $trainingId, '2026-08-01', json_encode(['training_id' => $trainingId, 'participant_ids' => $participants]), $version]);
         }
         $pdo->exec("INSERT INTO training_closures VALUES(1,'closed',1),(2,'closed',3)");
         $anna = \childAccessOverview($pdo, 1);
@@ -158,13 +159,33 @@ final class ChildAccessTest extends TestCase
         return $pdo;
     }
 
+    public function testLoginByVerifiedAddressAndNameSharesOneKeyAndRejectsAmbiguousAliases(): void
+    {
+        $pdo = $this->fullDatabase();
+        $pdo->exec('ALTER TABLE sportovci ADD COLUMN email TEXT');
+        $pdo->exec("UPDATE sportovci SET email='anna@example.org' WHERE id=10");
+        $pdo->exec('CREATE TABLE athlete_email_trust(sportovec_id INTEGER,access_account_id INTEGER,email_hash TEXT,state TEXT,auto_created INTEGER)');
+        $pdo->prepare("INSERT INTO athlete_email_trust VALUES(10,1,?,'trusted',1)")->execute([hash('sha256', 'anna@example.org')]);
+        self::assertSame('anna', \childAccessLoginKey($pdo, ' ANNA '));
+        self::assertSame('anna', \childAccessLoginKey($pdo, ' ANNA@example.org '));
+        self::assertNull(\childAccessAuthenticate($pdo, 'anna', 'wrong'));
+        self::assertSame(10, (int)\childAccessAuthenticate($pdo, 'anna', 'BezpecneHeslo123!')['sportovec_id']);
+        $pdo->exec("UPDATE sportovci SET email='anna@example.org' WHERE id=11");
+        self::assertNull(\childAccessLoginKey($pdo, 'anna@example.org'));
+        $pdo->exec("UPDATE sportovci SET email='new@example.org' WHERE id=10");
+        self::assertNull(\childAccessLoginKey($pdo, 'new@example.org'));
+        $pdo->exec("UPDATE child_access_accounts SET login_key='new@example.org' WHERE id=2");
+        self::assertSame('new@example.org', \childAccessLoginKey($pdo, 'new@example.org'));
+    }
+
     private function fullDatabase(): PDO
     {
         $pdo = $this->baseDatabase();
         $migration = require dirname(__DIR__, 2) . '/migrations/20260804190000_child_access_accounts.php';
         $migration['up']($pdo);
         $hash = password_hash('BezpecneHeslo123!', PASSWORD_DEFAULT);
-        $insert = $pdo->prepare("INSERT INTO child_access_accounts(sportovec_id,login_name,login_key,password_hash,active,session_version,password_changed_at,created_by_trainer_id) VALUES(?,?,?,?,1,1,CURRENT_TIMESTAMP,1)");
+        $insert = $pdo->prepare("INSERT INTO child_access_accounts(sportovec_id,login_name,login_key,password_hash,active,session_version,"
+            . "password_changed_at,created_by_trainer_id) VALUES(?,?,?,?,1,1,CURRENT_TIMESTAMP,1)");
         $insert->execute([10, 'anna', 'anna', $hash]);
         $insert->execute([11, 'bara', 'bara', $hash]);
 
@@ -186,7 +207,8 @@ final class ChildAccessTest extends TestCase
         $pdo->exec('INSERT INTO trenink_sportovec VALUES(1,10),(2,11)');
 
         $pdo->exec('CREATE TABLE shop_orders(id INTEGER PRIMARY KEY,public_code TEXT,status TEXT,payment_status TEXT,placed_at TEXT)');
-        $pdo->exec('CREATE TABLE shop_order_items(id INTEGER PRIMARY KEY,order_id INTEGER,beneficiary_sportovec_id INTEGER,product_name_snapshot TEXT,quantity INTEGER,line_amount_minor INTEGER,currency TEXT)');
+        $pdo->exec('CREATE TABLE shop_order_items(id INTEGER PRIMARY KEY,order_id INTEGER,beneficiary_sportovec_id INTEGER,'
+            . 'product_name_snapshot TEXT,quantity INTEGER,line_amount_minor INTEGER,currency TEXT)');
         $pdo->exec("INSERT INTO shop_orders VALUES(1,'A01','paid','paid','2026-08-01'),(2,'B01','paid','paid','2026-08-02')");
         $pdo->exec("INSERT INTO shop_order_items VALUES(1,1,10,'Anna kroužek',1,10000,'CZK'),(2,2,11,'Bára kurz',1,20000,'CZK')");
         return $pdo;

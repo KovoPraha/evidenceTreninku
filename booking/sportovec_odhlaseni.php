@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/session_security.php';
@@ -36,5 +37,5 @@ if ($accessAccountId !== false && childAccessIdentity($pdo, (int)$accessAccountI
     }
 }
 app_session_destroy();
-header('Location: sportovec_prihlaseni.php', true, 303);
+header('Location: prihlaseni.php?sportovec=1', true, 303);
 exit;

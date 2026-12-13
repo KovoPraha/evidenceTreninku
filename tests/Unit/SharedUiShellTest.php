@@ -308,7 +308,7 @@ final class SharedUiShellTest extends TestCase
         'admin_dashboard.php', 'auditlog/seznam.php', 'booking/eshop.php',
         'booking/kalendar.php', 'booking/krouzky.php', 'booking/moje_objednavky.php',
         'booking/moje_osoby.php', 'booking/muj_sport.php', 'booking/prihlaseni.php',
-        'booking/registrace.php', 'booking/sportovec_prihlaseni.php',
+        'booking/registrace.php', // Athlete sign-in now uses the shared prihlaseni.php entry.
         'booking/sportovni_prehled.php', 'booking/treninky.php', 'booking/velodrom.php',
         'club_programs_admin.php', 'cviky.php', 'duplikovat_trenink.php',
         'edit_trenink.php', 'eshop_admin.php', 'eshop_catalog_publication_admin.php',
