@@ -1,5 +1,15 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-ASSISTANT-01
+
+KONCEPT · 13. 12. 2026 · [Trenérský zápisník a asistent sportovce](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01).
+Vlastník zadavatel KIS, větev `codex/kis-coach-notebook-20261213`,
+worktree `Documents/Codex/kis-coach-notebook-20261213`. Jen rozbor a návrh.
+Individuální plány v Intervals, společné v KIS, vlastní knihy a články.
+Další krok je projít modelový diktát a určit způsob potvrzení a sdílení.
+Závislosti zahrnují svěření sportovce, oddělení soukromých poznámek a dostupnost
+zdrojů. Implementace, pilot a aktivace NOT RUN.
+
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
@@ -42,7 +52,7 @@ KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojen�
 
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
-TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok zelené CI po opravě JWT auditu a chráněná konfigurace. Provoz NOT RUN.
+TRAINING-TELEGRAM-01 v7 · [Postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026) pro jediného vlastníka. Oba PR sloučeny, před dalším krokem ověřit párování a stav podle [CURRENT](CURRENT_STATE.md).
 
 ## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
@@ -52,7 +62,7 @@ Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
 Revize v5: API plans/plan/submit/read, vlastní plán, skutečná docházka a hlasový průvodce.
 Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a oddělený Whisper.
 V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
-produkční nasazení, aktivace a pilot NOT RUN.
+v době ověření v5 produkční nasazení, aktivace a pilot NOT RUN.
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 

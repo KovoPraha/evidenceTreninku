@@ -1,5 +1,14 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-13-KIS-ASSISTANT-01
+
+Vlastník určil individuální plány v Intervals, společné tréninky v KIS, první
+rozsah pro své sportovce a využití vlastních knih a článků. Prioritou diskuse
+je [trenérský zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01). Samostatný pokyn pro sportovce
+navrhujeme kvůli důvěrnosti trenérských postřehů a dohledatelnosti oprav.
+Způsob publikace, volba modelu a případný záznam rozhovoru zůstávají otevřené.
+Oprávnění zahrnuje koncept a dokumentaci.
+
 ## D2026-12-13-KIS-ADMIN-UX
 
 **SCHVÁLENO vlastníkem 13. 12. 2026.** Realizovat [celý návrh](KIS_ADMIN_UX_2026-12-13.md) a po ověření vydat přes chráněné workflow pro následný test vlastníkem. Zachovat oddělení pracovních pozic. Bez importů, zásahů do živých účtů a rozesílek.
