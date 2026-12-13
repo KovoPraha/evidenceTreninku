@@ -416,6 +416,7 @@ echo('        <div><h1 class="h4 mb-0"><i class="bi bi-people me-2 text-primary"
     'přihlašovat.</div></div>
 ');
 ?>        <a href="pracovni_pozice.php" class="btn btn-outline-secondary btn-sm">Rozcestník členů</a>
+        <a href="mail_admin.php" class="btn btn-outline-secondary btn-sm">Prověřit e-mail podle reference</a>
     </div>
 
     <div class="alert alert-warning">
@@ -869,7 +870,7 @@ endforeach;
 
                                         'maxlength="1000" required placeholder="Podklad ověření"></div>
 ');
-    ?>                                <div class="col-2 d-grid"><button class="btn btn-sm btn-success">Schválit</button></div>
+    ?>                                <div class="col-2 d-grid"><button class="btn btn-sm btn-success">Schválit propojení účtu s osobou</button></div>
                             </form>
                         <?php else:
                             ?>
@@ -1057,7 +1058,7 @@ endforeach;
         .
                                             'maxlength="1000" required placeholder="Alespoň 10 znaků"></div>
 ');
-    ?>                                        <div class="col-lg-2 d-grid"><button class="btn btn-sm btn-primary">Zařadit sportovce</button></div>
+    ?>                                        <div class="col-lg-2 d-grid"><button class="btn btn-sm btn-primary">Potvrdit zařazení do soupisky</button></div>
                                     </form>
                                 <?php else:
                                     ?>
@@ -1066,7 +1067,7 @@ endforeach;
                                     ?><input type="hidden" name="action" value="review_assignment"><input type="hidden" name="request_id" value="<?=
 
                                                                             (int)$claim['id']
-                                    ?>"><button class="btn btn-sm btn-outline-primary">Zařadit sportovce</button></form>
+                                    ?>"><button class="btn btn-sm btn-outline-primary">Vybrat soupisku</button></form>
                                 <?php
                                 endif;
     ?>
@@ -1265,7 +1266,7 @@ if ($accountTotal === 0):
                             <div class="form-label">Vybraný veřejný účet</div>
                             <p id="identity-account-selected" class="form-control mb-2 text-break" data-account-selected-label></p>
                             <button type="button" class="btn btn-sm btn-outline-secondary"
-                                    aria-describedby="identity-account-selected" data-account-change>Změnit účet</button>
+                                    aria-describedby="identity-account-selected" data-account-change>Vybrat jiný účet</button>
                         </div>
                     </div>
 <?php

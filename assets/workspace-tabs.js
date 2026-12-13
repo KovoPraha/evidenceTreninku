@@ -137,11 +137,6 @@
     all(selector).filter(el => el.textContent.trim() === old).forEach(el => {el.textContent = label;});
   }
   const actionLabels = {
-    eshop_identity_admin: {
-      assign_registration: ['Zařadit sportovce', 'Potvrdit zařazení do soupisky'],
-      review_assignment: ['Zařadit sportovce', 'Vybrat soupisku'],
-      approve_claim: ['Schválit', 'Schválit propojení účtu s osobou']
-    },
     member_charges_admin: {
       confirm_refund: ['Potvrdit', 'Zaznamenat vrácení peněz'],
       correct: ['Uložit', 'Uložit opravu předpisu'],
@@ -152,9 +147,7 @@
   for (const [action, [old, label]] of Object.entries(actionLabels[file] || {})) {
     rename('form:has(input[value="' + action + '"]) button', old, label);
   }
-  if (file === 'eshop_identity_admin') rename('[data-account-change]', 'Změnit účet', 'Vybrat jiný účet');
   if (file === 'eshop_order_expiry_admin') rename('button', 'Expirovat vybrané', 'Ukončit vybrané objednávky a uvolnit rezervace');
-  if (file === 'roster_messages_admin') rename('button', 'Zařadit', 'Zařadit zprávu k odeslání');
 
   // Only enhance existing siblings. Keep the actual nodes, including validation and draft state.
   function tabs(root, groups, initial, before) {
@@ -299,14 +292,9 @@
     all('a[href="#create-card"]',root).forEach(a => {a.hidden = true;});
     all('a[href*="sportovec_karta.php?"]',root).forEach(a => {
       if (!a.closest('td')) return;
-      if (one('.bi-person-vcard', a)) {a.remove();return;}
       const u = new URL(a.href);
       for (const [k,v] of params) if (!['edit_id','sportovec_id'].includes(k)) u.searchParams.set('list_' + k, v);
       a.href = u;
-    });
-    all('.edit-btn',root).forEach(a => {
-      a.textContent = a.title = 'Upravit osobní údaje';
-      a.removeAttribute('aria-label');
     });
     return;
   }

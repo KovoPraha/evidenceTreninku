@@ -35,9 +35,9 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
     }
     $nonce = publicShellH(app_csp_nonce());
     ?>
-    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213b">
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213c">
     <script nonce="<?=$nonce?>">document.body.classList.add('app-admin-shell');</script>
-    <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213b"></script>
+    <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213c"></script>
     <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appAdminSidebar" aria-label="Pracovní nabídka"
       data-post="<?=in_array($_POST['action'] ?? '', ['create','preview','enqueue'], true) ? 'new' : ''?>"
       data-document="<?=publicShellH($document)?>" data-position="<?=publicShellH($position)?>" data-route="<?=publicShellH($route)?>">
