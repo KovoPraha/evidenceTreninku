@@ -596,7 +596,7 @@ function staffRouteOwners(): array
         'catalog_manager' => ['eshop_produkt_novy_admin.php','eshop_produkt_stahnout_admin.php','eshop_varianta_admin.php'],
 
 
-        'order_operator' => ['shop_stock_document.php'],
+        'order_operator' => ['shop_stock_document.php', 'mail_admin.php'],
         'finance_manager' => [
             'accounting_export_download.php','accounting_document_download.php',
             'financial_decision_file.php',
@@ -655,6 +655,7 @@ function staffRouteDelegates(): array
         'bar/receipt.php' => ['bar_admin'],
         'season_preparation_admin.php' => ['sports_lead'],
         'club_communication_admin.php' => ['registrar','order_operator'],
+        'mail_admin.php' => ['registrar','system_admin'],
         'club_rewards_admin.php' => ['coach','sports_lead'],
         'medical_clearance_status.php' => ['sports_lead','registrar'],
         'medical_activity_admin.php' => ['sports_lead','registrar'],

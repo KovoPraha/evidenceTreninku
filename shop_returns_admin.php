@@ -261,9 +261,11 @@ Vratky, výměny a reklamace</h1>
 <h2 class="h5">
 Objednávka <?=srH($returnOrder['public_code'])?></h2>
 <p>
+<?php if ($position === 'order_operator'): ?>
 <a href="eshop_fulfillment_admin.php?order_id=<?=(int)$returnOrder['id']?>">
 Zpět na předání této objednávky</a>
- · <a href="shop_returns_admin.php">
+<?php endif; ?>
+<a href="shop_returns_admin.php">
 Všechny vratkové případy</a>
 </p>
 <?php endif;?>
@@ -272,8 +274,12 @@ Požadavek zákazníka, fyzické převzetí, posouzení kusů a peněžní řeš
 její uznání. Lhůtu zadá obsluha podle schválené metodiky.</p>
 
 <p>
+<?php if ($position === 'order_operator'): ?>
 <a href="eshop_orders_admin.php">
 Objednávky a výdej</a>
+<?php else: ?>
+Výdej ověří zákaznická péče podle čísla objednávky.
+<?php endif; ?>
 <?php if ($position === 'finance_manager'):?>
  · <a href="accounting_adjustments_admin.php">
 Opravné doklady a peněžní vratky</a>
@@ -365,8 +371,12 @@ if ($cases === []):?>
 <?php foreach ($cases as $c):$snapshot = json_decode($c['original_snapshot_json'], true);?>
 <article class="card card-body mb-3" id="case-<?=(int)$c['id']?>">
 <p>
+<?php if ($position === 'order_operator'): ?>
 <a href="eshop_fulfillment_admin.php?order_id=<?=(int)$c['order_id']?>">
 Objednávka <?=srH($c['order_public_code'] ?? ('#'.$c['order_id']))?></a>
+<?php else: ?>
+Objednávka <?=srH($c['order_public_code'] ?? ('#'.$c['order_id']))?>
+<?php endif; ?>
 </p>
 <h3 class="h5">
 #<?=(int)$c['id']?> <?=srH($labels[$c['request_type']])?> · <?=srH($snapshot['label'].' / '.$snapshot['sku'])?> · <?=(int)$c['quantity']?>
@@ -374,13 +384,22 @@ Objednávka <?=srH($c['order_public_code'] ?? ('#'.$c['order_id']))?></a>
 <p>
 <strong>
 <?=srH($labels[$c['state']])?></strong>
- · <?=srH($labels[$c['physical_state']])?> · <?=srH($labels[$c['disposition']])?><br>
+</p>
+<dl class="row">
+<dt class="col-sm-4">Zboží · péče a sklad</dt>
+<dd class="col-sm-8"><?=srH($labels[$c['physical_state']])?> · <?=srH($labels[$c['disposition']])?></dd>
+<dt class="col-sm-4">Peníze · hospodář</dt>
+<dd class="col-sm-8"><?=srH($labels[$c['finance_state']])?></dd>
+<dt class="col-sm-4">Opravný doklad · hospodář</dt>
+<dd class="col-sm-8"><?= $c['correction_document_id'] ? '#' . (int)$c['correction_document_id'] : 'Není připojen' ?></dd>
+</dl>
+<p>
 Odpovídá <?=srH($c['owner_name'])?> · další termín <strong>
 <?=srH($c['next_due_on'])?></strong>
  · <?=srH($c['contact_path'])?><br>
 <?=srH($c['customer_request'])?><br>
 Metodika: <?=srH($c['policy_evidence'])?><br>
-Původní hodnota <?=srH(number_format((int)$c['original_amount_minor'] / 100, 2, ',', ' '))?> Kč · účetní stav: <?=srH($labels[$c['finance_state']])?></p>
+Původní hodnota <?=srH(number_format((int)$c['original_amount_minor'] / 100, 2, ',', ' '))?> Kč</p>
 
 <?php if ($c['exchange_variant_id']):?>
 <p>

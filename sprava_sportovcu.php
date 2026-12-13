@@ -202,7 +202,7 @@ if ($editId > 0) {
     }
 }
 
-// ── Filtr ────────────────────────────────────────────────────────────────────
+// Filtr
 [
     'q' => $q, 'stavFilter' => $stavFilter, 'kisFilter' => $kisFilter,
     'sort' => $sort, 'dir' => $dir, 'perPage' => $perPage, 'page' => $page,
@@ -237,7 +237,7 @@ function sortLink(string $key, string $label): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Správa sportovců – Evidence</title>
+    <title>Evidence členů · KIS</title>
 <?php echo '    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="styles'
  . 'heet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigi'
  . 'n="anonymous">
@@ -266,7 +266,7 @@ function sortLink(string $key, string $label): string
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
                 <h1 class="fw-semibold fs-5 mb-0">
-                    <i class="bi bi-person-lines-fill me-2 opacity-75"></i>Správa sportovců
+                    <i class="bi bi-person-lines-fill me-2 opacity-75"></i>Evidence členů
                 </h1>
                 <div class="opacity-75 small">Osobní údaje, adresy, kontakty, rodiče a původní evidence KIS.</div>
             </div>
@@ -312,7 +312,7 @@ function sortLink(string $key, string $label): string
         <div class="col-6 col-md-3">
             <div class="stat-card bg-white">
                 <div class="stat-val text-info"><?= $kisAktivniCount ?></div>
-                <div class="stat-label"><i class="bi bi-person-check me-1"></i>KIS aktivni</div>
+                <div class="stat-label"><i class="bi bi-person-check me-1"></i>KIS aktivní</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
@@ -333,18 +333,18 @@ function sortLink(string $key, string $label): string
             <form method="GET" class="d-flex gap-2 align-items-center flex-wrap">
                 <i class="bi bi-search text-muted"></i>
                 <input type="text" name="q" class="form-control form-control-sm" style="max-width: 320px;" aria-label="Hledat sportovce"
-                       placeholder="Hledat příjmení, jméno, UCI ID, email…" value="<?= h($q) ?>">
+                       placeholder="Hledat příjmení, jméno, UCI ID, e-mail…" value="<?= h($q) ?>">
                 <select name="stav" class="form-select form-select-sm" style="max-width: 190px;" aria-label="Filtrovat podle stavu">
-                    <option value="">Vsechny stavy</option>
-                    <option value="aktivni" <?= $stavFilter === 'aktivni' ? 'selected' : '' ?>>Aktivni</option>
-                    <option value="cekajici" <?= $stavFilter === 'cekajici' ? 'selected' : '' ?>>Cekajici</option>
-                    <option value="neaktivni" <?= $stavFilter === 'neaktivni' ? 'selected' : '' ?>>Neaktivni</option>
+                    <option value="">Všechny stavy</option>
+                    <option value="aktivni" <?= $stavFilter === 'aktivni' ? 'selected' : '' ?>>Aktivní</option>
+                    <option value="cekajici" <?= $stavFilter === 'cekajici' ? 'selected' : '' ?>>Čekající</option>
+                    <option value="neaktivni" <?= $stavFilter === 'neaktivni' ? 'selected' : '' ?>>Neaktivní</option>
                     <option value="archiv" <?= $stavFilter === 'archiv' ? 'selected' : '' ?>>Archiv</option>
-                    <option value="manualni" <?= $stavFilter === 'manualni' ? 'selected' : '' ?>>Rucni stav</option>
+                    <option value="manualni" <?= $stavFilter === 'manualni' ? 'selected' : '' ?>>Ručně nastavený stav</option>
                 </select>
                 <select name="kis" class="form-select form-select-sm" style="max-width: 210px;" aria-label="Filtrovat podle KIS">
-                    <option value="">KIS filtr</option>
-                    <option value="kis_aktivni" <?= $kisFilter === 'kis_aktivni' ? 'selected' : '' ?>>KIS aktivni</option>
+                    <option value="">Další filtry</option>
+                    <option value="kis_aktivni" <?= $kisFilter === 'kis_aktivni' ? 'selected' : '' ?>>KIS aktivní</option>
                     <option value="dluh" <?= $kisFilter === 'dluh' ? 'selected' : '' ?>>Dluh &gt; 0</option>
                     <option value="bez_skupiny" <?= $kisFilter === 'bez_skupiny' ? 'selected' : '' ?>>Bez skupiny</option>
                     <option value="mimo_import" <?= $kisFilter === 'mimo_import' ? 'selected' : '' ?>>Mimo import</option>
@@ -384,9 +384,9 @@ function sortLink(string $key, string $label): string
             <?= csrf_field() ?>
             <div class="p-2 border-bottom bg-light d-flex gap-2 align-items-center flex-wrap">
                 <button type="submit" class="btn btn-sm btn-outline-primary">
-                    <i class="bi bi-check2-square me-1"></i>Hromadne akce
+                    <i class="bi bi-check2-square me-1"></i>Hromadné akce
                 </button>
-                <span class="text-muted small">Pro úpravu jednoho sportovce klikněte na tužku. Zaškrtávátka slouží pro hromadné akce.</span>
+                <span class="text-muted small">Příjmením otevřete kartu člena. Více lidí zaškrtněte jen pro hromadnou akci.</span>
             </div>
             <p class="d-md-none small text-muted px-2 pt-2 mb-2">Posunutím tabulky do strany zobrazíte další sloupce a akce.</p>
             <div class="table-wrap" role="region" aria-label="Seznam sportovců" tabindex="0">
@@ -440,13 +440,7 @@ function sortLink(string $key, string $label): string
                         <td class="text-nowrap">
                             <a class="btn btn-sm btn-outline-primary edit-btn"
                                href="<?= h(spUrl(['edit_id' => (int)$s['id']])) ?>#edit-card"
-                               title="Upravit" aria-label="Upravit sportovce">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a href="sportovec_karta.php?sportovec_id=<?= (int)$s['id'] ?>"
-                               class="btn btn-sm btn-outline-success" title="Administrační karta člena" aria-label="Administrační karta člena">
-                                <i class="bi bi-person-vcard"></i>
-                            </a>
+                               title="Upravit osobní údaje">Upravit osobní údaje</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

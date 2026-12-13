@@ -404,6 +404,17 @@ function mailAdminUnifiedList(PDO $pdo, array $filters = []): array
         UNION ALL SELECT 'reset_request',0,audience,NULL,outcome,0,NULL,NULL,reason_code,created_at,request_id,identifier_hash FROM password_reset_request_audit WHERE outbox_id IS NULL
         SQL;
     $where = [];
+    $quick = match ($filters['view'] ?? '') {
+        'reset' => "((feed.source='auth' AND feed.kind='reset') OR feed.source='reset_request')",
+        'unsent' => "feed.source IN ('reset_request','verify_request','registration_request')",
+        'sent' => "feed.status='sent'",
+        'pending' => "feed.status IN ('pending','processing')",
+        'failed' => "feed.status='failed'",
+        default => '',
+    };
+    if ($quick !== '') {
+        $where[] = $quick;
+    }
     $params = [];
     if ($source !== '') {
         $where[] = 'feed.source=?';

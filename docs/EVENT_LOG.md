@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+## 13. 12. 2026 · KIS-ADMIN-UX-01
+
+Schváleno pokračování KIS-ADMIN-UX-01. Vývoj zahajuje realizaci a přípravu produkčního vydání. [Postup](KIS_ADMIN_UX_2026-12-13.md).
+
+Pokračování KIS-ADMIN-UX-01 dne 13. 12. 2026. Doplněny záložky pro 39 vstupů. Ukázka 26 záložek ve dvou šířkách PASS. [Kontrola pracovních pozic](verification/kis-admin-ux-20261213/pozice.md) vybrala 12 návazností k ověření. Bez změny aplikace. [Návrh](KIS_ADMIN_UX_2026-12-13.md).
+
+Zahájena čtecí inventura administrace pro nového správce. Po mapování 11 pozic doplněn požadavek na dohledání obnovy hesla u člena. První návrh s 151 volbami po upřesnění vlastníka nahrazuje redukce samostatných voleb a revize popisků. Mapa 153 položek na 39 vstupů ověřená a předaná přes [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md).
+
 - 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Obě cesty párování v izolaci, sestavení APK a kontrola podpisu PASS. Po opravě závislosti se opakuje CI.
 
 - 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) zahájeno po hlášení z telefonu. Vlastník schválil vydání po CI.
@@ -764,3 +772,13 @@ KIS používá serverové vazby Telegram účtů na trenéry; konkrétní vazby 
 nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověření PASS:
 2586 PHP testů / 61021 tvrzení, MariaDB 11.4 souběh, PHPStan, PSR-12,
 15 Node testů, samostatný Whisper build i český WAV/OGG přepis. Provoz NOT RUN.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · První testy aplikace v izolované kopii prošly. Převzít souběžný main a dokončit návaznosti před vydáním.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Místní přepínání 39 vstupů a 111 záložek PASS. Převzat main #621, opraveny nálezy z prvního CI.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Přihlášená kontrola průchodu od seznamu zpět z historie a mobilního hledání PASS. Odstraněna zastaralá nápověda u úprav osoby.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Doplněna poslední chybějící navigace u přístupů sportovců, kontrola tří záložek PASS.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Po průchodu na telefonu opraven přesah původních voleb u objednávek, akcí a kroužků. Opakovaná kontrola šířky 360 px PASS v simulaci.

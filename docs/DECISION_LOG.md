@@ -1,5 +1,13 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-13-KIS-ADMIN-UX
+
+**SCHVÁLENO vlastníkem 13. 12. 2026.** Realizovat [celý návrh](KIS_ADMIN_UX_2026-12-13.md) a po ověření vydat přes chráněné workflow pro následný test vlastníkem. Zachovat oddělení pracovních pozic. Bez importů, zásahů do živých účtů a rozesílek.
+
+Vlastník upřesnil dvoustupňové ovládání. Levé menu podle pozice, nahoře kartotékové záložky souvisejících činností. Přepnutí má zachovat práci a polohu. Prověřit, kde je nutné předání a kde pouze chybí cesta. Jde o návrh bez změny práv. [Návrh](KIS_ADMIN_UX_2026-12-13.md).
+
+KONCEPT. Na pokyn vlastníka vycházet z úkolu pracovníka. Obnovu hesla hledá u člena. Vývoj navrhuje společnou historii s místními vstupy a samostatnými právy pro zásahy. Přesun celého nástroje s kontrolními kopiemi k členům by míchal dohledání a odesílání. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Implementace k rozhodnutí. Vlastník upřesnil prioritu jednoduchosti ovládání. Původní seskupení 151 položek nepřinášelo dostatečnou redukci. Nahradit je malým počtem vstupů a konkrétními úkony až u vybraného záznamu.
+
 ## D2026-12-13-KIS-WIDGET-02
 
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) využije existující párovací kód i v přihlášeném okně. Jediný formulář zachová samostatné identity a jejich oprávnění. Adresa u dvou profilů sama o sobě nedokládá právo k žádnému z nich.
@@ -1230,3 +1238,5 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 Volba: deterministický průvodce místo odhadu účasti; revision plánu proti
 změně během diktování, atomický zápis docházky a původu. Model není autorita
 pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už existují.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · Registrář dostane pouze maskované výsledky vlastní vazby a přesné reference pro veřejné účty. Delegovaný správce jen pracovní referenci. Změny pošty vyžadují původní kontrolu administrátora a pozici objednávek nebo správce systému s nejvyšším oprávněním. Sdílená adresa není vazba.

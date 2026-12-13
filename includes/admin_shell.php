@@ -1,45 +1,98 @@
 <?php
+
 declare(strict_types=1);
 
-require_once __DIR__.'/ui_shell.php';
+require_once __DIR__ . '/ui_shell.php';
+require_once __DIR__ . '/workspace_navigation.php';
 
-/** The same role-filtered menu is used by every staff page. */
-function appAdminSidebar(string $position,string $route,bool $isLocal): void
+function appAdminSidebar(string $position, string $route, bool $isLocal): void
 {
-    $groups=staffPositionMenuGroups($position,$isLocal);
-    $primary=array_fill_keys(staffPositionPrimaryRoutes()[$position]??[],true);
-    $shopPage=str_starts_with($route,'eshop_') && $position==='catalog_manager';
-    $current=$route;
-    if (in_array($route,['eshop_produkt_novy_admin.php','eshop_varianta_admin.php','eshop_produkt_stahnout_admin.php'],true)) $current='eshop_produkt_admin.php';
+    global $pdo;
+    $document = '';
+    if (isset($pdo) && $pdo instanceof PDO && $position === 'order_operator') {
+        $order = match ($route) {
+            'eshop_assisted_sale_admin.php' => (int)($_SESSION['assisted_last_order']['id'] ?? 0),
+            'eshop_fulfillment_admin.php' => (int)($_GET['order_id'] ?? $_POST['order_id'] ?? 0),
+            default => 0,
+        };
+        if ($order > 0) {
+            $document = workspaceOrderDocumentStatus($pdo, $order);
+        }
+    }
+    $areas = workspaceMenu($position, $isLocal);
+    $active = workspaceParentRoute($route);
+    $aliases = workspaceSearchTerms();
+    $current = '';
+    $terms = [];
+    foreach ($areas as $title => $items) {
+        foreach ($items as $item) {
+            $key = $item['route'];
+            $terms[$key] = implode(' ', [$title, $item['alias'] ?? '', $aliases[$key] ?? '', $item['description'] ?? '']);
+            if ($key === $active) {
+                $current = $title;
+            }
+        }
+    }
+    $nonce = publicShellH(app_csp_nonce());
     ?>
-    <script nonce="<?=publicShellH(app_csp_nonce())?>">document.body.classList.add('app-admin-shell');</script>
-    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appAdminSidebar" aria-label="Pracovní nabídka">
-      <div class="offcanvas-header"><strong>Pracovní nabídka</strong><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appAdminSidebar" aria-label="Zavřít nabídku"></button></div>
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213e">
+    <script nonce="<?=$nonce?>">document.body.classList.add('app-admin-shell');</script>
+    <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213e"></script>
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appAdminSidebar" aria-label="Pracovní nabídka"
+      data-post="<?=in_array($_POST['action'] ?? '', ['create','preview','enqueue'], true) ? 'new' : ''?>"
+      data-document="<?=publicShellH($document)?>" data-position="<?=publicShellH($position)?>" data-route="<?=publicShellH($route)?>">
+      <div class="offcanvas-header"><strong>Pracovní nabídka</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appAdminSidebar" aria-label="Zavřít nabídku"></button>
+      </div>
       <div class="offcanvas-body">
-        <a class="app-sidebar-home<?= $route==='pracovni_pozice.php'?' active':'' ?>" href="<?=publicShellH(appUiUrl('pracovni_pozice.php'))?>"><i class="bi bi-grid" aria-hidden="true"></i> Pracovní rozcestník</a>
-        <?php foreach ($groups as $group): $main=[];$advanced=[];
-          foreach ($group['items'] as $item) {if(isset($primary[$item['route']]))$main[]=$item;else $advanced[]=$item;}
-          if ($main===[] && $advanced===[]) continue;
-        ?>
-        <section class="app-sidebar-group">
-          <h2><?=publicShellH($group['label'])?></h2>
-          <?php foreach ($main as $item): appAdminSidebarLink($item,$current); endforeach; ?>
-          <?php if ($advanced!==[]): $open=in_array($current,array_column($advanced,'route'),true); ?>
-          <details<?=$open?' open':''?>><summary>Další nástroje</summary><?php foreach ($advanced as $item): appAdminSidebarLink($item,$current); endforeach; ?></details>
-          <?php endif; ?>
-        </section>
+        <a class="app-sidebar-home<?= $route === 'pracovni_pozice.php' ? ' active' : '' ?>" href="<?=publicShellH(appUiUrl('pracovni_pozice.php'))?>">
+          <?=publicShellH(staffPositionDefinitions()[$position]['label'] ?? 'Pracovní rozcestník')?>
+        </a>
+        <label id="work-search" class="small w-100 my-2" hidden>Najít v této pozici
+          <input type="search" class="form-control form-control-sm" autocomplete="off" placeholder="Název nebo úkol">
+        </label>
+        <section class="app-sidebar-group" id="work-results" aria-live="polite" hidden></section>
+        <section class="app-sidebar-group" id="work-areas">
+        <?php foreach ($areas as $title => $items):
+            $open = $title === $current;
+            ?>
+          <a class="app-sidebar-link<?=$open ? ' active' : ''?>" href="<?=publicShellH(appUiUrl($items[0]['route']))?>"<?=$open ? ' aria-current="location"' : ''?>>
+            <i class="bi bi-<?=publicShellH($items[0]['icon'])?>" aria-hidden="true"></i><span><?=publicShellH($title)?></span>
+          </a>
         <?php endforeach; ?>
-        <?php if ($shopPage): ?><a class="btn btn-primary w-100 mt-3" href="<?=publicShellH(appUiUrl('eshop_produkt_novy_admin.php'))?>"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Přidat produkt</a><?php endif; ?>
+        </section>
+        <details id="work-directory" class="app-sidebar-group">
+          <summary>Všechny úkoly pozice</summary>
+          <?php foreach ($areas as $title => $items): ?>
+          <h2><?=publicShellH($title)?></h2>
+              <?php foreach ($items as $item): ?>
+          <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl($item['route']))?>"
+            data-description="<?=publicShellH($item['description'] ?? '')?>" data-terms="<?=publicShellH($terms[$item['route']])?>"><?=publicShellH($item['label'])?></a>
+              <?php endforeach; ?>
+          <?php endforeach; ?>
+          <?php if ($position === 'finance_manager' && canAccess('jizdy')): ?>
+          <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl('jizdy/seznam.php'))?>" data-terms="Vozidla kniha jízd">Kniha jízd</a>
+          <?php endif; ?>
+        </details>
+        <?php if ($position === 'registrar' && isset($terms['roster_whatsapp_admin.php'])): ?>
+        <a class="app-sidebar-link" href="<?=publicShellH(appUiUrl('roster_whatsapp_admin.php'))?>">WhatsApp soupisek</a>
+        <?php endif; ?>
         <div class="app-sidebar-footer">KOVO Praha · KIS</div>
       </div>
     </aside>
+    <?php if ($current !== '' && count($areas[$current]) > 1): ?>
+    <nav class="work-related" aria-label="<?=publicShellH($current)?>">
+      <details>
+        <summary><?=publicShellH($current)?> · související úkoly</summary>
+        <div>
+        <?php foreach ($areas[$current] as $item): ?>
+            <?php if ($item['route'] !== $route): ?>
+          <a href="<?=publicShellH(appUiUrl($item['route']))?>"><?=publicShellH($item['label'])?></a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        </div>
+      </details>
+    </nav>
+    <?php endif; ?>
     <?php
-}
-
-/** @param array<string,mixed> $item */
-function appAdminSidebarLink(array $item,string $route): void
-{
-    $active=$route===$item['route'];
-    echo '<a class="app-sidebar-link'.($active?' active':'').'" href="'.publicShellH(appUiUrl((string)$item['route'])).'"'.($active?' aria-current="page"':'').'>';
-    echo '<i class="bi bi-'.publicShellH($item['icon']??'circle').'" aria-hidden="true"></i><span>'.publicShellH($item['label']).'</span></a>';
 }

@@ -277,7 +277,7 @@ final class UxAccessibilityWiringTest extends TestCase
     public function testBrowserUatRegressionFixesRemainWired(): void
     {
         $css = (string)file_get_contents($this->root . 'assets/app-ui.css');
-        $trainers = (string)file_get_contents($this->root . 'sprava_treneru.php');
+        $trainers = (string)file_get_contents($this->root . 'includes/staff_access_overview_view.php');
         $plannedTraining = (string)file_get_contents($this->root . 'planovany_trenink_form.php');
         $bookingConfirmation = (string)file_get_contents($this->root . 'booking/rezervovat.php');
         $reservations = (string)file_get_contents($this->root . 'booking/moje_rezervace.php');
@@ -289,9 +289,9 @@ final class UxAccessibilityWiringTest extends TestCase
 
         self::assertStringContainsString('[data-bs-theme="dark"] body {', $css);
         self::assertStringContainsString('background-color: var(--app-page-bg) !important;', $css);
-        self::assertStringContainsString('staff-accounts-table', $trainers);
-        self::assertStringContainsString('data-label="Akce"', $trainers);
-        self::assertStringContainsString('<span class="small">Potvrdit změnu</span>', $trainers);
+        self::assertStringContainsString('id="access-cards"', $trainers);
+        self::assertStringContainsString('id="access-search"', $trainers);
+        self::assertStringContainsString('Upravit přístupy', $trainers);
         self::assertStringContainsString('<h1 class="h4 mb-0">', $plannedTraining);
         self::assertStringContainsString('<h1 class="h5 mb-3">', $bookingConfirmation);
         self::assertStringContainsString('Bez platby</span>', $reservations);

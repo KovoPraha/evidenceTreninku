@@ -6,10 +6,6 @@ if (!isset($trainers, $visibleTrainers, $accessGroups, $definitions, $search, $r
     exit;
 }
 ?>
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-outline-primary" href="sprava_treneru.php"><i class="bi bi-person-plus me-1"></i>Pracovní účty a nový účet</a>
-    <a class="btn btn-outline-secondary" href="bar/permissions.php">Vlastní spotřeba baru</a>
-</div>
 <form method="get" class="card card-body border-0 shadow-sm mb-3" role="search" aria-label="Hledání pracovních účtů">
     <div class="row g-3 align-items-end">
         <div class="col-lg-4"><label class="form-label" for="access-search">Jméno, e-mail nebo #ID</label>

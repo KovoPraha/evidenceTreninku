@@ -37,6 +37,7 @@ final class MailAdminUnifiedTest extends TestCase
         \mailRequestAuditFinish($pdo, $request, 'rejected', 'duplicate_email');
         $feed = \mailAdminUnifiedList($pdo);
         self::assertSame(3, $feed['total']);
+        self::assertSame(0, \mailAdminUnifiedList($pdo, ['view' => 'reset'])['total']);
         self::assertCount(3, $feed['rows']);
         self::assertSame(1, \mailAdminUnifiedList($pdo, ['email' => 'unlisted@example.test'])['total']);
         self::assertSame($request, \mailAdminUnifiedList($pdo, ['reference' => $request])['rows'][0]['reference']);
@@ -111,6 +112,47 @@ final class MailAdminUnifiedTest extends TestCase
         self::assertSame(1, (int)$pdo->query('SELECT COUNT(*) FROM password_reset_tokens')->fetchColumn());
         $resetExpiry = strtotime((string)$pdo->query('SELECT expires_at FROM password_reset_tokens')->fetchColumn() . ' UTC');
         self::assertGreaterThan(time() + 259190, $resetExpiry);
+    }
+
+    public function testResetIncludesUnqueuedRequestsAndLimitsPersonHistoryToOwnedAccounts(): void
+    {
+        require_once dirname(__DIR__, 2) . '/includes/workspace_mail.php';
+        require_once dirname(__DIR__, 2) . '/includes/staff_workspaces.php';
+        $pdo = $this->database();
+        $pdo->exec('ALTER TABLE auth_mail_outbox ADD COLUMN target_type TEXT');
+        $pdo->exec('ALTER TABLE auth_mail_outbox ADD COLUMN target_id INTEGER');
+        $pdo->exec('CREATE TABLE child_access_accounts(id INTEGER, sportovec_id INTEGER)');
+        $pdo->exec('CREATE TABLE account_person_roles(account_id INTEGER, sportovec_id INTEGER, status TEXT, relation_role TEXT, valid_from TEXT, valid_to TEXT)');
+        $pdo->exec("INSERT INTO child_access_accounts VALUES(10,101),(11,102)");
+        $pdo->exec("INSERT INTO account_person_roles VALUES(12,101,'approved','guardian','2020-01-01',NULL)");
+        foreach (['child','child','public','trainer'] as $i => $type) {
+            $pdo->prepare("INSERT INTO auth_mail_outbox VALUES(?,'reset','family@example.test','sent',1,NULL,CURRENT_TIMESTAMP,NULL,CURRENT_TIMESTAMP,?,?)")
+                ->execute([$i + 1, $type, $i + 10]);
+        }
+        $ref = str_repeat('b', 32);
+        $pdo->prepare("INSERT INTO password_reset_request_audit(request_id,audience,outcome,reason_code) VALUES(?,'public','rejected','no_account')")
+            ->execute([$ref]);
+        self::assertSame(5, \mailAdminUnifiedList($pdo, ['view' => 'reset'])['total']);
+        self::assertSame(1, \mailAdminUnifiedList($pdo, ['view' => 'unsent'])['total']);
+        self::assertSame(4, \mailAdminUnifiedList($pdo, ['view' => 'sent'])['total']);
+        try {
+            $_SESSION['staff_positions'] = ['registrar'];
+            $_SESSION['staff_active_position'] = 'registrar';
+            self::assertFalse(\workspaceMailCanManage());
+            $rows = \workspaceAccountMail($pdo, 101, '', 'reset');
+            self::assertCount(1, $rows);
+            self::assertStringNotContainsString('example.test', json_encode($rows, JSON_THROW_ON_ERROR));
+            self::assertSame([], \workspaceAccountMail($pdo, 0, '', 'reset'));
+            self::assertSame('rejected', \workspaceAccountMail($pdo, 0, $ref, 'reset')[0]['status']);
+            $_SESSION['staff_positions'] = ['system_admin'];
+            $_SESSION['staff_active_position'] = 'system_admin';
+            self::assertFalse(\workspaceMailCanManage());
+            self::assertSame([], \workspaceAccountMail($pdo, 0, $ref, 'reset'));
+            $this->expectException(\MailAdminException::class);
+            \workspaceAccountMail($pdo, 101, '', 'reset');
+        } finally {
+            unset($_SESSION['staff_positions'], $_SESSION['staff_active_position']);
+        }
     }
 
     private function database(): PDO
