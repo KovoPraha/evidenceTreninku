@@ -120,7 +120,11 @@
     if (findLink(target) || (target === 'zavod_detail' && position === 'sports_lead')) continue;
     all('a[href*="' + target + '.php"]').forEach(a => {
       if (!a.pathname.endsWith('/' + target + '.php') || a.closest('nav,aside')) return;
-      if (target === 'eshop_fulfillment_admin') {
+      if (target === 'eshop_produkt_admin' && a.parentElement.matches('.small.text-muted')) {
+        a.parentElement.textContent = 'Vyberte produkt stejného typu. Pokud chybí, předejte název a cenu správci katalogu. Po propojení požádejte o zveřejnění produktu před otevřením registrace.';
+      } else if (target === 'eshop_produkt_admin' && one('strong',a)) {
+        a.replaceWith(...a.childNodes);
+      } else if (target === 'eshop_fulfillment_admin') {
         a.href = 'shop_returns_admin.php';
         a.textContent = hint;
       } else {
@@ -526,7 +530,31 @@
       groups['Nová nebo vybraná akce'] = content.splice(content.findIndex(e=>e.id==='editor'),1);
     }
     addTasks(groups);
+    if (file === 'club_program_offers_admin' && groups['Vypsat kroužek'] && groups['Podmínky']) {
+      const annual = one('a[href="club_program_year_offer_admin.php"]',heading);
+      if (annual) {
+        const tools = annual.parentElement;
+        groups['Vypsat kroužek'][0].append(annual);
+        if (tools.matches('div.d-flex') && !one('form',tools) &&
+            all('a',tools).every(a=>Object.values(groups).flat().some(node=>all('a',node).some(link=>link.href===a.href)))) {
+          tools.remove();
+        }
+      }
+    }
     if (file === 'eshop_orders_admin') {
+      const controls = one(':scope > div.d-flex',heading);
+      if (controls && one('a[href="eshop_ppl_admin.php"]',controls) && !one('form',controls)) {
+        const settings = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Dopravci, stavy a e-maily';
+        settings.append(summary);
+        controls.before(settings);
+        const tools = document.createElement('div');
+        tools.className = 'work-choices';
+        all('a',controls).forEach(a=>tools.append(a));
+        settings.append(tools);
+        controls.remove();
+      }
       const ready = document.createElement('div');
       ready.className = 'list-group';
       all('a[href*="eshop_fulfillment_admin.php?order_id="]',root).forEach(a => {
