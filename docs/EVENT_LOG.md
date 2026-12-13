@@ -1,5 +1,18 @@
 # Deník událostí projektu
 
+## 13. 12. 2026 · KIS-ASSISTANT-01
+
+Zahájeno rozpracování [trenérského zápisníku](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01).
+Vlastník upřesnil rozsah na vlastní svěřence a rozdělil odpovědnost kalendářů.
+Ověřeny návaznosti na hlasový zápis a jeho [protokol ze 4. 12.](https://github.com/KovoPraha/klubovy-asistent/blob/main/docs/DEPLOYMENT_2026-12-04.md).
+Původní pilot se nerozšiřuje. Bez čtení osobních údajů a změn provozu.
+Koncept předán v [draft PR #624](https://github.com/KovoPraha/evidenceTreninku/pull/624), kontroly dokumentace PASS. Návrh sdílení
+a souběhu kalendářů čeká na diskusi, bez merge a nasazení.
+
+Ve stejném návrhu vlastník upřesnil převahu TrainingPeaks. Intervals zůstává
+výhled. Modelový pokyn už nepředpokládá načtení parametrů tréninku z API.
+[Upravený koncept](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) počítá s datem a volitelným odkazem.
+
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
 Schváleno pokračování KIS-ADMIN-UX-01. Vývoj zahajuje realizaci a přípravu produkčního vydání. [Postup](KIS_ADMIN_UX_2026-12-13.md).
