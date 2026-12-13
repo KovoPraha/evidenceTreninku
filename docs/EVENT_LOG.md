@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 13. 12. 2026 · AUTH-MAIL-06 uzavřen jako čtecí diagnostika. Dvě obnovy odmítnuty před frontou, shoda s neaktivním veřejným účtem zablokovala výběr sportovce podle e-mailu. [Navigace, provozní výsledek a postup](identity-email-queue.md#auth-mail-06--nedoručená-obnova-a-dohledání-pošty-13-12-2026).
+
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 - 12. 12. 2026 · Připraven [podklad pro testery widgetů](TESTER_KIS_WIDGETY_2026-12-12.md) s instalačními kroky, scénáři přejímky a očekávanými výsledky. [Dokumentační PR #618](https://github.com/KovoPraha/evidenceTreninku/pull/618).

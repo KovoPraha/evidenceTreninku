@@ -11,6 +11,17 @@ Nová funkce je v produkci po [PR #524](https://github.com/KovoPraha/evidenceTre
 - Administrátor může u jednotlivé vhodné zprávy zadat důvod, potvrdit opakování a podle potřeby připojit skutečnou skrytou kopii (BCC). BCC je výchozně vypnutá, po zapnutí nejvýše na 7 dní a platí jen pro výslovně vybranou dosud neodeslanou zprávu. Kopie obsahuje i jednorázový odkaz.
 - Nový ověřovací odkaz a rodičovský či dětský odkaz pro obnovu platí 3 dny. Nově vydaný odkaz pro trenérský reset platí 72 hodin. Opakování starého nebo již přijatého autentizačního e-mailu vydá nový odkaz; starý se nemá dále používat.
 
+## Kde poštu najít
+
+V pracovním rozcestníku přepněte na **Zákaznická péče a objednávky** a otevřete
+**Další agendy a nástroje → Komunikace → Ověření a obnova**. Odkaz vede na
+[Veškerou poštu](https://kis.kovopraha.cz/mail_admin.php). V záložní navigaci
+hledejte **Administrace → E-shop → Veškerá pošta**.
+
+Pro konkrétní obnovu zadejte **Přesný e-mail** nebo **Referenci** a ponechte
+filtry **Oblast** a **Stav** na hodnotě **Všechny**. Zobrazí se zpráva ve frontě
+nebo záznam **Obnova před frontou** s důvodem, proč zpráva nevznikla.
+
 ## Před testem
 
 Použijte pouze vlastní kontrolní rodičovský účet, unikátní testovací adresu a schránku, kterou můžete přečíst včetně spamu. Pro BCC použijte druhou kontrolní schránku pod dohledem administrátora. Má-li testerka jen běžnou roli, provede veřejnou část a referenci předá administrátorovi; přehled, opakování a BCC jsou pouze pro administrátora. Neopakujte skutečné rodičovské ani klubové zprávy kvůli testu. Nynějších 87 selhaných klubových zpráv se nesmí hromadně vrátit do fronty bez rozboru chyby a aktuálnosti.
