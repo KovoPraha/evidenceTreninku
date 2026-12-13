@@ -29,7 +29,13 @@ při souběhu účtů lze adresovat jménem sportovce.
 - Další krok je CI, chráněné vydání webu a přejímka na telefonu.
   Android 0.1.0 automaticky otevírá prohlížeč. V této verzi lze okno zavřít
   a kód zadat v přihlášeném KIS. Aktualizace 0.1.1 otevře prohlížeč pouze
-  na vyžádání. Distribuce vyžaduje původní podpis a chráněné vydání APK.
+  na vyžádání. Sestavení a lint PASS, podpis odpovídá verzi 0.1.0.
+  APK SHA-256 `d86ccaab394990229190be77b9d44e2cf0472dd7dfdedce724de67434135b694`.
+- [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621) · první
+  [audit v CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49136045879/job/151149925642)
+  zastavil vydání na `masterminds/html5` 2.11.0. Cílená aktualizace na
+  2.13.0 prošla místním `composer audit --locked` a `composer validate --strict`.
+  Následuje opakované CI, nasazení webu a distribuce podepsané aktualizace.
 
 **PRODUKČNÍ PILOT AKTIVNÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil implementaci a produkční vydání obou klientů s Android distribucí mimo Google Play. Přihlášená přejímka na telefonech zůstává otevřená. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios), [produkční výsledek](#produkční-výsledek).
 

@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Obě cesty párování v izolaci, sestavení APK a kontrola podpisu PASS. Po opravě závislosti se opakuje CI.
+
 - 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) zahájeno po hlášení z telefonu. Vlastník schválil vydání po CI.
 
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).

@@ -1,6 +1,6 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
-[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci, vydání schváleno po CI.
+[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
