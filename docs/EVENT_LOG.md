@@ -778,3 +778,5 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Místní přepínání 39 vstupů a 111 záložek PASS. Převzat main #621, opraveny nálezy z prvního CI.
 
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Přihlášená kontrola průchodu od seznamu zpět z historie a mobilního hledání PASS. Odstraněna zastaralá nápověda u úprav osoby.
+
+13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Doplněna poslední chybějící navigace u přístupů sportovců, kontrola tří záložek PASS.

@@ -479,10 +479,17 @@
       groups['Plány a tarify'] = [choices('member_fee_plans_admin','monthly_memberships_admin','member_fee_annual_admin')];
       groups['Upomínky'] = [choices('member_charge_reminders_admin')];
     }
+    if (file === 'kis_child_access_admin') {
+      const audit = starts(/^Historie změn/);
+      if (audit) {
+        groups[main] = groups[main].filter(block=>block!==audit);
+        groups['Historie změn'] = [audit];
+      }
+    }
     if (edit.matches('details')) edit.open = true;
     const hasError = one('.alert-danger',root) || one('input[name="preview_fingerprint"]',root);
     const posted = sidebar.dataset.post;
-    tabs(root,addTasks(groups),hasError || posted === 'new' ? title : main,first);
+    tabs(root,addTasks(groups),(hasError && file !== 'kis_child_access_admin') || posted === 'new' ? title : main,first);
     return;
   }
   if (file === 'eshop_events_admin') {
