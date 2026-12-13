@@ -7,7 +7,7 @@ Vlastník návrhu je vývoj KIS, o prioritách rozhoduje vlastník klubu.
 Zadání pokrývá všechny pracovní pozice včetně správy systému. Oprávnění zahrnuje
 analýzu a návrh. Aplikace, data, oprávnění i provoz zůstávají beze změny.
 Větev `codex/kis-admin-ux-20261213`, worktree `kis-admin-ux-1213/evidencePavel`,
-základ `origin/main` na `d5ef90ad`. Předání přes samostatný návrhový PR.
+základ `origin/main` na `d5ef90ad`. Větev pushnuta, [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) otevřený bez merge.
 
 **První změna má odstranit rozhodnutí, která dnes zbytečně dělá pracovník.** Při telefonátu o hesle otevře člena. KIS ukáže, co se stalo s poslední žádostí. Správce nemusí vybírat mezi „Ověření a obnova“, „Fronta e-mailů“, „Stav komunikace“ a „Ruční přístup do KIS“. Vystavení dočasného hesla se nabídne zvlášť až po ověření totožnosti a oprávnění.
 
@@ -141,3 +141,5 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - **PASS, kontrola rozsahu.** Všech 246 cest registru vlastníků existuje. Mimo menu jsou i podřízené formuláře, exporty, obslužné adresy a starší odkazy. Zkontrolovány cíle položek, titulky, přesměrování a vybrané navazující formuláře včetně dvou kořenových stránek `*admin*.php` mimo registr, [pošty](../mail_admin.php) a [celoroční nabídky](../club_program_year_offer_admin.php). Počet sdílených cest sám o sobě neudává počet duplicitních akcí.
 - **NAHRAZENO.** Původní ukázka v `a67a7532` ponechávala 151 voleb. Po upřesnění vlastníka ji nahrazuje slovní návrh omezení voleb, revize konkrétních ovládacích prvků a mapa postupů. Testy původní ukázky nedokládají použitelnost této revize.
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.
+
+**Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Dalším krokem je rozhodnutí vlastníka o první etapě.
