@@ -5,7 +5,8 @@
 KONCEPT · 13. 12. 2026 · [Trenérský zápisník a asistent sportovce](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01).
 Vlastník zadavatel KIS, větev `codex/kis-coach-notebook-20261213`,
 worktree `Documents/Codex/kis-coach-notebook-20261213`. Jen rozbor a návrh.
-Individuální plány v Intervals, společné v KIS, vlastní knihy a články.
+Individuální plány především v TrainingPeaks, Intervals výhledově, společné
+tréninky v KIS. Vlastní knihy a články. První verze bez potřeby synchronizace.
 Další krok je projít modelový diktát a určit způsob potvrzení a sdílení.
 Závislosti zahrnují svěření sportovce, oddělení soukromých poznámek a dostupnost
 zdrojů. [draft PR #624](https://github.com/KovoPraha/evidenceTreninku/pull/624) zveřejněn, bez merge. Implementace, pilot a aktivace NOT RUN.

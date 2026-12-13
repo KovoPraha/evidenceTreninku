@@ -273,7 +273,8 @@ skutečných sportovců, přenos dat, aktivace a pilot nejsou schválené.
 
 ### Co určil trenér
 
-- Individuální tréninky plánuje v Intervals.icu. KIS vede společné tréninky.
+- V současnosti převládá pro individuální plány TrainingPeaks. Intervals.icu
+  je výhled. KIS vede společné tréninky. Přechod ani jeho termín nejsou rozhodnuté.
 - Začíná s vlastními svěřenci. Navrhujeme omezit výběr na aktuální svěření
   a výslovné zařazení do pilotu. Samotná účast na tréninku nestačí.
 - Vysvětlení mají čerpat i z jeho knih a článků.
@@ -283,8 +284,8 @@ skutečných sportovců, přenos dat, aktivace a pilot nejsou schválené.
 ### První samostatná dodávka k diskusi
 
 Trenér u sportovce zachytí postřeh a domluvu, při dalším vhodném setkání
-je znovu uvidí a doplní výsledek. Základ funguje s textem, bez připojených
-Intervals, jazykového modelu i publikace sportovci. Nejdůležitější je připomenout
+je znovu uvidí a doplní výsledek. Základ funguje s textem, bez připojeného
+kalendáře, jazykového modelu i publikace sportovci. Nejdůležitější je připomenout
 správnou věc ve chvíli, kdy ji lze na tréninku ověřit.
 
 **Modelový diktát po společné dráze v neděli 13. 12.**
@@ -298,7 +299,7 @@ správnou věc ve chvíli, kdy ji lze na tréninku ověřit.
 | --- | --- | --- |
 | Pozorování trenéra o ramenou | Autor | Společná dráha 13. 12. v KIS |
 | Sportovec popsal snahu udržet tempo | Autor | Výpověď sportovce, příčinu neznáme |
-| „Ve středu si v posledních dvou úsecích pohlídej uvolněná ramena.“ | Po kontrole jen Adam | Vybraná jednotka 16. 12. v Intervals |
+| „Ve středu si v posledních dvou úsecích pohlídej uvolněná ramena.“ | Po kontrole jen Adam | Středa 16. 12. dle trenéra, odkaz na TrainingPeaks volitelný |
 | Zeptat se, co pomohlo, sledovat z boku | Autor | Společná dráha 18. 12. v KIS |
 
 Téma „Uvolněná ramena při rozjezdu“ drží pohromadě tři různé dny.
@@ -349,17 +350,32 @@ Záznam celého rozhovoru vyžaduje samostatný postup pro informování a oprá
 
 | Otázka | Rozhoduje | Při nejasnosti |
 | --- | --- | --- |
-| Kolik úseků mám jet individuálně? | Aktuální jednotka v Intervals | Rozpor s poznámkou předat trenérovi |
+| Kolik úseků mám jet individuálně? | Platný plán daného jezdce, dnes převážně TrainingPeaks | Bez ověřeného přístupu odkázat na plán, nepotvrzovat čísla |
 | Kdy a kde je společná dráha? | Osobní rozvrh KIS a platná organizace akce | Zrušení má přednost před starší zprávou |
 | Na co se soustředit? | Potvrzený pokyn k jednotce | Po změně plánu posoudit jeho platnost |
 | Proč to děláme? | Doložený záměr trenéra | Obecnou metodiku uvést zvlášť, záměr nedomýšlet |
 | Co jsem odjel? | Dostupná aktivita, zvlášť účast | Nedostupná data neznamenají absenci |
 
 Navrhujeme jediné místo pro změnu dávky. Diktát „místo pěti jen čtyři“
-vytvoří úkol upravit Intervals. Dokud údaje nesouhlasí, asistent nepotvrdí
+vytvoří úkol upravit zdrojový plán. Dokud údaje nesouhlasí, asistent nepotvrdí
 ani jeden počet. Trenér může změnu řešit přímo s jezdcem. Okamžitá výjimka
 v zápisníku by riskovala jiné zadání v telefonu a cyklopočítači. Volba je otevřená.
 
+**Bez připojení.** Vybrat sportovce, den a případně „ráno / odpoledne“
+či vlastní název jednotky. Odkaz na TrainingPeaks je volitelný a sám
+nedokládá obsah. Nic se nemusí přepisovat z externího plánu. U společného
+tréninku lze rovnou vybírat z KIS. Bez ověřeného čtení nelze slíbit detekci
+pozdější změny nebo zrušení v TrainingPeaks. Zobrazit „Podle domluvy s trenérem“
+a datum, u číselných změn vyžádat novou kontrolu trenérem.
+
+[TrainingPeaks uvádí](https://help.trainingpeaks.com/hc/en-us/articles/234441128-TrainingPeaks-API)
+přístup pro schválené vývojáře, bez osobního API, u budoucích plánů nejvýše
+sedm dní dopředu. Oprávnění pro KIS nebylo doloženo. Žádné automatické
+stahování z přihlášeného webu. Případné partnerství je samostatné rozhodnutí.
+
+**Pozdější propojení.** Zdroj individuálního plánu určit pro osobu a období.
+Při přechodu zachovat původ starších záznamů. Při souběhu kalendářů nevybírat
+automaticky novější položku. Určit jeden platný plán pro konkrétní jednotku.
 Vazba nese zdroj, stabilní identifikátor osoby a události, časové pásmo,
 verzi či otisk a čas aktualizace. Datum nestačí při dvou jednotkách za den.
 Společná jízda může mít i individuální předpis. Po potvrzeném propojení zobrazit
@@ -394,8 +410,9 @@ automatické oslovování, rodičovský pohled a rozsah viditelnosti dotazů.
    výběr osoby. Využít izolovaný přepis [klubového asistenta](https://github.com/KovoPraha/klubovy-asistent).
    Nevolat `trainingBotPlannedSubmit`, neměnit docházku, nepřebírat plošné
    čtení ani osobní nástroje Rickyho.
-3. Ověřit [čtecí připojení Intervals](https://www.intervals.icu/api-terms/)
+3. Až při rozhodnutí využívat Intervals ověřit [čtecí připojení](https://www.intervals.icu/api-terms/)
    po sportovcích, odvolání a dostupnost aktivit dle poskytovatele.
+   Tento krok nepodmiňuje bod 4.
 4. Po ověření práv nabídnout potvrzené pokyny v KIS. Poté knihovna, otázky
    a týmové informace. Porovnat lokální model a API na syntetických scénářích
    podle přesnosti, soukromí, odezvy a ceny. Čtení kalendáře a potvrzených
@@ -408,7 +425,7 @@ automatické oslovování, rodičovský pohled a rozsah viditelnosti dotazů.
   skutečně provedených kontrol.
 - Dvě podobná jména, dvě jednotky denně, smíšený diktát ani nejasný zápor
   nevedou k chybnému sdílení. Opakované odeslání nevytvoří duplicitu.
-- Ověřit odvolání, výpadek stanice, revizi plánu, odpojené Intervals,
+- Ověřit odvolání, výpadek stanice, revizi plánu, odpojený i dosud nepřipojený zdroj,
   přesunutý trénink a návrat po absenci. Žádné tiché přepsání plánu či účasti.
 - Prověřit přímý odkaz, hledání, historii, souhrn a odpověď z pohledu svěřence,
   sourozence, rodiče, jiného trenéra a po odebrání svěření. Kontrolovat i vstup

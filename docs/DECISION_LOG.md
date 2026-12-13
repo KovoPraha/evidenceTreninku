@@ -2,8 +2,10 @@
 
 ## D2026-12-13-KIS-ASSISTANT-01
 
-Vlastník určil individuální plány v Intervals, společné tréninky v KIS, první
-rozsah pro své sportovce a využití vlastních knih a článků. Prioritou diskuse
+Vlastník následně upřesnil, že dnes používá převážně TrainingPeaks. Intervals
+je výhledová možnost. Tím opravuje původní předpoklad individuálních plánů
+v Intervals. Návrh proto nevyžaduje API ani přepis plánu. Nadále platí společné
+tréninky v KIS, vlastní svěřenci a využití knih a článků. Prioritou diskuse
 je [trenérský zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01). Samostatný pokyn pro sportovce
 navrhujeme kvůli důvěrnosti trenérských postřehů a dohledatelnosti oprav.
 Způsob publikace, volba modelu a případný záznam rozhovoru zůstávají otevřené.

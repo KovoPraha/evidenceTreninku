@@ -9,6 +9,10 @@ Původní pilot se nerozšiřuje. Bez čtení osobních údajů a změn provozu.
 Koncept předán v [draft PR #624](https://github.com/KovoPraha/evidenceTreninku/pull/624), kontroly dokumentace PASS. Návrh sdílení
 a souběhu kalendářů čeká na diskusi, bez merge a nasazení.
 
+Ve stejném návrhu vlastník upřesnil převahu TrainingPeaks. Intervals zůstává
+výhled. Modelový pokyn už nepředpokládá načtení parametrů tréninku z API.
+[Upravený koncept](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) počítá s datem a volitelným odkazem.
+
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
 Schváleno pokračování KIS-ADMIN-UX-01. Vývoj zahajuje realizaci a přípravu produkčního vydání. [Postup](KIS_ADMIN_UX_2026-12-13.md).
