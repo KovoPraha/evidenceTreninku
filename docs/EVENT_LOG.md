@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+- 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Po [kontrolách hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49137817153) dokončeno [vydání](CURRENT_STATE.md). Živé přesměrování na společný formulář PASS. Přejímka na telefonu NOT RUN.
+
+- 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Po 14 úspěšných kontrolách sloučeno jako `c8675f58`. Upgrade Androidu z 0.1.0 na 0.1.1 v emulátoru PASS.
+
 - 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Obě cesty párování v izolaci, sestavení APK a kontrola podpisu PASS. Po opravě závislosti se opakuje CI.
 
 - 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) zahájeno po hlášení z telefonu. Vlastník schválil vydání po CI.
