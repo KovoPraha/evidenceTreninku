@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -30,7 +31,7 @@ final class UnifiedHomepageWiringTest extends TestCase
         self::assertStringContainsString('booking/velodrom.php', $source);
         self::assertStringContainsString('booking/moje_osoby.php', $source);
         self::assertStringContainsString('booking/muj_sport.php', $source);
-        self::assertStringContainsString('booking/sportovec_prihlaseni.php', $source);
+        self::assertStringContainsString('booking/prihlaseni.php?sportovec=1', $source);
         self::assertStringContainsString('formular.php', $source);
         self::assertStringContainsString('kis_rosters_admin.php', $source);
         self::assertStringContainsString('eshop_orders_admin.php', $source);

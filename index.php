@@ -23,7 +23,7 @@ if ($is_logged_in) {
 }
 $shopUrl      = 'booking/eshop.php';
 $familyUrl    = $is_customer ? 'booking/moje_osoby.php' : 'booking/prihlaseni.php?redirect=moje_osoby.php';
-$athleteUrl   = $is_athlete ? 'booking/muj_sport.php' : 'booking/sportovec_prihlaseni.php';
+$athleteUrl   = $is_athlete ? 'booking/muj_sport.php' : 'booking/prihlaseni.php?sportovec=1';
 if ($is_logged_in && file_exists(__DIR__ . '/includes/funkce.php')) {
     require_once __DIR__ . '/includes/funkce.php';
 }
@@ -36,7 +36,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KOVO Praha – cyklistické kroužky, tréninky a e-shop</title>
-  <?php publicSeoHead('KOVO Praha – cyklistické kroužky, tréninky a e-shop','Cyklistické kroužky pro děti, klubové tréninky, akce, rezervace velodromu a e-shop KOVO Praha.','',appUrl('assets/kovo-praha-logo.png')); ?>
+  <?php publicSeoHead('KOVO Praha – cyklistické kroužky, tréninky a e-shop',
+      'Cyklistické kroužky pro děti, klubové tréninky, akce, rezervace velodromu a e-shop KOVO Praha.', '', appUrl('assets/kovo-praha-logo.png')); ?>
   <?php appUiAssets(); ?>
   <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
     body { background: var(--app-page-bg); }
@@ -68,7 +69,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
     .role-admin { background: #f8d7da; color: #842029; }
     .welcome-card { border: none; border-radius: 12px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: #fff; }
     .welcome-card .badge-date { background: rgba(255,255,255,.15); font-weight: 400; font-size: .85rem; }
-    .portal-hero { position: relative; border: 0; border-radius: 20px; color: #fff; overflow: hidden; background: linear-gradient(115deg,#126ad1 0%,#1964c1 42%,#18386f 100%); box-shadow: 0 18px 45px rgba(24,56,111,.2); }
+    .portal-hero { position: relative; border: 0; border-radius: 20px; color: #fff; overflow: hidden;
+      background: linear-gradient(115deg,#126ad1 0%,#1964c1 42%,#18386f 100%); box-shadow: 0 18px 45px rgba(24,56,111,.2); }
     .portal-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 7px; background: linear-gradient(90deg,#fff 0 86%,#d73548 86% 89%,#fff 89%); }
     .portal-hero .hero-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; opacity: .78; }
     .portal-card { border: 1px solid rgba(24,56,111,.1); border-radius: 16px; box-shadow: 0 8px 26px rgba(24,56,111,.09); transition: transform .15s ease, box-shadow .15s ease; }
@@ -92,7 +94,7 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
       <section class="portal-hero card mb-4">
         <div class="card-body p-4 p-lg-5">
           <div class="row align-items-center g-4">
-            <div class="<?=($is_customer||$is_athlete)?'col-lg-8':'col-12'?>">
+            <div class="<?=($is_customer || $is_athlete) ? 'col-lg-8' : 'col-12'?>">
               <div class="hero-kicker mb-2">TJ Kovo Praha · jeden klubový portál</div>
               <h1 class="display-6 fw-bold mb-3">Vyberte kroužek, termín nebo klubové zboží.</h1>
               <p class="lead mb-4 opacity-75">Vše pro vaši cyklistiku na jednom místě. Najděte další krok bez hledání v systému.</p>
@@ -102,7 +104,7 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
                 <a href="<?= htmlspecialchars($shopUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-light btn-lg"><i class="bi bi-bag me-2"></i>E-shop</a>
               </div>
             </div>
-            <?php if($is_customer||$is_athlete): ?>
+            <?php if ($is_customer || $is_athlete): ?>
             <div class="col-lg-4">
               <div class="p-3 p-lg-4 rounded-4" style="background:rgba(255,255,255,.13)">
                 <?php if ($is_customer): ?>
@@ -145,9 +147,17 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
               <span class="portal-icon bg-primary-subtle text-primary mb-3"><i class="bi bi-people"></i></span>
               <h3 class="h5">Rodina a sportovec</h3>
               <p class="text-muted">Jeden rodičovský účet pro děti, platby, přihlášky, soupisky a tréninky.</p>
-              <a class="portal-link" href="<?= htmlspecialchars($familyUrl, ENT_QUOTES, 'UTF-8') ?>"><span><?= $is_customer ? 'Moje osoby' : 'Přihlášení rodiče' ?></span><i class="bi bi-arrow-right"></i></a>
-              <?php if($is_athlete):?><a class="portal-link" href="<?= htmlspecialchars($athleteUrl, ENT_QUOTES, 'UTF-8') ?>"><span>Můj sport</span><i class="bi bi-arrow-right"></i></a><?php else:?><a class="portal-link" href="booking/sportovec_prihlaseni.php"><span>Přihlášení sportovce</span><i class="bi bi-arrow-right"></i></a><?php endif; ?>
-              <?php if (!$is_customer && !$is_athlete): ?><a class="portal-link" href="booking/registrace.php?purpose=rodina"><span>Vytvořit účet</span><i class="bi bi-arrow-right"></i></a><?php endif; ?>
+              <?php if (!$is_customer && !$is_athlete): ?>
+              <a class="portal-link" href="booking/prihlaseni.php"><span>Přihlásit se do KIS</span><i class="bi bi-arrow-right"></i></a>
+              <a class="portal-link" href="booking/registrace.php?purpose=rodina"><span>Vytvořit účet</span><i class="bi bi-arrow-right"></i></a>
+              <?php else: ?>
+              <a class="portal-link" href="<?= htmlspecialchars($familyUrl, ENT_QUOTES, 'UTF-8') ?>">
+                <span><?= $is_customer ? 'Moje osoby' : 'Přihlášení rodiče' ?></span><i class="bi bi-arrow-right"></i>
+              </a>
+              <a class="portal-link" href="<?= htmlspecialchars($athleteUrl, ENT_QUOTES, 'UTF-8') ?>">
+                <span><?= $is_athlete ? 'Můj sport' : 'Přihlášení sportovce' ?></span><i class="bi bi-arrow-right"></i>
+              </a>
+              <?php endif; ?>
             </div></article>
           </div>
           <div class="col-lg-4">
@@ -170,8 +180,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
         $stmt->execute([$_SESSION['trener_id']]);
         $trenerJmeno = (string)$stmt->fetchColumn();
         $dnes = new DateTime();
-        $czDays = ['Monday'=>'Pondělí','Tuesday'=>'Úterý','Wednesday'=>'Středa',
-                   'Thursday'=>'Čtvrtek','Friday'=>'Pátek','Saturday'=>'Sobota','Sunday'=>'Neděle'];
+        $czDays = ['Monday' => 'Pondělí','Tuesday' => 'Úterý','Wednesday' => 'Středa',
+                   'Thursday' => 'Čtvrtek','Friday' => 'Pátek','Saturday' => 'Sobota','Sunday' => 'Neděle'];
         $dayName = $czDays[$dnes->format('l')] ?? $dnes->format('l');
 
         // ── Dashboard statistiky ──
@@ -251,11 +261,13 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
                     'url'   => 'planovac.php',
                     'icon'  => 'bi-exclamation-triangle-fill',
                     'color' => '#dc3545',
-                    'text'  => $cntNezaevidovane . ' ' . ($cntNezaevidovane === 1 ? 'proběhlý trénink není zaevidován' : ($cntNezaevidovane < 5 ? 'proběhlé tréninky nejsou zaevidovány' : 'proběhlých tréninků není zaevidováno')),
+                    'text'  => $cntNezaevidovane . ' ' . ($cntNezaevidovane === 1 ? 'proběhlý trénink není zaevidován' :
+                        ($cntNezaevidovane < 5 ? 'proběhlé tréninky nejsou zaevidovány' : 'proběhlých tréninků není zaevidováno')),
                     'sub'   => 'Otevřít plánovač a doplnit evidenci',
                 ];
             }
-        } catch (Throwable $e) { /* tabulka nemusí existovat */ }
+        } catch (Throwable $e) { /* tabulka nemusí existovat */
+        }
         try {
             // Žluté rezervace čekající na potvrzení trenérem
             $stB = $pdo->prepare("
@@ -274,7 +286,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
                     'sub'   => 'Potvrdit nebo zamítnout ve správě lekcí',
                 ];
             }
-        } catch (Throwable $e) { /* modul nemusí být aktivní */ }
+        } catch (Throwable $e) { /* modul nemusí být aktivní */
+        }
         if ($is_hlavni) {
             try {
                 $cntDluh = (int)$pdo->query("SELECT COUNT(*) FROM sportovci WHERE kis_neuhrazeno > 0")->fetchColumn();
@@ -283,13 +296,15 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
                         'url'   => 'sprava_sportovcu.php?kis=dluh',
                         'icon'  => 'bi-cash-coin',
                         'color' => '#6f42c1',
-                        'text'  => $cntDluh . ' ' . ($cntDluh === 1 ? 'člen má neuhrazenou platbu v KIS' : ($cntDluh < 5 ? 'členové mají neuhrazené platby v KIS' : 'členů má neuhrazené platby v KIS')),
+                        'text'  => $cntDluh . ' ' . ($cntDluh === 1 ? 'člen má neuhrazenou platbu v KIS' :
+                            ($cntDluh < 5 ? 'členové mají neuhrazené platby v KIS' : 'členů má neuhrazené platby v KIS')),
                         'sub'   => 'Zobrazit dlužníky ve správě sportovců',
                     ];
                 }
-            } catch (Throwable $e) { /* kis sloupce nemusí existovat */ }
+            } catch (Throwable $e) { /* kis sloupce nemusí existovat */
+            }
         }
-      ?>
+        ?>
 
       <!-- Welcome banner -->
       <div class="welcome-card card mb-4 p-3 px-4">
@@ -318,10 +333,22 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
       <section class="mb-4" aria-labelledby="staff-shortcuts-title">
         <h2 id="staff-shortcuts-title" class="h5 mb-3">Co chcete udělat?</h2>
         <div class="row g-3">
-          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="formular.php"><i class="bi bi-plus-square text-primary fs-4"></i><div class="fw-semibold mt-2">Zadat trénink</div><div class="small text-muted">Evidence a účast</div></a></div>
-          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="<?= $is_hlavni ? 'kis_rosters_admin.php' : 'moje_skupiny.php' ?>"><i class="bi bi-people-fill text-success fs-4"></i><div class="fw-semibold mt-2">KIS a soupisky</div><div class="small text-muted"><?= $is_hlavni ? 'Týmy, členství a události' : 'Moje skupiny' ?></div></a></div>
-          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="<?= $is_admin ? 'eshop_orders_admin.php' : 'booking/prihlaseni.php?redirect=eshop.php' ?>"><i class="bi bi-receipt text-warning fs-4"></i><div class="fw-semibold mt-2"><?= $is_admin ? 'Objednávky' : 'E-shop' ?></div><div class="small text-muted"><?= $is_admin ? 'Platby, výdej a storna' : 'Klubová nabídka' ?></div></a></div>
-          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="booking/eshop.php"><i class="bi bi-globe text-info fs-4"></i><div class="fw-semibold mt-2">Veřejný portál</div><div class="small text-muted">Pohled rodiče a zákazníka</div></a></div>
+          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="formular.php">
+            <i class="bi bi-plus-square text-primary fs-4"></i>
+            <div class="fw-semibold mt-2">Zadat trénink</div>
+            <div class="small text-muted">Evidence a účast</div></a></div>
+          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="<?= $is_hlavni ? 'kis_rosters_admin.php' : 'moje_skupiny.php' ?>">
+            <i class="bi bi-people-fill text-success fs-4"></i>
+            <div class="fw-semibold mt-2">KIS a soupisky</div>
+            <div class="small text-muted"><?= $is_hlavni ? 'Týmy, členství a události' : 'Moje skupiny' ?></div></a></div>
+          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="<?= $is_admin ? 'eshop_orders_admin.php' : 'booking/prihlaseni.php?redirect=eshop.php' ?>">
+            <i class="bi bi-receipt text-warning fs-4"></i>
+            <div class="fw-semibold mt-2"><?= $is_admin ? 'Objednávky' : 'E-shop' ?></div>
+            <div class="small text-muted"><?= $is_admin ? 'Platby, výdej a storna' : 'Klubová nabídka' ?></div></a></div>
+          <div class="col-6 col-xl-3"><a class="portal-shortcut" href="booking/eshop.php">
+            <i class="bi bi-globe text-info fs-4"></i>
+            <div class="fw-semibold mt-2">Veřejný portál</div>
+            <div class="small text-muted">Pohled rodiče a zákazníka</div></a></div>
         </div>
       </section>
 
@@ -380,8 +407,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
                 <div class="text-muted small">Žádné tréninky</div>
               <?php else: ?>
                 <?php foreach ($posledniTreninky as $pt):
-                  $ptDt = new DateTime($pt['datum']);
-                ?>
+                    $ptDt = new DateTime($pt['datum']);
+                    ?>
                 <a href="edit_trenink.php?id=<?= (int)$pt['id'] ?>" class="d-flex justify-content-between text-decoration-none text-dark" style="font-size:.82rem;line-height:1.6;">
                   <span><?= htmlspecialchars($ptDt->format('j.n.')) ?> <span class="text-muted"><?= htmlspecialchars($pt['skupiny'] ?: '—') ?></span></span>
                   <span class="text-muted"><?= htmlspecialchars($pt['delka'] ?? '') ?>h</span>
@@ -425,7 +452,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
           </div>
           <div class="flex-grow-1">
             <span class="fw-semibold text-dark">
-              <?= $statPendingPlans ?> <?= $statPendingPlans === 1 ? 'plánovaný trénink čeká' : ($statPendingPlans < 5 ? 'plánované tréninky čekají' : 'plánovaných tréninků čeká') ?> na zadání evidence
+              <?= $statPendingPlans ?> <?= $statPendingPlans === 1 ? 'plánovaný trénink čeká' :
+                      ($statPendingPlans < 5 ? 'plánované tréninky čekají' : 'plánovaných tréninků čeká') ?> na zadání evidence
             </span>
             <span class="text-muted small ms-2">Klikněte pro otevření plánovače</span>
           </div>

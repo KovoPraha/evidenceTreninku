@@ -22,7 +22,7 @@ $people = $familyId > 0 ? familyPortalAuthorizedPeople($pdo, $familyId) : [];
 if ($athleteId > 0 && $familyId < 1) {
     $identity = childAccessIdentity($pdo, $athleteId);
     if (!$identity) {
-        header('Location: sportovec_prihlaseni.php');
+        header('Location: prihlaseni.php?sportovec=1');
         exit;
     }$people = [$identity];
 }

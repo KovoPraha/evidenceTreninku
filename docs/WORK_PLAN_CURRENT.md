@@ -4,6 +4,8 @@
 
 OVĚŘOVÁNÍ · Nová navigace a kontrola pošty v [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje kontrola návazností, CI a vydání. Přihlášená přejímka vlastníkem otevřená.
 
+[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
+
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
 PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) je sloučen v PR #617 a nasazen. Doklad a scénáře v PR #618 z větve `codex/kis-widget-guide-release-proof-20261212` v izolovaném worktree. Další krok je [přihlášená přejímka na telefonech](TESTER_KIS_WIDGETY_2026-12-12.md), zatím NOT RUN.

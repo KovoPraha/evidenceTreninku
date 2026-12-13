@@ -9,7 +9,7 @@ if (!isset($_SESSION['sportovec_pristup_id'])) {
     $anchor = (int)($_GET['rsvp_plan'] ?? 0);
     $destination = bookingAthleteDestination('muj_sport.php' . ($query === '' ? '' : '?' . $query)
         . ($anchor > 0 ? '#training-rsvp-' . $anchor : ''));
-    header('Location: sportovec_prihlaseni.php' . ($destination === 'muj_sport.php' ? '' : '?redirect=' . rawurlencode($destination)));
+    header('Location: prihlaseni.php?sportovec=1' . ($destination === 'muj_sport.php' ? '' : '&redirect=' . rawurlencode($destination)));
     exit;
 }
 require_once dirname(__DIR__) . '/db.php';
@@ -105,7 +105,7 @@ try {
     error_log('Athlete dashboard failed: ' . $exception->getMessage());
     auth_session_clear_identity('child');
     app_session_mark_identity_changed();
-    header('Location: sportovec_prihlaseni.php', true, 303);
+    header('Location: prihlaseni.php?sportovec=1', true, 303);
     exit;
 }
 $person = $overview['person'];

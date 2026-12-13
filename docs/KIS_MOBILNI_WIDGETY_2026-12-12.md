@@ -1,5 +1,42 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
+## KIS-WIDGET-02
+
+13. 12. 2026 · OVĚŘENO V IZOLACI · Marek a vývoj KIS. Větev
+`codex/kis-widget-login-20261213`, worktree `kis-widget-login-20261213/evidencePavel`
+z `d5ef90ad`. Vlastník schválil sloučení a produkční vydání po testech a CI.
+
+Hlášení z Androidu po instalaci pilotu ukázalo dva různé přihlašovací formuláře.
+Přihlášení e-mailem neověřovalo heslo samostatného sportovce. Párování navíc
+vyžadovalo otevření odkazu v prohlížeči, který může mít jinou relaci.
+Cílem je společný formulář s e-mailem i jménem a zadání kódu přímo ve Widgetech.
+Ponechat oddělené role, ověřit vazbu adresy a zachovat odkazy nainstalovaných klientů.
+Akceptace pokrývá sdílenou adresu, omezení pokusů, dočasná hesla, návrat
+na původní párování, unikátní platný kód a odmítnutí kolize, opakování a cizího profilu.
+Obě původní adresy vedou na jediný formulář. Samostatný sportovec může
+použít jméno i jednoznačný ověřený e-mail. Doslovné jméno má přednost před
+aliasem, oba vstupy sdílejí limit účtu. Při shodě hesel a adres lze výslovně
+zvolit jen sportovce. Veřejný účet má jako identifikátor e-mail.
+Pracovní přihlášení zůstává samostatné. Změna se týká přihlášení, obnovu
+při souběhu účtů lze adresovat jménem sportovce.
+
+- PASS · 90 cílených testů, 6 781 tvrzení. Kontroly PHPStan pěti souborů,
+  PHP stylu, dokumentace, otisků formulářů a git diff --check prošly.
+- PASS · Izolované HTTP se SQLite, neaktivní veřejný účet a aktivní sportovec
+  se shodnou adresou. E-mail → kód v přihlášeném okně i jméno → původní
+  odkaz z aplikace dokončily připojení včetně ověření stavu přes API.
+  Starší odkaz zachoval cílové párování. Testovací účty jsou syntetické.
+- Další krok je CI, chráněné vydání webu a přejímka na telefonu.
+  Android 0.1.0 automaticky otevírá prohlížeč. V této verzi lze okno zavřít
+  a kód zadat v přihlášeném KIS. Aktualizace 0.1.1 otevře prohlížeč pouze
+  na vyžádání. Sestavení a lint PASS, podpis odpovídá verzi 0.1.0.
+  APK SHA-256 `d86ccaab394990229190be77b9d44e2cf0472dd7dfdedce724de67434135b694`.
+- [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621) · první
+  [audit v CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49136045879/job/151149925642)
+  zastavil vydání na `masterminds/html5` 2.11.0. Cílená aktualizace na
+  2.13.0 prošla místním `composer audit --locked` a `composer validate --strict`.
+  Následuje opakované CI, nasazení webu a distribuce podepsané aktualizace.
+
 **PRODUKČNÍ PILOT AKTIVNÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil implementaci a produkční vydání obou klientů s Android distribucí mimo Google Play. Přihlášená přejímka na telefonech zůstává otevřená. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios), [produkční výsledek](#produkční-výsledek).
 
 Pracovní větev `codex/kis-mobile-widgets-concept-20261212`, základ `13fd4776`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-widgets-20261212/evidencePavel`. Souvisí s [mobilním webem KIS](KIS_MOBILNI_AUDIT_2026-12-08.md) a [účastí na tréninku a náhradami](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md). Společný zdroj dat a pravidel zůstává v KIS.

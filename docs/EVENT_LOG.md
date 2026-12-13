@@ -8,6 +8,10 @@ Pokračování KIS-ADMIN-UX-01 dne 13. 12. 2026. Doplněny záložky pro 39 vstu
 
 Zahájena čtecí inventura administrace pro nového správce. Po mapování 11 pozic doplněn požadavek na dohledání obnovy hesla u člena. První návrh s 151 volbami po upřesnění vlastníka nahrazuje redukce samostatných voleb a revize popisků. Mapa 153 položek na 39 vstupů ověřená a předaná přes [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md).
 
+- 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Obě cesty párování v izolaci, sestavení APK a kontrola podpisu PASS. Po opravě závislosti se opakuje CI.
+
+- 13. 12. 2026 · [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) zahájeno po hlášení z telefonu. Vlastník schválil vydání po CI.
+
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 - 12. 12. 2026 · Připraven [podklad pro testery widgetů](TESTER_KIS_WIDGETY_2026-12-12.md) s instalačními kroky, scénáři přejímky a očekávanými výsledky. [Dokumentační PR #618](https://github.com/KovoPraha/evidenceTreninku/pull/618).

@@ -50,7 +50,7 @@ final class AuthWiringTest extends TestCase
         self::assertStringNotContainsString('auth_rate_limit_record_failure', $public);
         self::assertStringContainsString('catch (Throwable $exception)', $public);
         self::assertStringContainsString('auth_session_bind_public_user', $public);
-        self::assertStringContainsString('Nesprávný email nebo heslo.', $public);
+        self::assertStringContainsString('Nesprávný e-mail, přihlašovací jméno nebo heslo.', $public);
         self::assertStringContainsString('Příliš mnoho pokusů o přihlášení.', $trainer);
         self::assertStringContainsString('Příliš mnoho pokusů o přihlášení.', $public);
     }

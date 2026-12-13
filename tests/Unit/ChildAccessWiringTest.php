@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -36,7 +37,10 @@ final class ChildAccessWiringTest extends TestCase
 
     public function testLoginIsRateLimitedAndClearsHigherPrivilegeIdentities(): void
     {
-        $login = $this->source('booking/sportovec_prihlaseni.php');
+        $alias = $this->source('booking/sportovec_prihlaseni.php');
+        self::assertStringContainsString('bookingAthleteDestination', $alias);
+        self::assertStringContainsString('Location: prihlaseni.php?', $alias);
+        $login = $this->source('booking/prihlaseni.php');
         self::assertStringContainsString("\$scope = 'athlete_login';", $login);
         self::assertStringContainsString('auth_rate_limit_reserve_attempt', $login);
         self::assertStringContainsString("auth_session_clear_identity('trainer')", $login);

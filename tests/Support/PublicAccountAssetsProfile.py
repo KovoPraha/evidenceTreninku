@@ -134,7 +134,10 @@ try:
         shutil.copytree(root/name,baseline_root/name)
     for route in routes:
         before = subprocess.check_output(['git', 'show', base + ':' + route], cwd=root)
-        if route in {'booking/prihlaseni.php', 'booking/sportovec_prihlaseni.php'}:
+        if route == 'booking/sportovec_prihlaseni.php':
+            # Legacy bookmarks redirect to the shared form in both trees.
+            before = originals[route]
+        if route == 'booking/prihlaseni.php':
             # Compare the same sign-in flows with and without the historical duplicate CSS.
             duplicate = re.findall(rb'^[ \t]*<link href="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.3/'
                                    rb'dist/css/bootstrap\.min\.css"[^>]+>\r?\n', before, flags=re.MULTILINE)
