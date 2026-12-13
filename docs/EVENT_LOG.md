@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 13. 12. 2026 · KIS-ADMIN-UX-01
+
+Zahájena čtecí inventura administrace pro nového správce. Po mapování 11 pozic doplněn požadavek na dohledání obnovy hesla u člena. Hotová mapa všech 153 položek a ukázka v Chrome na 360 a 1 280 px. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md).
+
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 - 12. 12. 2026 · Připraven [podklad pro testery widgetů](TESTER_KIS_WIDGETY_2026-12-12.md) s instalačními kroky, scénáři přejímky a očekávanými výsledky. [Dokumentační PR #618](https://github.com/KovoPraha/evidenceTreninku/pull/618).

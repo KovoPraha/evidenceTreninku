@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-13-KIS-ADMIN-UX
+
+KONCEPT. Na pokyn vlastníka vycházet z úkolu pracovníka. Obnovu hesla hledá u člena. Vývoj navrhuje společnou historii s místními vstupy a samostatnými právy pro zásahy. Přesun celého nástroje s kontrolními kopiemi k členům by míchal dohledání a odesílání. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Implementace k rozhodnutí.
+
 ## D2026-12-12-KIS-WIDGET-PILOT
 
 Vlastník schválil produkční vydání pro vlastní test. Nasazení kódu a migrace předchází chráněné aktivaci stahování a párování. APK se podepisuje samostatným klíčem KIS uloženým u vlastníka a instaluje přímo z KIS. [Pilot](KIS_MOBILNI_WIDGETY_2026-12-12.md#schválený-produkční-pilot).

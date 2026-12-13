@@ -4,6 +4,42 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-admin-ux-20261213",
+      "path": "docs/KIS_ADMIN_UX_2026-12-13.md",
+      "title": "Jak zjednodušit administraci KIS",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-ADMIN-UX-01",
+      "disposition": "Návrh navigace a názvů, bez schválení implementace.",
+      "evidence": [
+        "docs/verification/kis-admin-ux-20261213/mapa.md",
+        "docs/verification/kis-admin-ux-20261213/navrh.html"
+      ]
+    },
+    {
+      "id": "PL-kis-admin-ux-map-20261213",
+      "path": "docs/verification/kis-admin-ux-20261213/mapa.md",
+      "title": "Mapa pracovních nabídek KIS",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-ADMIN-UX-01",
+      "disposition": "Podklad návrhu bez připojení k provozu.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-admin-ux-demo-20261213",
+      "path": "docs/verification/kis-admin-ux-20261213/navrh.html",
+      "title": "Klikací ukázka administrace KIS",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-ADMIN-UX-01",
+      "disposition": "Podklad návrhu bez připojení k provozu.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-mobile-widgets-20261212",
       "path": "docs/KIS_MOBILNI_WIDGETY_2026-12-12.md",
       "title": "Widgety pro Android a iOS",

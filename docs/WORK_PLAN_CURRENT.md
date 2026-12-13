@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-ADMIN-UX-01 — přehlednost administrace
+
+KONCEPT · Analýza 11 pozic a klikací ukázka hotové. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Další krok je rozhodnutí vlastníka o pilotu evidence členů a právech k historii pošty. Bez implementace.
+
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
 PRODUKČNÍ PILOT AKTIVNÍ. Vlastníci zadavatel KIS a vývoj KIS. [Návod přímo v KIS](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis) je sloučen v PR #617 a nasazen. Doklad a scénáře v PR #618 z větve `codex/kis-widget-guide-release-proof-20261212` v izolovaném worktree. Další krok je [přihlášená přejímka na telefonech](TESTER_KIS_WIDGETY_2026-12-12.md), zatím NOT RUN.
