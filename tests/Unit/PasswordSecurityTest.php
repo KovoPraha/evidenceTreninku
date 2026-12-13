@@ -44,7 +44,7 @@ final class PasswordSecurityTest extends TestCase
         }
 
         $registration = (string)file_get_contents($root . '/booking/registrace.php');
-        $trainers = (string)file_get_contents($root . '/sprava_treneru.php');
+        $trainers = (string)file_get_contents($root . '/includes/staff_account_form.php');
         self::assertStringNotContainsString('strlen($heslo)', $registration);
         self::assertStringNotContainsString('min. 8 znaků', $registration);
         self::assertSame(2, substr_count($registration, 'minlength="12"'));

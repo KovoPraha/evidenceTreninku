@@ -174,7 +174,7 @@ crossorigin="anonymous">
 
 <div class="mb-4">
 <h1 class="h3 mb-1">
-Lidé a přístupy</h1>
+Pracovníci a oprávnění</h1>
 <p class="text-muted mb-0">
 Všechny pracovní účty a jejich role pro trenérské funkce, e-shop, bar a další agendy. U člověka zvolte Upravit přístupy.</p>
 </div>
@@ -367,6 +367,10 @@ Samotný superadmin ani administrátor baru toto zvláštní povolení nenahrazu
 
 <?php endif; ?></section>
 </div>
+<?php
+require_once __DIR__ . '/includes/staff_account_form.php';
+staffRenderAccountForm();
+?>
 </main>
 </body>
 </html>

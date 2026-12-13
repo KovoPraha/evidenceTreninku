@@ -284,8 +284,10 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
         <div class="col-6 col-lg-3"><div class="metric"><div class="val"><?= d($sportovec['kis_posledni_sync'] ?? null) ?></div><div class="text-muted small">Poslední KIS sync</div></div></div>
     </div>
 
-    <ul class="nav nav-tabs mb-3" role="tablist">
-        <li class="nav-item"><button class="nav-link <?= $activeTab === 'prehled' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#prehled" type="button">Přehled</button></li>
+    <?php require_once __DIR__ . '/includes/workspace_mail.php'; ?>
+    <?php workspacePersonMailPanel($pdo, $sportovecId); ?>
+    <ul class="nav nav-tabs mb-3"  role="tablist">
+        <li class="nav-item"><button class="nav-link <?= $activeTab === 'prehled' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#prehled" type="button">Údaje člena</button></li>
         <li class="nav-item"><button class="nav-link <?= $activeTab === 'kis' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#kis" type="button">KIS a platby</button></li>
         <li class="nav-item"><button class="nav-link <?= $activeTab === 'sport' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#sport" type="button">Sport</button></li>
         <li class="nav-item"><button class="nav-link <?= $activeTab === 'poznamky' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#poznamky" type="button">Poznámky</button></li>
@@ -324,7 +326,7 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
 
                             <?php if ($athleteAccess['email_state'] === 'trusted'): ?>
                              · současná adresa uznaná vlastníkem<?php endif; ?>
-                            . <a href="booking/zapomenute_heslo.php">Obnova hesla</a>
+                            . <a href="booking/zapomenute_heslo.php">Otevřít formulář pro nové heslo</a>
                             </p>
                             <?php endif; ?>
                             <form method="post" class="row g-2">

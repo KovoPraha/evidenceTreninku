@@ -67,7 +67,10 @@ function memberChargeAdminRows(PDO $pdo, string $query = '', string $status = ''
         $where[] = 'c.status=?';
         $parameters[] = $status;
     }
-    if ($query !== '') {
+    if (preg_match('/^#([1-9][0-9]*)$/D', $query, $person)) {
+        $where[] = 'c.sportovec_id=?';
+        $parameters[] = (int)$person[1];
+    } elseif ($query !== '') {
         $where[] = '(c.public_code LIKE ? OR c.title_snapshot LIKE ? OR s.jmeno LIKE ? OR s.prijmeni LIKE ?)';
         foreach (range(1, 4) as $_) {
             $parameters[] = '%' . $query . '%';

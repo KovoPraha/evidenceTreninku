@@ -6,13 +6,45 @@ namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 
-require_once dirname(__DIR__, 2) . '/includes/staff_workspaces.php';
+require_once dirname(__DIR__, 2) . '/includes/workspace_navigation.php';
 
 final class StaffWorkspaceRegistryTest extends TestCase
 {
     protected function tearDown(): void
     {
         $_SESSION = [];
+    }
+
+    public function testAreaMenusKeepRegisteredTasksAndRespectDelegation(): void
+    {
+        $_SESSION = ['trener_id' => 7, 'staff_is_superadmin' => true];
+        $total = 0;
+        foreach (\staffPositionCodes() as $code) {
+            $areas = \workspaceMenu($code, false);
+            $total += count($areas);
+            self::assertLessThanOrEqual(6, count($areas));
+            $routes = array_column(array_merge(...array_values($areas)), 'route');
+            self::assertSame(array_values(array_unique($routes)), $routes);
+            foreach ($routes as $route) {
+                self::assertContains($code, \staffRouteAllowedPositions($route), $route);
+            }
+            foreach (\staffPositionMenuGroups($code, false) as $group) {
+                foreach ($group['items'] as $item) {
+                    $route = match ($item['route']) {
+                        'kis_roster_settings_admin.php' => 'kis_roster_hierarchy_admin.php',
+                        'auth_mail_admin.php' => 'mail_admin.php',
+                        'odeslat_emaily.php' => 'coach_scope_admin.php',
+                        default => $item['route'],
+                    };
+                    self::assertContains($route, $routes, $code . '/' . $route);
+                }
+            }
+        }
+        self::assertSame(39, $total);
+        $_SESSION['staff_is_superadmin'] = false;
+        $limited = array_column(array_merge(...array_values(\workspaceMenu('system_admin', false))), 'route');
+        self::assertNotContains('bar/permissions.php', $limited);
+        self::assertNotContains('nastaveni_opravneni.php', $limited);
     }
 
     public function testNonOverlappingPositionsOwnEveryMenuDestination(): void
@@ -141,9 +173,9 @@ final class StaffWorkspaceRegistryTest extends TestCase
         self::assertStringContainsString('foreach ($staff_menu_groups', $header);
         self::assertStringContainsString('staffAvailablePositions()', $header);
         self::assertStringContainsString('staffIsSuperadmin()', $header);
-        self::assertStringContainsString('staffPositionPrimaryMenuGroups(', $landing);
-        self::assertStringContainsString('staffPositionAdvancedMenuGroups(', $landing);
-        self::assertStringContainsString('Další agendy a nástroje', $landing);
+        self::assertStringContainsString('workspaceMenu($activeCode, $isLocal)', $landing);
+        self::assertStringContainsString('staffActivePosition()', $landing);
+        self::assertStringNotContainsString('Další agendy a nástroje', $landing);
         self::assertStringContainsString('foreach ($activeGroups', $landing);
         self::assertStringContainsString("if (\$activeCode === 'coach')", $landing);
         self::assertStringContainsString("staffRouteAllowedPositions('club_calendar.php')", $landing);

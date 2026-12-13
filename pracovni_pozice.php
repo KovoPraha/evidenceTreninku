@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/staff_workspaces.php';
+require_once __DIR__ . '/includes/workspace_navigation.php';
 require_once __DIR__ . '/includes/training_planner_view.php';
 
 if (!isset($_SESSION['trener_id'])) {
@@ -19,8 +20,7 @@ if ($activeCode === '' || !isset($definitions[$activeCode])) {
 }
 $active = $definitions[$activeCode];
 $isLocal = defined('JE_LOKALNE') && JE_LOKALNE === true;
-$activeGroups = staffPositionPrimaryMenuGroups($activeCode, $isLocal);
-$advancedGroups = staffPositionAdvancedMenuGroups($activeCode, $isLocal);
+$activeGroups = workspaceMenu($activeCode, $isLocal);
 $available = staffAvailablePositions();
 $trainerName = trim((string)($_SESSION['trener_jmeno'] ?? ''));
 if ($trainerName === '') {
@@ -101,7 +101,10 @@ function staffDashboardH(mixed $value): string
                 <p class="mb-0 text-white-50"><?= staffDashboardH($active['description']) ?></p>
             </div>
             <?php if (staffIsSuperadmin()): ?>
-                <span class="badge text-bg-warning text-dark fs-6 align-self-start align-self-lg-center"><i class="bi bi-shield-lock me-1"></i>Správce systému · aktivní kontext</span>
+                <span class="badge text-bg-warning text-dark fs-6 align-self-start align-self-lg-center"><i class="bi bi-shield-lock me-1"></i>
+                Nejvyšší oprávnění · můžete přepínat všechny pozice</span>
+            <?php elseif ($activeCode === 'system_admin'): ?>
+                <span class="badge text-bg-light">Pouze svěřené činnosti</span>
             <?php endif; ?>
         </div>
     </section>
@@ -208,57 +211,23 @@ $pendingLessonCount
     </section>
     <?php endif; ?>
 
-    <?php foreach ($activeGroups as $group): ?>
-    <section class="mb-4" aria-labelledby="group-<?= staffDashboardH(md5((string)$group['label'])) ?>">
-        <h2 class="h5 mb-3" id="group-<?=
-staffDashboardH(md5((string)$group['label']))
-        ?>"><i class="bi bi-<?=
-        staffDashboardH($group['icon'])
-        ?> me-2 text-primary"></i><?=
-        staffDashboardH($group['label'])
-        ?></h2>
-        <div class="row g-3">
-            <?php foreach ($group['items'] as $item): ?>
-            <div class="col-md-6 col-xl-3">
+    <section aria-label="Pracovní oblasti" class="row g-3">
+        <?php foreach ($activeGroups as $area => $items):
+            $item = $items[0];
+            ?>
+            <div class="col-md-6 col-xl-4">
                 <a class="workspace-link" href="<?= staffDashboardH(appUiUrl((string)$item['route'])) ?>">
                     <div class="card shadow-sm">
                         <div class="card-body">
                             <div class="workspace-icon mb-3"><i class="bi bi-<?= staffDashboardH($item['icon']) ?>"></i></div>
-                            <h3 class="h6 mb-1"><?= staffDashboardH($item['label']) ?></h3>
+                            <h2 class="h5"><?= staffDashboardH($area) ?></h2>
                             <p class="small text-muted mb-0"><?= staffDashboardH($item['description']) ?></p>
                         </div>
                     </div>
                 </a>
             </div>
-            <?php endforeach; ?>
-        </div>
+        <?php endforeach; ?>
     </section>
-    <?php endforeach; ?>
-
-    <?php if ($advancedGroups !== []):?>
-    <details class="card border-0 shadow-sm mt-4 mb-3">
-        <summary class="card-header bg-white fw-semibold py-3" style="cursor:pointer"><i class="bi bi-tools me-2 text-secondary"></i>Další agendy a nástroje</summary>
-        <div class="card-body"><p class="small text-muted">Další pracovní postupy vaší pozice, související evidence a jednorázová nastavení.</p>
-        <?php
-foreach ($advancedGroups as $group):
-    ?><h2 class="h6 mt-3"><?=
-    staffDashboardH($group['label'])
-    ?></h2><div class="d-flex flex-wrap gap-2"><?php
-foreach ($group['items'] as $item):
-    ?><a class="btn btn-sm btn-outline-secondary" href="<?=
-    staffDashboardH(appUiUrl((string)$item['route']))
-    ?>"><i class="bi bi-<?=
-    staffDashboardH($item['icon'])
-    ?> me-1"></i><?=
-    staffDashboardH($item['label'])
-    ?></a><?php
-endforeach;
-    ?></div><?php
-endforeach;
-        ?>
-        </div>
-    </details>
-    <?php endif;?>
 </main>
 </body>
 </html>

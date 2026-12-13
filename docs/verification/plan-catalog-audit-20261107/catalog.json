@@ -9,9 +9,9 @@
       "title": "Jak zjednodušit administraci KIS",
       "primary": true,
       "role": "plan",
-      "status": "CONCEPT",
+      "status": "IN_PROGRESS",
       "registry": "KIS-ADMIN-UX-01",
-      "disposition": "Návrh navigace a názvů, bez schválení implementace.",
+      "disposition": "Schválena implementace a produkční vydání.",
       "evidence": [
         "docs/verification/kis-admin-ux-20261213/mapa.md",
         "docs/verification/kis-admin-ux-20261213/pozice.md",

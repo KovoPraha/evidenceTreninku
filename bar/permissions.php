@@ -44,29 +44,13 @@ $accounts = $pdo->query('SELECT t.id,t.jmeno,t.aktivni,p.trainer_id AS consumpti
     <h1>Oprávnění vlastní spotřeby baru</h1>
     <p>Povoluje odběr bez tržby. Samotná administrace baru toto právo nedává. K odběru musí mít účet také aktivní barovou pozici.</p>
     <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= barH($error) ?></div><?php endif; ?>
-    <form method="post" class="card card-body mb-4">
-        <?= csrf_field() ?>
-        <label class="form-label" for="bar-account">Pracovní účet</label>
-        <select class="form-select mb-3" name="trainer_id" id="bar-account" required>
-            <?php foreach ($accounts as $account): ?>
-                <option value="<?= (int)$account['id'] ?>"><?= barH($account['jmeno']) ?> · #<?= (int)$account['id'] ?>
-                    <?= (int)$account['aktivni'] === 0 ? ' · neaktivní' : '' ?></option>
-            <?php endforeach; ?>
-        </select>
-        <label class="form-label" for="bar-reason">Důvod změny</label>
-        <input class="form-control mb-3" id="bar-reason" name="reason" minlength="5" maxlength="1000" required>
-        <label class="form-check mb-3"><input class="form-check-input" type="checkbox" name="confirmed" value="1" required>
-        <span class="form-check-label">Potvrzuji změnu přístupu</span></label>
-        <div class="d-flex gap-2">
-            <button class="btn btn-primary" name="action" value="grant">Povolit vlastní spotřebu</button>
-            <button class="btn btn-outline-danger" name="action" value="revoke">Odebrat oprávnění</button>
-        </div>
-    </form>
+    <a class="btn btn-primary mb-3" href="../sprava_pracovnich_pozic.php">Vybrat pracovníka a změnit povolení</a>
     <h2 class="h4">Přidělená oprávnění</h2>
     <ul>
     <?php foreach ($accounts as $account): ?>
         <?php if ($account['consumption_allowed'] !== null): ?>
-            <li><?= barH($account['jmeno']) ?> · #<?= (int)$account['id'] ?></li>
+            <li><a href="../sprava_pracovnich_pozic.php?trainer_id=<?= (int)$account['id'] ?>#uprava-pristupu">
+            <?= barH($account['jmeno']) ?> · #<?= (int)$account['id'] ?></a></li>
         <?php endif; ?>
     <?php endforeach; ?>
     </ul>

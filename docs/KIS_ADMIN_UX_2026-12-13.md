@@ -1,11 +1,10 @@
 # Jak zjednodušit administraci KIS
 
-KIS-ADMIN-UX-01 · 13. 12. 2026 · KONCEPT · Analýza hotová, návrh k rozhodnutí.
+KIS-ADMIN-UX-01 · 13. 12. 2026 · SCHVÁLENO · Implementace rozpracovaná.
 Vlastník návrhu je vývoj KIS, o prioritách rozhoduje vlastník klubu.
 [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md) · [Deník](EVENT_LOG.md).
 
-Zadání pokrývá všechny pracovní pozice včetně správy systému. Oprávnění zahrnuje
-analýzu a návrh. Aplikace, data, oprávnění i provoz zůstávají beze změny.
+Vlastník schválil realizaci všech částí i nasazení pro svůj test. Původní návrh a jeho ověření níže jsou podkladem. Aktuální výsledky evidujeme na konci dokumentu.
 Větev `codex/kis-admin-ux-20261213`, worktree `kis-admin-ux-1213/evidencePavel`,
 základ `origin/main` na `d5ef90ad`. Větev pushnuta, [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) otevřený bez merge.
 
@@ -185,3 +184,14 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.
 
 **Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Dalším krokem je rozhodnutí vlastníka o první etapě.
+
+## Realizace a vydání
+
+13. 12. 2026 · ROZPRACOVÁNO · Vývoj KIS. Vlastník schválil návrh, implementaci a následné vydání. Platí uvedená větev a PR. Postup zahrnuje sdílenou nabídku, záložky a orientaci na pracovních stránkách, zpřesnění úkonů, omezenou kontrolu pošty a návaznosti pozic. Ověřit obsah mapy, zachování práv, návraty a rozepsané údaje na izolovaných příkladech. Po testech a zeleném CI sloučit, vydat z main chráněným postupem bez importu a bez označení UAT za schválené, ověřit vydání. Přejímku provádí vlastník.
+
+### Průběžná kontrola aplikace
+
+- 13. 12. 2026 · izolovaná cvičná databáze, PHP a Chrome. PASS 42 cílených testů (9 029 kontrol), kontrola stylu 21 PHP souborů, kontrola dokumentace a mezer. Včetně vlastníka každé položky, historie sdílené adresy, odlišení žádosti bez zprávy a maskování.
+- PASS na 360 a 1 280 px pro přepínání panelů evidence, žádostí a soupisek. Posun lišty 0 px, zachován formulář. Registráři odmítnut POST pošty, trenérovi i GET (403). Kartu člena ještě zkrátit nad záložkami. Ověřit síťové požadavky po úplném načtení.
+- Odchylka v popisu opakování. U selhané přístupové zprávy může služba znovu použít platný odkaz. Nový odkaz slibujeme pouze u dříve odeslané zprávy.
+- Composer audit původní větve blokovala verze masterminds/html5 2.11.0. Cílená aktualizace na 2.13.0 i audit PASS, stejný soubor již obsahuje souběžná změna #621.

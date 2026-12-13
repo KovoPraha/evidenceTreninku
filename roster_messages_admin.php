@@ -190,7 +190,7 @@ endif;
     ?> zpráv</label></div><div class="col-md-2 d-grid"><button class="btn btn-danger" <?=
     count($preview['recipients'])
         < 1 ? 'disabled' : ''
-    ?>>Zařadit</button></div></form></div></section><?php
+    ?>>Zařadit zprávu k odeslání (<?= count($preview['recipients']) ?>)</button></div></form></div></section><?php
 endif;
 ?>
 <?php

@@ -1,5 +1,5 @@
 # Aktuální session handoff
-KIS-ADMIN-UX-01 · KONCEPT · Záložky a kontrola návazností 11 pozic v [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Bez změny aplikace.
+KIS-ADMIN-UX-01 · OVĚŘOVÁNÍ · Nová navigace a kontrola pošty v [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. Další krok je přihlášená přejímka na Androidu a iPhonu podle [scénářů pro testery](TESTER_KIS_WIDGETY_2026-12-12.md). [Doklady vydání](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis).
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Ke kontrole jsou připravené čtecí produkční scénáře a zápisové scénáře pro izolovaná data. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 TRAINING-PLAN-COACHES-01 · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní ověření](verification/training-plan-coaches-20261208/RESULTS.md) hotové, opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607).
