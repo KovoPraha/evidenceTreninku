@@ -9,11 +9,45 @@ analýzu a návrh. Aplikace, data, oprávnění i provoz zůstávají beze změn
 Větev `codex/kis-admin-ux-20261213`, worktree `kis-admin-ux-1213/evidencePavel`,
 základ `origin/main` na `d5ef90ad`. Předání přes samostatný návrhový PR.
 
-[Klikací ukázka](verification/kis-admin-ux-20261213/navrh.html) · [Mapa všech 153 položek s odkazy do kódu](verification/kis-admin-ux-20261213/mapa.md)
+**První změna má odstranit rozhodnutí, která dnes zbytečně dělá pracovník.** Při telefonátu o hesle otevře člena. KIS ukáže, co se stalo s poslední žádostí. Správce nemusí vybírat mezi „Ověření a obnova“, „Fronta e-mailů“, „Stav komunikace“ a „Ruční přístup do KIS“. Vystavení dočasného hesla se nabídne zvlášť až po ověření totožnosti a oprávnění.
 
-**Začal bych u karty člena.** Když sportovec volá, že nedostal odkaz na heslo, správce zná člověka a problém. Dnes musí vědět, která pracovní pozice má v nabídce správný přehled a co v něm znamená „před frontou“. Cílem je vybrat u člena **Prověřit obnovu hesla**, vidět výsledek i další krok a vrátit se na stejnou kartu.
+[Mapa všech 153 dnešních položek a jejich dalšího použití](verification/kis-admin-ux-20261213/mapa.md)
 
-Pro vyzkoušení otevřete soubor `navrh.html` v prohlížeči. Začněte u registráře, zvolte **Členové a další osoby → Prověřit obnovu hesla** a porovnejte **Odeslané** s **Bez e-mailu**. Pak zkuste do hledání napsat „zapomenuté heslo“. Přepínač vpravo ukazuje další pozice. Ukázka používá smyšlené příklady. Mimo poštu končí průchody vysvětlením cíle.
+## Co zjednodušit jako první
+
+1. **Odstranit zbytečné volby.** Název člověka už otevírá kartu, druhý odkaz na tutéž kartu v řádku je zbytečný. Naopak odlišnou akci s tužkou pojmenovat **Upravit osobní údaje**. [Seznam osob](../sprava_sportovcu.php).
+2. **Přestat se ptát na kontext, který už KIS má.** Z vybrané objednávky přejít rovnou na výdej nebo konkrétního dopravce. U platby s více předpisy nabídnout rozdělení, u předpisu po splatnosti upomínku. Nevyžadovat druhé hledání téže osoby nebo objednávky.
+3. **Z názvu musí být předem jasné, zda se něco změní.** Před výběrem použít „Vybrat“, před kontrolou „Zobrazit“ nebo „Prověřit“. Zápis pojmenovat výsledkem. U peněz, změny přístupu nebo rozesílky uvést koho nebo čeho se týká a před potvrzením popsat důsledek.
+4. **Zachovat hromadnou práci.** Když registrář řeší deset končících prohlídek, nesmí je hledat na deseti kartách. Stejnou agendu zpřístupnit filtrem „Končící prohlídky“ nad členy. Přehledy případů, termíny a upozornění musí dál vést přímo na úkol.
+
+### Konkrétní tlačítka a odkazy
+
+| Kde a dnešní text | Co se skutečně stane | Doporučený popisek |
+|---|---|---|
+| [Žádost](../eshop_identity_admin.php) – „Zařadit sportovce“ poprvé | `review_assignment` teprve připraví výběr. | **Vybrat soupisku** |
+| Tatáž žádost – „Zařadit sportovce“ podruhé | `assign_registration` uloží změnu s platností. | **Potvrdit zařazení do soupisky**. Vedle zobrazit název a datum od. |
+| Tatáž žádost – „Schválit“ | Schválí žádost o vazbu k vybrané osobě. | **Schválit propojení účtu s osobou** |
+| Výběr veřejného účtu – „Změnit účet“ | Vrací pracovníka k výběru. | **Vybrat jiný účet** |
+| [Pošta](../mail_admin.php) – „Opakovat“ | Akce nad obnovou vydá nový odkaz. Jiný druh zprávy lze vrátit do fronty. | Pro obnovu **Vystavit nový odkaz a zařadit k odeslání**. Pro ostatní **Zařadit zprávu znovu k odeslání**. |
+| Pošta – „Přidat BCC“ | Další adresa dostane skrytou kopii včetně případného přístupového odkazu. | **Přidat příjemce skryté kopie**. Jen v oprávněném testovacím postupu. |
+| [Zpráva soupisce](../roster_messages_admin.php) – „Zařadit“ | `enqueue` připraví rozeslání ověřeným účtům. | **Zařadit zprávu k odeslání**. Uvést počet příjemců z náhledu. |
+| [Předpis](../member_charges_admin.php) – „Uhrazeno“ | `confirm_paid` zapisuje úhradu. | **Potvrdit přijetí platby** s částkou a předpisem |
+| Předpis – „Zrušit“ | `cancel` ruší předpis. Může se splést se zavřením úpravy. | **Zrušit předpis**. Pro opuštění formuláře použít **Zavřít bez uložení**. |
+| Předpis – „Uložit“ | `correct` ukládá opravu předpisu. | **Uložit opravu předpisu** |
+| Platba čekající na vrácení – „Potvrdit“ | `confirm_refund` zaznamená dříve provedenou platbu v bance. | **Zaznamenat vrácení peněz**. Doplnit „Peníze už musí být odeslané z banky.“ |
+| [Expirace](../eshop_order_expiry_admin.php) – „Expirovat vybrané“ | Ukončí nezaplacené objednávky a uvolní rezervace. | **Ukončit vybrané objednávky a uvolnit rezervace**. Předem ukázat počet. |
+| [Pracovní účty](../sprava_treneru.php) – „Uložit“ | Zakládá účet nebo mění existující účet včetně možné změny role. | Podle změny **Vytvořit pracovní účet**, **Uložit údaje účtu** nebo **Potvrdit změnu role**. Shrnutí musí zahrnout i současnou změnu hesla. |
+
+Už dnes dobře funguje slovní spojení [Vypsat a zveřejnit kroužek](../club_program_wizard_admin.php) nebo [Aktivovat a nastavit dočasné heslo](../kis_manual_access_admin.php). Obě výslovně říkají, že jedním potvrzením nastanou dva důsledky.
+
+### Čtyři postupy, ve kterých ubude rozhodování
+
+| Co potřebuji | Jak by postupoval nováček | Co už nemusí vybírat |
+|---|---|---|
+| Člen se nedostane do KIS | Evidence členů → najít člena → Přihlášení a e-maily. Rovnou ukázat poslední výsledek a nabídnout **Prověřit obnovu hesla** pro podrobnosti. | Druh poštovní fronty, pozici e-shopu ani technický stav zprávy. |
+| Vyřídit novou přihlášku | Žádosti a přihlášky → konkrétní žádost → první nedokončený krok. Po schválení vazby ukázat aktuální soupisku, poté podle potřeby předpis. | Mezi kroky se nevrací do nabídky a znovu nehledá dítě. Dokončený krok se znovu nenabízí jako nový. |
+| Změnit přístup trenéra | Pracovníci a oprávnění → pracovník → změnit jeho pracovní pozice. Jestli má jen vidět jinou soupisku, odkázat na její přidělení vedoucím sportu. | Mezi dvěma seznamy účtů ani mezi změnou role a svěřením dětí. |
+| Vydat zásilku | Objednávky → vybrat objednávku → nabídnout akci podle uloženého způsobu doručení. | Výběr mezi osobním výdejem, PPL a Zásilkovnou, když už je rozhodnuto. |
 
 ## 1. Kde se dnes ztratí e-mail
 
@@ -57,37 +91,35 @@ Pro vyzkoušení otevřete soubor `navrh.html` v prohlížeči. Začněte u regi
 | [Kroužky](../club_program_offers_admin.php) už mají „Vypsat nový kroužek“ a „Doplnit celý rok“. „Správa programů“ otevírá [dlouhodobé názvy](../club_program_settings_admin.php). | Nechat akce u nabídky. Popsat „Doplnit celý rok ke stávajícímu kroužku“. Změnu názvu a podmínky účasti rozlišit přímo v nabídce. |
 | [Vrácení zboží](../shop_returns_admin.php), [vrácení peněz](../eshop_payments_admin.php) a [oprava dokladu](../accounting_adjustments_admin.php) mají blízké názvy a jiný důsledek. | U objednávky jedna osa případu s oddělenými stavy **Zboží**, **Peníze**, **Doklad**. U každého vlastník a odkaz podle oprávnění. Převzetí zboží nesmí působit jako potvrzení výplaty. |
 
-## 3. Nabídka pro první pracovní den
+## 3. Kolik možností má zůstat v nabídce
 
-[Postranní menu](../includes/admin_shell.php) rozbaluje „Další nástroje“ v každé skupině. [Rozcestník](../pracovni_pozice.php) používá společné „Další agendy a nástroje“. Přitom i skupina s jediným úkolem „Případy a odpovědnosti“ se skrývá pod dalším rozbalením.
+**Návrh počítá s 39 samostatnými vstupy napříč 11 pozicemi.** Dnes je při úplném rozbalení 153 výskytů, z toho 31 hlavních. Jde o porovnání rozsahu celé nabídky, nikoli počtu tlačítek viditelných při otevření nebo ušetřených kliknutí. Například registrář dnes začíná s pěti hlavními volbami a dalších 19 najde po rozbalení. Nově by měl pět vstupů celkem. Otevření vstupu ukáže přímo seznam, kalendář nebo hledání. Nevznikne další rozcestník se stejnými 19 odkazy.
 
-**Navrhuji jeden seznam oblastí a vedle něj konkrétní úkoly.** Rozcestník i postranní nabídku skládat ze stejného zdroje, držet stejné pořadí a titulky. Aktivní oblast zůstane zvýrazněná. Po návratu z detailu zachovat hledání, stránku i výběr. Každá položka má jednu větu o výsledku. Provozní úkoly označit slovesem, pro přehledy použít jméno. Uložení má hlásit přesně provedený krok a co zbývá.
+U technických nastavení zachovat přístup pro odpovědnou pozici. Původní cesty ponechat pro záložky a vyhledávání podle dřívějšího názvu. Při nedostatku oprávnění ukázat, komu lze případ předat. Přepnutí pozice nabídnout pouze oprávněnému uživateli. Při rozpracovaném formuláři nejprve ochránit neuložené údaje.
 
-| Pozice | Dnes hlavní + další | Co by měl nováček najít jako první |
+| Pracovní pozice | Dnes → návrh | Všechny samostatné vstupy po změně |
 |---|---:|---|
-| Registrář členů a KIS | 5 + 19 | Evidence členů, účty a historie e-mailů. Soupisky, zprávy i WhatsApp ve viditelné oblasti. |
-| Správce systému | 3 + 8 | Pracovníci a oprávnění, historie e-mailů, dočasné heslo. Kontrola provozu a testování odděleně. |
-| Trenér | 3 + 15 | Plán, zápis účasti a uzavření docházky. Vedle toho svěřené soupisky. Zachovat dnešní tréninky na rozcestníku. |
-| Vedoucí sportu | 3 + 12 | Tréninky, přiřazení trenérů, lhůty a kontrola výkazů. |
-| Koordinátor programů a sportovišť | 3 + 7 | Kroužek, jeho varianty, omluvy a náhrady. Rezervace a sportoviště zvlášť. |
-| Správce katalogu e-shopu | 3 + 10 | Produkty, ceny a zásoby. Viditelně oddělit stavy variant od inventury i ceny pro soupisky od základních cen. |
-| Zákaznická péče a objednávky | 1 + 12 | Objednávky, prodej, výdej a vrácení. Doprava a e-maily přístupné přímo z objednávky. |
-| Hospodář a platby | 3 + 30 | Platby a párování, příspěvky, vratky, účetnictví, odměny, provoz a nastavení. Dnes je jen pod Platbami dalších 20 voleb. |
-| Obsluha TV | 1 + 0 | Zachovat jeden vstup. Pojmenovat **Programy a termíny vysílání**. |
-| Obsluha baru | 3 + 1 | Prodej, kasa na směně, zápis vlastní spotřeby a náhled nabídky. |
-| Administrátor baru | 3 + 8 | Sklad a vyúčtování, sortiment, prodej na směně. Zachovat delegované odkazy. |
+| Trenér | 18 → 4 | Tréninky · Sportovci a soupisky · Akce a rezervace · Moje výkazy |
+| Vedoucí sportu | 15 → 4 | Tréninky · Trenéři a svěřenci · Závody a výkony · Výkazy trenérů |
+| Registrář členů a KIS | 24 → 5 | Evidence členů · Žádosti a přihlášky · Skupiny a soupisky · Historie e-mailů · Nastavení a importy |
+| Koordinátor programů a sportovišť | 10 → 3 | Kroužky · Klubové akce · Sportoviště a rezervace |
+| Správce katalogu e-shopu | 13 → 3 | Produkty · Ceny a slevy · Sklad |
+| Zákaznická péče a objednávky | 13 → 4 | Objednávky · Prodej na místě · Vratky a reklamace · Historie e-mailů |
+| Hospodář a platby | 33 → 6 | Platby · Členské příspěvky · Doklady a účetnictví · Výdaje a odměny · Vozidla a události · Nastavení plateb a dokladů |
+| Obsluha TV | 1 → 1 | Program vysílání |
+| Obsluha baru | 4 → 3 | Pokladna · Moje kasa · Vlastní spotřeba |
+| Administrátor baru | 11 → 3 | Sklad a faktury · Sortiment baru · Směny a pokladna |
+| Správce systému | 11 → 3 | Pracovníci a oprávnění · Pomoc s přihlášením · Kontrola provozu |
 
-**Hledání úkolu** má prohledávat povolené názvy a synonyma bez diakritiky, například „vratka“, „zapomenuté heslo“, „soupiska“ i starý název. Oddělit od vyhledávání člověka. Při více pozicích nabídnout výslovné přepnutí jen do přidělené pozice s vysvětlením cíle. Přepnutí nesmí zahodit rozepsaný formulář. U samostatného účtu bez další pozice vysvětlit, komu se úkol předává. Ukázka modeluje jen aktivní pozici.
+## 4. Pořadí změn a ověření
 
-## 4. Pořadí a přejímka
-
-1. **Nejdřív dohledání e-mailu a názvy.** Sladit s paralelní prací na poště, ověřit matici práv a vazeb, doplnit čtecí vstup z evidence. Sjednotit titulky, odstranit duplicitní položku soupisek, přesunout ukončené rozesílání a rozlišit typy vratek. Zachovat původní adresy a aktualizovat návody.
-2. **Pak jeden pracovník a jedna karta člena.** Sjednotit přehledy účtů a stavové akce. Rozlišit osobu, přihlášení, zastupování, členství a soupisku. Potvrzení s důvodem, historie změn a kontrola posledního správce zůstávají. Ověřit i delegovaného správce bez nejvyššího oprávnění.
-3. **Po zkoušce s lidmi rozšířit nabídku.** Pilot u registráře, hospodáře a zákaznické péče, pak ostatní pozice. Zavádět po pozicích s možností návratu ke starému menu. Vycházet z [mapy](verification/kis-admin-ux-20261213/mapa.md), průběžně kontrolovat přímé odkazy a počet chybných odbočení.
+1. **Nízké riziko.** Opravit stejná tlačítka s různým účinkem, nejasné potvrzení plateb a opakování e-mailu. Vyřadit druhý odkaz na kartu, přesměrování soupisek a odkaz na ukončené rozesílání. Zachovat původní adresy.
+2. **První úplný postup.** Ověřit s registrářem dohledání obnovy u člena včetně odmítnuté žádosti, práva ke čtení a bezpečné předání. U pracovních účtů sjednotit vyhledání pracovníka, teprve potom převést obě místa změny stavu na jediný editor.
+3. **Postupné zkrácení nabídek.** Nejdřív registrář, objednávky a finance. Každý odkaz vyřadit až tehdy, když lze jeho úkon provést od správného záznamu i z potřebného hromadného přehledu. Zachovat přímé zkratky pro časté úkony. Pokud úkon trvá déle nebo přibydou návraty, vrátit zkratku a upravit postup před rozšířením na další pozice.
 
 ### Jak ověřit přínos bez nápovědy
 
-Navrhuji pět nových pracovníků, dvě srovnatelné sady smyšlených případů a střídání pořadí starého a nového rozhraní. Dát vždy jen větu ze sloupce Zadání a správnou výchozí pozici. Měřit první volbu, čas do nalezení cíle, návraty a žádosti o pomoc. V ukázce lze ověřit orientaci a příklad pošty. Úplné formuláře a zákaz zápisů ověřovat až v izolovaném KIS.
+Navrhuji pět nových pracovníků, dvě srovnatelné sady smyšlených případů a střídání pořadí starého a nového rozhraní. Dát vždy jen větu ze sloupce Zadání a správnou výchozí pozici. Měřit první volbu, čas do nalezení cíle, návraty a žádosti o pomoc. Před kliknutím se zeptat „Co přesně se teď stane?“ a zaznamenat, zda člověk čeká náhled, uložení, odeslání nebo změnu přístupu. Úplné formuláře ověřovat až v izolovaném KIS.
 
 | Zadání | Co má pracovník správně určit |
 |---|---|
@@ -99,7 +131,7 @@ Navrhuji pět nových pracovníků, dvě srovnatelné sady smyšlených případ
 | Zákazník vrátil dres. Je refundace hotová? | Odliší přijetí zboží od vrácení peněz a opravy dokladu. |
 | Pracovník baru potřebuje povolení k vlastní spotřebě. | Rozliší udělení práva a zápis spotřeby. Delegovaný správce bez tohoto práva změnu neprovede. |
 
-Navržený cíl pro každý úkol je alespoň 4 z 5 lidí bez pomoci do 60 sekund k odpovídajícímu místu, u hesla do 30 sekund od otevřené karty. Žádný nechtěný zápis ani zpřístupnění cizí historie. Oproti výchozí verzi porovnat medián času i chybné první volby. Jde o kritéria pro budoucí test.
+Navržený cíl pro každý úkol je alespoň 4 z 5 lidí bez pomoci do 60 sekund k odpovídajícímu místu, u hesla do 30 sekund od otevřené karty. U každé nevratné akce musí všech pět lidí předem správně popsat účinek. Žádný nechtěný zápis ani zpřístupnění cizí historie. Oproti výchozí verzi porovnat medián času i chybné první volby. Jde o kritéria pro budoucí test.
 
 ## 5. Rozsah a ověření
 
@@ -107,5 +139,5 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 
 - **PASS, inventura kódu.** V PHP CLI načteny `staffPositionDefinitions()`, `staffPositionPrimaryMenuGroups($code, false)` a `staffPositionAdvancedMenuGroups($code, false)` s modelovou pracovní relací s nejvyšším oprávněním i bez něj. Pro všech 11 pozic celkem 31 hlavních a 122 dalších výskytů, 135 různých cest před přesměrováním. Jeden člověk vidí nabídku aktivní pozice. Delegovaný správce má 3 + 6, bez nastavení starších oprávnění a zvláštního povolení baru.
 - **PASS, kontrola rozsahu.** Všech 246 cest registru vlastníků existuje. Mimo menu jsou i podřízené formuláře, exporty, obslužné adresy a starší odkazy. Zkontrolovány cíle položek, titulky, přesměrování a vybrané navazující formuláře včetně dvou kořenových stránek `*admin*.php` mimo registr, [pošty](../mail_admin.php) a [celoroční nabídky](../club_program_year_offer_admin.php). Počet sdílených cest sám o sobě neudává počet duplicitních akcí.
-- **PASS, ukázka.** Playwright CLI v Chrome, šířky 360 a 1 280 px. Na obou 11 pozic, 38 oblastí a 151 voleb v návrhu, nabídky bez vodorovného přesahu. Člen → prověření hesla → dva pokusy → filtr bez zprávy, hledání čtyř výrazů včetně starých názvů a vysvětlení odeslaného e-mailu. Vizuálně zkontrolován desktop i mobilní šířka.
+- **NAHRAZENO.** Původní ukázka v `a67a7532` ponechávala 151 voleb. Po upřesnění vlastníka ji nahrazuje slovní návrh omezení voleb, revize konkrétních ovládacích prvků a mapa postupů. Testy původní ukázky nedokládají použitelnost této revize.
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.

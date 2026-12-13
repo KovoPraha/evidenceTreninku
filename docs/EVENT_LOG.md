@@ -2,7 +2,7 @@
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
-Zahájena čtecí inventura administrace pro nového správce. Po mapování 11 pozic doplněn požadavek na dohledání obnovy hesla u člena. Hotová mapa všech 153 položek a ukázka v Chrome na 360 a 1 280 px. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md).
+Zahájena čtecí inventura administrace pro nového správce. Po mapování 11 pozic doplněn požadavek na dohledání obnovy hesla u člena. První návrh s 151 volbami po upřesnění vlastníka nahrazuje redukce samostatných voleb a revize popisků. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md).
 
 - 12. 12. 2026 · KIS-SYSTEM-ADMIN-01 nasazeno jako `180ea053`. Inventura, živé HTTP a navazující vydání PASS. Přihlášená přejímka otevřená. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 

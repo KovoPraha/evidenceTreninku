@@ -2,7 +2,7 @@
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
-KONCEPT · Analýza 11 pozic a klikací ukázka hotové. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Další krok je rozhodnutí vlastníka o pilotu evidence členů a právech k historii pošty. Bez implementace.
+KONCEPT · Revize hotová, návrh 39 vstupů a úprav popisků. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Další krok je rozhodnutí vlastníka o pilotu evidence členů a právech k historii pošty. Bez implementace.
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 

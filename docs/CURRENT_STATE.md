@@ -1,5 +1,5 @@
 # Aktuální stav projektu
-KIS-ADMIN-UX-01 · KONCEPT · Analýza 11 pozic a klikací ukázka hotové. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Bez změny aplikace.
+KIS-ADMIN-UX-01 · KONCEPT · Revize hotová, návrh 39 vstupů a úprav popisků. [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Bez změny aplikace.
 
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Aktivace widgetů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) a [vydání návodu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) PASS. [Návod v KIS po přihlášení](https://kis.kovopraha.cz/booking/widgety.php#instalace), [scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md) a [důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka otevřená.
 
