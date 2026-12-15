@@ -24,9 +24,10 @@ $newCases = array_values($newCases);
 // Shared-coach migration is present on both sides; TRAINING-TELEGRAM-01 adds one table and migration.
 // KIS-WIDGET-01 adds one device table and one migration.
 // KIS-NASTENKA-01 and KIS-MULTI-SUBJECT-01 each add exactly seven tables and one migration.
+// Unsigned announcement FK preparation adds one ledger row and no additional tables.
 $knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 34
     // Product guides: +2 tables/+1 migration.
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 16;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 17;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

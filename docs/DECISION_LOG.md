@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-BOARD-UNSIGNED
+
+Vývoj po zjištění 1005/150 volí samostatnou migraci s ID bezprostředně před 140000. Pozdější oprava by se přes chybu nedostala. Zachováme původní soubory, runner i checksumy. Pouze pro unsigned připravit tabulky odkazující na oznámení, při nekompatibilním rozpracovaném schématu zastavit. Nezmění se počet vlastněných tabulek. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
 ## D2026-12-15-KIS-BOARD-DIAG
 
 Vlastník povolil zjištění příčiny a podmíněnou nápravu. Log Actions neobsahuje detail. Samostatná chráněná diagnostika bez úprav produkční DB zachová důkazy před dalším DDL. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).

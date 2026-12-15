@@ -1,0 +1,177 @@
+{
+    "contract": "board-schema-v1",
+    "read_only": true,
+    "source_sha": "0f348afd059cbde3176d4c9833427a2abf12ad5c",
+    "at_utc": "2026-12-15T19:03:53+00:00",
+    "incident": {
+        "status": "matched",
+        "sqlstate": "HY000",
+        "driver": "1005",
+        "errno": "150",
+        "tables": [
+            "announcement_board"
+        ]
+    },
+    "subject_engines": {
+        "club_subjects": "InnoDB",
+        "club_subject_config_events": "InnoDB",
+        "club_subject_manual_events": "InnoDB",
+        "club_subject_mutex": "InnoDB",
+        "club_subject_primary_events": "InnoDB",
+        "club_subject_roster_rules": "InnoDB",
+        "club_subject_sections": "InnoDB"
+    },
+    "board_enabled_cli": false,
+    "server": "10.3.39-MariaDB-0+deb10u2-log",
+    "tables": {
+        "oznameni": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "oznameni_targets": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "oznameni_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "target_type",
+                    "COLUMN_TYPE": "enum('skupina','podskupina','sportovec')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "target_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "sportovci": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "club_teams": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_unicode_ci"
+        },
+        "roster_messages": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_unicode_ci"
+        },
+        "announcement_board": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_targets": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_recipients": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_recipient_people": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_dispatch": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_audit": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        },
+        "announcement_board_attachments": {
+            "exists": false,
+            "columns": [],
+            "indexes": [],
+            "foreign_keys": []
+        }
+    },
+    "incompatible_original_parents": [
+        "oznameni"
+    ],
+    "board_tables": [],
+    "unrecorded_ddl": false,
+    "ledger": {
+        "20261215180000_club_subject_memberships": "dfdd6118959060e5bbefa9f2f0b45d8ad6d31cb05e4bc6b12de3dfeb2f78e989"
+    }
+}

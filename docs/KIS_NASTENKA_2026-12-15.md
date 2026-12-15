@@ -148,3 +148,7 @@ Vlastník Marek schválil sloučení a produkční nasazení obou změn. #626 he
 Izolovaný worktree kis-board-db, větev codex/kis-board-db-20261215 z 1a203c5d. Vlastník schválil chráněnou čtecí diagnostiku, opravu prokázané příčiny a po reprodukci včetně částečného DDL a CI také merge a standardní nasazení s čtecí kontrolou. Bez aktivace nástěnky, pošty, oznámení, importu, zásahů do subjektů, financí, APK a lidské přejímky. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 Worktree kis-board-db, codex/kis-board-recovery-20261215 z c724bf70. První chráněná diagnostika skončila před čtením. Přechod na dočasný soubor mimo webroot podle diagnostiky profilu. Deploy nadále pozastaven. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+Worktree kis-board-db, codex/kis-board-fix-20261215 z 0f348afd. Diagnostika potvrzuje neshodu znaménka FK. Připravit aditivní předřazenou migraci pro šest sloupců announcement_id, bez zásahu do původních souborů a produkčních rodičů. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+Přípravná migrace 135959 a izolovaná regrese PASS. Následuje CI a kontrola před vydáním. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
