@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/includes/init.php';
 require_once __DIR__.'/csrf_helper.php';
+require_once __DIR__.'/includes/ui_shell.php';
 require_once __DIR__.'/includes/member_roster_admin.php';
 require_once __DIR__.'/includes/club_subject_membership.php';
 require_once __DIR__.'/includes/club_subject_pilot.php';
@@ -206,7 +207,7 @@ if (isset($_GET['export'])) {
 }
 ?>
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subjekty a členství</title></head>
+<title>Subjekty a členství</title><?php appUiAssets(); ?></head>
 <body class="bg-light"><?php include __DIR__.'/hlavicka.php'; ?>
 <main class="container-fluid px-lg-4 py-4">
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

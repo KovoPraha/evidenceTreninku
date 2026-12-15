@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-MULTI-SUBJECT-05
+
+**SCHVÁLENO podmíněně 15. 12. 2026.** Po úspěšném CI vlastník žádá produkční E1/E2 pouze k nastavení subjektů a soupisek. Nepovoluje hromadnou inicializaci subjektů, přepis zdrojových soupisek, finanční změny ani grantovou přejímku. [Plán vydání](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026).
+
 ## D2026-12-15-KIS-MULTI-SUBJECT-04
 
 **SCHVÁLENO vlastníkem E1/E2 15. 12. 2026.** Aditivní subjektový registr, časová mapa, ruční rozhodnutí, členské projekce a výstupy. Vývoj volí jednotnou projekci z existujících datovaných soupisek místo kopie automatických členů a ruční append-only výjimky. Konfliktní návrhy bez právě jednoho primárního nejsou aktivní členství pro nový výstup. [Kontrakt](KIS_MULTI_SUBJECT_2026-12-15.md). Finanční část, reálné naplnění mapy/migrace, merge, nasazení a aktivace samostatně.

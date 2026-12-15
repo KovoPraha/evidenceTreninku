@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — podmíněný souhlas s vydáním
+
+Vlastník schválil produkční E1/E2 po CI PASS pro ruční nastavení subjektů a mapy. CI f50847fe FAIL na SharedUiShellTest, PHPStan PASS. Oprava explicitního společného assetu, další CI; produkce zatím beze změny. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
+
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — realizace E1/E2
 
 Vlastník schválil implementaci evidenční etapy po potvrzení členského kontraktu. [Realizační rozsah](KIS_MULTI_SUBJECT_2026-12-15.md#schválení-e1e2-a-realizační-kontrakt--15-12-2026), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez povolení produkce nebo plateb.
