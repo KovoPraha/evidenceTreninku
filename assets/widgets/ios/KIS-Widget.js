@@ -37,13 +37,16 @@ async function request(action, credential, payload) {
   const req = new Request(base + "/booking/widget_api.php?action=" + action);
   req.timeoutInterval = 5;
   req.onRedirect = () => null;
-  req.headers = { Accept: "application/json" };
-  if (credential) req.headers.Authorization = "Bearer " + credential;
+  // Scriptable bridges Request.headers to a native dictionary. Build it in JS
+  // and assign once; mutating a value returned by the getter may not persist.
+  const headers = { Accept: "application/json" };
+  if (credential) headers.Authorization = "Bearer " + credential;
   if (payload) {
     req.method = "POST";
-    req.headers["Content-Type"] = "application/json";
+    headers["Content-Type"] = "application/json";
     req.body = JSON.stringify(payload);
   }
+  req.headers = headers;
   const raw = await req.loadString();
   const status = req.response.statusCode;
   let json;

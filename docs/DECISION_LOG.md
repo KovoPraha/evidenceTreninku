@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-WIDGET-03
+
+Vývoj volí jednorázový setter kompletních hlaviček Scriptable místo změny tolerovaného Content-Type na serveru. Zachová se striktní JSON, autorizace, rate limit i Android. [Rozsah a ověření](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03).
+
 ## D2026-12-13-KIS-ADMIN-UX
 
 **SCHVÁLENO vlastníkem 13. 12. 2026.** Realizovat [celý návrh](KIS_ADMIN_UX_2026-12-13.md) a po ověření vydat přes chráněné workflow pro následný test vlastníkem. Zachovat oddělení pracovních pozic. Bez importů, zásahů do živých účtů a rozesílek.

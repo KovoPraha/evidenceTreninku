@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny.
+
+- 15. 12. 2026 · Zahájeno [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) po fyzickém hlášení HTTP 415. Oprava omezená na skript, reálné ověření otevřené.
+
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
 Schváleno pokračování KIS-ADMIN-UX-01. Vývoj zahajuje realizaci a přípravu produkčního vydání. [Postup](KIS_ADMIN_UX_2026-12-13.md).

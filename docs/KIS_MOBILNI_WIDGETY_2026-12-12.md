@@ -1,5 +1,45 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
+## KIS-WIDGET-03
+
+15. 12. 2026 · IMPLEMENTOVÁNO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
+Větev `codex/kis-ios-widget-headers-20261215`, base `cf6348b9`; izolovaný export
+v dočasném adresáři, protože metadata původního Gitu jsou jen pro čtení.
+Předání přes samostatnou větev GitHubu, bez změny cizího WIP.
+
+Fyzický iPhone hlásí při volbě Profil 1 HTTP 415 na POST pair. PHP odmítne
+chybějící nebo odlišný CONTENT_TYPE ještě před dekódováním a párováním.
+Podezření: Scriptable Request.headers je nativní vlastnost; změna položky
+vráceného objektu nemusí vyvolat setter. Stejná cesta přidává Authorization
+pro status, dashboard a RSVP. Přesná hlavička z telefonu zatím nezachycena.
+[Reference Request](https://scriptable.app/docs/reference/request/).
+
+Rozsah schválený vlastníkem: oprava iOS klienta, zachování bezpečnosti a Androidu,
+regresní kontrola a přejímka na fyzickém iPhonu. Zvolená varianta je sestavit celý
+slovník hlaviček lokálně a přiřadit jednou po nastavení metody a JSON těla.
+Nezměkčovat PHP parser, neposílat tajemství v URL, neměnit Keychain klíče.
+Akceptace: pair odešle JSON, status a dashboard použijí Bearer, RSVP obojí;
+PHP stále odmítá ne-JSON, žádná změna Androidu; aktualizace na místě zachová
+parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit vlastník.
+Další krok: předání opraveného skriptu k reálnému testu na telefonu a potvrzení W01/W02. Nasazení samostatně.
+
+### Výsledek dosavadního ověření
+
+- FAIL očekávaný · původní skript při stejném testu ztratil Content-Type (kopírující getter).
+- PASS · `php tools/check-current-docs.php`: 75 řádků CURRENT, 6 727 lokálních odkazů, 108 archivních bloků, 0 chyb. `git diff --no-index --check` mezi exportem base a upravenými soubory bez whitespace chyb; původní Git metadata jen pro čtení.
+- PASS · Node: `node tests/Support/KisWidgetScriptableRequest.cjs`. Mock
+  nativního getteru vrací kopii slovníku; ověřené pair, status, dashboard,
+  RSVP, zpracování 415/401, zákaz redirectu a žádný automatický retry.
+- NOT RUN · aktuální HTTPS postcheck z Windows: dvě bezpečné sondy s prázdným
+  JSON (application/json a text/plain) se nepřipojily na port 443 (curl 7).
+  Hlášení vlastníka 415 je důkaz odmítnutí media typu v PHP, nikoli záznam
+  přesné přijaté hlavičky. Nevydávat simulaci za skutečný Scriptable runtime.
+- NOT RUN · skutečný iPhone po opravě, autorizované čtení, RSVP. Vlastník
+  má provést kroky [aktualizace](TESTER_KIS_WIDGETY_2026-12-12.md#aktualizace-skriptu-iphone-kis-widget-03).
+- PHP API a Android se nemění. Server stále vyžaduje application/json a
+  kontroluje typ platformy, velikost těla, rate limit, Bearer a schválení profilu.
+- Oprava klienta je připravena k přejímce; vydání, merge ani nasazení nebyly provedeny.
+
 ## KIS-WIDGET-02
 
 13. 12. 2026 · OVĚŘENO V IZOLACI · Marek a vývoj KIS. Větev
