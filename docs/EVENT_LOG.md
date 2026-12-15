@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — potvrzení členského modelu
+
+Vlastník rozhodl variantu A (areál není druhé právní členství), archivaci po odchodu z poslední aktivní soupisky se zachováním historie a právě jeden primární subjekt každého aktivního sportovce. Historický výběr bývalých členů pro oprávněnou komunikaci, nikoliv současný grantový export. [Potvrzený kontrakt a akceptace](KIS_MULTI_SUBJECT_2026-12-15.md), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Čeká schválení E1/E2; bez změny aplikace tohoto požadavku.
+
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — upřesnění
 
 Vlastník potvrdil automatiku členství s trvalou ruční výjimkou, jedinečné grantové započtení dítěte, finanční subjekt podle vybrané služby, výchozí prodej Kovo, žádný smíšený košík a žádné nové subjektové ACL v první etapě. Varianta skutečného členství Kovo vs virtuální příslušnost k areálu otevřená. [Aktualizovaný koncept](KIS_MULTI_SUBJECT_2026-12-15.md), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez změny runtime/DB.
@@ -7,6 +11,10 @@ Vlastník potvrdil automatiku členství s trvalou ruční výjimkou, jedinečn�
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01
 
 Zahájeno a dokončeno zpracování záznamu hovoru vlastníka, čtecí audit a návrh; rozhodovací otázky P0/P1 otevřené. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627) (otevřený draft, bez merge). [Koncept a čtecí audit](KIS_MULTI_SUBJECT_2026-12-15.md), výhradně plánování, bez zásahu do dat a produkce.
+
+- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); merge a nasazení otevřené.
+
+- 15. 12. 2026 · Zahájeno [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) po fyzickém hlášení HTTP 415. Oprava omezená na skript, reálné ověření otevřené.
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 

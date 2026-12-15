@@ -2,12 +2,13 @@
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
-KONCEPT · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Další krok: potvrdit model virtuální příslušnosti/členství, odchod ze soupisky, konflikty, mapu a pilot; účetní kontrakt až před E3/E4. Implementace neschválena. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
+KONCEPT · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Vlastník potvrdil variantu A, archiv poslední soupisky a právě jeden primární subjekt aktivního sportovce. Další krok: schválení E1/E2; mapa a pilot před migrací, účetní kontrakt před E3/E4. Implementace dosud neschválena. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
 
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); aktualizace a fyzický test u vlastníka.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS

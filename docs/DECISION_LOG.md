@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-MULTI-SUBJECT-03
+
+**POTVRZENO vlastníkem 15. 12. 2026 — členský a grantový model.** Varianta A: příslušnost k areálu bez automatického právního členství Kovo, možné skutečné členství ve více subjektech. Po odchodu z poslední soupisky archivní/neaktivní členský vztah s historií, nikoliv současný grant; zachovat předchozí subjekt a soupisky pro oprávněnou komunikaci s bývalými členy. Aktivní sportovec musí mít právě jeden primární subjekt; dvojčlenství bez jeho označení nepovolit. Návrh vývoje: jediná platná vazba automaticky primární, zachovat platný primární vztah při přidání, více konfliktujících bez výběru blokovat, auditovaně chránit transakci; nezaplacený předpis je samostatný stav. Varianta B nahrazena A. [Kontrakt, scénáře, etapy](KIS_MULTI_SUBJECT_2026-12-15.md). Finanční a migrační souhlas samostatně, realizace E1/E2 zatím k potvrzení.
+
 ## D2026-12-15-KIS-MULTI-SUBJECT-02
 
 **UPŘESNĚNO vlastníkem 15. 12. 2026, KONCEPT.** Každý subjekt vlastní IČO, pouze přidávání/úprava, ne mazání. Mapovaná soupiska zakládá členství, ruční rozhodnutí je trvalá výjimka. Dvojčlenství samo nevytvoří druhý příspěvek; primární grantové vykazování dítěte pouze za jeden subjekt. Platba dle služby/předpisu, převážně Kovo, možnost přímého prodeje dalšího subjektu; rozúčtování mezi IČO není dosud dohodnuto. Jeden prodávající na objednávku, smíšený košík a subjektové ACL odloženy; zachovat původní práva. Vývoj doporučuje variantu A, oddělit skutečné členství, aktivní příslušnost k areálu, jedinečnou primární grantovou příslušnost a finanční subjekt. Alternativa B (skutečné členství Kovo všem) nebyla vlastníkem rozhodnuta. [Aktualizovaný koncept a zbývající otázky](KIS_MULTI_SUBJECT_2026-12-15.md), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez schválení implementace/migrace či aktivace.
@@ -7,6 +11,10 @@
 ## D2026-12-15-KIS-MULTI-SUBJECT
 
 KONCEPT. Vlastník požaduje společnou evidenci více subjektů a návrh odděleného členství a fakturace; výslovně zatím režim plánování. Preferovaný návrh vývoje rozšiřuje kanonickou osobu a existující finanční služby místo duplicitních kartoték/systémů. Finanční, členské a přístupové varianty čekají na potvrzení; [koncept](KIS_MULTI_SUBJECT_2026-12-15.md).
+
+## D2026-12-15-KIS-WIDGET-03
+
+Vývoj volí jednorázový setter kompletních hlaviček Scriptable místo změny tolerovaného Content-Type na serveru. Zachová se striktní JSON, autorizace, rate limit i Android. [Rozsah a ověření](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03).
 
 ## D2026-12-13-KIS-ADMIN-UX
 

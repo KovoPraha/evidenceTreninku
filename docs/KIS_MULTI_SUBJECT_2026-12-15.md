@@ -1,15 +1,54 @@
 # KIS-MULTI-SUBJECT-01 — společná evidence více právních subjektů
 
-15. 12. 2026 · **KONCEPT – pouze plánování a čtecí audit; implementace vyžaduje rozhodnutí vlastníka.**
+15. 12. 2026 · **KONCEPT – členský a grantový model potvrzen vlastníkem; E1/E2 připraveny ke schválení realizace, zatím pouze dokumentace.**
 Vlastník: Marek / vedení klubu; vývoj zpracovává návrh, účetní a správci subjektů ověří finanční a přístupový kontrakt.
 Základ: GitHub main `cf6348b93e2abea69598cafab4fa59ebc6a2933d` (ověřený přes GitHub).
 Větev `codex/kis-multi-subject-concept-20261215`, oddělená lokální kopie v TEMP; původní checkout a WIP zachovány.
 Zdroj: soukromý přepis hovoru vlastníka z 15. 12. 2026, do Gitu pouze tento věcný souhrn, ne příloha.
 Registr: [KIS-MULTI-SUBJECT-01](WORK_PLAN_CURRENT.md#kis-multi-subject-01--společná-evidence-více-subjektů).
 
-## Aktualizace rozhodnutí vlastníka — 15. 12. 2026 (má přednost před původními variantami)
 
-Vlastník upřesnil předchozí otázky P0. Potvrzené požadavky níže jsou závazné pro budoucí návrh. Otevřený je význam „virtuálního členství“ a některá účetní/členská pravidla. Stále jde o KONCEPT, nikoli souhlas s implementací, migrací nebo aktivací.
+## Potvrzený členský a grantový model — 15. 12. 2026
+
+**Vlastník potvrdil variantu A a odpověděl na zbývající tři otázky.** Tento závazný kontrakt má přednost před dřívějšími otevřenými variantami v dokumentu. Jde o potvrzení požadavků, nikoli výslovný pokyn k nasazení nebo migraci.
+
+### Příslušnost, členství a archiv
+- Příslušnost ke společnému areálu je samostatná informace, nevytváří automaticky právní členství Kovo. Člen CK Bítovská může být v areálu bez skutečného členství Kovo. Skutečné druhé členství je nadále možné.
+- Při odchodu z poslední aktivní soupisky daného subjektu se automaticky odvozená členská vazba stává **archivní / neaktivní**, nikoli smazanou. Pokud existuje další aktivní soupiska téhož subjektu nebo výslovné ruční aktivní členství (trvalá výjimka), respektovat její platnost. Je-li aktivní v jiném subjektu, archivace se týká pouze opuštěného subjektu.
+- Archivní člen: bývalé zařazení a období členství zůstávají dohledatelné, nevznikají nové členské předpisy jen z této vazby, člen není v exportu aktuálních aktivních členů ani v aktuálním grantovém počtu za tento subjekt. Historické exporty k datu původní aktivity mohou člena zahrnout podle tehdejší platnosti a pravidel. Archiv není právní závěr o formálním ukončení členství ani způsob vymazání skutečné pohledávky.
+- Nezaplacení již existujícího předpisu samo o sobě neudělá z aktivního sportovce archivního. Naopak odchod ze soupisky neodpustí historický dluh, nepřepíše vystavené doklady ani automaticky nezruší smlouvu. Přesná účinnost ukončení sjednané služby je samostatný finanční kontrakt E3.
+- Návrat po letech: zachovat person ID, uzavřená historická období členství a soupisek, vytvořit nové aktuální období na základě platného zařazení; neobnovovat staré období zpětně. Ruční trvalé vyloučení při návratu nepřebít bez výslovného rozhodnutí.
+- Kartotéka nabídne výchozí filtr aktuální sportovci a přepínač **Všichni / Aktivní / Archivní**; na kartě osoby zobrazit historii subjektů, oddílů i soupisek a od/do, včetně primárního subjektu k tehdejšímu datu. V matici zřetelně oddělit archivní stav od nezařazeného člověka. Historie osoby bez současného přístupu má zůstat dostupná oprávněnému personálu.
+- Příklad: dítě v kroužku před třemi lety je dnes archivní člen CK Bítovská, mimo aktuální grantový export. Lze je dohledat jako bývalého účastníka vybraného kroužku nebo subjektu a zvolit jako kandidáta pro zprávu jen při platném oprávnění kontaktovat pro daný účel (ověřit aktuální souhlas/odvolání, existující pravidla komunikační fronty a příjemce). Tato evidence sama nezaloží nové marketingové oprávnění ani neodešle zprávu.
+
+### Povinný jediný primární subjekt
+- **Každý aktivní sportovec má vždy právě jeden primární skutečný subjekt.** Primární je aktivní členská vazba sportovce s datovanou platností, nikoli příslušnost k areálu, platební subjekt, soupiska nebo automatický příjemce platby.
+- První/jediné platné členství: automaticky primární. Další členství se smí přidat, jen pokud v téže transakci zůstane nebo je explicitně vybrán právě jeden platný primární subjekt. UI zobrazí radio/volbu primárního subjektu (nezávisle na checkboxes členství); stejná kontrola musí být serverová.
+- Pokud změna archivuje/vylučuje stávající primární vazbu a zbývá právě jedna aktivní, doporučená deterministická volba je tato jediná vazba; při více zbývajících vyžadovat explicitní výběr před uložením. Dvě nové konfliktní mapované soupisky bez existující platné primární vazby se nepřijmou jako vyřízené aktivní dvojčlenství. Přidání do více subjektů nikdy nesmí vytvořit druhou současnou primární vazbu nebo aktivní sportovce bez primární. U dávkového importu/rolloveru používat validační náhled/případy k dořešení před potvrzením; dosavadní platný stav beze změny. Nehádat primární podle abecedy, platby nebo věku.
+- Přesun primárního subjektu je auditované časové ukončení původní primární platnosti a založení nové, přičemž souběžné aktivní členství může zůstat. Zamknout/revidovat person ID v transakci, stejné invarianty pro zakládání, import, ruční hromadnou editaci, změnu soupisky, grantovou projekci a rollover.
+- Jestliže žádný aktivní členský vztah již nezůstane, sportovec je archivní pro účely aktuální evidence; žádný současný primární subjekt, avšak poslední/historické primární zařazení uloženo. Toto není výjimka z pravidla právě jednoho subjektu u aktivních sportovců. Žadatel/zákazník/plátce bez aktivního sportovního členství není uměle aktivním sportovcem; migrační nejasnosti zůstávají k ověření, ne grantově aktivní.
+- Aktuální export aktivních členů subjektu může zobrazovat i sekundární skutečné členství. Výslovně odlišný grantový export vybere jen aktivní primární členství k rozhodnému datu a podle dalších potvrzených podmínek konkrétního grantového výstupu, vždy bez dvojího započítání osoby napříč subjekty. Počet sportovců areálu je deduplikován podle person ID. Archivní ani nevyřešená data se nevydávají za aktuální grantově aktivní osoby.
+
+### Testovací scénáře E1/E2 (doplnění akceptace)
+| Událost | Očekávaný výsledek |
+| --- | --- |
+| Nová osoba na Lamách (mapovaná CK Bítovská) | Jedno aktivní členství, CK Bítovská primární; žádný automatický právní vztah ke Kovu. |
+| Přidání do druhého subjektu Kovo | Dvě aktivní členské vazby, stále přesně jeden primární (původní zůstane, nebo uživatel vybere Kovo); jeden unikátní sportovec areálu. |
+| Neplatná volba primární / pokus o dva primární | UI i server odmítnou, transakce beze změny, nelze obejít dávkovým importem. |
+| Odebrání poslední Bítovská soupisky, zůstává jedna Kovo | Bítovská archivní, Kovo aktivní a primární; historie zachována, grantově jen Kovo. |
+| Odebrání jedné ze dvou soupisek stejného subjektu | Členství subjektu a primární platnost zachovány. |
+| Odchod z poslední aktivní soupisky bez ruční výjimky | Aktuální členství archivní, žádný aktuální grantový export; staré období, soupiska a případný dluh nedotčeny. |
+| Návrat po třech letech | Stejná osoba, nové období a právě jeden primární subjekt, stará období čitelná. |
+| Aktivní sportovec bez uhrazeného předpisu | Stále aktivní sportovec; dluh samostatný stav, grantové podmínky se posuzují výslovně. |
+| Cílení na bývalé členy v komunikaci | Výběr historie funguje; příjemce bez aktuálního oprávnění pro účel není odeslán, žádná automatická rozesílka. |
+| Dvě současná ruční rozhodnutí / přepočet | Ani souběhem nevzniknou dva primární nebo aktivní stav bez primární; konflikt auditovaný. |
+
+### Stav a navržený první implementační řez
+Klíčový členský a grantový model je rozhodnut. E1–E2 jsou připravené ke schválení realizace: registr subjektů/oddílů bez mazání, datované vazby, automatické členství/archivace, trvalé ruční výjimky, právě jeden primární subjekt, matice, historie, základní oddělené aktivní/archivní a grantové výstupy. Rozšíření dnešního členského modelu a soupisek, nikoli druhý personální registr. Nejprve syntetické migrace a testy; konkrétní úplná mapa subjektů/oddílů/soupisek a pilot/migrační náhled získat před převodem skutečných dat. Definici aktivních sportovců bez soupisky a grantové detaily (datum, věk, podmínky) lze potvrdit při přípravě konkrétního pilotu, nikoli odhadovat. Před finančními etapami E3/E4 zůstává potřeba schválené účetní a platební konfigurace. Nadále bez nové subjektové ACL a smíšeného košíku. Samostatně schválit implementaci, merge/release, migraci, aktivaci a lidskou přejímku.
+
+## Dřívější aktualizace rozhodnutí vlastníka — 15. 12. 2026 (historie před potvrzením členského modelu)
+
+Historická první sada upřesnění P0; další potvrzení v aktuálním kontraktu výše nahradilo tehdy otevřený význam virtuálního členství, ukončení a primární příslušnosti. Finanční pravidla zůstávají otevřená. Stále jde o KONCEPT, nikoli souhlas s implementací, migrací nebo aktivací.
 
 ### Potvrzeno vlastníkem
 - Každý právní subjekt má vlastní IČO. Administrace umožní přidávání a úpravu subjektů. Mazání/odebírání subjektů není v rozsahu první verze (neohrozit historii vazeb a dokladů). Konkrétní IČO a oficiální názvy dodat před konfigurací živých subjektů.
@@ -64,7 +103,7 @@ Nezávisle na variantě A/B neodvozovat členství či grantový export z IBAN, 
 
 Administrace poskytne oddělené počty skutečných členů subjektů, unikátních aktivních osob areálu a jedinečné primární grantové příslušnosti. Součty právních členství se mohou překrývat, grantový export nikoli. Filtr na datum, věk podle rozhodného dne (potvrdit podmínky), subjekt, oddíl, ruční výjimky a konflikty; k archivaci uložit parametry exportu a stav k datu, bez osobních příloh v Gitu.
 
-### Zbývající rozhodnutí před E1/E2 (ostatní původní P0/P1 viz níže)
+### Historické otevřené otázky před druhým potvrzením (aktuální stav viz potvrzený kontrakt výše)
 - Vlastník: potvrdit preferovanou variantu A (areál nezakládá právní členství Kovo, skutečné členství Kovo se vede jen tam, kde existuje) nebo variantu B. Může být primární vykazovaný subjekt jeden pro všechny osoby (doporučeno), i u dospělých, s možností manuálního přepsání; grantová pravidla využít jen tam, kde se export skutečně vyžaduje?
 - Vlastník: když osoba opustí poslední příslušnou soupisku, má se automaticky ukončit její právní členství, nebo jej má registrář ručně ukončit? A pokud má současně dvě soupisky s různým subjektem, použít ručně určenou prioritu/konflikt namísto automatické volby?
 - Vlastník: má být „aktivní sportovec areálu“ definován jako unikátní osoba na nejméně jedné platné sportovní soupisce k datu (plus případné ruční zařazení pro sportovce bez soupisky)? Oddělit zákazníky/rodiče a historickou evidenci.
@@ -96,7 +135,7 @@ E0 je částečně upřesněn; první skutečnou implementaci zahájit až po sc
 [refaktoring](MODULAR_REFACTORING_2026-12-02.md), [nová správa KIS](KIS_ADMIN_UX_2026-12-13.md).
 
 ## Stav
-Čtecí audit dokončen; vlastník upřesnil automatiku členství, ruční výjimky, jedinečné grantové vykazování, platby podle služby, odložený smíšený košík a ACL. Zbývá potvrdit model skutečného členství vs příslušnost k areálu, pravidla ukončení a konflikty, mapu a postup migrace. Implementace dosud neschválena.
+Čtecí audit dokončen; vlastník upřesnil automatiku členství, ruční výjimky, jedinečné grantové vykazování, platby podle služby, odložený smíšený košík a ACL. Model skutečného členství vs příslušnost k areálu, archivace poslední soupisky a přesně jeden primární subjekt potvrzeny. Navazuje schválení E1/E2, konkrétní mapa a pilot před převodem dat. Implementace dosud neschválena.
 
 ## Čtecí audit kódu (main cf6348b9)
 
@@ -208,3 +247,4 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 - PASS: php tools/check-current-docs.php (0 chyb, CURRENT 75 řádků, HANDOFF 80); git diff --check a kontrola staged diff po odstranění koncového prázdného řádku.
 - Předání: lokální commit 8cb0e7b4; přímý git push blokován sítí, obsah všech devíti Git blobů se shodou SHA předán přes GitHub API do commitu ab56a9cf a [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Otevřený draft, merge/CI přejímka/deployment NOT RUN, žádná aktivace.
 - 15. 12. 2026 upřesnění: PASS dokumentační kontrola a diff check; změněny pouze projektové dokumenty v již otevřeném draft PR #627. Runtime/DB/finanční testy, merge, migrace a nasazení NOT RUN. Rozhodnutí vlastníka o variantě A/B otevřené.
+- 15. 12. 2026 druhé potvrzení: PASS dokumentační kontrola a diff check; převzat souběžný main 536aa3d (#625), všech 9 změněných blobů shodných s GitHub, konflikt deníku a rozhodovacího logu vyřešen zachováním obou prací; handoff do 80 řádků. Předání v draft PR #627. Větev obsahuje pouze dokumentační změny tohoto konceptu oproti main. Implementace, migrace, reálné finance, produkční přejímka a deployment tohoto požadavku NOT RUN.
