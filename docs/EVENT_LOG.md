@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-NASTENKA-01 / KIS-MULTI-SUBJECT-01 — výsledek vydání
+
+#627 NASAZENO 0ec0bd02, deploy 49596519905 PASS. #626 společné CI PASS, merge 43cd010f, deploy 49604232311 FAIL na migraci, aktivace SKIPPED. Poslední doložený aktivní release 0ec0bd02. [Protokol s čtecí diagnostikou](verification/kis-combined-release-20261215/RESULTS.md). Bez tvrzení o nezměněné DB (DDL může být částečné); příčina pouze v serverovém logu, opakování deploye pozastaveno.
+
 ## 15. 12. 2026 · KIS-NASTENKA-01 / KIS-MULTI-SUBJECT-01
 
 Vlastník schválil společné sloučení a produkční vydání. #627 je v main 0ec0bd02 a jeho integrované CI PASS; #626 head 8fc2d15f CI PASS, společný merge konflikt vyřešen v izolovaném klonu, společné CI a deploy zatím NOT RUN. [Rozhodnutí](DECISION_LOG.md#d2026-12-15-kis-combined-release), [plán](KIS_NASTENKA_2026-12-15.md).

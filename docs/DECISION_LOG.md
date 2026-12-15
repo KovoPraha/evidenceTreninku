@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-COMBINED-RELEASE-FAIL
+
+Vývoj po neúspěšné migraci zastavuje další deploy. Neznámá příčina a možné částečné DDL neumožňují bezpečný retry, přepis checksumu nebo obnovu. Vyžádat log a neosobní metadata, reprodukce v izolaci; [důkazy](verification/kis-combined-release-20261215/RESULTS.md). Vydání subjektů 0ec0bd02 prokázáno dříve.
+
 ## D2026-12-15-KIS-COMBINED-RELEASE
 
 **SCHVÁLENO vlastníkem 15. 12. 2026:** společně sloučit a nasadit #626 a #627. Zvoleno propojení obou změn, nikoli nahrazení jedné druhou; aditivní migrace +14 tabulek/+2 migrace, zachování testů. Nasazení po společném CI, bez importu kroužků, seedů subjektů, aktivace nové nástěnky či pošty. [Nástěnka](KIS_NASTENKA_2026-12-15.md), [subjekty](KIS_MULTI_SUBJECT_2026-12-15.md).

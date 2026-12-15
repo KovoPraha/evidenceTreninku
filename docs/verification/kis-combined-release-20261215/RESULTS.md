@@ -1,0 +1,58 @@
+# Společné vydání KIS – 15. 12. 2026
+
+Vlastník schválil merge a produkční nasazení #626 i #627, bez aktivace nové nástěnky, skutečné pošty, finančních změn a automatického naplnění mapy. [Nástěnka](../../KIS_NASTENKA_2026-12-15.md), [subjekty](../../KIS_MULTI_SUBJECT_2026-12-15.md), [rozhodnutí](../../DECISION_LOG.md#d2026-12-15-kis-combined-release).
+
+## Evidenční a validační výsledky
+
+| Fáze | Výsledek |
+|---|---|
+| #627 / subjekty | MERGED 0ec0bd023744279c7fbf4b5f31c1ce7c7f48be23; [main CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49590184811), [PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49590184838), [docs](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49590184725) PASS. |
+| #627 produkce | [Nasazení 49596519905](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) SUCCESS. Záloha, migrace/check (pending []), VS, aktivace, HTTP, ochrana správce PASS; import kroužků SKIPPED. Živý GET club_subjects_admin.php z jiné pracovní pozice odmítnut, vyžaduje Registrář členů a KIS. Přihlášená přejímka registráře, mapování a osoby NOT RUN. |
+| Konflikt #626 a #627 | PASS: přesná rekonstrukce 79 vstupních Git blobů v izolovaném lokálním klonu. Zachovány obě migrace, evidence a zálohování; přesné historické delty +14 tabulek/+2 migrace v součtu. Lokální 53 SQLite, PHPUnit 25/3092, 20 HTTP nástěnky, HTTP pilot subjektů, PHP lint 13 PHP, dokumentace a diff-check PASS. |
+| #626 společné CI | [Testy 49600055994](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49600055994), [PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49600055970), [JS](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49600055993), [docs](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49600056142) PASS. Head bfe46c2d, Git tree 7a594a90f0682884b537fc47677210b7e868e7af. |
+| #626 merge | MERGED 43cd010fcbb64d5d5197495676dcf926fc5d0b90; kontrola 58/58 změněných blobů proti místnímu integrovanému stromu PASS. [Main docs](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269557), [main PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269475) PASS, [main Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269330) při incidentu stále běží. |
+| #626 deploy | FAIL [49604232311](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49604232311), přesný SHA 43cd010f. Spuštěno souběžně mimo tento postup (prohlížeč pro další ruční spuštění odmítl přístup; duplicitní běh nebyl iniciován). Testy a syntax, SSH preflight, ověřená produkční záloha, příprava releasu, snapshot VS před migrací PASS. Aplikace migrací FAIL; ověření VS po migraci, aktivace, import, produkční HTTP a ověření správce SKIPPED. Vyčištění dočasné konfigurace PASS. |
+
+## Incident – migrace nástěnky
+
+17:40:21 UTC / 18:40:21 SEČ: migrační výstup je pouze `ok=false, current=false, reason=migration_error`. `bin/migrate.php` vypisuje konkrétní výjimku jen do serverového PHP error logu, proto přesná příčina NOT VERIFIED. Produkční migrátor nezakazuje chybějící menší (dřívější) ID, ale kontroluje všechny existující checksumy a neznámá ID; číslo migrace samo není prokázanou příčinou. Aditivní DDL v MariaDB může být částečně provedeno i bez ledger řádku, nelze tvrdit že DB je nezměněna.
+
+Poslední prokázané aktivované vydání 0ec0bd02 obsahuje subjekty; 43cd010f aktivace SKIPPED. Neopakovat deploy, neoznačit novou migraci za aplikovanou, neodstraňovat tabulky, nespouštět obnovu ani neměnit již aplikovaný checksum bez skutečných důkazů. Neaktivovat nástěnku/poštovní frontu. Fyzické UAT a nový podepsaný APK NOT RUN; SDK/JDK nejsou v místním prostředí.
+
+### Bezpečný další krok (čtecí diagnostika)
+
+Vyžádat pouze sanitizovaný konkrétní řádek `migrate.php:` ze serverového PHP error logu kolem 18:40:21 SEČ, bez osobních údajů, tajemství, názvu DB a konfigurace. Pokud log není dostupný, v administraci hostingu nebo chráněným read-only diagnostickým postupem použít pouze následující metadata (ne export produkčních řádků):
+
+```sql
+SELECT VERSION() AS server_version;
+SELECT TABLE_NAME, ENGINE, TABLE_COLLATION
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = DATABASE()
+  AND (TABLE_NAME IN ('oznameni','oznameni_targets','sportovci','club_teams','roster_messages')
+       OR TABLE_NAME LIKE 'announcement_board%')
+ORDER BY TABLE_NAME;
+SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_KEY
+FROM information_schema.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND ((TABLE_NAME IN ('oznameni','sportovci','club_teams','roster_messages') AND COLUMN_NAME='id')
+       OR TABLE_NAME LIKE 'announcement_board%')
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+SELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE 'announcement_board%'
+ORDER BY TABLE_NAME, CONSTRAINT_NAME, ORDINAL_POSITION;
+SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, SEQ_IN_INDEX, COLUMN_NAME
+FROM information_schema.STATISTICS
+WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE 'announcement_board%'
+ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX;
+SELECT id, checksum
+FROM evidence_schema_migrations
+WHERE id IN ('20261215140000_kis_announcement_board','20261215180000_club_subject_memberships')
+ORDER BY id;
+```
+
+Porovnat přesný typ podpisu FK a engine existujících tabulek, přítomnost nových tabulek, indexů a evidence migrace s definicí `20261215140000_kis_announcement_board.php`. Hypotéza rozdílu historického produkčního schématu vůči syntetickému InnoDB není zatím potvrzena. Teprve podle důkazu navrhnout minimální kompatibilní opravu a replikaci odpovídajícího schématu na izolované MariaDB; bezpečný opakovaný deploy až po CI a po ověření případného částečného DDL. Nenasazovat diagnostiku automaticky.
+
+- Po incidentu 15. 12. 2026 dokončeno i celé [main CI 49603269330](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269330) PASS, včetně MariaDB 10.3/11.4. Na produkční migraci to nic nemění: FAIL a aktivace SKIPPED.
+
+- Další ručně spuštěný [produkční běh 49604804159](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49604804159) pro 43cd010f je CANCELLED; seznam jobs je prázdný. Migrace, aktivace a postcheck NOT RUN v tomto běhu. Nejde o nové úspěšné vydání ani o diagnostický výsledek; původní blokátor trvá.
