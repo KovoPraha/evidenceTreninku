@@ -17,7 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
-| PL-kis-nastenka-20261215 | [KIS nástěnka a oznámení](KIS_NASTENKA_2026-12-15.md) | CONCEPT / KIS-NASTENKA-01 | Čtecí inventura a návrh; čeká na schválení, implementace NOT RUN. |
+| PL-kis-nastenka-20261215 | [KIS nástěnka a oznámení](KIS_NASTENKA_2026-12-15.md) | PARTIAL / KIS-NASTENKA-01 | Implementační řez, 42 izolovaných kontrol + 24 regresí PASS; další ověření otevřené. |
 | PL-kis-admin-ux-20261213 | [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md) | IN_PROGRESS / KIS-ADMIN-UX-01 | Návrh názvů, [záložky](verification/kis-admin-ux-20261213/zalozky.html) a [pozice](verification/kis-admin-ux-20261213/pozice.md). Schváleno k realizaci a vydání. |
 | PL-kis-mobile-widgets-20261212 | [Widgety pro Android a iOS](KIS_MOBILNI_WIDGETY_2026-12-12.md) | PARTIAL / KIS-WIDGET-01 | Produkční pilot a návod vydány. [Scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md), přejímka na telefonech otevřená. |
 | PL-kis-system-admin-20261210 | [Přidělování role Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | NASAZENO / KIS-SYSTEM-ADMIN-01, přihlášená přejímka otevřená | [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026). |

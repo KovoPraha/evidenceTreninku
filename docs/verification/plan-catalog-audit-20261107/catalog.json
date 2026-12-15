@@ -9,9 +9,9 @@
       "title": "KIS nástěnka a oznámení",
       "primary": true,
       "role": "plan",
-      "status": "CONCEPT",
+      "status": "PARTIAL",
       "registry": "KIS-NASTENKA-01",
-      "disposition": "Čtecí analýza a koncept k rozhodnutí vlastníka; implementace NOT RUN.",
+      "disposition": "Implementační řez a izolované kontrakty PASS; browser/MariaDB/fyzické widgety a vydání otevřené.",
       "evidence": []
     },
     {

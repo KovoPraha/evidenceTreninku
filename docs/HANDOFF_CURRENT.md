@@ -1,5 +1,5 @@
 # Aktuální session handoff
-KIS-NASTENKA-01 · KONCEPT / analýza dokončena, čeká na schválení vlastníkem; [návrh](KIS_NASTENKA_2026-12-15.md). Bez implementace či rozesílky. [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
+KIS-NASTENKA-01 · K OVĚŘENÍ / 42 izolovaných kontrol + 24 regresních testů PASS včetně widget API; [plán](KIS_NASTENKA_2026-12-15.md). Browser/MariaDB/telefony a produkce otevřené. [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. Další krok je přihlášená přejímka na Androidu a iPhonu podle [scénářů pro testery](TESTER_KIS_WIDGETY_2026-12-12.md). [Doklady vydání](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis).

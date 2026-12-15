@@ -2,6 +2,10 @@
 
 ## D2026-12-15-KIS-NASTENKA
 
+Implementace zachovává nenulové team_id staré dávky jako technickou kotvu kvůli kompatibilitě; autoritativní vztah je announcement_board_dispatch, scope se nikdy neodvozuje z kotvy. Výchozí nový přepínač vypnutý. [Důvody a meze](KIS_NASTENKA_2026-12-15.md#9-implementační-předání-a-skutečné-ověření).
+
+**SCHVÁLENO vlastníkem 15. 12. 2026:** Realizovat návrh; stejný zdroj zpráv v Android a iOS widgetech. Produkční nasazení a rozesílka nejsou povoleny.
+
 KONCEPT, nikoli schválené rozhodnutí. Vývoj doporučuje rozšířit existující oznameni a použít roster mail místo nové fronty (zachování historie, widgetů a deduplikace). Snapshot při publikaci, bezpečné přílohy a explicitní role k potvrzení vlastníkem. [Varianty a akceptace](KIS_NASTENKA_2026-12-15.md). Vlastník povolil jen analýzu a návrh.
 
 ## D2026-12-13-KIS-ADMIN-UX

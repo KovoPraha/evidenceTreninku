@@ -84,6 +84,7 @@ function staffPositionDefinitions(): array
                 ['label' => 'Sportovní provoz', 'icon' => 'clipboard-check', 'items' => [
                     ['route' => 'sprava_vsech_treninku.php', 'label' => 'Všechny tréninky', 'description'
     => 'Kontrola klubové evidence', 'icon' => 'clipboard-data'],
+                    ['route' => 'announcement_board_admin.php','label' => 'Nástěnka','description' => 'Klubová oznámení, plánování a přehled přečtení','icon'=>'megaphone'],
                     ['route' => 'coach_scope_admin.php','label' => 'Svěřenci trenérů','description' => 'Časově omezené svěření skupin a soupisek',
 
     'icon' => 'person-check'],
@@ -574,7 +575,7 @@ function staffRouteOwners(): array
             'export.php','export_csv.php','export_draha.php','export_seznam.php','export_uci.php','export_xls.php',
 
 
-            'formular_zavod.php','import_vysledku_zavodu.php','oznameni.php','prehled_zavodu.php',
+            'formular_zavod.php','import_vysledku_zavodu.php','announcement_board_admin.php','oznameni.php','prehled_zavodu.php',
             'search_sportovci.php','sprava_treninku.php','tydenni_report.php','weekly_report_file.php',
 
     'ulozit_zavod.php',
@@ -655,6 +656,7 @@ function staffRouteDelegates(): array
         'bar/receipt.php' => ['bar_admin'],
         'season_preparation_admin.php' => ['sports_lead'],
         'club_communication_admin.php' => ['registrar','order_operator'],
+        'announcement_board_admin.php' => ['coach','registrar','system_admin'],
         'mail_admin.php' => ['registrar','system_admin'],
         'club_rewards_admin.php' => ['coach','sports_lead'],
         'medical_clearance_status.php' => ['sports_lead','registrar'],
@@ -734,7 +736,9 @@ function staffPositionMenuGroups(string $position, bool $isLocal): array
     // A delegated screen must be reachable by its actual operator without
     // changing the canonical owner or exposing unrelated actions from that role.
     $workflowRoutes = [
-        'coach' => ['club_rewards_admin.php'],
+        'coach' => ['club_rewards_admin.php','announcement_board_admin.php'],
+        'registrar' => ['announcement_board_admin.php'],
+        'system_admin' => ['announcement_board_admin.php'],
         'sports_lead' => ['planovac.php', 'training_closure_admin.php', 'sports_activity_admin.php', 'club_rewards_admin.php',
 
      'zatezovy_test_form.php'],

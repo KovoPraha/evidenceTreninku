@@ -59,6 +59,8 @@ try {
     }
     require_once $root.'/includes/operational_jobs.php';
     $jobRun=operationalJobStart($pdo,'roster_messages');
+    require_once $root . '/includes/announcement_board.php';
+    $published = announcementBoardPublishDue($pdo);
     $processed = 0;
     $sent = 0;
     $failed = 0;
@@ -72,7 +74,7 @@ try {
     }
     operationalJobFinish($pdo,$jobRun,$failed===0,$failed===0?'completed':'queue_delivery_failed');
     echo json_encode(
-        ['processed' => $processed, 'sent' => $sent, 'failed' => $failed, 'transport' => $transport],
+        ['published' => $published, 'processed' => $processed, 'sent' => $sent, 'failed' => $failed, 'transport' => $transport],
         JSON_UNESCAPED_UNICODE
     ) . PHP_EOL;
     exit($failed > 0 ? 2 : 0);

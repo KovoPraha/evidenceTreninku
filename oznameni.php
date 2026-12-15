@@ -12,6 +12,9 @@ if (!canAccess('oznameni')) {
     exit('Pristup odepren.');
 }
 require_once __DIR__ . '/csrf_helper.php';
+require_once __DIR__ . '/includes/announcement_board.php';
+function legacyAnnouncementOnly(PDO $pdo, int $id): bool { return !announcementBoardReady($pdo) || announcementBoardGet($pdo,$id) === null; }
+if (announcementBoardEnabled($pdo) && $_SERVER['REQUEST_METHOD']==='GET' && !isset($_GET['legacy']) && !isset($_GET['edit'])) { header('Location: announcement_board_admin.php',true,303); exit; }
 
 function h($s)
 {
@@ -81,6 +84,7 @@ $editTargets = [
     'sportovci' => [],
 ];
 
+if ($editId > 0 && !legacyAnnouncementOnly($pdo,$editId)) { http_response_code(404); exit; }
 if ($editId > 0) {
     $st = $pdo->prepare("SELECT * FROM oznameni WHERE id = ? LIMIT 1");
     $st->execute([$editId]);
@@ -120,10 +124,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Delete
     if (isset($_POST['delete_id']) && ctype_digit($_POST['delete_id'])) {
         $deleteId = (int)$_POST['delete_id'];
+        if (!legacyAnnouncementOnly($pdo,$deleteId)) { http_response_code(403); exit; }
         try {
             $stmt = $pdo->prepare("DELETE FROM oznameni WHERE id = ? LIMIT 1");
             $stmt->execute([$deleteId]);
-            header('Location: oznameni.php?deleted=1', true, 303);
+            header('Location: oznameni.php?legacy=1&deleted=1', true, 303);
             exit;
         } catch (Exception $e) {
             $errors[] = 'Chyba při mazání: ' . $e->getMessage();
@@ -132,6 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Save (add/update)
     $id    = (int)($_POST['id'] ?? 0);
+    if ($id && !legacyAnnouncementOnly($pdo,$id)) { http_response_code(403); exit; }
     $nazev = trim($_POST['nazev'] ?? '');
     $datum = trim($_POST['datum'] ?? date('Y-m-d'));
     $obsah = (string)($_POST['obsah_html'] ?? '');
@@ -213,7 +219,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            header('Location: oznameni.php?ok=1');
+            header('Location: oznameni.php?legacy=1&ok=1');
             exit;
 
         } catch (Exception $e) {
@@ -238,7 +244,8 @@ $oznameni = $pdo->query("
     SELECT o.*, tr.jmeno AS trener_jmeno
     FROM oznameni o
     LEFT JOIN treneri tr ON tr.id = o.vlozil_trener_id
-    ORDER BY o.datum DESC, o.created_at DESC, o.id DESC
+    " . (announcementBoardReady($pdo) ? "WHERE NOT EXISTS (SELECT 1 FROM announcement_board b WHERE b.announcement_id=o.id)" : "") . "
+    ORDER BY o.datum DESC, o.created_at DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 $targetsByOznameni = [];
@@ -320,7 +327,7 @@ if (!empty($form['target_sportovci'])) {
 <div class="container mt-4 mb-5">
     <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
         <div>
-            <h1 class="mb-0">Oznámení</h1>
+            <h1 class="mb-0">Starší oznámení</h1><?php if (announcementBoardEnabled($pdo)): ?><a class="btn btn-primary mt-2" href="announcement_board_admin.php">Nová nástěnka KIS</a><?php endif; ?>
             <div class="text-muted small">Zadávání oznámení s cílením na skupiny / podskupiny / sportovce</div>
         </div>
         <?php if ($editId > 0): ?>

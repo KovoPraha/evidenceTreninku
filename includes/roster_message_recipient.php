@@ -9,6 +9,9 @@ function rosterMessageRecipientAllowed(PDO $pdo, array $row): bool
 {
     rosterMessageText((string) $row['subject_plain'], 255, 'Předmět');
     rosterMessageText((string) $row['body_plain'], 10000, 'Zpráva');
+    require_once __DIR__ . '/announcement_board.php';
+    $modern = announcementBoardMailRecipientAllowed($pdo, $row);
+    if ($modern !== null) return $modern;
     $date = (new DateTimeImmutable('today'))->format('Y-m-d');
     $teamId = (int) $row['team_id'];
     $team = $pdo->prepare('SELECT t.id FROM club_teams t '

@@ -33,6 +33,10 @@ function clubCommunicationList(PDO $pdo,string $kind,array $input):array {
     }
     else{$table='family_weekly_summaries m';$columns=['m.recipient_name','m.recipient_email','m.subject_plain','m.id'];$states=['pending'=>'Čeká','processing'=>'Zpracovává se','sent'=>'Zpracováno','failed'=>'Selhalo','cancelled'=>'Zrušeno'];$select='m.*';}
     $f=staffListFilters($input,'queue_',$states);$params=[];$where=staffListWhere($f,$columns,'m.created_at','('.$statusColumn.')',$params);
+    if ($kind==='roster') {
+        require_once __DIR__.'/announcement_board.php';
+        if (announcementBoardReady($pdo)) $where='('.$where.') AND NOT EXISTS (SELECT 1 FROM announcement_board_dispatch ab WHERE ab.message_id=m.id)';
+    }
     if($f['to']!==''&&$f['error']==='')$params[count($params)-($f['state']!==''?2:1)]=$f['to'].' 23:59:59';
     return ['filters'=>$f]+staffListPage($pdo,$select,'FROM '.$table.' WHERE '.$where,'m.id DESC',$params,$f['page']);
 }

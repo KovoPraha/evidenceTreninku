@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 const PRIVATE_STORAGE_RECEIPTS = 'receipts';
+const PRIVATE_STORAGE_ANNOUNCEMENTS = 'announcements';
 const PRIVATE_STORAGE_STRESS_TESTS = 'stress-tests';
 const PRIVATE_STORAGE_ATHLETE_PHOTOS = 'athlete-photos';
 const PRIVATE_STORAGE_SERVICE_DOCUMENTS = 'service-documents';
@@ -93,6 +94,7 @@ function privateStorageEnsureDirectory(string $category): string
 {
     if (!in_array($category, [
         PRIVATE_STORAGE_RECEIPTS,
+        PRIVATE_STORAGE_ANNOUNCEMENTS,
         PRIVATE_STORAGE_STRESS_TESTS,
         PRIVATE_STORAGE_ATHLETE_PHOTOS,
         PRIVATE_STORAGE_SERVICE_DOCUMENTS,
@@ -179,7 +181,7 @@ function privateStorageValidateUploadBatch(
 function privateStorageResolve(string $key): ?string
 {
     $documentPattern = '~^private://(receipts|stress-tests|athlete-photos|service-documents|paper-documents|'
-        . 'medical-documents|accounting-documents|stock-documents|tv-images)/([a-f0-9]{32}\.(?:jpg|png|pdf))$~D';
+        . 'medical-documents|accounting-documents|stock-documents|tv-images|announcements)/([a-f0-9]{32}\.(?:jpg|png|pdf))$~D';
     if (preg_match($documentPattern, $key, $match) !== 1
         && preg_match('~^private://(accounting-exports)/([a-f0-9]{32}\.zip)$~D', $key, $match) !== 1
         && preg_match('~^private://(uci-temp)/([a-f0-9]{32}\.xlsx)$~D', $key, $match) !== 1

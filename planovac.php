@@ -564,7 +564,9 @@ try {
                 <?php endif; ?>
             </span>
             <div class="d-flex gap-2 align-items-center">
-                <?php if (canAccess('oznameni')): ?>
+                <?php require_once __DIR__.'/includes/announcement_board.php'; if (announcementBoardEnabled($pdo) && announcementBoardActor($pdo,(int)($_SESSION['trener_id']??0),staffActivePosition())): ?>
+                <a class="btn btn-primary btn-sm py-0 px-2" href="announcement_board_admin.php?novy=1#novy">Nové oznámení</a>
+                <?php elseif (!announcementBoardEnabled($pdo) && canAccess('oznameni')): ?>
                 <button type="button" class="btn btn-primary btn-sm py-0 px-2"
                         data-bs-toggle="modal" data-bs-target="#modalNoveOznameni"
                         data-app-csp-handler="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')

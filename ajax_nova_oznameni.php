@@ -13,6 +13,8 @@ if (!canAccess('oznameni')) { http_response_code(403); echo json_encode(['ok'=>f
 require_once 'csrf_helper.php';
 
 header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__.'/includes/announcement_board.php';
+if (announcementBoardEnabled($pdo)) { http_response_code(409); echo json_encode(['ok'=>false,'msg'=>'Nová oznámení vytvářejte v centrální nástěnce.']); exit; }
 
 $data = json_decode(file_get_contents('php://input'), true) ?: [];
 

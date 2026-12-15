@@ -2,6 +2,10 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+První implementační řez: nástěnka, příjemci, plánování, archiv, fronta, widget API a oba klienti. Izolovaně 42 kontrol a 24/2900 regresí PASS. [Výsledky a otevřené ověření](KIS_NASTENKA_2026-12-15.md#9-implementační-předání-a-skutečné-ověření). Bez produkčních operací.
+
+Vlastník schválil realizaci návrhu, výslovně včetně iOS/Android widgetů; [plán](KIS_NASTENKA_2026-12-15.md). Bez produkčních operací.
+
 Zahájena a dokončena čtecí analýza stávajících oznámení, hromadné zprávy, soupisek, účtů a oprávnění. [KONCEPT](KIS_NASTENKA_2026-12-15.md) doporučuje jednotnou nástěnku a existující frontu. Implementace čeká na vlastníka; bez produkčních operací. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
