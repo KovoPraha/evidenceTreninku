@@ -9,9 +9,9 @@
       "title": "KIS — více subjektů",
       "primary": true,
       "role": "plan",
-      "status": "CONCEPT",
+      "status": "IN_PROGRESS",
       "registry": "KIS-MULTI-SUBJECT-01",
-      "disposition": "Členský a grantový model potvrzen vlastníkem; E1/E2 ke schválení realizace.",
+      "disposition": "Vlastník schválil implementaci E1/E2, izolované testy; bez nasazení.",
       "evidence": []
     },
     {

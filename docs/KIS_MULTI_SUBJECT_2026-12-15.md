@@ -1,12 +1,23 @@
 # KIS-MULTI-SUBJECT-01 — společná evidence více právních subjektů
 
-15. 12. 2026 · **KONCEPT – členský a grantový model potvrzen vlastníkem; E1/E2 připraveny ke schválení realizace, zatím pouze dokumentace.**
+15. 12. 2026 · **ROZPRACOVÁNO – vlastník schválil E1/E2; produkce a finanční etapy mimo rozsah.**
 Vlastník: Marek / vedení klubu; vývoj zpracovává návrh, účetní a správci subjektů ověří finanční a přístupový kontrakt.
 Základ: GitHub main `cf6348b93e2abea69598cafab4fa59ebc6a2933d` (ověřený přes GitHub).
 Větev `codex/kis-multi-subject-concept-20261215`, oddělená lokální kopie v TEMP; původní checkout a WIP zachovány.
 Zdroj: soukromý přepis hovoru vlastníka z 15. 12. 2026, do Gitu pouze tento věcný souhrn, ne příloha.
 Registr: [KIS-MULTI-SUBJECT-01](WORK_PLAN_CURRENT.md#kis-multi-subject-01--společná-evidence-více-subjektů).
 
+
+
+## Schválení E1/E2 a realizační kontrakt — 15. 12. 2026
+
+**SCHVÁLENO vlastníkem:** „schvaluji, implementuj“ po potvrzení prvního evidenčního řezu. Oprávnění zahrnuje vývoj a izolované testy E1/E2, nikoli nasazení, migraci reálných osob, změny příspěvků, peněžní přesuny, rozesílku a aktivaci. Pokračování ve vlastní větvi `codex/kis-multi-subject-concept-20261215`, draft PR #627, base main 536aa3d, oddělená kopie. Původní WIP zachován.
+
+- Aditivní migrace subjektů, oddílů, datovaných mapování soupisek, rozhodnutí ručních výjimek a primární příslušnosti (append-only), historie konfiguračních změn. Žádné automatické přiřazení živých osob v migraci. Obsluha registráře dle současných oprávnění.
+- Automatický členský read model z platných přímých časových období `club_roster_members` a datovaných mapování; neukládat duplicitní seznam automatických členů. Platné přímé mapování, bez implicitního dědění ze skupiny. Použít dostupné historické uzavřené intervaly; historickou mapu doplní vlastník. Uložené ruční výjimky a primární volby mají přednost, data k rozhodnému dni lze rekonstruovat. Konfliktní návrh bez platné primární vazby se označí k vyřešení (nepovažovat za aktivní členství ani grant). Původní sportovní soupiska je zachována, neměnit platební programy kvůli grantové nejasnosti.
+- Správa registru, datovaná mapa, seznam/matice s filtrem a výběrem osoby, editace výjimek a primární (serverová validace v transakci, revize), historie a oddělené CSV pro aktivní členy, archiv a primární grantové přiřazení. Výstup grantového přiřazení je podklad, nikoli automatická právní certifikace výzvy.
+- E1/E2 není ostrý cutover. Neznámé/nenamapované případy neoznačit automaticky Kovo ani grantově aktivní; žádné nové subjektové ACL. Legacy členství, ceny, přístupy, platby, uzávěrky a ostatní exporty neměnit, nové výstupy jasně označit.
+- Akceptace: výše uvedená pravidla a scénáře v SQLite, kompatibilní MariaDB migrace, autorizační a CSV hranice, žádné runtime migrace/platby/odesílání; aktuální testy a omezení do výsledků před předáním.
 
 ## Potvrzený členský a grantový model — 15. 12. 2026
 
@@ -248,3 +259,13 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 - Předání: lokální commit 8cb0e7b4; přímý git push blokován sítí, obsah všech devíti Git blobů se shodou SHA předán přes GitHub API do commitu ab56a9cf a [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Otevřený draft, merge/CI přejímka/deployment NOT RUN, žádná aktivace.
 - 15. 12. 2026 upřesnění: PASS dokumentační kontrola a diff check; změněny pouze projektové dokumenty v již otevřeném draft PR #627. Runtime/DB/finanční testy, merge, migrace a nasazení NOT RUN. Rozhodnutí vlastníka o variantě A/B otevřené.
 - 15. 12. 2026 druhé potvrzení: PASS dokumentační kontrola a diff check; převzat souběžný main 536aa3d (#625), všech 9 změněných blobů shodných s GitHub, konflikt deníku a rozhodovacího logu vyřešen zachováním obou prací; handoff do 80 řádků. Předání v draft PR #627. Větev obsahuje pouze dokumentační změny tohoto konceptu oproti main. Implementace, migrace, reálné finance, produkční přejímka a deployment tohoto požadavku NOT RUN.
+
+## Implementace a ověření E1/E2 - 15. 12. 2026
+
+- Realizován evidenční řez: migrace `20261215180000_club_subject_memberships` (7 aditivních tabulek, bez seedů), `includes/club_subject_membership.php` a registrátorská agenda `club_subjects_admin.php`. Vlastnictví tabulek doplněno do zálohy `bin/db-backup.php`; nové subjektové ACL nevzniklo.
+- Přímá časová projekce ze všech kanonických soupisek respektuje období, více paralelních zdrojů, datované změny mapování a trvalé ruční výjimky. Náhled mapování obsahuje počet zdrojových osob, dopad a konflikty, stale fingerprint je odmítnut. Mapování mohou změnit historický výstup pouze s explicitním datem a důvodem. Dřívější primární vazba se zachovává, je-li stále platná; při nejednoznačnosti bez primární volby je stav ke kontrole, nikoli aktivní dvojčlenství. Ruční transakce odmítá změny bez platného primárního subjektu. Platné denní intervaly stejného složení se kontinuálně slučují.
+- Historie obsahuje i úplné uzavřené snapshoty starších přepsaných období z auditních událostí reaktivace / rolloveru. Nekompletní, nedoložené nebo dříve smazané zdrojové období nelze rekonstruovat; historická mapa a kontrola importů jsou součástí pilotu. Současný subjekt/oddíl má aktuální název a IČO; změny identity jsou auditované, název/IČO v historickém CSV nejsou neměnný účetní snapshot.
+- V administraci evidence osob: matice se stavem, primární/sekundární/archiv, přehled unikátních osob areálu podle soupisek, filtry k datu, subjektu, historické soupisce a jménu; jednotlivé ruční změny jsou auditované a s ochranou CSRF. Oddělené aktivní/archivní/primární CSV, žádná aktivní grantová osoba bez primárního subjektu; při nenamapované aktuální soupisce se grantový podklad konzervativně vynechá. Export neověřuje podmínky výzvy a neodesílá e-mail. Výběr historie je podklad pro budoucí cílení; integrace komunikační fronty a živé ověření souhlasu zatím nevznikly.
+- Rozlišení vůči existujícím procesům: projekce neinterceptuje a neblokuje staré zápisy soupisek, objednávky ani platby; skutečně souběžné/stejnodenní konfliktní zdroje, jejichž pořadí není spolehlivě prokázáno, zůstávají k ručnímu vyřešení. Nepřepisuje globální stav sportovce. Vynucení primárního při všech legacy zápisech/rolloveru před jejich potvrzením, rozsáhlý souběh a runtime výkon na reprezentativních datech jsou otevřené před ostrým cutoverem. Žádné automatické přepínání subjektů podle platby.
+- PASS: PHPUnit 4 testy / 41 assertions pro SQLite migraci (včetně opakování), více zdrojů, archiv/návrat, legacy snapshot, primární, konflikty, nezávislost evidence, ruční výjimku, stale/invalid update, mapování a grant. PASS: StaffWorkspaceRegistryTest 15 / 2767; DatabaseBackupOwnershipContractTest 4 / 139. PHP lint všech změněných PHP, dokumentační kontrola a staged diff check viz předání.
+- NOT RUN: izolovaná MariaDB migrace, reálné HTTP UI/RBAC a plný suite, výkon a souběh DB, pilot a kontrola historické mapy. Merge, migrace skutečných dat, release, aktivace, lidská přejímka a finance NO. Zůstává otevřeno E1/E2 ověření a pilot; před E3/E4 je nutný schválený finanční kontrakt. Předání v existujícím draft PR #627, oddělená větev, bez merge.

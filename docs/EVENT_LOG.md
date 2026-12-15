@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — realizace E1/E2
+
+Vlastník schválil implementaci evidenční etapy po potvrzení členského kontraktu. [Realizační rozsah](KIS_MULTI_SUBJECT_2026-12-15.md#schválení-e1e2-a-realizační-kontrakt--15-12-2026), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez povolení produkce nebo plateb.
+
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — potvrzení členského modelu
 
 Vlastník rozhodl variantu A (areál není druhé právní členství), archivaci po odchodu z poslední aktivní soupisky se zachováním historie a právě jeden primární subjekt každého aktivního sportovce. Historický výběr bývalých členů pro oprávněnou komunikaci, nikoliv současný grantový export. [Potvrzený kontrakt a akceptace](KIS_MULTI_SUBJECT_2026-12-15.md), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Čeká schválení E1/E2; bez změny aplikace tohoto požadavku.
@@ -798,3 +802,5 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Doplněna poslední chybějící navigace u přístupů sportovců, kontrola tří záložek PASS.
 
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Po průchodu na telefonu opraven přesah původních voleb u objednávek, akcí a kroužků. Opakovaná kontrola šířky 360 px PASS v simulaci.
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: evidenční kód a cílené SQLite/registry/backup testy hotové, [výsledky a limity](KIS_MULTI_SUBJECT_2026-12-15.md#implementace-a-ověření-e1e2---15-12-2026). MariaDB, HTTP UI, pilot a cutover neprovedeny; PR #627 zůstává otevřený.
