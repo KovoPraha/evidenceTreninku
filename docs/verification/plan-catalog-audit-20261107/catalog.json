@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-nastenka-20261215",
+      "path": "docs/KIS_NASTENKA_2026-12-15.md",
+      "title": "KIS nástěnka a oznámení",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-NASTENKA-01",
+      "disposition": "Čtecí analýza a koncept k rozhodnutí vlastníka; implementace NOT RUN.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-admin-ux-20261213",
       "path": "docs/KIS_ADMIN_UX_2026-12-13.md",
       "title": "Jak zjednodušit administraci KIS",

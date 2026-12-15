@@ -1,5 +1,10 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
+
+KONCEPT / ANALÝZA HOTOVA, implementace neschválena. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, izolovaný klon z `cf6348b9`. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: současná oznámení, soupisky, účty, ACL, widgety, roster mail a sjednocená administrace e-mailů. Další krok: schválení návrhu vlastníkem; bez změn aplikace či provozu.
+
+
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.

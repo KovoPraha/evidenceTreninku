@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-NASTENKA
+
+KONCEPT, nikoli schválené rozhodnutí. Vývoj doporučuje rozšířit existující oznameni a použít roster mail místo nové fronty (zachování historie, widgetů a deduplikace). Snapshot při publikaci, bezpečné přílohy a explicitní role k potvrzení vlastníkem. [Varianty a akceptace](KIS_NASTENKA_2026-12-15.md). Vlastník povolil jen analýzu a návrh.
+
 ## D2026-12-13-KIS-ADMIN-UX
 
 **SCHVÁLENO vlastníkem 13. 12. 2026.** Realizovat [celý návrh](KIS_ADMIN_UX_2026-12-13.md) a po ověření vydat přes chráněné workflow pro následný test vlastníkem. Zachovat oddělení pracovních pozic. Bez importů, zásahů do živých účtů a rozesílek.
