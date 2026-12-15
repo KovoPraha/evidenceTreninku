@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-MULTI-SUBJECT
+
+KONCEPT. Vlastník požaduje společnou evidenci více subjektů a návrh odděleného členství a fakturace; výslovně zatím režim plánování. Preferovaný návrh vývoje rozšiřuje kanonickou osobu a existující finanční služby místo duplicitních kartoték/systémů. Finanční, členské a přístupové varianty čekají na potvrzení; [koncept](KIS_MULTI_SUBJECT_2026-12-15.md).
+
 ## D2026-12-13-KIS-ADMIN-UX
 
 **SCHVÁLENO vlastníkem 13. 12. 2026.** Realizovat [celý návrh](KIS_ADMIN_UX_2026-12-13.md) a po ověření vydat přes chráněné workflow pro následný test vlastníkem. Zachovat oddělení pracovních pozic. Bez importů, zásahů do živých účtů a rozesílek.

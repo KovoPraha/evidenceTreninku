@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-MULTI-SUBJECT-01
+
+Zahájeno a dokončeno zpracování záznamu hovoru vlastníka, čtecí audit a návrh; rozhodovací otázky P0/P1 otevřené. [Koncept a čtecí audit](KIS_MULTI_SUBJECT_2026-12-15.md), výhradně plánování, bez zásahu do dat a produkce.
+
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
 Schváleno pokračování KIS-ADMIN-UX-01. Vývoj zahajuje realizaci a přípravu produkčního vydání. [Postup](KIS_ADMIN_UX_2026-12-13.md).

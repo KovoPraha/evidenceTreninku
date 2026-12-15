@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-multi-subject-20261215",
+      "path": "docs/KIS_MULTI_SUBJECT_2026-12-15.md",
+      "title": "KIS — více subjektů",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-MULTI-SUBJECT-01",
+      "disposition": "Čtecí audit a návrh; implementace neschválena.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-admin-ux-20261213",
       "path": "docs/KIS_ADMIN_UX_2026-12-13.md",
       "title": "Jak zjednodušit administraci KIS",

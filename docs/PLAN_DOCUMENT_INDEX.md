@@ -8,6 +8,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-kis-multi-subject-20261215 | [KIS — více subjektů](KIS_MULTI_SUBJECT_2026-12-15.md) | plan / CONCEPT | KIS-MULTI-SUBJECT-01 |
 | PL-kis-admin-ux-20261213 | [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md) | plan / IN_PROGRESS | KIS-ADMIN-UX-01 |
 | PL-kis-admin-ux-map-20261213 | [Mapa pracovních nabídek KIS](verification/kis-admin-ux-20261213/mapa.md) | reference / SUPPORT | KIS-ADMIN-UX-01 |
 | PL-kis-admin-ux-tabs-20261213 | [Ukázka předem načtených záložek](verification/kis-admin-ux-20261213/zalozky.html) | reference / SUPPORT | KIS-ADMIN-UX-01 |
