@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-MULTI-SUBJECT-02
+
+**UPŘESNĚNO vlastníkem 15. 12. 2026, KONCEPT.** Každý subjekt vlastní IČO, pouze přidávání/úprava, ne mazání. Mapovaná soupiska zakládá členství, ruční rozhodnutí je trvalá výjimka. Dvojčlenství samo nevytvoří druhý příspěvek; primární grantové vykazování dítěte pouze za jeden subjekt. Platba dle služby/předpisu, převážně Kovo, možnost přímého prodeje dalšího subjektu; rozúčtování mezi IČO není dosud dohodnuto. Jeden prodávající na objednávku, smíšený košík a subjektové ACL odloženy; zachovat původní práva. Vývoj doporučuje variantu A, oddělit skutečné členství, aktivní příslušnost k areálu, jedinečnou primární grantovou příslušnost a finanční subjekt. Alternativa B (skutečné členství Kovo všem) nebyla vlastníkem rozhodnuta. [Aktualizovaný koncept a zbývající otázky](KIS_MULTI_SUBJECT_2026-12-15.md), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez schválení implementace/migrace či aktivace.
+
 ## D2026-12-15-KIS-MULTI-SUBJECT
 
 KONCEPT. Vlastník požaduje společnou evidenci více subjektů a návrh odděleného členství a fakturace; výslovně zatím režim plánování. Preferovaný návrh vývoje rozšiřuje kanonickou osobu a existující finanční služby místo duplicitních kartoték/systémů. Finanční, členské a přístupové varianty čekají na potvrzení; [koncept](KIS_MULTI_SUBJECT_2026-12-15.md).

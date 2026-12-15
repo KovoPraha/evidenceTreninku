@@ -2,7 +2,7 @@
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
-KONCEPT · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Další krok: vlastník a účetní určí pravidla členství, právní/platební subjekt, prodej a přístupy; implementace neschválena. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
+KONCEPT · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Další krok: potvrdit model virtuální příslušnosti/členství, odchod ze soupisky, konflikty, mapu a pilot; účetní kontrakt až před E3/E4. Implementace neschválena. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 

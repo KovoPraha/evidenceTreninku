@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — upřesnění
+
+Vlastník potvrdil automatiku členství s trvalou ruční výjimkou, jedinečné grantové započtení dítěte, finanční subjekt podle vybrané služby, výchozí prodej Kovo, žádný smíšený košík a žádné nové subjektové ACL v první etapě. Varianta skutečného členství Kovo vs virtuální příslušnost k areálu otevřená. [Aktualizovaný koncept](KIS_MULTI_SUBJECT_2026-12-15.md), [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez změny runtime/DB.
+
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01
 
 Zahájeno a dokončeno zpracování záznamu hovoru vlastníka, čtecí audit a návrh; rozhodovací otázky P0/P1 otevřené. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627) (otevřený draft, bez merge). [Koncept a čtecí audit](KIS_MULTI_SUBJECT_2026-12-15.md), výhradně plánování, bez zásahu do dat a produkce.

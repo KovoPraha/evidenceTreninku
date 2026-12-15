@@ -7,7 +7,80 @@ Větev `codex/kis-multi-subject-concept-20261215`, oddělená lokální kopie v 
 Zdroj: soukromý přepis hovoru vlastníka z 15. 12. 2026, do Gitu pouze tento věcný souhrn, ne příloha.
 Registr: [KIS-MULTI-SUBJECT-01](WORK_PLAN_CURRENT.md#kis-multi-subject-01--společná-evidence-více-subjektů).
 
-## Zadání vlastníka
+## Aktualizace rozhodnutí vlastníka — 15. 12. 2026 (má přednost před původními variantami)
+
+Vlastník upřesnil předchozí otázky P0. Potvrzené požadavky níže jsou závazné pro budoucí návrh. Otevřený je význam „virtuálního členství“ a některá účetní/členská pravidla. Stále jde o KONCEPT, nikoli souhlas s implementací, migrací nebo aktivací.
+
+### Potvrzeno vlastníkem
+- Každý právní subjekt má vlastní IČO. Administrace umožní přidávání a úpravu subjektů. Mazání/odebírání subjektů není v rozsahu první verze (neohrozit historii vazeb a dokladů). Konkrétní IČO a oficiální názvy dodat před konfigurací živých subjektů.
+- Zařazení osoby do mapované soupisky automaticky zakládá členství v příslušném subjektu/oddílu. Aktuální výslovný příklad vlastníka: Lamy → CK Bítovská; nahrazuje předchozí ilustrativní mapování Lam na Kovo. Vlastník dodá úplnou mapu; příklad není pokyn ke změně živých soupisek.
+- Ruční změna členství trvale přebíjí automatiku soupisky. Není dovoleno obnovit zrušené automatické členství při dalším výpočtu nebo sezónním rolloveru; změnu lze později výslovně přepsat/zrušit auditovanou akcí. Detail odebírání automatického členství při odchodu ze soupisky ještě otevřený.
+- Více členských vztahů samo o sobě **nikdy neznamená druhý členský příspěvek**. Rozhoduje konkrétně vybraná služba a sjednaný platební předpis, nikoli počet členství. Při nákupu další samostatné služby může vzniknout další legitimní předpis.
+- Grantové vykazování: vlastník požaduje, aby dítě mladší 18 let nebylo vykázáno zároveň za Kovo a CK Bítovskou. Primární vykazovaná příslušnost (u dětského kroužku typicky CK Bítovská) musí být jednoznačná a datovaná. Nejde o konstatování pravidel konkrétní dotační výzvy; přesný rozsah, věkové datum a případné další podmínky potvrdí odpovědná osoba před exportem.
+- Všechny uvedené oddíly působí v areálu Kovo Praha. Vlastník potřebuje vedle počtu členů jednotlivých subjektů znát celkový počet unikátních aktivních sportovců areálu, bez dvojího započítání.
+- Preferovaný běžný obchodní model: platby a prodej (zejména oblečení) převážně přes Kovo Praha, případná následná rozúčtování mezi subjekty řešit samostatně. Zachovat možnost, aby například CK Bítovská nabízela vlastní službu a přijala vlastní platbu. Přímý příjem musí být konfigurovaný na službě/platebním předpisu a nemá vznikat automaticky z členství. Způsob vnitřního rozúčtování zatím není rozhodnut ani schválen k automatizaci.
+- Smíšený košík s různými prodávajícími se **nyní neimplementuje**. Preferovat jednoduchý nákup od Kova; první verze má nejvýše jednoho prodávajícího na objednávku. Budoucí varianta: společný nákup rozdělit na dvě samostatné objednávky a platby, nezávislé stavy, možnost doplatit druhou později; žádné propojení úhrad a doručení pouze podle zaplaceného případu. Návrh dat nesmí tuto budoucí variantu blokovat.
+- Nové subjektové omezení pracovních oprávnění je odloženo. Stávající oprávnění a role personálu platí beze změny napříč subjekty; žádné rozšiřování práv role či rodinných/veřejných účtů. Subjektový filtr v administraci/exportu je funkční filtr, nikoli nová bezpečnostní role. Zachovat stávající ochrany URL/POST, souborů, rodin, tokenů a finančních operací.
+
+### Doporučený model k poslednímu potvrzení vlastníka
+
+Nesnažit se řešit počet sportovců v areálu přidáním druhého právního členství. Z pohledu dat rozlišit pět nezávislých dimenzí:
+
+| Dimenze | Význam | Kardinalita a příklad |
+| --- | --- | --- |
+| Identita | Jeden kanonický profil osoby | 1, stejný sportovec i v dalších oddílech |
+| Příslušnost k areálu / společnému systému | Skutečná účast v areálu bez tvrzení o právním členství | aktivní sportovci deduplikovaní person ID, typicky všichni ze zdejších aktivních soupisek |
+| Členství v právním subjektu a oddílu | Skutečný evidovaný členský vztah, zdroj, platnost, ruční výjimka | 0..N, Lamy → CK Bítovská |
+| Primární vykazovaný subjekt | Jediné přiřazení pro společný grantový přehled k rozhodnému datu; nesmí vzniknout dva výstupy pro stejné dítě | 0..1, typicky CK Bítovská; nulový nebo rozporný stav je k vyřízení, ne odhadu |
+| Služba a finanční subjekt | Sjednaná služba/předpis, právní poskytovatel/prodávající, věřitel a schválená platební instrukce | 0..N legitimních nákupů/služeb, jeden finanční subjekt na každém závazku |
+
+**Preferovaná varianta A**: "virtuální členství Kovo" je pouze uživatelský název pro společnou příslušnost k areálu, nikoli druhý formální členský vztah. Pokud je Kovo skutečně druhým právním členstvím, zapíše se explicitně vedle Bítovské, avšak primární vykazovaný subjekt zůstane jediný. Vlastník pak vidí společný počet všech sportovců i oba členské vztahy tam, kde opravdu existují. Příjemce platby Kovo nevyžaduje formální členství v Kovu, pokud jde o řádně určenou službu Kova.
+
+**Varianta B**: automaticky zakládat také skutečné členství Kovo všem členům areálu a označovat je jako vedlejší/nevykazované. Jde o výslovně otevřenou variantu z hovoru. Vyžadovala by potvrzení, že jde opravdu o právní členství (přijetí, případné právní/členské podklady), a samostatná grantová pravidla; pouhá evidence návštěvníků ani výběr peněz nejsou důvodem k vytvoření právního členství. Nepreferovat bez potvrzení vlastníka.
+
+Nezávisle na variantě A/B neodvozovat členství či grantový export z IBAN, platby, ceny, produktu ani z prostého faktu, že osoba existuje v kartotéce. Současný `sportovci.stav_clenstvi` zůstane do schválené migrace zachován; projekce a její migrace výslovně určeny, aby programy/členské ceny a současné výstupy nezměnily význam.
+
+### Upřesněný kontrakt soupisek a ručního rozhodnutí
+- Soupiska nese mapování na skutečné členství/oddíl; samostatně lze určit primární vykazovaný subjekt jako návrh pravidla. Zařazení na přímou mapovanou soupisku vytvoří/udrží platnou členskou vazbu bez dvojího zápisu. Dvě soupisky stejného subjektu nezakládají dvě právní vazby.
+- Ruční výjimka má vyšší prioritu (např. povinné zahrnutí či vyloučení subjektu a/nebo ruční volba primární příslušnosti); uložit kdo, kdy, důvod, účinnost, zdroj, předchozí hodnotu. Další změny soupisky ji nesmějí přepsat; zrušení výjimky vrátí aktuální pravidla bez ztráty historie.
+- Dvě různé aktivní mapované soupisky s odlišným primárním subjektem jsou konflikt k vyřešení (není-li doložené explicitní pravidlo priority nebo ruční rozhodnutí). Přijetí do obou subjektů se nesmí zaměnit se započtením za oba. Export musí odmítnout/zřetelně izolovat nevyřešené případy.
+- Odchod ze soupisky: zatím neukončovat formální členství automaticky, dokud není potvrzeno pravidlo vlastníka. Zánik zdroje, další platné soupisky, výjimku a právní členství rozlišit. Časové platnosti umožní přehled k historickému rozhodnému datu.
+
+### Finance a objednávky v první verzi
+- Kovo jako výchozí subjekt pro dnešní prodej a většinu služeb; konfigurace konkrétní služby/tarifu/platebního předpisu může zvolit jiného prodávajícího/věřitele. První verze validuje jednoho prodávajícího na celý košík; při přidání zboží jiného prodávajícího nabídne dokončení samostatného nákupu, nikoli smíšený checkout. Nepoužít jiného prodávajícího automaticky jen podle soupisky.
+- Příklad: dítě v CK Bítovská, grantově CK Bítovská, vybírá službu kroužku s platbou Kovo a dostane jeden předpis/QR Kovo. Pokud koupí speciální službu Bítovské, dostane samostatný závazek Bítovské; nejde o další automatický členský příspěvek.
+- Výběr peněz Kovo a následné rozúčtování mezi různými IČO je samostatný účetní tok. Pracovní návrh: u sjednané služby lze evidovat organizační subjekt/případné určení výnosu, ale nelze na základě toho přepsat právního vystavovatele, majitele účtu, příjem či dluh. Nezaměnit převod mezi dvěma právnickými osobami za převod mezi dvěma vlastními účty nebo za automatický přeplatek. Smluvní a účetní pravidlo i případné další doklady potvrdí účetní každého subjektu; žádné automatické přeposílání ani rozdělování peněz v první verzi.
+- Pozdější společný košík bude mít samostatný order, payment a dokumenty pro každého prodávajícího. Jedna uhrazená objednávka nesmí označit druhou za zaplacenou; platby a storna nezávisle, vlastní potvrzení a historie.
+
+### Přehledy a osvědčení proti dvojímu započtení
+| Příklad (syntetická data) | Aktivní sportovec areálu | Skutečné členství | Primární grant | Předpis / platba |
+| --- | --- | --- | --- | --- |
+| Dítě Lamy | Ano, 1× | CK Bítovská | CK Bítovská, 1× | kroužek Kovo |
+| Dítě Jezevci + Lamy, oba CK Bítovská | Ano, 1× | CK Bítovská, 1× | CK Bítovská, 1× | jediný sjednaný členský tarif |
+| Dítě na dvou soupiskách, Kovo + CK Bítovská | Ano, 1× | dle skutečných vztahů oba | právě jeden, nebo konflikt k vyřízení | vybraná služba; bez automatického dvojího příspěvku |
+| Člen Kovo bez aktuální sportovní aktivity | Ne v přehledu aktivních sportovců (pravidlo ještě potvrdit) | Kovo | dle schválených grantových podmínek | jen skutečně sjednaný předpis |
+| Rodič pouze zákazník/plátce | Ne | žádné automatické | žádný | svou objednávku ano |
+| Dítě s ruční výjimkou Kovo místo Bítovská | Ano, 1× | auditované přidání/vyloučení dle rozhodnutí | ručně určené Kovo | stále subjekt původní sjednané služby |
+
+Administrace poskytne oddělené počty skutečných členů subjektů, unikátních aktivních osob areálu a jedinečné primární grantové příslušnosti. Součty právních členství se mohou překrývat, grantový export nikoli. Filtr na datum, věk podle rozhodného dne (potvrdit podmínky), subjekt, oddíl, ruční výjimky a konflikty; k archivaci uložit parametry exportu a stav k datu, bez osobních příloh v Gitu.
+
+### Zbývající rozhodnutí před E1/E2 (ostatní původní P0/P1 viz níže)
+- Vlastník: potvrdit preferovanou variantu A (areál nezakládá právní členství Kovo, skutečné členství Kovo se vede jen tam, kde existuje) nebo variantu B. Může být primární vykazovaný subjekt jeden pro všechny osoby (doporučeno), i u dospělých, s možností manuálního přepsání; grantová pravidla využít jen tam, kde se export skutečně vyžaduje?
+- Vlastník: když osoba opustí poslední příslušnou soupisku, má se automaticky ukončit její právní členství, nebo jej má registrář ručně ukončit? A pokud má současně dvě soupisky s různým subjektem, použít ručně určenou prioritu/konflikt namísto automatické volby?
+- Vlastník: má být „aktivní sportovec areálu“ definován jako unikátní osoba na nejméně jedné platné sportovní soupisce k datu (plus případné ruční zařazení pro sportovce bez soupisky)? Oddělit zákazníky/rodiče a historickou evidenci.
+- Vlastník: dodat mapu subjektů/oddílů/soupisek a strategii prvotního přiřazení existujících osob; děti přes současné soupisky, ostatní Kovo pouze po potvrzení. Přehled rozdílů před migrací a stav „k ověření“ místo vymyšlené příslušnosti.
+- Před E3/E4: potvrdit vlastníka služby, účet/řadu/doklad a zúčtovací vztah Kovo vs další subjekty s účetní. Nezavádět automatické finanční vypořádání. Dosavadní platby, tarify a doklady bez změny.
+
+### Dopad na rozsah etap
+E0 je částečně upřesněn; první skutečnou implementaci zahájit až po schválení členského a grantového modelu. E1–E2: subjekty bez mazání, oddíly, automatika a trvalé ruční výjimky, jednotný přehled areálu a primárního vykazování (s testy proti duplicitě); žádné nové subjektové ACL. E3–E4: připravit oddělené finanční subjekty, ale bez dvojího členského předpisu a automatického převodu; jeden prodávající na objednávku, smíšený košík odložený. E5: ověření historie, počtů k datu, kontroly neoprávněného přístupu dle stávajících rolí, samostatný souhlas s migrací/release/aktivací. Budoucí subjektové ACL i vícesubjektový košík jsou odložené samostatné části, nikoli blokátory E1/E2.
+
+### Akceptace doplněná po upřesnění
+- Platné zařazení do Lam vytvoří právě jeden členský vztah CK Bítovská; ruční vyloučení/vstup a ruční volba primárního subjektu přežijí opakované zpracování i rollover. Bez mapování nebo při konfliktu nevznikne neověřený grantový výstup.
+- Sportovec se dvěma členstvími či třemi soupiskami se v počtu unikátních sportovců areálu počítá právě jednou; v grantovém exportu dítěte k témuž rozhodnému datu pro jednotlivé subjekty nanejvýš v jednom. Primární příslušnost i datum lze auditovaně rekonstruovat.
+- Změna členství nebo primárního subjektu sama nevytvoří nový platební předpis, nepřesměruje starý QR a nevymaže závazek. Při nákupu dvou skutečně různých služeb vznikají jen jejich samostatné oprávněné závazky. Kovo jako prodejce a Bítovská jako členství jsou běžný podporovaný scénář.
+- Nepřidávat subjektová oprávnění v této etapě, ale všechny dosavadní autorizační testy nadále PASS; žádné nové veřejné či rodinné zpřístupnění. Checkout nikdy nezávazně ani závazně nesloučí platbu dvou prodejců do jedné; první verze nepřijme smíšený košík.
+
+## Původní zadání vlastníka (baseline před upřesněním; aktuální kontrakt výše)
 - Jedna evidence lidí zastřešuje Kovo Praha, CK Bítovská, TSM Kovo Praha, Velodrom Třebešín a další konfigurovatelné subjekty. Názvy jsou pracovní; ověřit právní identitu a IČO.
 - Osoba může být členem libovolného počtu subjektů a sportovních oddílů v rámci subjektu. Jeden člověk = jeden kanonický profil, i bez účtu či soupisky.
 - Registrář má matici osob × subjekt/oddíl s editovatelným členstvím; primární návrh přiřazení vychází ze soupisek (např. Jezevci → Bítovská, Lamy → Kovo); ruční přesun musí být možný a auditovaný.
@@ -23,7 +96,7 @@ Registr: [KIS-MULTI-SUBJECT-01](WORK_PLAN_CURRENT.md#kis-multi-subject-01--spole
 [refaktoring](MODULAR_REFACTORING_2026-12-02.md), [nová správa KIS](KIS_ADMIN_UX_2026-12-13.md).
 
 ## Stav
-Čtecí audit dokončen v rozsahu níže; vlastník nyní zodpoví rozhodovací otázky. Implementační etapy budou schváleny samostatně.
+Čtecí audit dokončen; vlastník upřesnil automatiku členství, ruční výjimky, jedinečné grantové vykazování, platby podle služby, odložený smíšený košík a ACL. Zbývá potvrdit model skutečného členství vs příslušnost k areálu, pravidla ukončení a konflikty, mapu a postup migrace. Implementace dosud neschválena.
 
 ## Čtecí audit kódu (main cf6348b9)
 
@@ -60,7 +133,7 @@ Toto je statická inventura, ne audit skutečných členů/účtů v produkční
 7. Chybějící či neshodné IČO, účet, issuer, pravidlo, souhlas, ceník, role nebo účetní řada → stav „k rozhodnutí“, bez automatického předpisu. Administrátor uvidí proč a kdo napraví. Historické případy bez důkazu oddělit, ne hádat.
 8. Oprava objednávky/refund/účtovací období, souběh dvou pracovníků, duplicitní job/webhook, smíšený košík s neúspěšnou druhou platbou: nezaměnit subjekt, zamezit duplicitě, zobrazit jednotlivé stavy a bezpečně pokračovat.
 
-## Doporučený model (ne schválené názvy tabulek)
+## Původní doporučený model (varianty před upřesněním, nadřazený aktuální kontrakt výše)
 - `club_subjects`: stabilní interní ID, pracovní kód, ověřená právní identita (IČO není ID osoby ani účet), stav/platnost, veřejný název, odkazy na právní/účetní konfiguraci. Právní subjekt není tým ani oddíl.
 - `club_subject_sections`: sportovní oddíly jednoho subjektu, datované změny; volitelný oddíl. Oddíly nemají vlastní účetnictví, pokud nejsou samostatným subjektem.
 - `person_subject_memberships` / `person_section_memberships`: osoba/subject/section, období, stav (navrženo/čeká na schválení/aktivní/ukončené/k ověření), audit, jednotlivé zdroje (ruční rozhodnutí, soupiska, přijatá přihláška). Není možné aktivní oddílové členství bez právního členství daného subjektu; případně nejdřív navrhnout vstup. Zamezit překryvu stejné vazby, nikoli členství v různých subjektech.
@@ -85,7 +158,7 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 | B + C | stejný plátce | různé kombinace | banky A/B | přeplatek jedné právnické osoby nikdy nehradí dluh druhé |
 | F | Jezevci | návrh Bítovská, konflikt ručního vyloučení | nevyřešeno | výjimka k posouzení, žádný automatický závazek |
 
-## Rozhodovací otázky pro vlastníka (priorita před implementací)
+## Původní rozhodovací otázky (zodpovězené body a zbývající otázky viz aktualizace výše)
 
 ### P0 — bez odpovědi nelze uzavřít finanční a členský model
 1. **Subjekty:** Jaké jsou skutečné právnické osoby a jejich IČO; je TSM či Velodrom skutečně samostatným subjektem, nebo jen oddíl/projekt Kova? Které jsou nyní aktivní a který je stávající účetní subjekt?
@@ -109,7 +182,7 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 17. Preferovaný výpis: matice všech subjektů s rozbalenými oddíly, nebo volba několika sloupců a zvláštní detail? Má checkbox rovnou měnit členství, nebo se změny sbírají a jednotlivě schválí?
 18. Jaký pilot (subjekt, soupisky, syntetické scénáře a odpovědné osoby) a datum přechodu? Staré záznamy nepřepisovat; kdo potvrdí historické přiřazení? Kdo schválí postup „nejprve evidence, poté platby“?
 
-## Etapy po schválení (závislosti a brány)
+## Původní etapy po schválení (upravený rozsah viz aktualizace výše)
 - E0 — vlastník odpoví na P0/P1, účetní/správci subjektů doloží role, mapu, právní a platební konfiguraci. Odsouhlasit model a akceptaci; doplnit úplný soupis producentů ledgers/exports/workerů, případů použití a migrací.
 - E1 — aditivní subjektový registr, oddíly, datovaný členský model, read-only náhled mapy a konfliktů; migrace MariaDB/SQLite, žádné implicitní zakládání ani změna globálních stavů. Syntetická validace, audit a dokumentace záloh.
 - E2 — kartotéka/matice, ruční rozhodnutí, mapování soupisek a dry-run, integrace přijetí/importu a výstupů, role; zachovat dosavadní tréninkovou a rodinnou logiku. Přejímka výhradně evidence před zapojením finančního toku.
@@ -118,7 +191,7 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 - E5 — integrační/bezpečnostní audit, před/po migraci počty a haléřová kontrola per-subjektu, test obnovy, účetní/UAT pilot se syntetickými daty, samostatné schválení release, nasazení s kompatibilitou, aktivace a živá přejímka po subjektu. Historické PDF, již účtované platby a uzávěrky neměnit.
 - Rollback: dokud žádný nový finanční zápis, návrat konfigurace/feature flagů; po skutečných právních závazcích neprovádět destruktivní downgrade, zastavit nové generování, opravy přes standardní účetní evidenci. Migraci nejdřív testovat na izolované obnově; živá data bez explicitního schválení nepřevádět.
 
-## Ověřitelná akceptace budoucí realizace
+## Původní akceptace budoucí realizace (aktuální doplňky a odložené funkce viz výše)
 - Jeden person ID, členství A+B či oddílů A1+A2 současně, bez dvojí osoby; různé datum/stav, výjimka ruční editace i po synchronizaci, žádná ztráta historie. Žadatel bez účtu/soupisky zůstane viditelný.
 - Zařazení a odchod ze soupisky, sezónní rollover, hierarchie, více zdrojů, konflikty a přesuny včetně privilegovaných a zakázaných změn; platební tarif zvlášť.
 - Obě platební cesty (předpis i nákup) správný příjemce/VS/QR/issuer/řada z neměnného snapshotu; chybný účet nebo neúplná konfigurace fail closed. Stejné VS/částka na dvou účtech, stejný plátce s dětmi, částečná/roční platba, přeplatek, refund, změna subjektu po nákupu a duplicita API/workeru testovány bez přeshraniční alokace.
@@ -131,6 +204,7 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 - PASS: přepis načten celý (48 řádků); požadavek přepsán do konceptu; GitHub main ověřen na uvedeném SHA, oddělená pracovní kopie z něj. Lokální fetch původní .git odmítnut kvůli právům, původní checkout se nezměnil.
 - PASS: statická inventura výše, identifikována globální členská pole, bankovní singleton, globální dokladová politika, unikátnost řad a párování/alokace podle plátce. Navrženy hranice, otázky, etapy a akceptace.
 - NOT RUN: runtime/DB inventura, migrace, testy finančních změn, produkční přístupy/release/aktivace/UAT – nic z toho není povoleným rozsahem konceptu.
-- Další krok: vlastník zodpoví především P0; pak revize architektury a schválení po etapách. Samotné předání dokumentu ke schválení není povolením zapnout další subjekt.
+- Další krok: vlastník zodpoví zbývající rozhodnutí z aktualizace, pak revize architektury a schválení po etapách. Samotné předání dokumentu ke schválení není povolením zapnout další subjekt.
 - PASS: php tools/check-current-docs.php (0 chyb, CURRENT 75 řádků, HANDOFF 80); git diff --check a kontrola staged diff po odstranění koncového prázdného řádku.
 - Předání: lokální commit 8cb0e7b4; přímý git push blokován sítí, obsah všech devíti Git blobů se shodou SHA předán přes GitHub API do commitu ab56a9cf a [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Otevřený draft, merge/CI přejímka/deployment NOT RUN, žádná aktivace.
+- 15. 12. 2026 upřesnění: PASS dokumentační kontrola a diff check; změněny pouze projektové dokumenty v již otevřeném draft PR #627. Runtime/DB/finanční testy, merge, migrace a nasazení NOT RUN. Rozhodnutí vlastníka o variantě A/B otevřené.
