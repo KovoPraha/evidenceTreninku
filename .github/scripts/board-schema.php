@@ -86,7 +86,7 @@ function boardInventory(PDO $pdo, array $parents, array $board): array
     }
     $ledger = $pdo->query("SELECT id, checksum FROM evidence_schema_migrations
         WHERE id IN ('20261215140000_kis_announcement_board','20261215180000_club_subject_memberships') ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
-    $created = array_values(array_filter($board, static fn($table) => $tables[$table]['exists']));
+    $created = array_values(array_filter($board, static fn ($table) => $tables[$table]['exists']));
     return ['server' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'tables' => $tables,
         'incompatible_original_parents' => $incompatible, 'board_tables' => $created,
         'unrecorded_ddl' => $created !== [] && !isset($ledger['20261215140000_kis_announcement_board']), 'ledger' => $ledger];
