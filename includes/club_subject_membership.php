@@ -423,7 +423,7 @@ function clubSubjectMappingPreview(PDO $pdo,int $team,?int $subject,?int $sectio
         $old=clubSubjectProject($ctx,$person,$reference);
         $new=clubSubjectProject($after,$person,$reference);
         if ($old['current']!==$new['current']) $changed++;
-        if ($old['primary'] && !$new['primary'] && isset($new['current'][$old['primary']])) {
+        if ($old['primary'] && $old['primary']!==$new['primary'] && isset($new['current'][$old['primary']])) {
             $preserve[$person]=$old['primary'];
         } elseif ($new['status']==='review') {
             $conflicts++;

@@ -804,3 +804,5 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 13. 12. 2026 · [KIS-ADMIN-UX-01](verification/kis-admin-ux-20261213/aplikace.md) · Po průchodu na telefonu opraven přesah původních voleb u objednávek, akcí a kroužků. Opakovaná kontrola šířky 360 px PASS v simulaci.
 
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: evidenční kód a cílené SQLite/registry/backup testy hotové, [výsledky a limity](KIS_MULTI_SUBJECT_2026-12-15.md#implementace-a-ověření-e1e2---15-12-2026). MariaDB, HTTP UI, pilot a cutover neprovedeny; PR #627 zůstává otevřený.
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: dodatečný izolovaný MariaDB 10.4.32 smoke PASS (migrace 2x, mapování, primární, archiv, grant, samostatný testovací proces ukončen). První implementační commit a36ea547 v draft PR #627, bez merge; plný DB/HTTP a pilot otevřeny.

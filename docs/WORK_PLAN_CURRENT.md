@@ -2,7 +2,7 @@
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
-E1/E2 KÓD HOTOV, OVĚŘENÍ OTEVŘENO · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Vlastník potvrdil variantu A, archiv poslední soupisky a právě jeden primární subjekt aktivního sportovce. Vlastník schválil implementaci E1/E2 a izolované ověření; mapa a pilot před migrací, účetní kontrakt před E3/E4. Další krok: MariaDB, UI, pilot a kontrola historické mapy před cutoverem; bez nasazení. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
+E1/E2 KÓD HOTOV, OVĚŘENÍ OTEVŘENO · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Vlastník potvrdil variantu A, archiv poslední soupisky a právě jeden primární subjekt aktivního sportovce. Vlastník schválil implementaci E1/E2 a izolované ověření; mapa a pilot před migrací, účetní kontrakt před E3/E4. Další krok: UI, plná DB regrese, pilot a kontrola historické mapy před cutoverem; bez nasazení. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
