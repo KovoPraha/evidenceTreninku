@@ -2,6 +2,14 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+Přípravná migrace 135959 a izolovaná regrese PASS. Následuje CI a kontrola před vydáním. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
+Worktree kis-board-db, codex/kis-board-fix-20261215 z 0f348afd. Diagnostika potvrzuje neshodu znaménka FK. Připravit aditivní předřazenou migraci pro šest sloupců announcement_id, bez zásahu do původních souborů a produkčních rodičů. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
 Worktree kis-board-db, codex/kis-board-recovery-20261215 z c724bf70. První chráněná diagnostika skončila před čtením. Přechod na dočasný soubor mimo webroot podle diagnostiky profilu. Deploy nadále pozastaven. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 ## 15. 12. 2026 · KIS-NASTENKA-01

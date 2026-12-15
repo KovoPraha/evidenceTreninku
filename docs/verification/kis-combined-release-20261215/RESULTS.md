@@ -68,3 +68,15 @@ Akceptace po diagnóze zahrnuje izolovanou reprodukci, nové i částečné sch�
 [PR #630](https://github.com/KovoPraha/evidenceTreninku/pull/630) merged c724bf70, [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49615945368), [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49615945507), dokumentace i CodeQL PASS. Lokálně MariaDB 10.4.32 se syntetickým logem PASS pro redakci, odlišné znaménko PK, FK a neúplné DDL. Nástěnka SQLite 53, MariaDB 55, HTTP 20, PHPUnit 25/3092 + widget 3/39, Scriptable, HTTP pilot subjektů, obnova 378 tabulek a privátních souborů PASS. Vše pouze synteticky.
 
 [První běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49619160060) FAIL před čtením. Hosting odmítl parametry PHP. Další krok je běh souboru podle ověřené diagnostiky profilu, včetně ověření metadat subjektů pro následný postcheck. Příčina migrace stále neznámá.
+
+### Doložená příčina
+
+[PR #631](https://github.com/KovoPraha/evidenceTreninku/pull/631) merged 0f348afd po [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49619638974). [Diagnostika 49622481031](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49622481031) PASS, [report před opravou](before.json). Serverový PHP log 15. 12. v minutě incidentu obsahuje pro announcement_board HY000 / 1005 / errno 150. MariaDB 10.3.39, rodiče InnoDB. První DDL má jediný FK z announcement_id INT na oznameni.id INT UNSIGNED. Ostatní rodiče odpovídají. 0/7 nových tabulek, žádný řádek migrace nástěnky. Subjekty 7/7, ledger odpovídá Git blobu. Stav přepínače v CLI false.
+
+Před opakováním ověřit na syntetické kopii typů původní chybu, neúplné DDL, opakování, referenční integritu, checksumy a CI. Před nasazením zachovat dosavadní podmínky.
+
+### Oprava a izolovaná regrese
+
+Nová [přípravná migrace](../../../migrations/20261215135959_announcement_unsigned_keys.php) se řadí před 140000 a nevytváří další vlastněnou tabulku. Pro INT UNSIGNED založí šest tabulek s odpovídajícím announcement_id, prověří typ, povinné hodnoty ID, unikátní klíče a vazby RESTRICT. Pro INT nevytváří žádné tabulky. Původní 140000 doplní chybějící tabulky a sekundární indexy. Staré soubory i runner beze změny. Tři historická srovnání očekávají přesně o jeden migrační záznam více.
+
+[Regresní test](../../../tests/Support/AnnouncementBoardMigrationSmoke.php) na MariaDB 10.4.32 PASS. Se subjekty aplikovanými jako první původní migrace reprodukuje 1005/150 na unsigned. PASS čistý signed, historický unsigned, přerušení po třech tabulkách, odmítnutí nekompatibilní tabulky, kontrola stávajících cílů, replay/verify, checksumy, nedotčené subjekty, 10 FK a odmítnutí sirotka i mazání rodiče. Další lokální běh 55 kontrol nástěnky na unsigned s přípravou PASS, cílený PHPUnit 41/3175 PASS. Zálohovací test nově používá unsigned, lokální záloha a obnova 378 tabulek PASS včetně souborů. Vydání zatím NOT RUN.

@@ -165,7 +165,9 @@ jobs:
       - name: Ověřit nástěnku KIS na MariaDB
         env:
           EVIDENCE_MARIADB_SMOKE_PORT: '3306'
-        run: php tests/Support/AnnouncementBoardSmoke.php --mariadb
+        run: |
+          php tests/Support/AnnouncementBoardMigrationSmoke.php
+          php tests/Support/AnnouncementBoardSmoke.php --mariadb
 
       - name: Ověřit kontrolu vlastníka a audit propojení na MariaDB
         run: php tests/Support/AccountOwnerReviewMariaDbSmoke.php

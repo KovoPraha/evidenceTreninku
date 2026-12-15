@@ -18,3 +18,4 @@ docs/verification/final-system-20261024/accountant-sample/* -text
 
 mobile/android/gradlew text eol=lf
 migrations/20261212120000_kis_widget_devices.php text eol=lf
+migrations/20261215135959_announcement_unsigned_keys.php text eol=lf

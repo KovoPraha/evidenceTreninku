@@ -306,3 +306,7 @@ Vlastník Marek schválil sloučení a produkční nasazení obou změn. #626 he
 ## Výsledek společného vydání a blokátor migrace
 
 [Protokol vydání a bezpečná čtecí diagnostika](verification/kis-combined-release-20261215/RESULTS.md). #627 NASAZENO 0ec0bd02 (49596519905 SUCCESS); #626 společné CI PASS, merge 43cd010f, produkční deploy 49604232311 FAIL na migraci; aktivace SKIPPED. Příčina pouze v serverovém logu, částečné DDL nelze vyloučit. Není dovoleno opakovat migraci bez diagnostiky. Souběžné vydání nebylo tímto agentem spouštěno. Nový flag nástěnky a skutečná pošta nebyly aktivovány, fyzické UAT/APK NOT RUN. Vlastník / vývoj; evidenční větev codex/kis-combined-release-proof-20261215. Další krok: zjistit sanitizovaný log a metadata podle protokolu, reprodukovat problém v izolaci, pak ověřená oprava a vydání.
+
+Kontrola 49622481031 ověřila sedm tabulek subjektů a checksum původní migrace, která zůstane beze změny. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+Regrese PASS pro opakované apply, verify, zachování záznamu 180000 a zamítnutí změněného checksumu. Žádné úpravy mapování. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).

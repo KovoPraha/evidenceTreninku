@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-Marek / vývoj KIS · BLOKOVÁNO po 49604232311. Oprava spuštění čtecí sondy po odmítnutí parametrů PHP. [Plán](KIS_NASTENKA_2026-12-15.md), [náprava](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání). Worktree kis-board-db, codex/kis-board-recovery-20261215 z c724bf70.
+Marek / vývoj KIS · K OVĚŘENÍ · původní 1005/150 reprodukována, oprava a lokální regrese PASS. Čeká CI, merge a chráněný deploy bez zapnutí funkce. [Plán](KIS_NASTENKA_2026-12-15.md), [náprava](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání). Worktree kis-board-db, codex/kis-board-fix-20261215 z 0f348afd.
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
