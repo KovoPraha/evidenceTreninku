@@ -2,10 +2,10 @@
 
 ## KIS-WIDGET-03
 
-15. 12. 2026 · IMPLEMENTOVÁNO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
+15. 12. 2026 · SLOUČENO / PRODUKČNÍ VYDÁNÍ BĚŽÍ / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
 Větev `codex/kis-ios-widget-headers-20261215`, base `cf6348b9`; izolovaný export
 v dočasném adresáři, protože metadata původního Gitu jsou jen pro čtení.
-Předáno přes samostatnou větev GitHubu, [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625), commit `39b514ec`, bez změny cizího WIP. CI, merge a nasazení otevřené.
+[PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) po CI 13/13 PASS sloučen jako `536aa3d1`. Vlastník 15. 12. schválil produkční vydání. Tester má přístup pouze k produkci a provede fyzické W01/W02 po nasazení. Doklad vydání: `codex/kis-ios-widget-release-proof-20261215`, base `536aa3d1`; bez importu kroužků a bez potvrzení dokončeného UAT.
 
 Fyzický iPhone hlásí při volbě Profil 1 HTTP 415 na POST pair. PHP odmítne
 chybějící nebo odlišný CONTENT_TYPE ještě před dekódováním a párováním.
@@ -20,7 +20,7 @@ slovník hlaviček lokálně a přiřadit jednou po nastavení metody a JSON tě
 Nezměkčovat PHP parser, neposílat tajemství v URL, neměnit Keychain klíče.
 Akceptace: pair odešle JSON, status a dashboard použijí Bearer, RSVP obojí;
 PHP stále odmítá ne-JSON, žádná změna Androidu; aktualizace na místě zachová
-parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit vlastník.
+parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit tester na produkci.
 Další krok: předání opraveného skriptu k reálnému testu na telefonu a potvrzení W01/W02. Nasazení samostatně.
 
 ### Výsledek dosavadního ověření
@@ -34,11 +34,11 @@ Další krok: předání opraveného skriptu k reálnému testu na telefonu a po
   JSON (application/json a text/plain) se nepřipojily na port 443 (curl 7).
   Hlášení vlastníka 415 je důkaz odmítnutí media typu v PHP, nikoli záznam
   přesné přijaté hlavičky. Nevydávat simulaci za skutečný Scriptable runtime.
-- NOT RUN · skutečný iPhone po opravě, autorizované čtení, RSVP. Vlastník
+- NOT RUN · skutečný iPhone po opravě, autorizované čtení, RSVP. Tester
   má provést kroky [aktualizace](TESTER_KIS_WIDGETY_2026-12-12.md#aktualizace-skriptu-iphone-kis-widget-03).
 - PHP API a Android se nemění. Server stále vyžaduje application/json a
   kontroluje typ platformy, velikost těla, rate limit, Bearer a schválení profilu.
-- Oprava klienta je připravena k přejímce; vydání, merge ani nasazení nebyly provedeny.
+- CI 13/13 PASS; [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) sloučen jako `536aa3d1`. [Chráněné produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) spuštěno; dokončení zatím neověřeno.
 
 ## KIS-WIDGET-02
 

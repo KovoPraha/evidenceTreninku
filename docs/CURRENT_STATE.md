@@ -1,7 +1,7 @@
 # Aktuální stav projektu
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 
-[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); aktualizace a fyzický test u vlastníka.
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · Sloučeno do main `536aa3d1`, CI 13/13 PASS; [vydání 49563163318](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) spuštěno. Fyzickou přejímku provede tester v produkci.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Aktivace widgetů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) a [vydání návodu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) PASS. [Návod v KIS po přihlášení](https://kis.kovopraha.cz/booking/widgety.php#instalace), [scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md) a [důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka otevřená.
 
