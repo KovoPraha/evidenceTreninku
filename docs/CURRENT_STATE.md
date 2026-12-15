@@ -1,6 +1,6 @@
 # Aktuální stav projektu
-KIS-NASTENKA-01 · K OVĚŘENÍ · původní 1005/150 reprodukována, oprava a lokální regrese PASS. Čeká CI, merge a chráněný deploy bez zapnutí funkce. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
-KIS-MULTI-SUBJECT-01 · NASAZENO [49596519905](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) na 0ec0bd02, záloha/migrace/VS/HTTP PASS. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md), [plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny; další release #626 selhal před aktivací.
+KIS-NASTENKA-01 · NASAZENO d13bad8e, [deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49628554381) a [postcheck](verification/kis-combined-release-20261215/RESULTS.md#výsledek-nasazení-a-čtecí-kontroly) PASS. Nástěnka vypnuta dle CLI, UAT otevřené.
+KIS-MULTI-SUBJECT-01 · [Vydání 0ec0bd02](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) zachováno v d13bad8e. Ověřeno 7 tabulek, checksum a ochrana přístupu. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 
 [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.
