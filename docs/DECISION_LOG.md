@@ -2,6 +2,8 @@
 
 ## D2026-12-15-KIS-WIDGET-03
 
+Vlastník 15. 12. schválil produkční nasazení, protože tester má přístup pouze k produkci. Fyzická přejímka až po vydání, bez importu a bez potvrzení výsledku UAT před jeho skutečným provedením.
+
 Vývoj volí jednorázový setter kompletních hlaviček Scriptable místo změny tolerovaného Content-Type na serveru. Zachová se striktní JSON, autorizace, rate limit i Android. [Rozsah a ověření](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03).
 
 ## D2026-12-13-KIS-ADMIN-UX
