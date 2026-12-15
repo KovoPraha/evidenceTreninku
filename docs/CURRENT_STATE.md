@@ -1,5 +1,6 @@
 # Aktuální stav projektu
-KIS-NASTENKA-01 · K OVĚŘENÍ / 53 SQLite, 55 MariaDB včetně souběhu, 20 HTTP a 24 regresí PASS; [plán](KIS_NASTENKA_2026-12-15.md). CI nové smoke, PHPUnit, PHP quality PASS; rodinný profil PASS; přesná delta schématu v měřeních k nové kontrole, vizuální/fyzický UAT a produkce otevřené. [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
+KIS-NASTENKA-01 · CI samostatného head 8fc2d15f PASS; vlastník schválil společné vydání s #627 dne 15. 12. 2026. [Plán](KIS_NASTENKA_2026-12-15.md), [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Společné CI a deploy otevřeny; aktivace, reálná pošta a fyzické UAT samostatně.
+KIS-MULTI-SUBJECT-01 · [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627) sloučen na 0ec0bd02, [integrované testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49590184811), PHP quality a dokumentace PASS. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). Vydání společně s #626 schváleno; skutečná mapa a UAT otevřené.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 
 [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.

@@ -122,6 +122,7 @@ function staffPositionDefinitions(): array
                 ['label' => 'Členové', 'icon' => 'people', 'items' => [
                     ['route' => 'person_lifecycle_admin.php','label' => 'Vyřízení osoby','description'
     => 'Přijetí, odchod, návrat a návazné kroky','icon' => 'person-check'],
+                    ['route' => 'club_subjects_admin.php', 'label' => 'Subjekty a členství', 'description' => 'Právní členství, historie a exporty', 'icon' => 'people'],
                     ['route' => 'sprava_sportovcu.php', 'label' => 'Sportovci', 'description' => 'Kmenová evidence členů',
 
      'icon' => 'person-lines-fill'],

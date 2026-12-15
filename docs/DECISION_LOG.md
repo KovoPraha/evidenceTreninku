@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-COMBINED-RELEASE
+
+**SCHVÁLENO vlastníkem 15. 12. 2026:** společně sloučit a nasadit #626 a #627. Zvoleno propojení obou změn, nikoli nahrazení jedné druhou; aditivní migrace +14 tabulek/+2 migrace, zachování testů. Nasazení po společném CI, bez importu kroužků, seedů subjektů, aktivace nové nástěnky či pošty. [Nástěnka](KIS_NASTENKA_2026-12-15.md), [subjekty](KIS_MULTI_SUBJECT_2026-12-15.md).
+
 ## D2026-12-15-KIS-NASTENKA
 
 V autonomním pokračování se změna cíle/termínu vrací do konceptu s novým potvrzením; zastaralá revize je odmítnuta. Autor a jeho původní rozsah zůstávají závazné; audit revokace vyjadřuje pozorování, nikoli datum skutečného odebrání. [Výsledek](KIS_NASTENKA_2026-12-15.md#výsledek-autonomní-etapy).
@@ -9,6 +13,25 @@ Implementace zachovává nenulové team_id staré dávky jako technickou kotvu k
 **SCHVÁLENO vlastníkem 15. 12. 2026:** Realizovat návrh; stejný zdroj zpráv v Android a iOS widgetech. Produkční nasazení a rozesílka nejsou povoleny.
 
 KONCEPT, nikoli schválené rozhodnutí. Vývoj doporučuje rozšířit existující oznameni a použít roster mail místo nové fronty (zachování historie, widgetů a deduplikace). Snapshot při publikaci, bezpečné přílohy a explicitní role k potvrzení vlastníkem. [Varianty a akceptace](KIS_NASTENKA_2026-12-15.md). Vlastník povolil jen analýzu a návrh.
+## D2026-12-15-KIS-MULTI-SUBJECT-05
+
+**SCHVÁLENO podmíněně 15. 12. 2026.** Po úspěšném CI vlastník žádá produkční E1/E2 pouze k nastavení subjektů a soupisek. Nepovoluje hromadnou inicializaci subjektů, přepis zdrojových soupisek, finanční změny ani grantovou přejímku. [Plán vydání](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026).
+
+## D2026-12-15-KIS-MULTI-SUBJECT-04
+
+**SCHVÁLENO vlastníkem E1/E2 15. 12. 2026.** Aditivní subjektový registr, časová mapa, ruční rozhodnutí, členské projekce a výstupy. Vývoj volí jednotnou projekci z existujících datovaných soupisek místo kopie automatických členů a ruční append-only výjimky. Konfliktní návrhy bez právě jednoho primárního nejsou aktivní členství pro nový výstup. [Kontrakt](KIS_MULTI_SUBJECT_2026-12-15.md). Finanční část, reálné naplnění mapy/migrace, merge, nasazení a aktivace samostatně.
+
+## D2026-12-15-KIS-MULTI-SUBJECT-03
+
+**POTVRZENO vlastníkem 15. 12. 2026 — členský a grantový model.** Varianta A: příslušnost k areálu bez automatického právního členství Kovo, možné skutečné členství ve více subjektech. Po odchodu z poslední soupisky archivní/neaktivní členský vztah s historií, nikoliv současný grant; zachovat předchozí subjekt a soupisky pro oprávněnou komunikaci s bývalými členy. Aktivní sportovec musí mít právě jeden primární subjekt; dvojčlenství bez jeho označení nepovolit. Návrh vývoje: jediná platná vazba automaticky primární, zachovat platný primární vztah při přidání, více konfliktujících bez výběru blokovat, auditovaně chránit transakci; nezaplacený předpis je samostatný stav. Varianta B nahrazena A. [Kontrakt, scénáře, etapy](KIS_MULTI_SUBJECT_2026-12-15.md). Finanční a migrační souhlas samostatně, realizace E1/E2 zatím k potvrzení.
+
+## D2026-12-15-KIS-MULTI-SUBJECT-02
+
+**UPŘESNĚNO vlastníkem 15. 12. 2026, KONCEPT.** Každý subjekt vlastní IČO, pouze přidávání/úprava, ne mazání. Mapovaná soupiska zakládá členství, ruční rozhodnutí je trvalá výjimka. Dvojčlenství samo nevytvoří druhý příspěvek; primární grantové vykazování dítěte pouze za jeden subjekt. Platba dle služby/předpisu, převážně Kovo, možnost přímého prodeje dalšího subjektu; rozúčtování mezi IČO není dosud dohodnuto. Jeden prodávající na objednávku, smíšený košík a subjektové ACL odloženy; zachovat původní práva. Vývoj doporučuje variantu A, oddělit skutečné členství, aktivní příslušnost k areálu, jedinečnou primární grantovou příslušnost a finanční subjekt. Alternativa B (skutečné členství Kovo všem) nebyla vlastníkem rozhodnuta. [Aktualizovaný koncept a zbývající otázky](KIS_MULTI_SUBJECT_2026-12-15.md), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Bez schválení implementace/migrace či aktivace.
+
+## D2026-12-15-KIS-MULTI-SUBJECT
+
+KONCEPT. Vlastník požaduje společnou evidenci více subjektů a návrh odděleného členství a fakturace; výslovně zatím režim plánování. Preferovaný návrh vývoje rozšiřuje kanonickou osobu a existující finanční služby místo duplicitních kartoték/systémů. Finanční, členské a přístupové varianty čekají na potvrzení; [koncept](KIS_MULTI_SUBJECT_2026-12-15.md).
 
 ## D2026-12-15-KIS-WIDGET-03
 
@@ -1254,3 +1277,7 @@ změně během diktování, atomický zápis docházky a původu. Model není au
 pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už existují.
 
 13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · Registrář dostane pouze maskované výsledky vlastní vazby a přesné reference pro veřejné účty. Delegovaný správce jen pracovní referenci. Změny pošty vyžadují původní kontrolu administrátora a pozici objednávek nebo správce systému s nejvyšším oprávněním. Sdílená adresa není vazba.
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: nezdvojovat zdrojové soupisky; při neprokazatelném konfliktu primárního nevydat grantový řádek, legacy platby a členství nezastavovat. Archiv rekonstruovat jen z doložených intervalů a úplných auditních snapshotů. Viz [realizace](KIS_MULTI_SUBJECT_2026-12-15.md).
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: pilot mapy je výhradně čtecí agregovaný check skutečných a doložených historických období, nikoli odhad IČO či hromadný import. Případy bez úplné mapy a primárního mimo grantový podklad; potvrzení skutečné mapy a data účinnosti náleží vlastníkovi, viz [pilot](KIS_MULTI_SUBJECT_2026-12-15.md).

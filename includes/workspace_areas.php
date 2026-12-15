@@ -43,7 +43,7 @@ function workspaceAreas(): array
         ],
         'registrar' => [
             'Evidence členů' => [
-                'sprava_sportovcu.php', 'person_lifecycle_admin.php', 'identity_reviews_admin.php',
+                'sprava_sportovcu.php', 'club_subjects_admin.php', 'person_lifecycle_admin.php', 'identity_reviews_admin.php',
                 'medical_clearance_admin.php', 'member_engagement_admin.php', 'kis_account_activation_admin.php',
                 'kis_child_access_admin.php', 'person_audit_admin.php',
             ],
@@ -298,6 +298,7 @@ function workspaceLabels(): array
         'sprava_pracovnich_pozic.php' => 'Pracovníci a oprávnění',
         'sprava_segmentu.php' => 'Segmenty',
         'sprava_skupin.php' => 'Skupiny v původní evidenci',
+        'club_subjects_admin.php' => 'Subjekty a členství',
         'sprava_sportovcu.php' => 'Seznam lidí',
         'sprava_sportovec_obdobi.php' => 'Kreditní období',
         'sprava_sportovist.php' => 'Sportoviště',

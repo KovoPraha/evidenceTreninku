@@ -202,6 +202,7 @@ final class AuthSecurityMigrationTest extends TestCase
                 '20261208110000_training_plan_coaches',
                 '20261212120000_kis_widget_devices',
                 '20261215140000_kis_announcement_board',
+                '20261215180000_club_subject_memberships',
             ],
             array_keys($catalog)
         );
