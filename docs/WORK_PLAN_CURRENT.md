@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-K OVĚŘENÍ / implementační autonomie dokončena, 53 SQLite, 55 MariaDB, 20 HTTP a 24 regresí PASS. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, main 536aa3d1 převzat. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: účty, soupisky, ACL, widgety, roster mail, jednotná administrace e-mailů. [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). CI samostatného head 8fc2d15f PASS. Vlastník schválil společné vydání #626 a #627 dne 15. 12.; nový merge commit v #626 zachová obě změny. Společné CI PASS, #626 merged 43cd010f; produkční deploy 49604232311 FAIL na migraci, aktivace SKIPPED. Další krok čtecí diagnostika logu a schématu dle [protokolu](verification/kis-combined-release-20261215/RESULTS.md#bezpečný-další-krok-čtecí-diagnostika); bez opakování deploye naslepo. Aktivace, pošta a fyzické UAT NOT RUN.
+Marek / vývoj KIS · BLOKOVÁNO po 49604232311, aktivace přeskočena. Probíhá čtecí diagnostika před reprodukcí a CI. [Plán](KIS_NASTENKA_2026-12-15.md), [náprava](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání). Izolovaný worktree kis-board-db, větev codex/kis-board-db-20261215 z 1a203c5d.
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 

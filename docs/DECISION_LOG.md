@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-15-KIS-BOARD-DIAG
+
+Vlastník povolil zjištění příčiny a podmíněnou nápravu. Log Actions neobsahuje detail. Samostatná chráněná diagnostika bez úprav produkční DB zachová důkazy před dalším DDL. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
 ## D2026-12-15-KIS-COMBINED-RELEASE-FAIL
 
 Vývoj po neúspěšné migraci zastavuje další deploy. Neznámá příčina a možné částečné DDL neumožňují bezpečný retry, přepis checksumu nebo obnovu. Vyžádat log a neosobní metadata, reprodukce v izolaci; [důkazy](verification/kis-combined-release-20261215/RESULTS.md). Vydání subjektů 0ec0bd02 prokázáno dříve.

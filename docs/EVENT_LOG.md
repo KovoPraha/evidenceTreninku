@@ -1,5 +1,11 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-NASTENKA-01
+
+## Obnova vydání po incidentu
+
+Izolovaný worktree kis-board-db, větev codex/kis-board-db-20261215 z 1a203c5d. Vlastník schválil chráněnou čtecí diagnostiku, opravu prokázané příčiny a po reprodukci včetně částečného DDL a CI také merge a standardní nasazení s čtecí kontrolou. Bez aktivace nástěnky, pošty, oznámení, importu, zásahů do subjektů, financí, APK a lidské přejímky. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
 ## 15. 12. 2026 · KIS-NASTENKA-01 / KIS-MULTI-SUBJECT-01 — výsledek vydání
 
 #627 NASAZENO 0ec0bd02, deploy 49596519905 PASS. #626 společné CI PASS, merge 43cd010f, deploy 49604232311 FAIL na migraci, aktivace SKIPPED. Poslední doložený aktivní release 0ec0bd02. [Protokol s čtecí diagnostikou](verification/kis-combined-release-20261215/RESULTS.md). Bez tvrzení o nezměněné DB (DDL může být částečné); příčina pouze v serverovém logu, opakování deploye pozastaveno.

@@ -56,3 +56,9 @@ Porovnat přesný typ podpisu FK a engine existujících tabulek, přítomnost n
 - Po incidentu 15. 12. 2026 dokončeno i celé [main CI 49603269330](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269330) PASS, včetně MariaDB 10.3/11.4. Na produkční migraci to nic nemění: FAIL a aktivace SKIPPED.
 
 - Další ručně spuštěný [produkční běh 49604804159](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49604804159) pro 43cd010f je CANCELLED; seznam jobs je prázdný. Migrace, aktivace a postcheck NOT RUN v tomto běhu. Nejde o nové úspěšné vydání ani o diagnostický výsledek; původní blokátor trvá.
+
+## Obnova vydání
+
+[PR #629](https://github.com/KovoPraha/evidenceTreninku/pull/629) po zelených kontrolách sloučen na 1a203c5d. Při převzetí žádný další úspěšný deploy. Log Actions neposkytl SQLSTATE, přímý přístup k logu ze stanice není k dispozici. Chráněná sonda nejprve zkusí z PHP logu za minutu incidentu vybrat jen kódy a známé jméno tabulky, poté SELECT metadat a obou záznamů ledgeru. Před spuštěním sondy výsledky NOT RUN.
+
+Akceptace po diagnóze zahrnuje izolovanou reprodukci, nové i částečné schéma, opakování a verify, FK, ledger včetně subjektů, zálohu a obnovu, regrese KIS a widgetů, celé CI a merge, chráněný deploy se zálohou, kontrolou VS, aktivací releasu, HTTP a čtecím postcheckem.
