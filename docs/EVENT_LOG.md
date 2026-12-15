@@ -2,7 +2,7 @@
 
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01
 
-Zahájeno a dokončeno zpracování záznamu hovoru vlastníka, čtecí audit a návrh; rozhodovací otázky P0/P1 otevřené. [Koncept a čtecí audit](KIS_MULTI_SUBJECT_2026-12-15.md), výhradně plánování, bez zásahu do dat a produkce.
+Zahájeno a dokončeno zpracování záznamu hovoru vlastníka, čtecí audit a návrh; rozhodovací otázky P0/P1 otevřené. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627) (otevřený draft, bez merge). [Koncept a čtecí audit](KIS_MULTI_SUBJECT_2026-12-15.md), výhradně plánování, bez zásahu do dat a produkce.
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 

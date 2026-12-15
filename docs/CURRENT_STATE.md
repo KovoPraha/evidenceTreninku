@@ -1,5 +1,5 @@
 # Aktuální stav projektu
-KIS-MULTI-SUBJECT-01 · KONCEPT / čtecí audit dokončen: [více subjektů, členství a fakturace](KIS_MULTI_SUBJECT_2026-12-15.md). Další krok: rozhodnutí vlastníka; bez implementace a nasazení.
+KIS-MULTI-SUBJECT-01 · KONCEPT / čtecí audit dokončen: [více subjektů, členství a fakturace](KIS_MULTI_SUBJECT_2026-12-15.md). Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627); rozhodnutí vlastníka otevřené, bez implementace a nasazení.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).

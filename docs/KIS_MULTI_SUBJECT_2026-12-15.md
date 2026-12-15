@@ -133,3 +133,4 @@ Správce: seznam právních subjektů, oddíly, konfigurace právních údajů, 
 - NOT RUN: runtime/DB inventura, migrace, testy finančních změn, produkční přístupy/release/aktivace/UAT – nic z toho není povoleným rozsahem konceptu.
 - Další krok: vlastník zodpoví především P0; pak revize architektury a schválení po etapách. Samotné předání dokumentu ke schválení není povolením zapnout další subjekt.
 - PASS: php tools/check-current-docs.php (0 chyb, CURRENT 75 řádků, HANDOFF 80); git diff --check a kontrola staged diff po odstranění koncového prázdného řádku.
+- Předání: lokální commit 8cb0e7b4; přímý git push blokován sítí, obsah všech devíti Git blobů se shodou SHA předán přes GitHub API do commitu ab56a9cf a [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). Otevřený draft, merge/CI přejímka/deployment NOT RUN, žádná aktivace.
