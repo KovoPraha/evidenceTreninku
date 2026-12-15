@@ -54,3 +54,5 @@ ORDER BY id;
 Porovnat přesný typ podpisu FK a engine existujících tabulek, přítomnost nových tabulek, indexů a evidence migrace s definicí `20261215140000_kis_announcement_board.php`. Hypotéza rozdílu historického produkčního schématu vůči syntetickému InnoDB není zatím potvrzena. Teprve podle důkazu navrhnout minimální kompatibilní opravu a replikaci odpovídajícího schématu na izolované MariaDB; bezpečný opakovaný deploy až po CI a po ověření případného částečného DDL. Nenasazovat diagnostiku automaticky.
 
 - Po incidentu 15. 12. 2026 dokončeno i celé [main CI 49603269330](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49603269330) PASS, včetně MariaDB 10.3/11.4. Na produkční migraci to nic nemění: FAIL a aktivace SKIPPED.
+
+- Další ručně spuštěný [produkční běh 49604804159](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49604804159) pro 43cd010f je CANCELLED; seznam jobs je prázdný. Migrace, aktivace a postcheck NOT RUN v tomto běhu. Nejde o nové úspěšné vydání ani o diagnostický výsledek; původní blokátor trvá.
