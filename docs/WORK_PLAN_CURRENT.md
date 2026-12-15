@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-K OVĚŘENÍ / implementační autonomie dokončena, 53 SQLite, 55 MariaDB, 20 HTTP a 24 regresí PASS. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, main 536aa3d1 převzat. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: účty, soupisky, ACL, widgety, roster mail, jednotná administrace e-mailů. [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Další krok: CI po opravě kompatibility rodiny a plánovače, review, vizuální a fyzická přejímka; produkční aktivace a rozesílka neschváleny.
+K OVĚŘENÍ / implementační autonomie dokončena, 53 SQLite, 55 MariaDB, 20 HTTP a 24 regresí PASS. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, main 536aa3d1 převzat. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: účty, soupisky, ACL, widgety, roster mail, jednotná administrace e-mailů. [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Další krok: CI po aktualizaci přesné delty historického schématu, review, vizuální a fyzická přejímka; produkční aktivace a rozesílka neschváleny.
 
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace

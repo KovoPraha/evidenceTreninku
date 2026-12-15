@@ -2,6 +2,8 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+Čtvrtá CI revize: PHP quality, nové smoke, PHPUnit a rodinná parita PASS; přesný přírůstek schématu doplněn do 3 historických porovnání. [Výsledky](KIS_NASTENKA_2026-12-15.md#čtvrtá-revize-a-přesný-přírůstek-schématu).
+
 Třetí CI: PHP quality PASS, nové smoke a PHPUnit PASS; opraveny dva širší regresní profily a legacy poštovní náhled. [Důkazy](KIS_NASTENKA_2026-12-15.md#třetí-revize-a-zachování-kompatibility-při-vypnutém-modulu).
 
 Druhá CI revize: nástěnka, Scriptable, PHPUnit, MariaDB 10.3/11.4 a Evidence záloha PASS; PHP quality 4 nálezy opraveny, další CI otevřený. [Důkazy](KIS_NASTENKA_2026-12-15.md#druhá-ci-revize-a-dokončení-typových-guardů).
