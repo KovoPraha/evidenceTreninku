@@ -4,7 +4,7 @@
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
 
-[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · NASAZENO `536aa3d1`, CI 13/13 PASS, [nasazení 49563163318](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) SUCCESS; synchronizace iOS skriptu doložena. [Aktualizace](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215); fyzická přejímka testerem v produkci otevřená.
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · NASAZENO `536aa3d1`, CI 13/13 PASS, [opětovné nasazení 49564363718](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49564363718) SUCCESS; stejný commit, synchronizace doložena. [Aktualizace](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215); fyzická přejímka testerem v produkci otevřená.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
