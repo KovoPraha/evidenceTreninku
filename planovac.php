@@ -19,6 +19,7 @@ require_once __DIR__ . '/includes/club_makeup.php';
 require_once __DIR__ . '/includes/training_closure.php';
 require_once __DIR__ . '/includes/training_planner_view.php';
 require_once __DIR__ . '/includes/training_planner_read.php';
+require_once __DIR__ . '/includes/announcement_board.php';
 
 function h(string $s): string
 {
@@ -564,8 +565,7 @@ try {
                 <?php endif; ?>
             </span>
             <div class="d-flex gap-2 align-items-center">
-                <?php require_once __DIR__.'/includes/announcement_board.php';
-if (announcementBoardEnabled($pdo) && announcementBoardActor($pdo, (int)($_SESSION['trener_id'] ?? 0), staffActivePosition())): ?>
+                <?php if (announcementBoardEnabled($pdo) && announcementBoardActor($pdo, (int)($_SESSION['trener_id'] ?? 0), staffActivePosition())): ?>
                 <a class="btn btn-primary btn-sm py-0 px-2" href="announcement_board_admin.php?novy=1#novy">Nové oznámení</a>
                 <?php elseif (!announcementBoardEnabled($pdo) && canAccess('oznameni')): ?>
                 <button type="button" class="btn btn-primary btn-sm py-0 px-2"

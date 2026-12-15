@@ -203,7 +203,7 @@ function rosterMessageProcessOne(PDO$pdo, callable$sender): ?bool
         return null;
     }try {
         require_once __DIR__ . '/roster_message_recipient.php';
-        if (!rosterMessageRecipientAllowed($pdo, $row)) {
+        if ((int)($row['message_id'] ?? 0) <= 0 || !rosterMessageRecipientAllowed($pdo, $row)) {
             notificationQueueHold($pdo, 'roster_message_recipients', $row, 'delivery_blocked: příjemce již není oprávněn.');
             return false;
         }require_once __DIR__ . '/mail_admin_unified.php';

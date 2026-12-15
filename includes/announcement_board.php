@@ -621,7 +621,8 @@ function announcementBoardMarkRead(PDO $pdo, string $type, int $identity, int $i
 
 function announcementBoardMailRecipientAllowed(PDO $pdo, array $row): ?bool
 {
-    if (!announcementBoardReady($pdo)) {
+    // Legacy standalone eligibility previews do not belong to a queued message.
+    if (!isset($row['message_id']) || !announcementBoardReady($pdo)) {
         return null;
     }
     $id = announcementBoardQuery($pdo, 'SELECT announcement_id FROM announcement_board_dispatch WHERE message_id=?', [(int)$row['message_id']])->fetchColumn();

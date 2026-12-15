@@ -23,6 +23,7 @@ require_once dirname(__DIR__, 2) . '/includes/training_closure_form.php';
 require_once dirname(__DIR__, 2) . '/includes/training_closure_people.php';
 require_once dirname(__DIR__, 2) . '/includes/training_planner_view.php';
 require_once dirname(__DIR__, 2) . '/includes/training_planner_read.php';
+require_once dirname(__DIR__, 2) . '/includes/announcement_board.php';
 require_once dirname(__DIR__, 2) . '/includes/medical_clearance.php';
 require_once dirname(__DIR__, 2) . '/includes/ui_shell.php';
 

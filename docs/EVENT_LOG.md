@@ -2,6 +2,8 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+Třetí CI: PHP quality PASS, nové smoke a PHPUnit PASS; opraveny dva širší regresní profily a legacy poštovní náhled. [Důkazy](KIS_NASTENKA_2026-12-15.md#třetí-revize-a-zachování-kompatibility-při-vypnutém-modulu).
+
 Druhá CI revize: nástěnka, Scriptable, PHPUnit, MariaDB 10.3/11.4 a Evidence záloha PASS; PHP quality 4 nálezy opraveny, další CI otevřený. [Důkazy](KIS_NASTENKA_2026-12-15.md#druhá-ci-revize-a-dokončení-typových-guardů).
 
 První CI: PHP quality a Testy FAIL; příčina a opravy v [tematickém plánu](KIS_NASTENKA_2026-12-15.md#ci-první-revize-a-opravy). Lokální styly, 55 MariaDB a 20 HTTP znovu PASS; nový CI běh otevřený.

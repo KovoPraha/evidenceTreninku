@@ -216,7 +216,7 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-    <?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
 announcementBoardDashboard($pdo, 'child', (int)$_SESSION['sportovec_pristup_id']); ?>
     <?php
 $whatsappPeople = [$person + ['relation_roles' => ['self']]];
