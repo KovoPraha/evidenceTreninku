@@ -84,7 +84,7 @@ function staffPositionDefinitions(): array
                 ['label' => 'Sportovní provoz', 'icon' => 'clipboard-check', 'items' => [
                     ['route' => 'sprava_vsech_treninku.php', 'label' => 'Všechny tréninky', 'description'
     => 'Kontrola klubové evidence', 'icon' => 'clipboard-data'],
-                    ['route' => 'announcement_board_admin.php','label' => 'Nástěnka','description' => 'Klubová oznámení, plánování a přehled přečtení','icon'=>'megaphone'],
+                    ['route' => 'announcement_board_admin.php','label' => 'Nástěnka','description' => 'Klubová oznámení, plánování a přehled přečtení','icon' => 'megaphone'],
                     ['route' => 'coach_scope_admin.php','label' => 'Svěřenci trenérů','description' => 'Časově omezené svěření skupin a soupisek',
 
     'icon' => 'person-check'],

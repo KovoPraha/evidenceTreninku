@@ -2,6 +2,8 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+První CI: PHP quality a Testy FAIL; příčina a opravy v [tematickém plánu](KIS_NASTENKA_2026-12-15.md#ci-první-revize-a-opravy). Lokální styly, 55 MariaDB a 20 HTTP znovu PASS; nový CI běh otevřený.
+
 Autonomně doplněna editace konceptů, stránkování, přílohy, audit a stav pošty; SQLite/MariaDB 53/55, HTTP 20, regrese 24/2900 PASS, anonymní průchod 276/276. [Ověření](KIS_NASTENKA_2026-12-15.md#výsledek-autonomní-etapy). Vizuální a fyzický UAT otevřený, bez produkčních operací.
 
 Vlastník pověřil vývoj autonomním dokončením; aktuální main zahrnuje iPhone #625. [Pokračování](KIS_NASTENKA_2026-12-15.md#10-autonomní-dokončení-15-12-2026).

@@ -13,6 +13,9 @@ if (!isset($_SESSION['sportovec_pristup_id'])) {
     exit;
 }
 require_once dirname(__DIR__) . '/db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once dirname(__DIR__) . '/csrf_helper.php';
 require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
@@ -213,9 +216,10 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-    <?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php'; announcementBoardDashboard($pdo,'child',(int)$_SESSION['sportovec_pristup_id']); ?>
+    <?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
+announcementBoardDashboard($pdo, 'child', (int)$_SESSION['sportovec_pristup_id']); ?>
     <?php
-    $whatsappPeople = [$person + ['relation_roles' => ['self']]];
+$whatsappPeople = [$person + ['relation_roles' => ['self']]];
 $whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
 $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
 rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);

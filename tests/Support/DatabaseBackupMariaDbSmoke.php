@@ -78,6 +78,8 @@ try {
         role VARCHAR(30),
         aktivni TINYINT NOT NULL DEFAULT 1) ENGINE=InnoDB
         SQL);
+    // Legacy announcement ID is required by the additive board foreign key.
+    $pdo->exec('CREATE TABLE oznameni(id INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDB');
     $pdo->exec('CREATE TABLE sportovci(id INT PRIMARY KEY,email VARCHAR(255) NULL) ENGINE=InnoDB');
     $pdo->exec('CREATE TABLE sportovist(id INT PRIMARY KEY) ENGINE=InnoDB');
     $pdo->exec('CREATE TABLE individualni_lekce(id INT PRIMARY KEY) ENGINE=InnoDB');

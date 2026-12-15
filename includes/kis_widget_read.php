@@ -105,9 +105,12 @@ function kisWidgetDashboard(PDO $pdo, array $device, string $mode, int $events, 
     $news = [];
     if ($mode !== 'calendar') {
         foreach (announcementBoardInbox($pdo, (string)$device['identity_type'], (int)$device['identity_id'], $messages, false, null, (int)$device['person_id']) as $row) {
-            $news[] = ['id'=>(int)$row['id'], 'title'=>(string)$row['nazev'], 'date'=>announcementBoardLocalDate($row['published_at']), 'preview'=>mb_strimwidth(announcementBoardPlain($row['obsah_html']),0,140,'…','UTF-8'), 'unread'=>$row['first_read_at']===null, 'author'=>(string)$row['author_name'], 'url'=>appUrl('booking/oznameni.php?id='.(int)$row['id'])];
+            $news[] = ['id' => (int)$row['id'], 'title' => (string)$row['nazev'], 'date' => announcementBoardLocalDate($row['published_at']),
+                 'preview' => mb_strimwidth(announcementBoardPlain($row['obsah_html']), 0, 140, '…', 'UTF-8'),
+                 'unread' => $row['first_read_at'] === null, 'author' => (string)$row['author_name'], 'url'
+                => appUrl('booking/oznameni.php?id='.(int)$row['id'])];
         }
-        foreach (count($news) < $messages ? kisMemberAnnouncements($pdo, (int)$device['person_id'], $messages-count($news)) : [] as $row) {
+        foreach (count($news) < $messages ? kisMemberAnnouncements($pdo, (int)$device['person_id'], $messages - count($news)) : [] as $row) {
             $news[] = [
                 'id' => (int)$row['id'], 'title' => (string)$row['nazev'], 'date' => (string)$row['datum'],
                 'preview' => mb_strimwidth(kisMemberAnnouncementText((string)$row['obsah_html']), 0, 140, '…', 'UTF-8'),

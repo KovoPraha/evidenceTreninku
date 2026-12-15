@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 return [
@@ -48,7 +49,9 @@ return [
             if ($mysql) {
                 $q = $pdo->prepare("SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND INDEX_NAME=?");
                 $q->execute([$table,$index]);
-                if ($q->fetchColumn()) continue;
+                if ($q->fetchColumn()) {
+                    continue;
+                }
                 $pdo->exec("CREATE INDEX $index ON $table ($columns)");
             } else {
                 $pdo->exec("CREATE INDEX IF NOT EXISTS $index ON $table ($columns)");
@@ -58,7 +61,11 @@ return [
     'verify' => static function (PDO $pdo): bool {
         foreach (['announcement_board','announcement_board_targets','announcement_board_recipients',
             'announcement_board_recipient_people','announcement_board_dispatch','announcement_board_audit','announcement_board_attachments'] as $table) {
-            try { $pdo->query("SELECT 1 FROM $table WHERE 1=0"); } catch (Throwable) { return false; }
+            try {
+                $pdo->query("SELECT 1 FROM $table WHERE 1=0");
+            } catch (Throwable) {
+                return false;
+            }
         }
         return true;
     },
