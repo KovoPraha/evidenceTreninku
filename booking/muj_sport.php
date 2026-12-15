@@ -116,7 +116,7 @@ $financeBalance = null;
 $paymentStatus = null;
 try {
     $financeBalance = clubFinanceBalanceForAthlete($pdo, (int)$person['sportovec_id']);
-    $paymentStatus = clubFinancePaymentStatus($pdo ?? throw new LogicException('Databáze není dostupná.'), (int)$person['sportovec_id'], $financeBalance);
+    $paymentStatus = clubFinancePaymentStatus($pdo, (int)$person['sportovec_id'], $financeBalance);
 } catch (Throwable $exception) {
     error_log('booking/muj_sport.php finance balance: '.$exception->getMessage());
 }
@@ -220,7 +220,7 @@ publicShellNav();
 announcementBoardDashboard($pdo, 'child', (int)$_SESSION['sportovec_pristup_id']); ?>
     <?php
 $whatsappPeople = [$person + ['relation_roles' => ['self']]];
-$whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
+$whatsappCards = rosterWhatsappDisplayCards($pdo, $whatsappPeople);
 $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
 rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
 shopGuidesRender(shopGuidesForAthlete($pdo, (int) $person['sportovec_id']));

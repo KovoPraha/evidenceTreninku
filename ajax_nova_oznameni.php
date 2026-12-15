@@ -14,6 +14,9 @@ if (!isset($_SESSION['trener_id'])) {
 }
 require_once 'includes/funkce.php';
 require_once 'db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 if (!canAccess('oznameni')) {
     http_response_code(403);
     echo json_encode(['ok' => false,'msg' => 'Přístup odepřen']);

@@ -63,12 +63,6 @@ parameters:
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
-			count: 6
-			path: ajax_nova_oznameni.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
 			count: 1
 			path: ajax_podskupiny.php
 
