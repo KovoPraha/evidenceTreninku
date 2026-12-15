@@ -346,11 +346,13 @@ try {
 
     ?>
 <main class="container py-4" style="max-width:1100px">
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
+    announcementBoardDashboard($pdo, 'public', (int)$_SESSION['verejny_uzivatel_id']); ?>
     <h1 class="h4 mb-1"><i class="bi bi-person-vcard me-2 text-primary"></i>Sportovní přehled</h1>
     <p class="text-muted">Nejdůležitější úkoly rodiny, společný program a detail každého schváleného profilu.<?php
-    if ($widgetEnabled) {
-        echo ' <a href="widgety.php">Widgety a zprávy KIS</a>';
-    }
+        if ($widgetEnabled) {
+            echo ' <a href="widgety.php">Widgety a zprávy KIS</a>';
+        }
     ?></p>
     <?php
 if ($pendingFamilyClaims === null):

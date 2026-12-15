@@ -13,6 +13,9 @@ if (!isset($_SESSION['sportovec_pristup_id'])) {
     exit;
 }
 require_once dirname(__DIR__) . '/db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once dirname(__DIR__) . '/csrf_helper.php';
 require_once dirname(__DIR__) . '/includes/roster_whatsapp.php';
 require_once dirname(__DIR__) . '/includes/child_access.php';
@@ -113,7 +116,7 @@ $financeBalance = null;
 $paymentStatus = null;
 try {
     $financeBalance = clubFinanceBalanceForAthlete($pdo, (int)$person['sportovec_id']);
-    $paymentStatus = clubFinancePaymentStatus($pdo ?? throw new LogicException('Databáze není dostupná.'), (int)$person['sportovec_id'], $financeBalance);
+    $paymentStatus = clubFinancePaymentStatus($pdo, (int)$person['sportovec_id'], $financeBalance);
 } catch (Throwable $exception) {
     error_log('booking/muj_sport.php finance balance: '.$exception->getMessage());
 }
@@ -213,9 +216,11 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
+announcementBoardDashboard($pdo, 'child', (int)$_SESSION['sportovec_pristup_id']); ?>
     <?php
-    $whatsappPeople = [$person + ['relation_roles' => ['self']]];
-$whatsappCards = rosterWhatsappDisplayCards($pdo ?? throw new LogicException('Databáze není dostupná.'), $whatsappPeople);
+$whatsappPeople = [$person + ['relation_roles' => ['self']]];
+$whatsappCards = rosterWhatsappDisplayCards($pdo, $whatsappPeople);
 $whatsappEvents = rosterWhatsappByEvent($whatsappCards ?? []);
 rosterWhatsappProfile($whatsappCards, 'athlete', $whatsappPeople);
 shopGuidesRender(shopGuidesForAthlete($pdo, (int) $person['sportovec_id']));

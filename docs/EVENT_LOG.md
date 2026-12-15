@@ -1,5 +1,28 @@
 # Deník událostí projektu
 
+## 15. 12. 2026 · KIS-NASTENKA-01 / KIS-MULTI-SUBJECT-01
+
+Vlastník schválil společné sloučení a produkční vydání. #627 je v main 0ec0bd02 a jeho integrované CI PASS; #626 head 8fc2d15f CI PASS, společný merge konflikt vyřešen v izolovaném klonu, společné CI a deploy zatím NOT RUN. [Rozhodnutí](DECISION_LOG.md#d2026-12-15-kis-combined-release), [plán](KIS_NASTENKA_2026-12-15.md).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
+Čtvrtá CI revize: PHP quality, nové smoke, PHPUnit a rodinná parita PASS; přesný přírůstek schématu doplněn do 3 historických porovnání. [Výsledky](KIS_NASTENKA_2026-12-15.md#čtvrtá-revize-a-přesný-přírůstek-schématu).
+
+Třetí CI: PHP quality PASS, nové smoke a PHPUnit PASS; opraveny dva širší regresní profily a legacy poštovní náhled. [Důkazy](KIS_NASTENKA_2026-12-15.md#třetí-revize-a-zachování-kompatibility-při-vypnutém-modulu).
+
+Druhá CI revize: nástěnka, Scriptable, PHPUnit, MariaDB 10.3/11.4 a Evidence záloha PASS; PHP quality 4 nálezy opraveny, další CI otevřený. [Důkazy](KIS_NASTENKA_2026-12-15.md#druhá-ci-revize-a-dokončení-typových-guardů).
+
+První CI: PHP quality a Testy FAIL; příčina a opravy v [tematickém plánu](KIS_NASTENKA_2026-12-15.md#ci-první-revize-a-opravy). Lokální styly, 55 MariaDB a 20 HTTP znovu PASS; nový CI běh otevřený.
+
+Autonomně doplněna editace konceptů, stránkování, přílohy, audit a stav pošty; SQLite/MariaDB 53/55, HTTP 20, regrese 24/2900 PASS, anonymní průchod 276/276. [Ověření](KIS_NASTENKA_2026-12-15.md#výsledek-autonomní-etapy). Vizuální a fyzický UAT otevřený, bez produkčních operací.
+
+Vlastník pověřil vývoj autonomním dokončením; aktuální main zahrnuje iPhone #625. [Pokračování](KIS_NASTENKA_2026-12-15.md#10-autonomní-dokončení-15-12-2026).
+
+První implementační řez: nástěnka, příjemci, plánování, archiv, fronta, widget API a oba klienti. Izolovaně 42 kontrol a 24/2900 regresí PASS. [Výsledky a otevřené ověření](KIS_NASTENKA_2026-12-15.md#9-implementační-předání-a-skutečné-ověření). Bez produkčních operací.
+
+Vlastník schválil realizaci návrhu, výslovně včetně iOS/Android widgetů; [plán](KIS_NASTENKA_2026-12-15.md). Bez produkčních operací.
+
+Zahájena a dokončena čtecí analýza stávajících oznámení, hromadné zprávy, soupisek, účtů a oprávnění. [KONCEPT](KIS_NASTENKA_2026-12-15.md) doporučuje jednotnou nástěnku a existující frontu. Implementace čeká na vlastníka; bez produkčních operací. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
 ## 15. 12. 2026 · KIS-MULTI-SUBJECT-01 — podmíněný souhlas s vydáním
 
 Vlastník schválil produkční E1/E2 po CI PASS pro ruční nastavení subjektů a mapy. CI f50847fe FAIL na SharedUiShellTest, PHPStan PASS. Oprava explicitního společného assetu, další CI; produkce zatím beze změny. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).

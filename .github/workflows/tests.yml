@@ -43,6 +43,12 @@ jobs:
       - name: Ověřit JavaScript trenérských formulářů a plánovače
         run: node --test tests/Support/PlannerJavascriptSmoke.cjs tests/Support/TrainingEditJavascriptSmoke.cjs tests/Support/FormularAutocompleteKeyboardSmoke.cjs tests/Support/StressAthletePickerSmoke.cjs tests/Support/AppUiSubmissionSmoke.cjs tests/Support/AppUiFieldNamesSmoke.cjs tests/Support/PasswordResetJavascriptSmoke.cjs
 
+      - name: Ověřit nástěnku KIS a Scriptable
+        run: |
+          php tests/Support/AnnouncementBoardSmoke.php
+          php tests/Support/AnnouncementBoardHttpSmoke.php
+          node tests/Support/KisWidgetScriptableRequest.cjs
+
       - name: Spustit testy
         run: composer test
 
@@ -155,6 +161,11 @@ jobs:
           EVIDENCE_ROSTER_READ_MARIADB: '1'
           EVIDENCE_MARIADB_SMOKE_PORT: '3306'
         run: php vendor/bin/phpunit tests/Integration/AthleteReadSchemaInventoryTest.php
+
+      - name: Ověřit nástěnku KIS na MariaDB
+        env:
+          EVIDENCE_MARIADB_SMOKE_PORT: '3306'
+        run: php tests/Support/AnnouncementBoardSmoke.php --mariadb
 
       - name: Ověřit kontrolu vlastníka a audit propojení na MariaDB
         run: php tests/Support/AccountOwnerReviewMariaDbSmoke.php

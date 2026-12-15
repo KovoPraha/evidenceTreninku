@@ -196,6 +196,16 @@ function mailAdminResend(PDO $pdo, string $source, int $id, int $actorId, string
         if (!in_array($status, ['failed', 'sent'], true)) {
             throw new MailAdminException('Opakovat lze pouze selhanou nebo dříve odeslanou zprávu.');
         }
+        if ($source === 'roster') {
+            require_once __DIR__ . '/announcement_board.php';
+            if (announcementBoardReady($pdo)) {
+                $modern = announcementBoardQuery($pdo, 'SELECT r.* FROM roster_message_recipients r JOIN announcement_board_dispatch d ON ' .
+                    'd.message_id=r.message_id WHERE r.id=?', [$id])->fetch(PDO::FETCH_ASSOC);
+                if ($modern && ($status === 'sent' || str_starts_with((string)$modern['last_error'], 'delivery_unknown:') || announcementBoardMailRecipientAllowed($pdo, $modern) !== true)) {
+                    throw new MailAdminException('Oznámení nelze bezpečně opakovat; vytvořte nové oznámení nebo ověřte nejasné doručení.');
+                }
+            }
+        }
         $set = "status='pending',attempts=0,claim_token=NULL,claimed_at=NULL,last_error=NULL";
         if ($source !== 'monthly') {
             $set .= ',available_at=CURRENT_TIMESTAMP';

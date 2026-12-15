@@ -215,4 +215,6 @@ defined('MONTHLY_MEMBERSHIP_MAIL_ENABLED') || define('MONTHLY_MEMBERSHIP_MAIL_EN
 // KIS widget pilot. Vydání APK ukáže pouze konfigurovaný soubor s ověřeným SHA-256.
 // KIS_WIDGET_APK_PATH, KIS_WIDGET_APK_SHA256 a KIS_WIDGET_APK_VERSION nastavte na hostingu. APK patří mimo webroot.
 defined('KIS_WIDGET_ENABLED') || define('KIS_WIDGET_ENABLED', getenv('KIS_WIDGET_ENABLED') === '1');
+// Centrální nástěnka: zapnout až po schválené migraci a přejímce.
+defined('KIS_ANNOUNCEMENT_BOARD_ENABLED') || define('KIS_ANNOUNCEMENT_BOARD_ENABLED', getenv('KIS_ANNOUNCEMENT_BOARD_ENABLED') === '1');
 defined('KIS_WIDGET_RSVP_ENABLED') || define('KIS_WIDGET_RSVP_ENABLED', getenv('KIS_WIDGET_RSVP_ENABLED') === '1');

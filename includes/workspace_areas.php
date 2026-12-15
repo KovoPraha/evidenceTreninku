@@ -14,7 +14,7 @@ function workspaceAreas(): array
                 'moje_treninky.php', 'nova_cinnost.php', 'cviky.php',
             ],
             'Sportovci a soupisky' => [
-                'moje_soupisky.php', 'prehled_sportovcu.php', 'moje_skupiny.php',
+                'moje_soupisky.php', 'prehled_sportovcu.php', 'moje_skupiny.php', 'announcement_board_admin.php',
                 'medical_activity_admin.php', 'sports_activity_admin.php', 'zatezovy_test_form.php',
             ],
             'Akce a rezervace' => [
@@ -31,7 +31,7 @@ function workspaceAreas(): array
                 'nastaveni_zadavani.php',
             ],
             'Trenéři a svěřenci' => [
-                'coach_scope_admin.php', 'provozni_prehled_admin.php',
+                'coach_scope_admin.php', 'provozni_prehled_admin.php', 'announcement_board_admin.php',
             ],
             'Závody a výkony' => [
                 'sprava_zavodu.php', 'sprava_segmentu.php', 'sports_data_quality_admin.php',
@@ -52,7 +52,7 @@ function workspaceAreas(): array
                 'program_first_visit_admin.php', 'provozni_prehled_admin.php',
             ],
             'Skupiny a soupisky' => [
-                'kis_roster_hierarchy_admin.php', 'roster_whatsapp_admin.php', 'roster_messages_admin.php',
+                'kis_roster_hierarchy_admin.php', 'roster_whatsapp_admin.php', 'announcement_board_admin.php', 'roster_messages_admin.php',
                 'season_preparation_admin.php',
             ],
             'Historie e-mailů' => [
@@ -169,7 +169,7 @@ function workspaceAreas(): array
                 'kis_manual_access_admin.php', 'mail_admin.php',
             ],
             'Kontrola provozu' => [
-                'provozni_prehled_admin.php', 'club_communication_admin.php', 'auditlog/seznam.php',
+                'provozni_prehled_admin.php', 'club_communication_admin.php', 'announcement_board_admin.php', 'auditlog/seznam.php',
                 'diagnostika_site_admin.php', 'uat_readiness_admin.php', 'club_cutover_admin.php',
             ],
         ],
@@ -285,7 +285,8 @@ function workspaceLabels(): array
         'program_first_visit_admin.php' => 'První návštěvy',
         'provozni_prehled_admin.php' => 'Případy k dořešení',
         'registration_texts_admin.php' => 'Registrační texty a souhlasy',
-        'roster_messages_admin.php' => 'Zprávy soupiskám',
+        'announcement_board_admin.php' => 'Nástěnka',
+        'roster_messages_admin.php' => 'Historie zpráv soupiskám',
         'roster_whatsapp_admin.php' => 'Skupiny WhatsApp',
         'season_preparation_admin.php' => 'Příprava dalšího období',
         'shop_product_interests_admin.php' => 'Zájemci o produkty',

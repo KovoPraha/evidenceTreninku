@@ -1,7 +1,8 @@
 # Aktuální session handoff
-KIS-MULTI-SUBJECT-01 · NASAZENÍ PRO NASTAVENÍ SCHVÁLENO PODMÍNĚNĚ: [plán a výsledky](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). CI head f50847fe: PHPStan PASS, kontrola UI FAIL; oprava a nové CI, merge a produkční vydání až po PASS. Mapa a lidská přejímka otevřeny.
+KIS-NASTENKA-01 · CI samostatného head 8fc2d15f PASS; vlastník schválil společné vydání s #627 dne 15. 12. 2026. [Plán](KIS_NASTENKA_2026-12-15.md), [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Společné CI a deploy otevřeny; aktivace, reálná pošta a fyzické UAT samostatně.
+KIS-MULTI-SUBJECT-01 · [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627) sloučen na 0ec0bd02, [integrované testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49590184811), PHP quality a dokumentace PASS. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). Vydání společně s #626 schváleno; skutečná mapa a UAT otevřené.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
-[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); aktualizace a fyzický test u vlastníka.
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. Další krok je přihlášená přejímka na Androidu a iPhonu podle [scénářů pro testery](TESTER_KIS_WIDGETY_2026-12-12.md). [Doklady vydání](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis).
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Ke kontrole jsou připravené čtecí produkční scénáře a zápisové scénáře pro izolovaná data. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
@@ -13,9 +14,7 @@ PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit 
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Desktop a 360 px, ověření zápisu a auditu PASS. Po CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) následuje vydání a přihlášená přejímka.
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
-
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
-
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.

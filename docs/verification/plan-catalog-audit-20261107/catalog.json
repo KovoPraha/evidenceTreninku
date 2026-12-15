@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-nastenka-20261215",
+      "path": "docs/KIS_NASTENKA_2026-12-15.md",
+      "title": "KIS nástěnka a oznámení",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "KIS-NASTENKA-01",
+      "disposition": "Implementační řez a izolované kontrakty PASS; browser/MariaDB/fyzické widgety a vydání otevřené.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-multi-subject-20261215",
       "path": "docs/KIS_MULTI_SUBJECT_2026-12-15.md",
       "title": "KIS — více subjektů",

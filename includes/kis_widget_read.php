@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/kis_widget_devices.php';
 require_once __DIR__ . '/kis_member_announcements.php';
+require_once __DIR__ . '/announcement_board.php';
 require_once __DIR__ . '/training_rsvp.php';
 require_once __DIR__ . '/club_calendar.php';
 
@@ -103,7 +104,13 @@ function kisWidgetDashboard(PDO $pdo, array $device, string $mode, int $events, 
     $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Prague'));
     $news = [];
     if ($mode !== 'calendar') {
-        foreach (kisMemberAnnouncements($pdo, (int)$device['person_id'], $messages) as $row) {
+        foreach (announcementBoardInbox($pdo, (string)$device['identity_type'], (int)$device['identity_id'], $messages, false, null, (int)$device['person_id']) as $row) {
+            $news[] = ['id' => (int)$row['id'], 'title' => (string)$row['nazev'], 'date' => announcementBoardLocalDate($row['published_at']),
+                 'preview' => mb_strimwidth(announcementBoardPlain($row['obsah_html']), 0, 140, '…', 'UTF-8'),
+                 'unread' => $row['first_read_at'] === null, 'author' => (string)$row['author_name'], 'url'
+                => appUrl('booking/oznameni.php?id='.(int)$row['id'])];
+        }
+        foreach (count($news) < $messages ? kisMemberAnnouncements($pdo, (int)$device['person_id'], $messages - count($news)) : [] as $row) {
             $news[] = [
                 'id' => (int)$row['id'], 'title' => (string)$row['nazev'], 'date' => (string)$row['datum'],
                 'preview' => mb_strimwidth(kisMemberAnnouncementText((string)$row['obsah_html']), 0, 140, '…', 'UTF-8'),
@@ -114,7 +121,7 @@ function kisWidgetDashboard(PDO $pdo, array $device, string $mode, int $events, 
     return [
         'generated_at' => $now->format(DATE_ATOM), 'profile' => (string)$device['profile'],
         'calendar_url' => appUrl('booking/' . ($device['identity_type'] === 'public' ? 'sportovni_prehled.php' : 'muj_sport.php')),
-        'messages_url' => appUrl('booking/widgety.php?profil=' . (int)$device['person_id'] . '#zpravy'),
+        'messages_url' => appUrl(announcementBoardEnabled($pdo) ? 'booking/oznameni.php' : 'booking/widgety.php?profil=' . (int)$device['person_id'] . '#zpravy'),
         'events' => $mode === 'messages' ? [] : kisWidgetCalendar($pdo, $device, $now, $events),
         'messages' => $news,
     ];

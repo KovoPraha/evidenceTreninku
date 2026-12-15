@@ -63,12 +63,6 @@ parameters:
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
-			count: 6
-			path: ajax_nova_oznameni.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
 			count: 1
 			path: ajax_podskupiny.php
 
@@ -569,12 +563,6 @@ parameters:
 			identifier: variable.undefined
 			count: 5
 			path: booking/moje_rezervace.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 8
-			path: booking/muj_sport.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
@@ -2157,12 +2145,6 @@ parameters:
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
 			identifier: variable.undefined
-			count: 17
-			path: oznameni.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
 			count: 1
 			path: paper_registration_file.php
 
@@ -2363,12 +2345,6 @@ parameters:
 			identifier: variable.undefined
 			count: 29
 			path: rezervovat_sportoviste.php
-
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: roster_messages_admin.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'

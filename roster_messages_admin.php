@@ -1,14 +1,26 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/includes/init.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once __DIR__.'/csrf_helper.php';
 require_once __DIR__.'/includes/roster_message.php';
 require_once __DIR__.'/includes/club_communication.php';
+require_once __DIR__.'/includes/announcement_board.php';
 header('Cache-Control: private, no-store');
 if (!isset($_SESSION['trener_id'])) {
     header('Location: login.php');
     exit;
 }staffRequireActivePosition('registrar');
+if (announcementBoardEnabled($pdo) && !isset($_GET['legacy'])) {
+    header('Location: announcement_board_admin.php', true, 303);
+    exit;
+}
+if (announcementBoardEnabled($pdo) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    http_response_code(409);
+    exit('Nové zprávy vytvářejte v centrální nástěnce.');
+}
 function rmh(mixed$value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

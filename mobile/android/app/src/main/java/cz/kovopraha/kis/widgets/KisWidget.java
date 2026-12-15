@@ -202,7 +202,7 @@ public final class KisWidget extends AppWidgetProvider {
             if (large && "messages".equals(settings.mode()) && index == 0 && !message.optString("preview").isEmpty()) {
                 detail += " · " + message.optString("preview");
             }
-            layout.addView(R.id.items, item(context, message.optString("title"), detail, message.optString("url")));
+            layout.addView(R.id.items, item(context, (message.optBoolean("unread", false) ? "● " : "") + message.optString("title"), detail, message.optString("url")));
             count++;
         }
         String finalFeedback = feedback;

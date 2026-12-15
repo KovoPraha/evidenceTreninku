@@ -258,7 +258,7 @@ async function widgetContent(options) {
     label(widget, "Žádné nadcházející termíny", 12, colors.secondary);
   for (const message of messages) {
     widget.addSpacer(4);
-    label(widget, message.title, 13, colors.text, true).url = trustedLink(message.url);
+    label(widget, (message.unread === true ? "● " : "") + message.title, 13, colors.text, true).url = trustedLink(message.url);
     label(widget, clubDate(message.date, false), 10, colors.secondary);
     if (large && options.mode === "messages" && messages[0] === message && message.preview) {
       label(widget, message.preview, 11, colors.secondary);
