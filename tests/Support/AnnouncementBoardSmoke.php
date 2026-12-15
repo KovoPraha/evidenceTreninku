@@ -1,14 +1,33 @@
 <?php
 declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 // Isolated fixture, no real data or transport.
 require_once dirname(__DIR__,2).'/includes/announcement_board.php';
 require_once dirname(__DIR__,2).'/includes/roster_message.php';
 require_once dirname(__DIR__,2).'/includes/roster_message_recipient.php';
 putenv('APP_BASE_URL=https://example.test/kis');
 putenv('KIS_ANNOUNCEMENT_BOARD_ENABLED=1');
-$pdo=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-$pdo->exec('PRAGMA foreign_keys=ON');
-$pdo->exec(<<<'SQL'
+if (($argv[1]??'')==='--publish-race-child') {
+    $db=(string)($argv[2]??'');$port=(string)($argv[3]??'');$id=(int)($argv[4]??0);
+    if(!preg_match('/^evidence_announcement_fixture_[a-f0-9]{12}$/D',$db)||!ctype_digit($port)||$id<1)throw new RuntimeException('Invalid fixture.');
+    $conn=new PDO('mysql:host=127.0.0.1;port='.$port.';dbname='.$db.';charset=utf8mb4','root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+    echo announcementBoardPublish($conn,$id)?'published':'already';exit;
+}
+$mysql=in_array('--mariadb',$argv??[],true);
+if($mysql){
+    $port=getenv('EVIDENCE_MARIADB_SMOKE_PORT');
+    if(!$port||!ctype_digit($port))throw new RuntimeException('Explicit isolated MariaDB port is required.');
+    $server=new PDO('mysql:host=127.0.0.1;port='.$port.';charset=utf8mb4','root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+    $database='evidence_announcement_fixture_'.bin2hex(random_bytes(6));
+    $server->exec("CREATE DATABASE `$database` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    register_shutdown_function(static function()use($server,$database){$server->exec("DROP DATABASE `$database`");});
+    $pdo=new PDO('mysql:host=127.0.0.1;port='.$port.';dbname='.$database.';charset=utf8mb4','root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+}else{
+    $fixturePath=($argv[1]??'')==='--http-fixture'?(string)($argv[2]??''):'';
+    if($fixturePath!=='' && (file_exists($fixturePath)||!str_ends_with($fixturePath,'.sqlite')))throw new RuntimeException('New fixture file required.');
+    $pdo=new PDO('sqlite:'.($fixturePath?:':memory:'),null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);$pdo->exec('PRAGMA foreign_keys=ON');
+}
+$fixture=<<<'SQL'
 CREATE TABLE treneri(id INTEGER PRIMARY KEY,jmeno TEXT,aktivni INT);
 CREATE TABLE staff_superadmins(trainer_id INTEGER PRIMARY KEY);
 CREATE TABLE staff_user_positions(trainer_id INT,position_code TEXT);
@@ -36,9 +55,22 @@ INSERT INTO club_roster_members VALUES(10,100,'active','2020-01-01',NULL),(11,10
 INSERT INTO verejni_uzivatele VALUES(20,'parent@example.test','Rodič','A',1,1),(21,'parent2@example.test','Rodič','B',1,1),(22,'old@example.test','Starý','Rodič',1,1),(23,'unverified@example.test','Neověřen','Účet',1,0),(24,'parent@example.test','Sdílená','Adresa',1,1),(25,'inactive@example.test','Neaktivní','Účet',0,1);
 INSERT INTO account_person_roles VALUES(20,100,'guardian','approved','2020-01-01',NULL),(20,101,'guardian','approved','2020-01-01',NULL),(21,102,'guardian','approved','2020-01-01',NULL),(22,103,'guardian','approved','2020-01-01',NULL),(23,100,'guardian','approved','2020-01-01',NULL),(24,100,'guardian','approved','2020-01-01',NULL),(25,100,'guardian','approved','2020-01-01',NULL);
 INSERT INTO child_access_accounts VALUES(1,100,1),(2,101,0);
-SQL);
+SQL;
+if($mysql){
+    $fixture=str_replace(['club_teams(id INTEGER PRIMARY KEY','id INTEGER PRIMARY KEY AUTOINCREMENT','created_at TEXT DEFAULT CURRENT_TIMESTAMP','updated_at TEXT DEFAULT CURRENT_TIMESTAMP'],
+        ['club_teams(id BIGINT UNSIGNED PRIMARY KEY','id INT AUTO_INCREMENT PRIMARY KEY','created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP','updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP'],$fixture);
+}
+foreach(explode(";",$fixture) as $statement)if(trim($statement)!=='')$pdo->exec($statement);
 $m=require dirname(__DIR__,2).'/migrations/20260922130000_roster_messages.php';$m['up']($pdo);
+$resetMigration=require dirname(__DIR__,2).'/migrations/20261122120000_password_reset_request_audit.php';$resetMigration['up']($pdo);
+$mailMigration=require dirname(__DIR__,2).'/migrations/20261124120000_mail_admin_unified.php';$mailMigration['up']($pdo);
 $m=require dirname(__DIR__,2).'/migrations/20261215140000_kis_announcement_board.php';$m['up']($pdo);$m['up']($pdo);
+if(!empty($fixturePath)){
+    foreach(['treneri','verejni_uzivatele','child_access_accounts'] as $table)$pdo->exec("ALTER TABLE $table ADD COLUMN session_version INT NOT NULL DEFAULT 1");
+    $pdo->exec("ALTER TABLE treneri ADD COLUMN role TEXT DEFAULT 'hlavni'; ALTER TABLE staff_user_positions ADD COLUMN is_default INT DEFAULT 1; CREATE TABLE staff_positions(code TEXT PRIMARY KEY); CREATE TABLE nastaveni(klic TEXT PRIMARY KEY,hodnota TEXT); ALTER TABLE sportovci ADD COLUMN narozeni TEXT; ALTER TABLE sportovci ADD COLUMN stav_clenstvi TEXT");
+    $id=announcementBoardCreate($pdo,1,'sports_lead',['title'=>'Syntetické oznámení','html'=>'<p>Text oznámení <strong>pro test</strong></p>','mode'=>'selected','teams'=>[10],'publish_at'=>announcementBoardNow(),'request_key'=>str_repeat('f',64),'draft'=>true]);
+    echo $id;exit;
+}
 $checks=0;
 function check(bool $ok,string $label):void {global $checks;if(!$ok)throw new RuntimeException('FAIL '.$label);$checks++;echo "PASS $label\n";}
 function reject(callable $fn,string $label):void {try{$fn();}catch(AnnouncementBoardException){check(true,$label);return;}check(false,$label);}
@@ -59,6 +91,10 @@ check(!announcementBoardPublish($pdo,$id),'no second publish');
 check((int)$pdo->query('SELECT COUNT(*) FROM announcement_board_recipients')->fetchColumn()===4,'deduplicate parent across children and rosters; child account included');
 check((int)$pdo->query('SELECT COUNT(*) FROM roster_message_recipients')->fetchColumn()===2,'deduplicate normalized email; one batch');
 check((int)$pdo->query('SELECT COUNT(*) FROM roster_messages')->fetchColumn()===1,'one existing queue batch');
+$stats=announcementBoardStats($pdo,$id,1,'sports_lead');
+check(($stats['dispositions']['queued']??0)===2&&($stats['dispositions']['duplicate_address']??0)===1&&($stats['dispositions']['no_address']??0)===1,'explicit queue eligibility breakdown');
+reject(fn()=>announcementBoardReviseDraft($pdo,$id,1,'sports_lead',['revision'=>1]),'published cannot be revised as draft');
+check(count(announcementBoardAdminPage($pdo,'active',1,'sports_lead',1,1)['items'])===1,'authorized admin page');
 check(count(announcementBoardInbox($pdo,'public',20))===1,'parent inbox');
 check(count(announcementBoardInbox($pdo,'child',1))===1,'athlete inbox without email');
 check(!announcementBoardInbox($pdo,'public',22)&&!announcementBoardInbox($pdo,'public',23)&&!announcementBoardInbox($pdo,'public',25),'out of scope, unverified, inactive');
@@ -85,11 +121,24 @@ $pdo->exec("UPDATE club_roster_members SET status='removed',valid_to='2020-01-01
 check(count(announcementBoardInbox($pdo,'public',20))===1,'original history after roster departure');
 $pdo->exec("UPDATE account_person_roles SET status='revoked' WHERE account_id=20");
 check(!announcementBoardInbox($pdo,'public',20),'revocation removes access');
+check(announcementBoardAuditAccess($pdo)===2&&announcementBoardAuditAccess($pdo)===0,'revocation audit once per transition');
+$pdo->exec("UPDATE account_person_roles SET status='approved' WHERE account_id=20");
+check(announcementBoardAuditAccess($pdo)===1,'restored relation audit');
+$pdo->exec("UPDATE account_person_roles SET status='revoked' WHERE account_id=20");
+check(announcementBoardAuditAccess($pdo)===1,'subsequent revocation');
 announcementBoardChange($pdo,$id,1,'sports_lead','archive');
 check(!announcementBoardInbox($pdo,'child',1)&&count(announcementBoardInbox($pdo,'child',1,20,true))===1,'archive visibility');
 $input['request_key']=str_repeat('b',64);$input['send_email']=false;$input['publish_at']='2099-01-01 01:00:00';$input['draft']=false;$future=announcementBoardCreate($pdo,1,'sports_lead',$input);
 check(!announcementBoardPublish($pdo,$future),'future scheduling');
 check(!announcementBoardInbox($pdo,'public',24,1,false,$future),'future detail inaccessible');
+$revisionInput=$input;$revisionInput['revision']=(int)announcementBoardGet($pdo,$future)['revision'];$revisionInput['teams']=[11];$revisionInput['send_email']=true;
+announcementBoardReviseDraft($pdo,$future,1,'sports_lead',$revisionInput);
+check(announcementBoardGet($pdo,$future)['state']==='draft'&&announcementBoardTargets($pdo,$future)===[11]&&(int)announcementBoardGet($pdo,$future)['send_email']===1,'scheduled revision requires renewed confirmation');
+reject(fn()=>announcementBoardReviseDraft($pdo,$future,1,'sports_lead',$revisionInput),'stale draft revision rejected');
+check(!announcementBoardPublish($pdo,$future),'revised draft does not publish');
+reject(fn()=>announcementBoardChange($pdo,$future,1,'sports_lead','schedule',null,null,$revisionInput['revision']),'stale confirmation denied');
+announcementBoardChange($pdo,$future,1,'sports_lead','schedule');
+check(!announcementBoardPublish($pdo,$future),'reconfirmed future publication still scheduled');
 $input['request_key']=str_repeat('c',64);$input['publish_at']=$now;$input['teams']=[11];$noMail=announcementBoardCreate($pdo,1,'sports_lead',$input);
 check(announcementBoardPublish($pdo,$noMail),'publish no mail');
 check((int)$pdo->query('SELECT COUNT(*) FROM roster_messages')->fetchColumn()===1,'email opt-out creates no queue');
@@ -98,6 +147,28 @@ $pdo->exec("UPDATE coach_scope_grants SET revoked_at='2025-01-01'");
 check(!announcementBoardPublish($pdo,$lost)&&announcementBoardGet($pdo,$lost)['state']==='blocked','scheduled publication revalidates grant');
 check(announcementBoardParseLocal('2026-12-15T12:00')==='2026-12-15 11:00:00','Prague UTC conversion');
 reject(fn()=>announcementBoardParseLocal('2026-10-25T02:30'),'ambiguous DST rejected');
+if($mysql){
+    $input['request_key']=str_repeat('e',64);$input['teams']=[11];$input['send_email']=true;
+    $pdo->exec("UPDATE account_person_roles SET status='approved' WHERE account_id=21");
+    $race=announcementBoardCreate($pdo,1,'sports_lead',$input);
+    $pdo->beginTransaction();announcementBoardGet($pdo,$race,true);
+    $processes=[];
+    try{
+        for($i=0;$i<2;$i++){
+            $process=proc_open([PHP_BINARY,__FILE__,'--publish-race-child',$database,$port,(string)$race],[0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);
+            if(!is_resource($process))throw new RuntimeException('Cannot start publication race process.');
+            fclose($pipes[0]);$processes[]=[$process,$pipes];
+        }
+        usleep(250000);$pdo->commit();
+        $outcomes=[];
+        foreach($processes as [$proc,$pipes]){
+            $outcomes[]=trim(stream_get_contents($pipes[1]));$error=stream_get_contents($pipes[2]);fclose($pipes[1]);fclose($pipes[2]);
+            if(proc_close($proc)!==0)throw new RuntimeException($error);
+        }
+        sort($outcomes);check($outcomes===['already','published'],'concurrent MariaDB publish exactly one winner');
+        check((int)announcementBoardQuery($pdo,'SELECT COUNT(*) FROM announcement_board_dispatch WHERE announcement_id=?',[$race])->fetchColumn()===1,'concurrent MariaDB publish single queue batch');
+    }finally{if($pdo->inTransaction())$pdo->rollBack();}
+}
 putenv('KIS_ANNOUNCEMENT_BOARD_ENABLED=0');
 check(!announcementBoardInbox($pdo,'child',1,20,true),'disabled board hides modern inbox');
 check(!announcementBoardPublish($pdo,$future),'disabled board does not publish');

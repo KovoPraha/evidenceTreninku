@@ -29,6 +29,7 @@ function announcementBoardAttach(PDO $pdo,int $id,int $actor,string $position,ar
         if ($path===null) throw new AnnouncementBoardException('Soubor se nepodařilo ověřit.');
         announcementBoardQuery($pdo,'INSERT INTO announcement_board_attachments(announcement_id,storage_key,file_name,mime_type,byte_size,sha256_hex) VALUES(?,?,?,?,?,?)',
             [$id,$stored,$name?:'soubor',$mime,filesize($path),hash_file('sha256',$path)]);
+        announcementBoardQuery($pdo,'UPDATE announcement_board SET revision=revision+1 WHERE announcement_id=?',[$id]);
         announcementBoardAudit($pdo,$id,$actor,'attach',['file_name'=>$name]);
         $pdo->commit();
     } catch(Throwable $e) {
@@ -36,6 +37,25 @@ function announcementBoardAttach(PDO $pdo,int $id,int $actor,string $position,ar
         if ($stored!==null) {try {$path=privateStorageResolve($stored);if($path!==null) @unlink($path);}catch(Throwable){}}
         throw $e;
     } finally {if ($temporary!==null && is_file($temporary)) @unlink($temporary);}
+}
+
+/** Files removed from a draft are no longer reachable; audit retains only the name/hash. */
+function announcementBoardDetach(PDO $pdo,int $id,int $actor,string $position,int $attachment): void
+{
+    $pdo->beginTransaction();
+    try {
+        $row=announcementBoardGet($pdo,$id,true);
+        if (!$row || $row['state']!=='draft') throw new AnnouncementBoardException('Přílohy lze odebírat pouze z konceptu.');
+        announcementBoardAssertManage($pdo,$row,$actor,$position);
+        $file=announcementBoardQuery($pdo,'SELECT * FROM announcement_board_attachments WHERE announcement_id=? AND id=?',[$id,$attachment])->fetch(PDO::FETCH_ASSOC);
+        if (!$file) throw new AnnouncementBoardException('Příloha nebyla nalezena.');
+        announcementBoardQuery($pdo,'DELETE FROM announcement_board_attachments WHERE announcement_id=? AND id=?',[$id,$attachment]);
+        announcementBoardQuery($pdo,'UPDATE announcement_board SET revision=revision+1 WHERE announcement_id=?',[$id]);
+        announcementBoardAudit($pdo,$id,$actor,'detach',['file_name'=>$file['file_name'],'sha256'=>$file['sha256_hex']]);
+        $pdo->commit();
+        $path=privateStorageResolve($file['storage_key']);
+        if($path!==null && !@unlink($path)) error_log('announcement board: detached file cleanup failed');
+    }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
 }
 
 function announcementBoardAttachments(PDO $pdo,int $id): array

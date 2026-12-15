@@ -2,11 +2,17 @@
 
 ## D2026-12-15-KIS-NASTENKA
 
+V autonomním pokračování se změna cíle/termínu vrací do konceptu s novým potvrzením; zastaralá revize je odmítnuta. Autor a jeho původní rozsah zůstávají závazné; audit revokace vyjadřuje pozorování, nikoli datum skutečného odebrání. [Výsledek](KIS_NASTENKA_2026-12-15.md#výsledek-autonomní-etapy).
+
 Implementace zachovává nenulové team_id staré dávky jako technickou kotvu kvůli kompatibilitě; autoritativní vztah je announcement_board_dispatch, scope se nikdy neodvozuje z kotvy. Výchozí nový přepínač vypnutý. [Důvody a meze](KIS_NASTENKA_2026-12-15.md#9-implementační-předání-a-skutečné-ověření).
 
 **SCHVÁLENO vlastníkem 15. 12. 2026:** Realizovat návrh; stejný zdroj zpráv v Android a iOS widgetech. Produkční nasazení a rozesílka nejsou povoleny.
 
 KONCEPT, nikoli schválené rozhodnutí. Vývoj doporučuje rozšířit existující oznameni a použít roster mail místo nové fronty (zachování historie, widgetů a deduplikace). Snapshot při publikaci, bezpečné přílohy a explicitní role k potvrzení vlastníkem. [Varianty a akceptace](KIS_NASTENKA_2026-12-15.md). Vlastník povolil jen analýzu a návrh.
+
+## D2026-12-15-KIS-WIDGET-03
+
+Vývoj volí jednorázový setter kompletních hlaviček Scriptable místo změny tolerovaného Content-Type na serveru. Zachová se striktní JSON, autorizace, rate limit i Android. [Rozsah a ověření](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03).
 
 ## D2026-12-13-KIS-ADMIN-UX
 

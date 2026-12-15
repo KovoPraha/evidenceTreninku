@@ -9,6 +9,30 @@ function announcementBoardSessionIdentity(): array
         : ['public',(int)($_SESSION['verejny_uzivatel_id']??0)];
 }
 
+/** The canonical hierarchy provides labels; only IDs authorized for this board are selectable. */
+function announcementBoardRosterPicker(PDO $pdo,string $date,int $actor,string $position,array $selected=[]): string
+{
+    $rows=kisRosterSelectableTeams($pdo,$date);$allowed=[];
+    foreach($rows as $r){
+        $id=(int)$r['id'];if(isset($allowed[$id]))continue;
+        try{announcementBoardExpandedTeams($pdo,[$id],'selected',$date,$actor,$position);$allowed[$id]=true;}catch(AnnouncementBoardException){}
+    }
+    $groups=[];
+    foreach($rows as $row){
+        $id=(int)$row['id'];if(!isset($allowed[$id]))continue;
+        $label=(string)$row['name'];$group=!empty($row['is_group'])?$label:(string)($row['group_name']??'');
+        $groups[$group?:'Soupisky bez skupiny'][$id]=(!empty($row['is_group'])?'Celá skupina – ':'').$label;
+    }
+    $selected=array_map('intval',$selected);
+    $html='<div class="border rounded p-2" style="max-height:320px;overflow:auto">';
+    foreach($groups as $group=>$teams){
+        $html.='<fieldset class="border rounded p-2 mb-2"><legend class="float-none w-auto fs-6 px-1">'.announcementBoardH($group).'</legend>';
+        foreach($teams as $id=>$name)$html.='<label class="form-check"><input class="form-check-input" type="checkbox" name="teams[]" value="'.$id.'"'.(in_array($id,$selected,true)?' checked':'').'> '.announcementBoardH($name).'</label>';
+        $html.='</fieldset>';
+    }
+    return $html.($groups?'':'<p class="small text-secondary mb-0">Žádné dostupné soupisky.</p>').'</div>';
+}
+
 function announcementBoardFormatDate(?string $utc): string
 {
     if (!$utc) return '';

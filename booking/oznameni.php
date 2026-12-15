@@ -45,7 +45,7 @@ if (!$id && $archive && $page===1) {
 <article class="card mb-3"><div class="card-body">
 <h2 class="h5"><?= $id?announcementBoardH($row['nazev']):'<a href="oznameni.php?id='.(int)$row['id'].'">'.announcementBoardH($row['nazev']).'</a>' ?>
 <?php if($row['first_read_at']===null): ?><span class="badge text-bg-primary ms-1">Nepřečtené</span><?php endif; ?></h2>
-<p class="text-body-secondary small"><?= announcementBoardH(announcementBoardFormatDate($row['published_at'])) ?> · <?= announcementBoardH($row['author_name']) ?><?= (int)$row['revision']>1?' · upraveno':'' ?></p>
+<p class="text-body-secondary small"><?= announcementBoardH(announcementBoardFormatDate($row['published_at'])) ?> · <?= announcementBoardH($row['author_name']) ?></p>
 <?php if ($id): ?>
 <div class="text-break"><?= announcementBoardSanitize($row['obsah_html']) ?></div>
 <?php foreach(announcementBoardAttachments($pdo,$id) as $attachment): ?>

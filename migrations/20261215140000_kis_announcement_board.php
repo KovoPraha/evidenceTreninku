@@ -21,6 +21,7 @@ return [
                 FOREIGN KEY(team_id) REFERENCES club_teams(id) ON DELETE RESTRICT",
             "announcement_board_recipients" => "id $pk, announcement_id $int NOT NULL, identity_type VARCHAR(16) NOT NULL,
                 identity_id $big NOT NULL, recipient_name VARCHAR(255) NOT NULL, first_read_at DATETIME NULL,
+                mail_disposition VARCHAR(24) NOT NULL DEFAULT 'not_requested', access_revoked_at DATETIME NULL,
                 UNIQUE(announcement_id,identity_type,identity_id),
                 FOREIGN KEY(announcement_id) REFERENCES announcement_board(announcement_id) ON DELETE RESTRICT",
             "announcement_board_recipient_people" => "recipient_id $big NOT NULL, sportovec_id $int NOT NULL,

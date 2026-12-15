@@ -10,6 +10,50 @@ Produkční pilot běží od 12. 12. 2026. **Přihlášená přejímka na fyzick
 4. V přihlášeném KIS otevřete **Widgety**, opište šestimístný kód a zvolte **Ověřit kód**. Kód platí 10 minut. Můžete také použít odkaz z telefonu. Při přihlášení zadejte e-mail nebo přihlašovací jméno sportovce. Potom ověřte jméno vybraného profilu a klepněte na **Připojit zařízení**. Pro zápisový scénář povolte změnu účasti z widgetu. Na Androidu se vraťte do aplikace KIS Widget. Na iPhonu znovu spusťte skript ve Scriptable. Potom zvolte **Dokončit párování**.
 5. Na Androidu použijte **Přidat widget na plochu** a uložte výběr profilu a režimu. Na iPhonu přidejte střední widget **Scriptable**, podržte ho, zvolte **Upravit widget** a vyberte skript KIS. Prázdné pole **Parameter** zobrazí Kalendář, `messages` Zprávy a `overview` Přehled.
 
+## Aktualizace skriptu iPhone (KIS-WIDGET-03)
+
+1. Otevřete opravený soubor `KIS-Widget.js` z větve/PR KIS-WIDGET-03 (po
+   vydání bude dostupný z obvyklé instalační stránky KIS). V Safari zobrazte
+   surový text a zkopírujte celý soubor.
+2. V Scriptable otevřete editor **stávajícího** skriptu, označte vše a nahraďte
+   obsahem opraveného souboru. Zachovejte jeho název, widget na ploše i Parameter;
+   nemažte Scriptable, skript ani Keychain. Oprava nemění klíče profilu, cache
+   ani případnou rozpracovanou žádost. Pokud už kód vypršel, skript vyžádá nový.
+3. Spusťte skript. U dosud nepřipojeného widgetu zvolte **Profil 1**.
+   Musí se zobrazit šestimístný kód, nikoli HTTP 415. Potvrďte jej v KIS ke
+   správnému profilu a do deseti minut spusťte skript znovu: **Dokončit párování**.
+4. Spusťte náhled Kalendáře a porovnejte identitu a termíny s webem.
+   Už spárované profily mají fungovat bez nového párování. Uveďte jen model iPhonu,
+   verzi iOS a Scriptable, úspěch či chybovou hlášku; neposílejte kód/token ani soukromá data.
+
+Při přetrvávající 415 lze na fyzickém iPhonu spustit tento **samostatný**
+diagnostický skript. Nemění nastavení ani nezakládá zařízení: obě varianty
+mají úmyslně neplatný prázdný JSON objekt, který server odmítne před rate limitem
+a před založením žádosti. Neobsahuje token, nezapisuje tělo odpovědi ani osobní data.
+404/403/503 nebo síťová chyba znamenají neprůkazný test.
+
+```js
+for (const fixed of [false, true]) {
+  const req = new Request("https://kis.kovopraha.cz/booking/widget_api.php?action=pair");
+  req.timeoutInterval = 5;
+  req.onRedirect = () => null;
+  req.method = "POST";
+  req.body = "{}";
+  if (fixed) {
+    req.headers = { Accept: "application/json", "Content-Type": "application/json" };
+  } else {
+    req.headers = { Accept: "application/json" };
+    req.headers["Content-Type"] = "application/json";
+  }
+  await req.loadString();
+  console.log((fixed ? "Opravený" : "Původní") + ": HTTP " + req.response.statusCode);
+}
+```
+
+Očekávané: původní 415, opravený 400 (JSON prošel kontrolou a prázdný objekt
+je neplatný požadavek). Dvě 400 nepotvrzují hypotézu o getteru; dvě 415 vyžadují
+dohledání transportu/serveru. Tento test nenahrazuje úspěšné skutečné párování W01.
+
 ## Co ověřit na každé platformě
 
 Pro čtecí scénáře se hodí profil s nadcházejícím termínem a dostupnou zprávou. Změnu účasti v produkci proveďte pouze v domluveném rozsahu na určeném tréninku. Předem si domluvte také stav, který má po testu zůstat. Bez domluveného tréninku ověřte zobrazení ovládání a zápis označte `NOT RUN`.

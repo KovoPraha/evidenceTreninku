@@ -245,11 +245,18 @@ function announcementBoardPublish(PDO $pdo,int $id,?DateTimeImmutable $clock=nul
         $audience=announcementBoardAudience($pdo,$teams,$date,$at);
         $mail=[];$addresses=[];
         foreach($audience['recipients'] as $r) {
-            announcementBoardQuery($pdo,'INSERT INTO announcement_board_recipients(announcement_id,identity_type,identity_id,recipient_name) VALUES(?,?,?,?)',[$id,$r['type'],$r['id'],$r['name']]);
+            $address=strtolower(trim($r['email']));
+            $disposition=match(true){
+                (int)$row['send_email']!==1=>'not_requested',
+                $r['type']!=='public' || $address==='' =>'no_address',
+                !filter_var($r['email'],FILTER_VALIDATE_EMAIL) || strlen($r['email'])>254 =>'invalid_address',
+                isset($addresses[$address])=>'duplicate_address',
+                default=>'queued'
+            };
+            announcementBoardQuery($pdo,'INSERT INTO announcement_board_recipients(announcement_id,identity_type,identity_id,recipient_name,mail_disposition) VALUES(?,?,?,?,?)',[$id,$r['type'],$r['id'],$r['name'],$disposition]);
             $recipient=(int)$pdo->lastInsertId();
             foreach($r['people'] as $person) announcementBoardQuery($pdo,'INSERT INTO announcement_board_recipient_people(recipient_id,sportovec_id) VALUES(?,?)',[$recipient,$person]);
-            $address=strtolower(trim($r['email']));
-            if ((int)$row['send_email']===1 && $r['type']==='public' && filter_var($r['email'],FILTER_VALIDATE_EMAIL) && !isset($addresses[$address])) {
+            if ($disposition==='queued') {
                 $addresses[$address]=true;$mail[]=$r;
             }
         }
@@ -278,7 +285,56 @@ function announcementBoardPublishDue(PDO $pdo,int $limit=20): int
     return $count;
 }
 
-function announcementBoardChange(PDO $pdo,int $id,int $actor,string $position,string $action,?string $title=null,?string $html=null): void
+/** Draft/scheduled changes invalidate the earlier approval and must be confirmed again. */
+function announcementBoardReviseDraft(PDO $pdo,int $id,int $actor,string $position,array $input): void
+{
+    if (!announcementBoardEnabled($pdo)) throw new AnnouncementBoardException('Nástěnka není dostupná.');
+    $title=trim((string)($input['title']??''));$html=announcementBoardSanitize((string)($input['html']??''));
+    $publish=(string)($input['publish_at']??announcementBoardNow());$expires=$input['expires_at']??null;
+    $mode=(string)($input['mode']??'selected');$targets=(array)($input['teams']??[]);
+    if ($title==='' || mb_strlen($title)>255 || preg_match('/[\r\n]/',$title) || announcementBoardPlain($html)==='' || mb_strlen(announcementBoardPlain($html))>9000
+        || !preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D',$publish)
+        || ($expires!==null && (!is_string($expires)||$expires<=$publish))) throw new AnnouncementBoardException('Vyplňte platný nadpis, text a čas.');
+    $pdo->beginTransaction();
+    try {
+        $row=announcementBoardGet($pdo,$id,true);
+        if (!$row || !in_array($row['state'],['draft','scheduled','blocked'],true)) throw new AnnouncementBoardException('Koncept již nelze upravit.');
+        announcementBoardAssertManage($pdo,$row,$actor,$position);
+        if ((int)($input['revision']??0)!==(int)$row['revision']) throw new AnnouncementBoardException('Koncept mezitím změnil jiný uživatel. Obnovte stránku.');
+        // Keep the original author and their position; a manager cannot broaden someone else's scope.
+        $author=(int)$row['vlozil_trener_id'];$authorPosition=$row['actor_position'];
+        $date=announcementBoardLocalDate($publish);
+        announcementBoardExpandedTeams($pdo,$targets,$mode,$date,$actor,$position);
+        $expanded=announcementBoardExpandedTeams($pdo,$targets,$mode,$date,$author,$authorPosition);
+        announcementBoardAudit($pdo,$id,$actor,'revise_before',['title'=>$row['nazev'],'html'=>$row['obsah_html'],'state'=>$row['state'],'mode'=>$row['target_mode'],'teams'=>announcementBoardTargets($pdo,$id),'publish_at'=>$row['publish_at'],'expires_at'=>$row['expires_at'],'send_email'=>(int)$row['send_email']]);
+        announcementBoardQuery($pdo,'UPDATE oznameni SET nazev=?,obsah_html=?,datum=? WHERE id=?',[$title,$html,$date,$id]);
+        announcementBoardQuery($pdo,"UPDATE announcement_board SET state='draft',target_mode=?,publish_at=?,expires_at=?,send_email=?,revision=revision+1 WHERE announcement_id=?",[$mode,$publish,$expires,!empty($input['send_email'])?1:0,$id]);
+        announcementBoardQuery($pdo,'DELETE FROM announcement_board_targets WHERE announcement_id=?',[$id]);
+        if ($mode==='selected') foreach(array_unique(array_map('intval',$targets)) as $team) announcementBoardQuery($pdo,'INSERT INTO announcement_board_targets(announcement_id,team_id) VALUES(?,?)',[$id,$team]);
+        announcementBoardAudit($pdo,$id,$actor,'revise',['targets'=>$expanded,'publish_at'=>$publish,'expires_at'=>$expires,'send_email'=>!empty($input['send_email'])]);
+        $pdo->commit();
+    } catch(Throwable $e) {if($pdo->inTransaction())$pdo->rollBack();throw $e;}
+}
+
+/** Paginate only after applying current scope; never leak counts of unauthorized rows. */
+function announcementBoardAdminPage(PDO $pdo,string $state,int $actor,string $position,int $page=1,int $size=25): array
+{
+    $now=announcementBoardNow();
+    $filter=match($state){'draft'=>"b.state='draft'",'scheduled'=>"b.state IN ('scheduled','blocked')",'archive'=>"b.state IN ('archived','cancelled') OR (b.state='published' AND b.expires_at IS NOT NULL AND b.expires_at<=?)",default=>"b.state='published' AND (b.expires_at IS NULL OR b.expires_at>?)"};
+    $params=in_array($state,['active','archive'],true)?[$now]:[];
+    $sql="SELECT o.*,b.* FROM announcement_board b JOIN oznameni o ON o.id=b.announcement_id WHERE ($filter)";
+    if(!in_array($position,['system_admin','sports_lead'],true)){$sql.=' AND o.vlozil_trener_id=?';$params[]=$actor;}
+    $items=[];$skip=(max(1,$page)-1)*$size;
+    $q=announcementBoardQuery($pdo,$sql.' ORDER BY b.publish_at DESC,o.id DESC',$params);
+    while($row=$q->fetch(PDO::FETCH_ASSOC)){
+        try{announcementBoardAssertManage($pdo,$row,$actor,$position);}catch(AnnouncementBoardException){continue;}
+        if($skip>0){$skip--;continue;}
+        $items[]=$row;if(count($items)>$size)break;
+    }
+    return ['items'=>array_slice($items,0,$size),'more'=>count($items)>$size];
+}
+
+function announcementBoardChange(PDO $pdo,int $id,int $actor,string $position,string $action,?string $title=null,?string $html=null,?int $expectedRevision=null): void
 {
     $pdo->beginTransaction();
     try {
@@ -290,6 +346,8 @@ function announcementBoardChange(PDO $pdo,int $id,int $actor,string $position,st
             $state=$row['state']==='published'?'archived':'cancelled';
             announcementBoardQuery($pdo,'UPDATE announcement_board SET state=?,archived_at=?,revision=revision+1 WHERE announcement_id=?',[$state,$now,$id]);
         } elseif ($action==='schedule' && $row['state']==='draft') {
+            if ($expectedRevision!==null && $expectedRevision!==(int)$row['revision']) throw new AnnouncementBoardException('Koncept byl mezitím změněn. Obnovte náhled před potvrzením.');
+            announcementBoardExpandedTeams($pdo,announcementBoardTargets($pdo,$id),$row['target_mode'],announcementBoardLocalDate($row['publish_at']),(int)$row['vlozil_trener_id'],$row['actor_position']);
             announcementBoardQuery($pdo,"UPDATE announcement_board SET state='scheduled',revision=revision+1 WHERE announcement_id=?",[$id]);
         } elseif ($action==='edit' && in_array($row['state'],['draft','scheduled','published','archived'],true)) {
             $title=trim((string)$title);$html=announcementBoardSanitize((string)$html);
@@ -352,6 +410,24 @@ function announcementBoardMailRecipientAllowed(PDO $pdo,array $row): ?bool
     return is_string($address) && filter_var($address,FILTER_VALIDATE_EMAIL)!==false && hash_equals($address,(string)$row['recipient_email']);
 }
 
+/** Observe access transitions, while every read still independently checks the live relationship. */
+function announcementBoardAuditAccess(PDO $pdo,int $limit=200): int
+{
+    if (!announcementBoardEnabled($pdo)) return 0;
+    $changed=0;$predicate=announcementBoardRecipientPredicate();
+    $pdo->beginTransaction();
+    try {
+        $rows=announcementBoardQuery($pdo,"SELECT r.id,r.announcement_id,r.access_revoked_at,CASE WHEN $predicate THEN 1 ELSE 0 END AS allowed FROM announcement_board_recipients r WHERE (r.access_revoked_at IS NULL AND NOT $predicate) OR (r.access_revoked_at IS NOT NULL AND $predicate) ORDER BY r.id LIMIT ".max(1,min(1000,$limit)).($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql'?' FOR UPDATE':''))->fetchAll(PDO::FETCH_ASSOC);
+        foreach($rows as $r){
+            $allowed=(int)$r['allowed']===1;
+            announcementBoardQuery($pdo,'UPDATE announcement_board_recipients SET access_revoked_at=? WHERE id=?',[$allowed?null:announcementBoardNow(),$r['id']]);
+            announcementBoardAudit($pdo,(int)$r['announcement_id'],0,$allowed?'access_restored_observed':'access_revoked_observed',['recipient_id'=>(int)$r['id']]);
+            $changed++;
+        }
+        $pdo->commit();return $changed;
+    } catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}
+}
+
 function announcementBoardStats(PDO $pdo,int $id,int $actor,string $position): array
 {
     $row=announcementBoardGet($pdo,$id);
@@ -359,5 +435,7 @@ function announcementBoardStats(PDO $pdo,int $id,int $actor,string $position): a
     announcementBoardAssertManage($pdo,$row,$actor,$position);
     $recipients=announcementBoardQuery($pdo,'SELECT r.*,CASE WHEN '.announcementBoardRecipientPredicate().' THEN 1 ELSE 0 END AS allowed FROM announcement_board_recipients r WHERE r.announcement_id=? ORDER BY r.recipient_name,r.id',[$id])->fetchAll(PDO::FETCH_ASSOC);
     $mail=announcementBoardQuery($pdo,'SELECT r.status,COUNT(*) AS n FROM announcement_board_dispatch d JOIN roster_message_recipients r ON r.message_id=d.message_id WHERE d.announcement_id=? GROUP BY r.status',[$id])->fetchAll(PDO::FETCH_KEY_PAIR);
-    return ['recipients'=>$recipients,'mail'=>$mail];
+    $dispositions=array_count_values(array_column($recipients,'mail_disposition'));
+    $errors=announcementBoardQuery($pdo,"SELECT COALESCE(r.last_error,'unknown') AS reason,COUNT(*) AS n FROM announcement_board_dispatch d JOIN roster_message_recipients r ON r.message_id=d.message_id WHERE d.announcement_id=? AND r.status='failed' GROUP BY r.last_error",[$id])->fetchAll(PDO::FETCH_KEY_PAIR);
+    return ['recipients'=>$recipients,'mail'=>$mail,'dispositions'=>$dispositions,'mail_errors'=>$errors];
 }

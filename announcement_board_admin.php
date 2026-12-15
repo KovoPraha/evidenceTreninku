@@ -22,11 +22,21 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
                 'send_email'=>($_POST['send_email']??'')==='1',
                 'request_key'=>$_POST['request_key']??'', 'draft'=>true
             ]);
+        } elseif($action==='revise'){
+            $publish=trim((string)($_POST['publish_at']??''));$end=trim((string)($_POST['expires_at']??''));
+            announcementBoardReviseDraft($pdo,$id,$actor,$position,[
+                'revision'=>$_POST['revision']??0,'title'=>$_POST['title']??'', 'html'=>$_POST['html']??'',
+                'mode'=>$_POST['mode']??'selected','teams'=>$_POST['teams']??[],
+                'publish_at'=>$publish===''?$now:announcementBoardParseLocal($publish),
+                'expires_at'=>$end===''?null:announcementBoardParseLocal($end),'send_email'=>($_POST['send_email']??'')==='1'
+            ]);
+        } elseif($action==='detach'){
+            announcementBoardDetach($pdo,$id,$actor,$position,(int)($_POST['attachment_id']??0));
         } elseif($action==='attach'){
             announcementBoardAttach($pdo,$id,$actor,$position,$_FILES['attachment']??[]);
         } elseif($action==='schedule'){
             if(($_POST['confirmed']??'')!=='1') throw new AnnouncementBoardException('Potvrďte zveřejnění a případnou e-mailovou rozesílku.');
-            announcementBoardChange($pdo,$id,$actor,$position,'schedule');
+            announcementBoardChange($pdo,$id,$actor,$position,'schedule',null,null,(int)($_POST['revision']??0));
             announcementBoardPublish($pdo,$id);
         } elseif(in_array($action,['archive','edit'],true)){
             announcementBoardChange($pdo,$id,$actor,$position,$action,$_POST['title']??null,$_POST['html']??null);
@@ -37,18 +47,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 $selected=$id?announcementBoardGet($pdo,$id):null;
 if($id){try {if(!$selected)throw new AnnouncementBoardException('Oznámení nebylo nalezeno.');announcementBoardAssertManage($pdo,$selected,$actor,$position);}catch(AnnouncementBoardException){http_response_code(404);exit('Oznámení není dostupné.');}}
-$teams=[];$date=announcementBoardLocalDate($now);
-foreach($pdo->query("SELECT id,name FROM club_teams WHERE status='active' ORDER BY name,id")->fetchAll(PDO::FETCH_ASSOC) as $team){
-    try{announcementBoardExpandedTeams($pdo,[(int)$team['id']],'selected',$date,$actor,$position);$teams[]=$team;}catch(AnnouncementBoardException){}
-}
+$date=announcementBoardLocalDate($now);
 $state=(string)($_GET['stav']??'active');$states=['active','draft','scheduled','archive'];if(!in_array($state,$states,true))$state='active';
-$filter=match($state){'draft'=>"b.state='draft'",'scheduled'=>"b.state IN ('scheduled','blocked')",'archive'=>"b.state IN ('archived','cancelled') OR (b.state='published' AND b.expires_at IS NOT NULL AND b.expires_at<=?)",default=>"b.state='published' AND (b.expires_at IS NULL OR b.expires_at>?)"};
-$params=in_array($state,['active','archive'],true)?[$now]:[];
-$sql="SELECT o.*,b.* FROM announcement_board b JOIN oznameni o ON o.id=b.announcement_id WHERE ($filter)";
-if(!in_array($position,['system_admin','sports_lead'],true)){$sql.=' AND o.vlozil_trener_id=?';$params[]=$actor;}
-$items=[];foreach(announcementBoardQuery($pdo,$sql.' ORDER BY b.publish_at DESC,o.id DESC LIMIT 100',$params)->fetchAll(PDO::FETCH_ASSOC) as $row){
-    try{announcementBoardAssertManage($pdo,$row,$actor,$position);$items[]=$row;}catch(AnnouncementBoardException){}
-}
+$page=max(1,min(10000,(int)($_GET['strana']??1)));
+$result=announcementBoardAdminPage($pdo,$state,$actor,$position,$page);
+$items=$result['items'];$more=$result['more'];
 $preview=null;$stats=null;
 if($selected){
     $id=(int)$selected['id'];$stats=announcementBoardStats($pdo,$id,$actor,$position);
@@ -71,20 +74,38 @@ $labels=['draft'=>'Koncept','scheduled'=>'Naplánováno','published'=>'Zveřejn�
 <section class="card card-body mb-4"><h2 class="h4"><?= announcementBoardH($selected['nazev']) ?></h2>
 <p><?= announcementBoardH($labels[$selected['state']]??$selected['state']) ?> · <?= announcementBoardH(announcementBoardFormatDate($selected['publish_at'])) ?> · <?= announcementBoardH($selected['author_name']) ?> · <?= $selected['send_email']?'S e-mailem':'Pouze KIS' ?></p>
 <div class="text-break"><?= announcementBoardSanitize($selected['obsah_html']) ?></div>
-<?php foreach(announcementBoardAttachments($pdo,$id) as $a):?><p class="small mb-1">Příloha: <?= announcementBoardH($a['file_name']) ?></p><?php endforeach;?>
+<?php foreach(announcementBoardAttachments($pdo,$id) as $a):?><div class="d-flex flex-wrap gap-2 align-items-center mb-1"><span class="small text-break">Příloha: <?= announcementBoardH($a['file_name']) ?></span><?php if($selected['state']==='draft'):?><form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="detach"><input type="hidden" name="attachment_id" value="<?= (int)$a['id'] ?>"><button class="btn btn-sm btn-outline-danger">Odebrat</button></form><?php endif;?></div><?php endforeach;?>
 <?php if($preview!==null):$addresses=[];$covered=[];foreach($preview['recipients'] as $r){if($r['type']==='public'&&filter_var($r['email'],FILTER_VALIDATE_EMAIL))$addresses[strtolower($r['email'])]=true;foreach($r['people'] as $person)$covered[$person]=true;}?>
 <div class="alert alert-info mt-3"><strong>Náhled příjemců:</strong> <?= count($preview['people']) ?> sportovců, <?= count($preview['recipients']) ?> účtů, <?= count($addresses) ?> unikátních e-mailových adres, <?= count(array_diff($preview['people'],array_keys($covered))) ?> osob bez dostupného účtu. Skutečný seznam se vypočítá znovu při zveřejnění.</div>
 <?php endif;?>
 <?php if($selected['state']==='draft'):?>
 <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end mt-2"><?= csrf_field() ?><input type="hidden" name="action" value="attach"><div class="col-md-8"><label for="attachment" class="form-label">Přidat přílohu (PDF, JPG, PNG, WebP; do 10 MB)</label><input id="attachment" class="form-control" type="file" name="attachment" accept="application/pdf,image/jpeg,image/png,image/webp" required></div><div class="col-md-4"><button class="btn btn-outline-primary">Přiložit</button></div></form>
-<form method="post" class="border rounded p-3 mt-3"><?= csrf_field() ?><input type="hidden" name="action" value="schedule"><label class="form-check"><input class="form-check-input" type="checkbox" name="confirmed" value="1" required> Potvrzuji zveřejnění pro vybrané příjemce<?= $selected['send_email']?' včetně e-mailu':'' ?>.</label><button class="btn btn-primary mt-2">Zveřejnit / naplánovat</button></form>
+<form method="post" class="border rounded p-3 mt-3"><?= csrf_field() ?><input type="hidden" name="action" value="schedule"><input type="hidden" name="revision" value="<?= (int)$selected['revision'] ?>"><label class="form-check"><input class="form-check-input" type="checkbox" name="confirmed" value="1" required> Potvrzuji zveřejnění pro vybrané příjemce<?= $selected['send_email']?' včetně e-mailu':'' ?>.</label><button class="btn btn-primary mt-2">Zveřejnit / naplánovat</button></form>
 <?php endif;?>
-<?php if(in_array($selected['state'],['draft','scheduled','published','archived'],true)):?>
+<?php if(in_array($selected['state'],['draft','scheduled','blocked'],true)):
+    $selectedTeams=announcementBoardTargets($pdo,$id);
+    $localInput=static fn(?string $utc):string=>$utc?(new DateTimeImmutable($utc,new DateTimeZone('UTC')))->setTimezone(new DateTimeZone('Europe/Prague'))->format('Y-m-d\TH:i'):'';
+?>
+<details class="mt-3"><summary>Upravit koncept, příjemce a termín</summary>
+<form method="post" class="row g-3 mt-1"><?= csrf_field() ?><input type="hidden" name="action" value="revise"><input type="hidden" name="revision" value="<?= (int)$selected['revision'] ?>">
+<div class="col-12"><label class="form-label d-block">Nadpis<input class="form-control" name="title" value="<?= announcementBoardH($selected['nazev']) ?>" required maxlength="255"></label></div>
+<div class="col-12"><label class="form-label d-block">Text<textarea class="form-control announcement-editor" name="html" rows="6" required><?= announcementBoardH($selected['obsah_html']) ?></textarea></label></div>
+<fieldset class="col-12"><legend class="h6">Příjemci</legend>
+<?php if(in_array($position,['system_admin','sports_lead'],true)):?><label class="form-check"><input class="form-check-input" type="radio" name="mode" value="all" <?= $selected['target_mode']==='all'?'checked':'' ?>> Všechny aktivní soupisky klubu</label><?php endif;?>
+<label class="form-check"><input class="form-check-input" type="radio" name="mode" value="selected" <?= $selected['target_mode']==='selected'?'checked':'' ?>> Vybrané soupisky / skupiny</label>
+<?= announcementBoardRosterPicker($pdo,$date,$actor,$position,$selectedTeams) ?></fieldset>
+<div class="col-md-6"><label class="form-label d-block">Zveřejnit<input class="form-control" type="datetime-local" name="publish_at" value="<?= announcementBoardH($localInput($selected['publish_at'])) ?>"></label></div>
+<div class="col-md-6"><label class="form-label d-block">Konec zobrazení<input class="form-control" type="datetime-local" name="expires_at" value="<?= announcementBoardH($localInput($selected['expires_at'])) ?>"></label></div>
+<div class="col-12"><label class="form-check"><input class="form-check-input" type="checkbox" name="send_email" value="1" <?= $selected['send_email']?'checked':'' ?>> Současně odeslat e-mail příjemcům</label></div>
+<div class="col-12"><button class="btn btn-outline-primary">Uložit koncept k novému potvrzení</button></div></form></details>
+<?php endif;?>
+<?php if(in_array($selected['state'],['published','archived'],true)):?>
 <details class="mt-3"><summary>Upravit text (bez nové rozesílky)</summary><form method="post" class="mt-2"><?= csrf_field() ?><input type="hidden" name="action" value="edit"><label class="form-label">Nadpis<input class="form-control" name="title" value="<?= announcementBoardH($selected['nazev']) ?>" required maxlength="255"></label><label class="form-label d-block">Text<textarea class="form-control announcement-editor" name="html" rows="6"><?= announcementBoardH($selected['obsah_html']) ?></textarea></label><button class="btn btn-outline-primary">Uložit opravu</button></form></details>
 <?php endif;?>
 <?php if(in_array($selected['state'],['draft','scheduled','blocked','published'],true)):?><form method="post" class="mt-3"><?= csrf_field() ?><input type="hidden" name="action" value="archive"><button class="btn btn-outline-secondary"><?= $selected['state']==='published'?'Archivovat':'Zrušit' ?></button></form><?php endif;?>
 <?php if($stats):$total=count($stats['recipients']);$read=count(array_filter($stats['recipients'],static fn($r)=>$r['first_read_at']!==null));$revoked=count(array_filter($stats['recipients'],static fn($r)=>(int)$r['allowed']===0));?>
-<hr><h3 class="h5">Přečtení a pošta</h3><div class="row g-2"><div class="col-md-6">Celkem: <?= $total ?> · Přečetlo: <?= $read ?> · Nepřečetlo: <?= $total-$read ?> · Již bez přístupu: <?= $revoked ?></div><div class="col-md-6">Zařazeno: <?= array_sum($stats['mail']) ?> · Čeká: <?= (int)($stats['mail']['pending']??0) ?> · Přijato transportem: <?= (int)($stats['mail']['sent']??0) ?> · Chyby/zadrženo: <?= (int)($stats['mail']['failed']??0) ?>. Přijetí transportem není doručení do schránky.</div></div>
+<hr><h3 class="h5">Přečtení a pošta</h3><div class="row g-2"><div class="col-md-6">Celkem: <?= $total ?> · Přečetlo: <?= $read ?> · Nepřečetlo: <?= $total-$read ?> · Již bez přístupu: <?= $revoked ?></div><div class="col-md-6">Zařazeno: <?= array_sum($stats['mail']) ?> · Čeká: <?= (int)($stats['mail']['pending']??0) ?> · Přijato transportem: <?= (int)($stats['mail']['sent']??0) ?> · Zpracovává se: <?= (int)($stats['mail']['processing']??0) ?> · Chyby/zadrženo: <?= (int)($stats['mail']['failed']??0) ?>. Přijetí transportem není doručení do schránky.</div></div>
+<div class="small mt-2">Nezařazeno: bez adresy <?= (int)($stats['dispositions']['no_address']??0) ?> · neplatná adresa <?= (int)($stats['dispositions']['invalid_address']??0) ?> · sdílená adresa <?= (int)($stats['dispositions']['duplicate_address']??0) ?> · pošta nevyžádána <?= (int)($stats['dispositions']['not_requested']??0) ?>.</div>
 <details class="mt-2"><summary>Nepřečtení příjemci</summary><ul><?php foreach($stats['recipients'] as $r):if($r['first_read_at']!==null)continue;?><li><?= announcementBoardH($r['recipient_name']) ?><?= (int)$r['allowed']===0?' (přístup odebrán)':'' ?></li><?php endforeach;?></ul></details>
 <?php endif;?>
 </section>
@@ -97,13 +118,13 @@ $labels=['draft'=>'Koncept','scheduled'=>'Naplánováno','published'=>'Zveřejn�
 <fieldset class="col-12"><legend class="h6">Příjemci</legend>
 <?php if(in_array($position,['system_admin','sports_lead'],true)):?><label class="form-check"><input class="form-check-input" type="radio" name="mode" value="all"> Všechny aktivní soupisky klubu</label><?php endif;?>
 <label class="form-check"><input class="form-check-input" type="radio" name="mode" value="selected" checked> Vybrané soupisky / skupiny</label>
-<div class="border rounded p-2" style="max-height:300px;overflow:auto"><?php foreach($teams as $team):?><label class="form-check"><input class="form-check-input" type="checkbox" name="teams[]" value="<?= (int)$team['id'] ?>"> <?= announcementBoardH($team['name']) ?></label><?php endforeach;?></div></fieldset>
+<?= announcementBoardRosterPicker($pdo,$date,$actor,$position,(array)($_POST['teams']??[])) ?></fieldset>
 <div class="col-md-6"><label class="form-label">Zveřejnit (prázdné = ihned po potvrzení)<input class="form-control" type="datetime-local" name="publish_at"></label></div>
 <div class="col-md-6"><label class="form-label">Konec zobrazení<input class="form-control" type="datetime-local" name="expires_at"></label></div>
 <div class="col-12"><label class="form-check"><input class="form-check-input" type="checkbox" name="send_email" value="1"> Současně odeslat e-mail příjemcům</label></div>
 <div class="col-12"><button class="btn btn-primary">Uložit koncept a zobrazit náhled</button><p class="small text-secondary mt-2">Přílohy přidáte do konceptu před zveřejněním.</p></div>
 </form></section><?php endif;?>
-<section class="card card-body"><h2 class="h5">Přehled</h2><?php if(!$items):?><p>Žádné položky.</p><?php endif;?><?php foreach($items as $item):?><div class="border-top py-2 d-flex flex-wrap justify-content-between gap-2"><a href="?id=<?= (int)$item['id'] ?>"><?= announcementBoardH($item['nazev']) ?></a><span class="small text-secondary"><?= announcementBoardH($labels[$item['state']]??$item['state']) ?> · <?= announcementBoardH(announcementBoardFormatDate($item['publish_at'])) ?></span></div><?php endforeach;?></section>
+<section class="card card-body"><h2 class="h5">Přehled</h2><?php if(!$items):?><p>Žádné položky.</p><?php endif;?><?php foreach($items as $item):?><div class="border-top py-2 d-flex flex-wrap justify-content-between gap-2"><a href="?id=<?= (int)$item['id'] ?>"><?= announcementBoardH($item['nazev']) ?></a><span class="small text-secondary"><?= announcementBoardH($labels[$item['state']]??$item['state']) ?> · <?= announcementBoardH(announcementBoardFormatDate($item['publish_at'])) ?></span></div><?php endforeach;?><nav class="d-flex gap-3 mt-3" aria-label="Stránky oznámení"><?php if($page>1):?><a href="?stav=<?= $state ?>&amp;strana=<?= $page-1 ?>">Předchozí</a><?php endif;?><?php if($more):?><a href="?stav=<?= $state ?>&amp;strana=<?= $page+1 ?>">Další</a><?php endif;?></nav></section>
 </main>
 <script nonce="<?= announcementBoardH(app_csp_nonce()) ?>" src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/tinymce.min.js" integrity="sha384-1Miaw0hyo/w0cd9ZHUnc7Z8ACgtO+lphAEziGNW4z2C1h3nJfMVVEWA5MI031P+X" crossorigin="anonymous"></script>
 <script nonce="<?= announcementBoardH(app_csp_nonce()) ?>">if(window.tinymce)tinymce.init({selector:'.announcement-editor',menubar:false,branding:false,plugins:'link lists',toolbar:'bold italic | bullist numlist | link | removeformat'});</script>

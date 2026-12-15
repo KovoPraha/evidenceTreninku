@@ -2,13 +2,14 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-K OVĚŘENÍ / základní implementace a izolované testy PASS; widget API i klienti iOS/Android upraveni. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, izolovaný klon z `cf6348b9`. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: současná oznámení, soupisky, účty, ACL, widgety, roster mail a sjednocená administrace e-mailů. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Další krok: doplnění otevřených UI detailů, MariaDB/browser a fyzická přejímka; produkční vydání a rozesílka neschváleny.
+K OVĚŘENÍ / implementační autonomie dokončena, 53 SQLite, 55 MariaDB, 20 HTTP a 24 regresí PASS. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, main 536aa3d1 převzat. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: účty, soupisky, ACL, widgety, roster mail, jednotná administrace e-mailů. [PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Další krok: CI/review, vizuální a fyzická přejímka; produkční aktivace a rozesílka neschváleny.
 
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
 
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS

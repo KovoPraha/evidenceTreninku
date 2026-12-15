@@ -61,6 +61,7 @@ try {
     $jobRun=operationalJobStart($pdo,'roster_messages');
     require_once $root . '/includes/announcement_board.php';
     $published = announcementBoardPublishDue($pdo);
+    $accessChanges = announcementBoardAuditAccess($pdo);
     $processed = 0;
     $sent = 0;
     $failed = 0;
@@ -74,7 +75,7 @@ try {
     }
     operationalJobFinish($pdo,$jobRun,$failed===0,$failed===0?'completed':'queue_delivery_failed');
     echo json_encode(
-        ['published' => $published, 'processed' => $processed, 'sent' => $sent, 'failed' => $failed, 'transport' => $transport],
+        ['published' => $published, 'access_changes' => $accessChanges, 'processed' => $processed, 'sent' => $sent, 'failed' => $failed, 'transport' => $transport],
         JSON_UNESCAPED_UNICODE
     ) . PHP_EOL;
     exit($failed > 0 ? 2 : 0);

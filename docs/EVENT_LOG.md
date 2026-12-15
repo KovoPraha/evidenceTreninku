@@ -2,11 +2,19 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+Autonomně doplněna editace konceptů, stránkování, přílohy, audit a stav pošty; SQLite/MariaDB 53/55, HTTP 20, regrese 24/2900 PASS, anonymní průchod 276/276. [Ověření](KIS_NASTENKA_2026-12-15.md#výsledek-autonomní-etapy). Vizuální a fyzický UAT otevřený, bez produkčních operací.
+
+Vlastník pověřil vývoj autonomním dokončením; aktuální main zahrnuje iPhone #625. [Pokračování](KIS_NASTENKA_2026-12-15.md#10-autonomní-dokončení-15-12-2026).
+
 První implementační řez: nástěnka, příjemci, plánování, archiv, fronta, widget API a oba klienti. Izolovaně 42 kontrol a 24/2900 regresí PASS. [Výsledky a otevřené ověření](KIS_NASTENKA_2026-12-15.md#9-implementační-předání-a-skutečné-ověření). Bez produkčních operací.
 
 Vlastník schválil realizaci návrhu, výslovně včetně iOS/Android widgetů; [plán](KIS_NASTENKA_2026-12-15.md). Bez produkčních operací.
 
 Zahájena a dokončena čtecí analýza stávajících oznámení, hromadné zprávy, soupisek, účtů a oprávnění. [KONCEPT](KIS_NASTENKA_2026-12-15.md) doporučuje jednotnou nástěnku a existující frontu. Implementace čeká na vlastníka; bez produkčních operací. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
+
+- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); merge a nasazení otevřené.
+
+- 15. 12. 2026 · Zahájeno [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) po fyzickém hlášení HTTP 415. Oprava omezená na skript, reálné ověření otevřené.
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
