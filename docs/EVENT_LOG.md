@@ -808,3 +808,7 @@ nejsou nastavené. V1 endpoint defaultně vypnutý. Finální místní ověřen�
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: dodatečný izolovaný MariaDB 10.4.32 smoke PASS (migrace 2x, mapování, primární, archiv, grant, samostatný testovací proces ukončen). První implementační commit a36ea547 v draft PR #627, bez merge; plný DB/HTTP a pilot otevřeny.
 
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: cílené regrese původních soupisek, hierarchie, registrátora, rolloveru a migrací PASS 53/447. Celý 2660testový suite ukončen po >427 testech; bez celkového výsledku. Stav a omezení viz tematický plán.
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: navazující pilotní inventura zahájena dle vlastníka, PR #627. Lokální read-only inventura BLOKOVÁNA (DB nepřístupná); CI PHP quality FAIL, opravit bez potlačování chyb, mapa a ostrá aktivace otevřeny. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md).
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: čtecí pilotní nástroj, CSV a cílená HTTP/SQLite akceptace hotovy; oprava předchozího PHPStan FAIL bez baseline. Skutečná mapa, CI a lidská přejímka otevřeny, bez změny produkce. [Výsledky](KIS_MULTI_SUBJECT_2026-12-15.md).

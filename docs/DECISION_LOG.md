@@ -1262,3 +1262,5 @@ pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už exist
 13. 12. 2026 · [KIS-ADMIN-UX-01](KIS_ADMIN_UX_2026-12-13.md) · Registrář dostane pouze maskované výsledky vlastní vazby a přesné reference pro veřejné účty. Delegovaný správce jen pracovní referenci. Změny pošty vyžadují původní kontrolu administrátora a pozici objednávek nebo správce systému s nejvyšším oprávněním. Sdílená adresa není vazba.
 
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: nezdvojovat zdrojové soupisky; při neprokazatelném konfliktu primárního nevydat grantový řádek, legacy platby a členství nezastavovat. Archiv rekonstruovat jen z doložených intervalů a úplných auditních snapshotů. Viz [realizace](KIS_MULTI_SUBJECT_2026-12-15.md).
+
+- 15. 12. 2026 — KIS-MULTI-SUBJECT-01: pilot mapy je výhradně čtecí agregovaný check skutečných a doložených historických období, nikoli odhad IČO či hromadný import. Případy bez úplné mapy a primárního mimo grantový podklad; potvrzení skutečné mapy a data účinnosti náleží vlastníkovi, viz [pilot](KIS_MULTI_SUBJECT_2026-12-15.md).
