@@ -89,3 +89,4 @@ Ověřit PHP syntax, unit/integration (RosterMessageTest, RosterMessageRecipient
 - PASS (čtecí inventura): zdrojový kód, demo schéma a projektová dokumentace na výše uvedeném SHA; GitHub konektor potvrdil main. Nevypovídá o současných produkčních datech, počtech, nastavení nebo doručení.
 - NOT RUN: implementace, migrace, funkční testy, UAT, pošta, nasazení, aktivace, žádné produkční dotazy.
 - PASS: php tools/check-current-docs.php (75 řádků CURRENT, 6737 odkazů, 108 archivních bloků, 0 chyb) a git diff --check. Žádné runtime soubory se nemění. Předání dokumentace prostřednictvím draft PR; merge ani runtime vydání nejsou schváleny.
+- Dokumentace: lokální commit 9562b26b; shodný Git tree 8c868863 ve vzdáleném commitu e23b171e; předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626) (otevřený draft, bez merge). Přímý push blokován sítí, předáno přes konektor GitHub. CI, produkce a lidské UAT NOT RUN.

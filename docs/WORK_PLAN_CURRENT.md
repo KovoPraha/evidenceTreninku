@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-KONCEPT / ANALÝZA HOTOVA, implementace neschválena. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, izolovaný klon z `cf6348b9`. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: současná oznámení, soupisky, účty, ACL, widgety, roster mail a sjednocená administrace e-mailů. Další krok: schválení návrhu vlastníkem; bez změn aplikace či provozu.
+KONCEPT / ANALÝZA HOTOVA, implementace neschválena. Marek / vývoj KIS; větev `codex/kis-nastenka-concept-20261215`, izolovaný klon z `cf6348b9`. [Návrh a akceptace](KIS_NASTENKA_2026-12-15.md). Závislosti: současná oznámení, soupisky, účty, ACL, widgety, roster mail a sjednocená administrace e-mailů. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626). Další krok: schválení návrhu vlastníkem; bez změn aplikace či provozu.
 
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace

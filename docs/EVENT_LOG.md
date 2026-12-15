@@ -2,7 +2,7 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
-Zahájena a dokončena čtecí analýza stávajících oznámení, hromadné zprávy, soupisek, účtů a oprávnění. [KONCEPT](KIS_NASTENKA_2026-12-15.md) doporučuje jednotnou nástěnku a existující frontu. Implementace čeká na vlastníka; bez produkčních operací.
+Zahájena a dokončena čtecí analýza stávajících oznámení, hromadné zprávy, soupisek, účtů a oprávnění. [KONCEPT](KIS_NASTENKA_2026-12-15.md) doporučuje jednotnou nástěnku a existující frontu. Implementace čeká na vlastníka; bez produkčních operací. Předáno v [draft PR #626](https://github.com/KovoPraha/evidenceTreninku/pull/626).
 
 ## 13. 12. 2026 · KIS-ADMIN-UX-01
 
