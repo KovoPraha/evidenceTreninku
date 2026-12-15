@@ -62,3 +62,9 @@ Porovnat přesný typ podpisu FK a engine existujících tabulek, přítomnost n
 [PR #629](https://github.com/KovoPraha/evidenceTreninku/pull/629) po zelených kontrolách sloučen na 1a203c5d. Při převzetí žádný další úspěšný deploy. Log Actions neposkytl SQLSTATE, přímý přístup k logu ze stanice není k dispozici. Chráněná sonda nejprve zkusí z PHP logu za minutu incidentu vybrat jen kódy a známé jméno tabulky, poté SELECT metadat a obou záznamů ledgeru. Před spuštěním sondy výsledky NOT RUN.
 
 Akceptace po diagnóze zahrnuje izolovanou reprodukci, nové i částečné schéma, opakování a verify, FK, ledger včetně subjektů, zálohu a obnovu, regrese KIS a widgetů, celé CI a merge, chráněný deploy se zálohou, kontrolou VS, aktivací releasu, HTTP a čtecím postcheckem.
+
+### Ověření diagnostiky
+
+[PR #630](https://github.com/KovoPraha/evidenceTreninku/pull/630) merged c724bf70, [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49615945368), [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49615945507), dokumentace i CodeQL PASS. Lokálně MariaDB 10.4.32 se syntetickým logem PASS pro redakci, odlišné znaménko PK, FK a neúplné DDL. Nástěnka SQLite 53, MariaDB 55, HTTP 20, PHPUnit 25/3092 + widget 3/39, Scriptable, HTTP pilot subjektů, obnova 378 tabulek a privátních souborů PASS. Vše pouze synteticky.
+
+[První běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49619160060) FAIL před čtením. Hosting odmítl parametry PHP. Další krok je běh souboru podle ověřené diagnostiky profilu, včetně ověření metadat subjektů pro následný postcheck. Příčina migrace stále neznámá.
