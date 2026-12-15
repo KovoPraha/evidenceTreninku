@@ -5,7 +5,7 @@
 15. 12. 2026 · IMPLEMENTOVÁNO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
 Větev `codex/kis-ios-widget-headers-20261215`, base `cf6348b9`; izolovaný export
 v dočasném adresáři, protože metadata původního Gitu jsou jen pro čtení.
-Předání přes samostatnou větev GitHubu, bez změny cizího WIP.
+Předáno přes samostatnou větev GitHubu, [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625), commit `39b514ec`, bez změny cizího WIP. CI, merge a nasazení otevřené.
 
 Fyzický iPhone hlásí při volbě Profil 1 HTTP 415 na POST pair. PHP odmítne
 chybějící nebo odlišný CONTENT_TYPE ještě před dekódováním a párováním.

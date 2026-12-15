@@ -1,6 +1,6 @@
 # Deník událostí projektu
 
-- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny.
+- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); merge a nasazení otevřené.
 
 - 15. 12. 2026 · Zahájeno [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) po fyzickém hlášení HTTP 415. Oprava omezená na skript, reálné ověření otevřené.
 
