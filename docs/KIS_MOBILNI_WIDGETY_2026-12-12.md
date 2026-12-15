@@ -2,7 +2,7 @@
 
 ## KIS-WIDGET-03
 
-15. 12. 2026 · SLOUČENO / PRODUKČNÍ VYDÁNÍ BĚŽÍ / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
+15. 12. 2026 · NASAZENO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
 Větev `codex/kis-ios-widget-headers-20261215`, base `cf6348b9`; izolovaný export
 v dočasném adresáři, protože metadata původního Gitu jsou jen pro čtení.
 [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) po CI 13/13 PASS sloučen jako `536aa3d1`. Vlastník 15. 12. schválil produkční vydání. Tester má přístup pouze k produkci a provede fyzické W01/W02 po nasazení. Doklad vydání: `codex/kis-ios-widget-release-proof-20261215`, base `536aa3d1`; bez importu kroužků a bez potvrzení dokončeného UAT.
@@ -21,7 +21,7 @@ Nezměkčovat PHP parser, neposílat tajemství v URL, neměnit Keychain klíče
 Akceptace: pair odešle JSON, status a dashboard použijí Bearer, RSVP obojí;
 PHP stále odmítá ne-JSON, žádná změna Androidu; aktualizace na místě zachová
 parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit tester na produkci.
-Další krok: předání opraveného skriptu k reálnému testu na telefonu a potvrzení W01/W02. Nasazení samostatně.
+Další krok: tester stáhne aktualizovaný skript přímo z produkce a potvrdí W01/W02. Neprovádět skutečný RSVP zápis bez domluveného tréninku a výsledného stavu.
 
 ### Výsledek dosavadního ověření
 
@@ -38,7 +38,7 @@ Další krok: předání opraveného skriptu k reálnému testu na telefonu a po
   má provést kroky [aktualizace](TESTER_KIS_WIDGETY_2026-12-12.md#aktualizace-skriptu-iphone-kis-widget-03).
 - PHP API a Android se nemění. Server stále vyžaduje application/json a
   kontroluje typ platformy, velikost těla, rate limit, Bearer a schválení profilu.
-- CI 13/13 PASS; [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) sloučen jako `536aa3d1`. [Chráněné produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) spuštěno; dokončení zatím neověřeno.
+- CI 13/13 PASS; [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) sloučen jako `536aa3d1`. [Chráněné produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) SUCCESS. Aktivace, záloha, migrace, zachování variabilních symbolů a HTTP smoke test PASS; import kroužků přeskočen. [Job](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318/job/152608154027) zapsal `>f.st...... assets/widgets/ios/KIS-Widget.js` při aktivaci 15:32 SEČ; index.php HTTP 200 v 15:32:43 SEČ. Přímý GET souboru z prohlížeče nebyl povolen, proto se neprohlašuje klientský download za ověřený. Dokumentace po vydání: `php tools/check-current-docs.php` PASS (75 řádků CURRENT, 6 729 lokálních odkazů, 108 archivních bloků, 0 chyb), `git diff --no-index --check` a Node regresní test PASS. Tester používá [produkční skript s verzovacím parametrem](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215) nebo [Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php#instalace).
 
 ## KIS-WIDGET-02
 

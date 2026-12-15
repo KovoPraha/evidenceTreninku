@@ -1,5 +1,7 @@
 # Deník událostí projektu
 
+- 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): [nasazení 49563163318](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) SUCCESS, synchronizace souboru iOS a HTTP 200 indexu doloženy. Tester fyzická přejímka NOT RUN; přímý GET skriptu nepovolen.
+
 - 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): schválení nasazení vlastníkem, 13/13 CI PASS, #625 sloučen jako `536aa3d1`; [běh 49563163318](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) spuštěn. Fyzická přejímka testerem až v produkci.
 
 - 15. 12. 2026 · [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03): oprava klienta, simulace PASS, přímá síť z vývoje nedostupná, fyzická přejímka NOT RUN. Android a PHP beze změny. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); merge a nasazení otevřené.

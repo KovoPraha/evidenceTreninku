@@ -12,9 +12,7 @@ Produkční pilot běží od 12. 12. 2026. **Přihlášená přejímka na fyzick
 
 ## Aktualizace skriptu iPhone (KIS-WIDGET-03)
 
-1. Otevřete opravený soubor `KIS-Widget.js` z větve/PR KIS-WIDGET-03 (po
-   vydání bude dostupný z obvyklé instalační stránky KIS). V Safari zobrazte
-   surový text a zkopírujte celý soubor.
+1. Otevřete [aktualizovaný KIS-Widget.js na produkci](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215) nebo v přihlášeném KIS stránku **Widgety** → **Stáhnout skript pro iPhone**. Zkopírujte celý text souboru; použijte nově stažený soubor, nikoli starší kopii. Není potřeba přístup do GitHubu.
 2. V Scriptable otevřete editor **stávajícího** skriptu, označte vše a nahraďte
    obsahem opraveného souboru. Zachovejte jeho název, widget na ploše i Parameter;
    nemažte Scriptable, skript ani Keychain. Oprava nemění klíče profilu, cache
