@@ -1,0 +1,781 @@
+{
+    "contract": "board-schema-v1",
+    "read_only": true,
+    "source_sha": "d13bad8ec1d48e5c68a83365ed5a136a8a1f6d16",
+    "at_utc": "2026-12-15T19:38:08+00:00",
+    "incident": {
+        "status": "matched",
+        "sqlstate": "HY000",
+        "driver": "1005",
+        "errno": "150",
+        "tables": [
+            "announcement_board"
+        ]
+    },
+    "subject_engines": {
+        "club_subjects": "InnoDB",
+        "club_subject_config_events": "InnoDB",
+        "club_subject_manual_events": "InnoDB",
+        "club_subject_mutex": "InnoDB",
+        "club_subject_primary_events": "InnoDB",
+        "club_subject_roster_rules": "InnoDB",
+        "club_subject_sections": "InnoDB"
+    },
+    "board_enabled_cli": false,
+    "server": "10.3.39-MariaDB-0+deb10u2-log",
+    "tables": {
+        "oznameni": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "oznameni_targets": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "oznameni_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "target_type",
+                    "COLUMN_TYPE": "enum('skupina','podskupina','sportovec')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "target_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "sportovci": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "club_teams": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_unicode_ci"
+        },
+        "roster_messages": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                }
+            ],
+            "indexes": [],
+            "foreign_keys": [],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_unicode_ci"
+        },
+        "announcement_board": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "actor_position",
+                    "COLUMN_TYPE": "varchar(32)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "state",
+                    "COLUMN_TYPE": "varchar(24)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "target_mode",
+                    "COLUMN_TYPE": "varchar(16)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "publish_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "expires_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "published_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "archived_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "send_email",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "request_key",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "revision",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "author_name",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "idx_announcement_due",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "state",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "idx_announcement_due",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "publish_at",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "request_key",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "request_key",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "oznameni",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_targets": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "team_id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "team_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "team_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "team_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_targets_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board",
+                    "REFERENCED_COLUMN_NAME": "announcement_id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "announcement_board_targets_ibfk_2",
+                    "COLUMN_NAME": "team_id",
+                    "REFERENCED_TABLE_NAME": "club_teams",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_recipients": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "identity_type",
+                    "COLUMN_TYPE": "varchar(16)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "identity_id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "recipient_name",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "first_read_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "mail_disposition",
+                    "COLUMN_TYPE": "varchar(24)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "access_revoked_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "announcement_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "announcement_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "identity_type",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "announcement_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 3,
+                    "COLUMN_NAME": "identity_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "idx_announcement_inbox",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "identity_type",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "idx_announcement_inbox",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "identity_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "idx_announcement_inbox",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 3,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_recipients_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board",
+                    "REFERENCED_COLUMN_NAME": "announcement_id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_recipient_people": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "recipient_id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "sportovec_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "recipient_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "sportovec_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "sportovec_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "sportovec_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_recipient_people_ibfk_1",
+                    "COLUMN_NAME": "recipient_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board_recipients",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "announcement_board_recipient_people_ibfk_2",
+                    "COLUMN_NAME": "sportovec_id",
+                    "REFERENCED_TABLE_NAME": "sportovci",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_dispatch": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "message_id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "message_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "message_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_dispatch_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board",
+                    "REFERENCED_COLUMN_NAME": "announcement_id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "announcement_board_dispatch_ibfk_2",
+                    "COLUMN_NAME": "message_id",
+                    "REFERENCED_TABLE_NAME": "roster_messages",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_audit": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "actor_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "action",
+                    "COLUMN_TYPE": "varchar(32)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "detail",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "occurred_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "idx_announcement_audit",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "idx_announcement_audit",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_audit_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board",
+                    "REFERENCED_COLUMN_NAME": "announcement_id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        },
+        "announcement_board_attachments": {
+            "exists": true,
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "announcement_id",
+                    "COLUMN_TYPE": "int(10) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "storage_key",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "file_name",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "mime_type",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "byte_size",
+                    "COLUMN_TYPE": "bigint(20) unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "sha256_hex",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "announcement_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "announcement_id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                },
+                {
+                    "INDEX_NAME": "storage_key",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "storage_key",
+                    "SUB_PART": null,
+                    "INDEX_TYPE": "BTREE"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "announcement_board_attachments_ibfk_1",
+                    "COLUMN_NAME": "announcement_id",
+                    "REFERENCED_TABLE_NAME": "announcement_board",
+                    "REFERENCED_COLUMN_NAME": "announcement_id",
+                    "DELETE_RULE": "RESTRICT",
+                    "UPDATE_RULE": "RESTRICT"
+                }
+            ],
+            "engine": "InnoDB",
+            "row_format": "Dynamic",
+            "collation": "utf8mb4_general_ci"
+        }
+    },
+    "incompatible_original_parents": [
+        "oznameni"
+    ],
+    "board_tables": [
+        "announcement_board",
+        "announcement_board_targets",
+        "announcement_board_recipients",
+        "announcement_board_recipient_people",
+        "announcement_board_dispatch",
+        "announcement_board_audit",
+        "announcement_board_attachments"
+    ],
+    "unrecorded_ddl": false,
+    "ledger": {
+        "20261215140000_kis_announcement_board": "2fb005c753bc4cc10870c98af80026903ee735f96d081ef87a44e6a74ff63965",
+        "20261215180000_club_subject_memberships": "dfdd6118959060e5bbefa9f2f0b45d8ad6d31cb05e4bc6b12de3dfeb2f78e989"
+    }
+}

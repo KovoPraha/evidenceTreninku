@@ -1,5 +1,9 @@
 # KIS-NASTENKA-01 — centrální klubová nástěnka (15. 12. 2026)
 
+**Technické vydání 15. 12. dokončeno.** [Protokol a otevřené kroky](verification/kis-combined-release-20261215/RESULTS.md#výsledek-nasazení-a-čtecí-kontroly). Stav přepínačů uvádí [CURRENT](CURRENT_STATE.md).
+
+### Původní zadání a průběh
+
 **K OVĚŘENÍ — implementační řez a izolované kontrakty PASS; browser/MariaDB, fyzické widgety, CI a vydání otevřené.**
 Vlastník Marek / vývoj KIS. Povolení k implementaci a izolovaným testům; bez povolení k produkční migraci, nasazení, aktivaci nebo skutečné rozesílce. [Registr práce](WORK_PLAN_CURRENT.md), [rozhodnutí](DECISION_LOG.md#d2026-12-15-kis-nastenka).
 Větev `codex/kis-nastenka-concept-20261215`, samostatný klon v TEMP (původní checkout a jeho WIP zachovány); základ `cf6348b93e2abea69598cafab4fa59ebc6a2933d` (main ověřen konektorem GitHub; běžný fetch blokován). Další krok: schválení konceptu a otevřených voleb, pak nová implementační větev z aktuálního main.
@@ -152,3 +156,9 @@ Worktree kis-board-db, codex/kis-board-recovery-20261215 z c724bf70. První chr�
 Worktree kis-board-db, codex/kis-board-fix-20261215 z 0f348afd. Diagnostika potvrzuje neshodu znaménka FK. Připravit aditivní předřazenou migraci pro šest sloupců announcement_id, bez zásahu do původních souborů a produkčních rodičů. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 Přípravná migrace 135959 a izolovaná regrese PASS. Následuje CI a kontrola před vydáním. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+Oprava #632 merged po 12/12 kontrolách na d13bad8e. Worktree kis-board-db, codex/kis-board-release-proof-20261215 z d13bad8e. Před deployem kontrola main a čtecí srovnání schématu. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+CI main a srovnání metadat PASS, spuštěn schválený workflow 49628554381. Další krok je ověření výsledků a čtecí postcheck. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+[Oprava #632](https://github.com/KovoPraha/evidenceTreninku/pull/632), nasazení 49628554381 a postcheck 49629557385 PASS. Technické vydání dokončeno, uživatelská aktivace, pošta a přihlášená přejímka mimo rozsah. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).

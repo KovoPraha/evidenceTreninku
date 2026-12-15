@@ -80,3 +80,26 @@ Před opakováním ověřit na syntetické kopii typů původní chybu, neúpln�
 Nová [přípravná migrace](../../../migrations/20261215135959_announcement_unsigned_keys.php) se řadí před 140000 a nevytváří další vlastněnou tabulku. Pro INT UNSIGNED založí šest tabulek s odpovídajícím announcement_id, prověří typ, povinné hodnoty ID, unikátní klíče a vazby RESTRICT. Pro INT nevytváří žádné tabulky. Původní 140000 doplní chybějící tabulky a sekundární indexy. Staré soubory i runner beze změny. Tři historická srovnání očekávají přesně o jeden migrační záznam více.
 
 [Regresní test](../../../tests/Support/AnnouncementBoardMigrationSmoke.php) na MariaDB 10.4.32 PASS. Se subjekty aplikovanými jako první původní migrace reprodukuje 1005/150 na unsigned. PASS čistý signed, historický unsigned, přerušení po třech tabulkách, odmítnutí nekompatibilní tabulky, kontrola stávajících cílů, replay/verify, checksumy, nedotčené subjekty, 10 FK a odmítnutí sirotka i mazání rodiče. Další lokální běh 55 kontrol nástěnky na unsigned s přípravou PASS, cílený PHPUnit 41/3175 PASS. Zálohovací test nově používá unsigned, lokální záloha a obnova 378 tabulek PASS včetně souborů. Vydání zatím NOT RUN.
+
+### Integrace
+
+[PR #632](https://github.com/KovoPraha/evidenceTreninku/pull/632) z codex/kis-board-fix-20261215 (a92ff8ae) všech 12 kontrol PASS. [Testy včetně MariaDB 10.3/11.4](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49623767949), [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49623767966), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49623767909), [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49623753351). Lokálně lint 7/7, plný PHPStan, styl, kontrola dokumentace a diff PASS. Merge d13bad8ec1d48e5c68a83365ed5a136a8a1f6d16 má stejný Git tree 284b9ef187a02886322876e8b6a38d814880ad28. Před nasazením veřejný index 200, správa subjektů a oznameni.php 302 na přihlášení, widgety 303, booking/oznameni.php 404.
+
+### Kontroly před vydáním
+
+Main PASS pro [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49626680616), [PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49626680703), [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49626680622) a [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49626677162). [Opakované čtení před deployem](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49628408407) PASS. Proti before.json se liší jen čas a SHA sondy. Žádné jiné nasazení od incidentu. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49628554381) spuštěno na d13bad8e s NASADIT, importovat_krouzky=false, uat_schvaleno=false.
+
+### Výsledek nasazení a čtecí kontroly
+
+[Produkční workflow 49628554381](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49628554381) pro d13bad8ec1d48e5c68a83365ed5a136a8a1f6d16 SUCCESS. [Kontrola 49629557385](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49629557385) PASS. [Metadata před](before.json) a [po](after.json) obsahují jen vybrané definice a migrační checksumy. Položka incident v obou souborech hledá výhradně původní chybu v minutě 18:40 SEČ.
+
+| Rozsah | Výsledek |
+|---|---|
+| Produkční záloha | Vytvoření a ověření PASS před DDL. Obnova zkoušena izolovaně, produkční obnova NOT RUN. |
+| Migrace | Apply 20:36:28 a následný check 20:36:30 SEČ PASS. Oba výstupy mají current=true, catalog_count=180 a pending=[]. Ledger 140000 a 180000 souhlasí s SHA-256 souborů z Git, původní řádek subjektů nezměněn. |
+| Schéma | 7/7 tabulek InnoDB, 6× announcement_id INT UNSIGNED. PK, unikátní klíče, tři sekundární indexy a 10 FK RESTRICT s typy shodnými s rodiči PASS. Metadata všech pěti rodičů shodná. Přípravu 135959 dokládá úspěch úplného checku, sonda vybírá přímo jen dvě původní ID. |
+| VS a vydání | Kontrola proti otiskům před migrací ok=true a unchanged=true PASS. Kontrola zdravotního indexu, správce před i po, aktivace releasu, ochrana klíče archivu a úklid PASS. Import SKIPPED. HTTP z runneru 200. |
+| Čtecí ověření | Nezávislý anonymní GET index.php 200, club_subjects_admin.php a oznameni.php 302 na přihlášení, booking/widgety.php 303, nová booking/oznameni.php 303. Sonda potvrdila vypnutý přepínač v PHP CLI. |
+| Subjekty | Všech 7 tabulek InnoDB přítomno. Git porovnání 0ec0bd02…d13bad8e beze změn správy subjektů, služeb členství, pilotu a migrace. Oprávnění, čtení, export a doménové scénáře PASS v izolaci. Přihlášená produkční přejímka registráře NOT RUN. |
+
+Rozsah opravy a technického nasazení uzavřen. Aktivace nástěnky, skutečná pošta a oznámení, ruční mapa, členské a finanční změny, fyzická přejímka widgetů a vydání APK mimo rozsah. Další krok vlastníka je samostatné rozhodnutí o pilotu. [Aktuální stav](../../CURRENT_STATE.md).

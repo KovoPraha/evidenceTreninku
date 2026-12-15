@@ -2,6 +2,18 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+[Oprava #632](https://github.com/KovoPraha/evidenceTreninku/pull/632), nasazení 49628554381 a postcheck 49629557385 PASS. Technické vydání dokončeno, uživatelská aktivace, pošta a přihlášená přejímka mimo rozsah. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
+CI main a srovnání metadat PASS, spuštěn schválený workflow 49628554381. Další krok je ověření výsledků a čtecí postcheck. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
+Oprava #632 merged po 12/12 kontrolách na d13bad8e. Worktree kis-board-db, codex/kis-board-release-proof-20261215 z d13bad8e. Před deployem kontrola main a čtecí srovnání schématu. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
 Přípravná migrace 135959 a izolovaná regrese PASS. Následuje CI a kontrola před vydáním. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 ## 15. 12. 2026 · KIS-NASTENKA-01

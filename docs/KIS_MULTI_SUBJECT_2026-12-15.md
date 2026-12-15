@@ -1,5 +1,9 @@
 # KIS-MULTI-SUBJECT-01 — společná evidence více právních subjektů
 
+**Technické vydání 15. 12. dokončeno.** [Protokol a otevřené kroky](verification/kis-combined-release-20261215/RESULTS.md#výsledek-nasazení-a-čtecí-kontroly). Stav přepínačů uvádí [CURRENT](CURRENT_STATE.md).
+
+### Původní zadání a průběh
+
 15. 12. 2026 · **ROZPRACOVÁNO – vlastník schválil E1/E2; produkce a finanční etapy mimo rozsah.**
 Vlastník: Marek / vedení klubu; vývoj zpracovává návrh, účetní a správci subjektů ověří finanční a přístupový kontrakt.
 Základ: GitHub main `cf6348b93e2abea69598cafab4fa59ebc6a2933d` (ověřený přes GitHub).
@@ -310,3 +314,5 @@ Vlastník Marek schválil sloučení a produkční nasazení obou změn. #626 he
 Kontrola 49622481031 ověřila sedm tabulek subjektů a checksum původní migrace, která zůstane beze změny. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 Regrese PASS pro opakované apply, verify, zachování záznamu 180000 a zamítnutí změněného checksumu. Žádné úpravy mapování. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+Vydání d13bad8e ověřilo zachování schématu subjektů a checksumu 180000. Přihlášené ověření registráře a vlastní nastavení IČO a mapy zůstávají otevřené. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
