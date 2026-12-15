@@ -1,4 +1,5 @@
 # Aktuální session handoff
+KIS-MULTI-SUBJECT-01 · NASAZENÍ PRO NASTAVENÍ SCHVÁLENO PODMÍNĚNĚ: [plán a výsledky](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). CI head f50847fe: PHPStan PASS, kontrola UI FAIL; oprava a nové CI, merge a produkční vydání až po PASS. Mapa a lidská přejímka otevřeny.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); aktualizace a fyzický test u vlastníka.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
@@ -11,7 +12,6 @@ PRVNI-NAVSTEVA-03 · Po revizi a vydání správce katalogu vybere produkty, upr
 PRVNI-NAVSTEVA-02 · Připraveno k předání. Po schválení vydání ověřit s rodinou otevření odkazu z doručené zprávy a návrat z nabídky účtu. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01).
 KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Desktop a 360 px, ověření zápisu a auditu PASS. Po CI [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598) následuje vydání a přihlášená přejímka.
-
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
 
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).

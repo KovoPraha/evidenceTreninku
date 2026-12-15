@@ -1,4 +1,5 @@
 # Aktuální stav projektu
+KIS-MULTI-SUBJECT-01 · NASAZENÍ PRO NASTAVENÍ SCHVÁLENO PODMÍNĚNĚ: [plán a výsledky](KIS_MULTI_SUBJECT_2026-12-15.md#schválené-vydání-pro-nastavení---15-12-2026), [PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627). CI head f50847fe: PHPStan PASS, kontrola UI FAIL; oprava a nové CI, merge a produkční vydání až po PASS. Mapa a lidská přejímka otevřeny.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.
 
 [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. Předáno v [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625); aktualizace a fyzický test u vlastníka.

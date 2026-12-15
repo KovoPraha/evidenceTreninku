@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
+
+E1/E2 KÓD HOTOV, OVĚŘENÍ OTEVŘENO · Čtecí audit a návrh dokončeny podle hovoru 15. 12. 2026. [Požadavek a rozhodovací otázky](KIS_MULTI_SUBJECT_2026-12-15.md). Vlastník Marek, vývoj; větev `codex/kis-multi-subject-concept-20261215`, izolovaná kopie z `cf6348b9`. Upřesněno vlastníkem: automatické členství ze soupisky, ruční výjimka, jedna primární grantová příslušnost, platba za službu; smíšený košík a nové subjektové ACL odloženy. Vlastník potvrdil variantu A, archiv poslední soupisky a právě jeden primární subjekt aktivního sportovce. Vlastník schválil implementaci E1/E2 a izolované ověření; mapa a pilot před migrací, účetní kontrakt před E3/E4. Vlastník 15. 12. schválil nasazení po úspěšném CI pro vlastní nastavení subjektů a mapy. Další krok: oprava společné hlavičky, celé CI PASS, kontrola main, chráněné vydání bez seedů, produkční postcheck; poté vlastník doplní IČO/mapu a ověří konflikty/CSV. Bez finančních změn. Předáno [draft PR #627](https://github.com/KovoPraha/evidenceTreninku/pull/627).
+
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
 CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
