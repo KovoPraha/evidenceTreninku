@@ -17,6 +17,7 @@ concurrency:
 
 env:
   APP_HOST: ${{ vars.KIS_APP_HOST }}
+  DEPLOY_BASE: data/.kis-deploy
   REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
 
 jobs:
@@ -68,10 +69,18 @@ jobs:
           set -euo pipefail
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
-          probe() {
-            "${SSH[@]}" "APP_ROOT='$REMOTE_DIR' APP_HOST='$APP_HOST' BOARD_SOURCE_SHA='$GITHUB_SHA' php -d display_errors=0" < .github/scripts/board-schema.php > /tmp/board-schema.json
-          }
-          production_retry probe
+          cat > /tmp/board-schema.php <<EOF
+          <?php
+          declare(strict_types=1);
+          ini_set('display_errors', '0');
+          putenv('APP_HOST=$APP_HOST');
+          putenv('APP_ROOT=$REMOTE_DIR');
+          putenv('BOARD_SOURCE_SHA=$GITHUB_SHA');
+          EOF
+          tail -n +4 .github/scripts/board-schema.php >> /tmp/board-schema.php
+          php -l /tmp/board-schema.php
+          production_retry "${SCP[@]}" /tmp/board-schema.php "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/board-schema-$GITHUB_RUN_ID.php"
+          production_retry_capture "${SSH[@]}" "php '$DEPLOY_BASE/board-schema-$GITHUB_RUN_ID.php'" > /tmp/board-schema.json
           jq -e --arg sha "$GITHUB_SHA" '.contract == "board-schema-v1" and .source_sha == $sha and .read_only == true and (.tables | length == 12)' /tmp/board-schema.json >/dev/null
           jq -c '{server,incident,board_tables,incompatible_original_parents,unrecorded_ddl,ledger}' /tmp/board-schema.json
 
@@ -82,3 +91,11 @@ jobs:
           path: /tmp/board-schema.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Odstranit pouze vlastní dočasný skript
+        if: always() && env.SSH_HOST != ''
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          production_retry "${SSH[@]}" "rm -f -- '$DEPLOY_BASE/board-schema-$GITHUB_RUN_ID.php'"

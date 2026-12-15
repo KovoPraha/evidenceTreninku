@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// CLI via SSH stdin. Never return raw PHP errors, paths, SQL or application rows.
+// CLI via verified SSH. Never return raw PHP errors, paths, SQL or application rows.
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
@@ -62,10 +62,11 @@ function boardInventory(PDO $pdo, array $parents, array $board): array
             ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.TABLE_NAME=k.TABLE_NAME AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME
             WHERE k.TABLE_SCHEMA=DATABASE() AND k.TABLE_NAME IN ($new) ORDER BY k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION",
     ];
-    $meta = "SELECT TABLE_NAME, ENGINE, TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ($all)";
+    $meta = "SELECT TABLE_NAME, ENGINE, ROW_FORMAT, TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ($all)";
     foreach ($pdo->query($meta) as $row) {
         $tables[$row['TABLE_NAME']]['exists'] = true;
         $tables[$row['TABLE_NAME']]['engine'] = $row['ENGINE'];
+        $tables[$row['TABLE_NAME']]['row_format'] = $row['ROW_FORMAT'];
         $tables[$row['TABLE_NAME']]['collation'] = $row['TABLE_COLLATION'];
     }
     foreach ($queries as $key => $query) {
@@ -87,7 +88,11 @@ function boardInventory(PDO $pdo, array $parents, array $board): array
     $ledger = $pdo->query("SELECT id, checksum FROM evidence_schema_migrations
         WHERE id IN ('20261215140000_kis_announcement_board','20261215180000_club_subject_memberships') ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
     $created = array_values(array_filter($board, static fn ($table) => $tables[$table]['exists']));
-    return ['server' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'tables' => $tables,
+    $subjects = $pdo->query("SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()
+        AND TABLE_NAME IN ('club_subjects','club_subject_sections','club_subject_roster_rules','club_subject_manual_events',
+            'club_subject_primary_events','club_subject_config_events','club_subject_mutex') ORDER BY TABLE_NAME")->fetchAll(PDO::FETCH_KEY_PAIR);
+    $enabled = defined('KIS_ANNOUNCEMENT_BOARD_ENABLED') ? constant('KIS_ANNOUNCEMENT_BOARD_ENABLED') === true : getenv('KIS_ANNOUNCEMENT_BOARD_ENABLED') === '1';
+    return ['subject_engines' => $subjects, 'board_enabled_cli' => $enabled, 'server' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'tables' => $tables,
         'incompatible_original_parents' => $incompatible, 'board_tables' => $created,
         'unrecorded_ddl' => $created !== [] && !isset($ledger['20261215140000_kis_announcement_board']), 'ledger' => $ledger];
 }

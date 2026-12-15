@@ -2,6 +2,10 @@
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
 
+Worktree kis-board-db, codex/kis-board-recovery-20261215 z c724bf70. První chráněná diagnostika skončila před čtením. Přechod na dočasný soubor mimo webroot podle diagnostiky profilu. Deploy nadále pozastaven. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+## 15. 12. 2026 · KIS-NASTENKA-01
+
 ## Obnova vydání po incidentu
 
 Izolovaný worktree kis-board-db, větev codex/kis-board-db-20261215 z 1a203c5d. Vlastník schválil chráněnou čtecí diagnostiku, opravu prokázané příčiny a po reprodukci včetně částečného DDL a CI také merge a standardní nasazení s čtecí kontrolou. Bez aktivace nástěnky, pošty, oznámení, importu, zásahů do subjektů, financí, APK a lidské přejímky. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
