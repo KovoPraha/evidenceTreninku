@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-16-KIS-BOARD-ENABLE
+
+Vlastník schválil zapnutí [nástěnky](KIS_NASTENKA_2026-12-15.md) pro testování v KIS. Přepínač platí globálně podle existujících oprávnění. Měníme pouze konfiguraci hostingu, protože schéma a kód jsou nasazené. Bez vytváření oznámení a skutečné rozesílky. Přihlášená přejímka zůstává otevřená.
+
 ## D2026-12-15-KIS-BOARD-RECOVERED
 
 Uzavřena technická náprava [KIS-NASTENKA-01](KIS_NASTENKA_2026-12-15.md) podle doložené diagnózy a kontrol. Pozastavení opakování po incidentu skončilo pro schválené vydání d13bad8e. Zapnutí funkce a komunikace vyžadují další rozhodnutí vlastníka. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).

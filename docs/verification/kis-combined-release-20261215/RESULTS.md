@@ -103,3 +103,9 @@ Main PASS pro [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs
 | Subjekty | Všech 7 tabulek InnoDB přítomno. Git porovnání 0ec0bd02…d13bad8e beze změn správy subjektů, služeb členství, pilotu a migrace. Oprávnění, čtení, export a doménové scénáře PASS v izolaci. Přihlášená produkční přejímka registráře NOT RUN. |
 
 Rozsah opravy a technického nasazení uzavřen. Aktivace nástěnky, skutečná pošta a oznámení, ruční mapa, členské a finanční změny, fyzická přejímka widgetů a vydání APK mimo rozsah. Další krok vlastníka je samostatné rozhodnutí o pilotu. [Aktuální stav](../../CURRENT_STATE.md).
+
+## Aktivace pro testování
+
+16. 12. 2026 · Marek schválil zapnutí nástěnky na produkci pro testování. Samostatná změna konfigurace bez nasazení aplikace a migrací. Ověřit v chráněném workflow z main dostupnost aplikace a sedmi tabulek, prázdnou frontu nástěnky před prvním zapnutím, soukromou zálohu, změnu jediného přepínače, skutečnou funkci announcementBoardEnabled v novém procesu a anonymní HTTP kontroly. Bez obsahu oznámení, vytvoření zprávy, spuštění pošty nebo změny oprávnění. Lidská přejímka je samostatná.
+
+[Čtecí výchozí stav 49822493013](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49822493013) PASS, 7 tabulek, CLI vypnuto. Lokální PHP lint, styl, BoardActivationTest 4/20, nástěnka 53 SQLite a 20 HTTP scénářů PASS. Nástroj používá chráněné prostředí production, existující SSH a potvrzení ZAPNOUT-NASTENKU. Pro vypnutí po samostatném pokynu slouží VYPNOUT-NASTENKU. Při změně ověřuje privátní kopii konfigurace a před atomickou výměnou kontroluje souběh. Ověření čte aplikační funkci v novém procesu.

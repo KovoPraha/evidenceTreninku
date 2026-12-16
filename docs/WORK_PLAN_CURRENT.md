@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-Marek / vývoj KIS · Oprava [#632](https://github.com/KovoPraha/evidenceTreninku/pull/632) a vydání d13bad8e HOTOVO. Aktivace funkce vyžaduje samostatný souhlas. [Plán](KIS_NASTENKA_2026-12-15.md), [náprava](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání). Worktree kis-board-db, codex/kis-board-release-proof-20261215 z d13bad8e.
+Marek / vývoj KIS · Vlastník schválil zapnutí pro testování, ověření připravujeme. [Plán](KIS_NASTENKA_2026-12-15.md), [výsledek](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Worktree kis-board-db, codex/kis-board-enable-20261216 z 9c1e0cbf.
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
