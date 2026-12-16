@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+## 16. 12. 2026 · KIS-NASTENKA-01 a KIS-WIDGET-01 · Podklady k přejímce
+
+[Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) a zkušební příloha připraveny. Formulář ověřen na zkušební kopii. Bez změny produkce a bez rozesílky. Přihlášená přejímka a fyzické telefony NOT RUN. [Výsledky](verification/kis-combined-release-20261215/RESULTS.md#návod-pro-testery-nástěnky).
+
+## 16. 12. 2026 · KIS-NASTENKA-01 / KIS-WIDGET-01
+
+Příprava [návodu a záznamu přejímky](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) pro publikujícího i příjemce na webu, iOS a Androidu.
+
 ## 16. 12. 2026 · KIS-NASTENKA-01
 
 16. 12. 2026 · Technická aktivace schválená vlastníkem dokončena přes #634, kontrola zapnutí PASS. Další krok je přihlášené ověření správy a členského zobrazení vlastníkem a testery. Bez rozesílky a vytvoření zprávy v této etapě. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).

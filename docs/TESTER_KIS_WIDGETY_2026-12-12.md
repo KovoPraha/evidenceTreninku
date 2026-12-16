@@ -1,5 +1,7 @@
 # Přejímka widgetů KIS na Androidu a iPhonu
 
+Pro test nástěnky použijte [společný postup pro web, iPhone a Android](TESTER_KIS_NASTENKA_2026-12-16.md). V kroku W03 otevřete zprávu až po kontrole obou náhledů, protože detail zaznamenává přečtení.
+
 Produkční pilot běží od 12. 12. 2026. **Přihlášená přejímka na fyzických telefonech čeká na výsledky.** Technické ověření zahrnulo Android v emulátoru, simulaci skriptu pro iPhone, zobrazení webového návodu a produkční dostupnost instalace. [Doklady vydání a ověření](KIS_MOBILNI_WIDGETY_2026-12-12.md#produkční-výsledek).
 
 ## Instalace a propojení

@@ -4,6 +4,21 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-nastenka-tester-20261216",
+      "path": "docs/TESTER_KIS_NASTENKA_2026-12-16.md",
+      "title": "Nástěnka KIS a widgety pro iOS a Android",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "KIS-NASTENKA-01",
+      "disposition": "Test cílení, přečtení, přílohy a widgetů na fyzických telefonech.",
+      "evidence": [
+        "docs/verification/kis-combined-release-20261215/RESULTS.md",
+        "output/pdf/TESTER_KIS_NASTENKA_2026-12-16.pdf",
+        "output/pdf/TEST-KIS-KOLO-27.pdf"
+      ]
+    },
+    {
       "id": "PL-kis-nastenka-20261215",
       "path": "docs/KIS_NASTENKA_2026-12-15.md",
       "title": "KIS nástěnka a oznámení",

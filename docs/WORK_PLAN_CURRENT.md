@@ -2,7 +2,7 @@
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
-Marek / vývoj KIS · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. Přihlášená přejímka otevřená. [Plán](KIS_NASTENKA_2026-12-15.md), [výsledek](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Worktree kis-board-db, codex/kis-board-active-proof-20261216 z c2649ec6.
+Marek / vývoj KIS · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Plán](KIS_NASTENKA_2026-12-15.md), [výsledek](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Worktree kis-board-db, codex/kis-board-tester-guide-20261216 z 0990bf70.
 
 ## KIS-MULTI-SUBJECT-01 — společná evidence více subjektů
 
