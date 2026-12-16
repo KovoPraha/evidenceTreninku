@@ -1,5 +1,7 @@
 # KIS-WIDGET-01 — widgety pro Android a iOS
 
+16. 12. 2026 · [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) rozšiřuje scénář W03 o cílenou nástěnku. Před otevřením detailu zkontrolujte náhledy na obou telefonech. [Rozdíly vydaných klientů](verification/kis-combined-release-20261215/RESULTS.md#návod-pro-testery-nástěnky).
+
 ## KIS-WIDGET-03
 
 15. 12. 2026 · IMPLEMENTOVÁNO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.

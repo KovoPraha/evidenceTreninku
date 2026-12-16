@@ -117,3 +117,13 @@ Rozsah opravy a technického nasazení uzavřen. Aktivace nástěnky, skutečná
 [Nezávislé čtení 49826472555](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826472555) PASS. Proti výchozí kontrole 49822493013 se liší pouze čas, SHA nástroje a board_enabled_cli z false na true. Všech sedm tabulek, metadata rodičů, oba sledované checksumy a tabulky subjektů shodné. Anonymní HTTP kontroly PASS pro index 200, správu a starší oznámení 302 na přihlášení, členskou nástěnku 303 na přihlášení a API widgetu 401. Prohlížeč zobrazil přihlášení do KIS. Přihlášená přejímka, publikace, rozesílka a fyzické widgety NOT RUN. Nebyl spuštěn poštovní worker ani vytvořeno oznámení.
 
 Pro první ověření lze ve [správě](https://kis.kovopraha.cz/announcement_board_admin.php) ponechat vypnutou volbu „Současně odeslat e-mail příjemcům“ a použít „Uložit koncept a zobrazit náhled“. Koncept se uloží do produkce. Zveřejnění vyžaduje samostatné potvrzení a zasáhne skutečné příjemce. [Členská nástěnka](https://kis.kovopraha.cz/booking/oznameni.php) zobrazuje zprávy podle přihlášené identity.
+
+## Návod pro testery nástěnky
+
+16. 12. 2026 · [Postup pro web, iOS a Android](../../TESTER_KIS_NASTENKA_2026-12-16.md) včetně vyplnitelného PDF a přílohy KOLO 27. Ověření se týká přípravy podkladů.
+
+- PASS · Postup porovnán se správou, členským seznamem a detailem, párováním a oběma klienty. Při testu stejného účtu zkontrolovat náhledy před prvním otevřením detailu.
+- PASS · [Produkční skript iOS](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js) odpovídal d13bad8e, SHA-256 `20cd6027feffb842f71bd8e209248030d95eb48656280bed18c3aed1d1a44ed7`. Aktuální skript ukazuje tečku u nepřečtené zprávy.
+- PASS · [Vydání Androidu 0.1.1](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49139582344) vychází z c8675f58. Porovnání zdrojů Androidu s d13bad8e ukázalo pozdější doplnění tečky. U verze 0.1.1 se přečtení ověřuje na webu.
+- PASS · Vizuální kontrola šesti stran, testovací přílohy a zkušebně vyplněného formuláře. Kontrola šesti záložek, cílů 12 odkazů a zpětného načtení hodnot všech 16 polí po uložení kopie. Distribuovaný formulář je prázdný.
+- NOT RUN · Přihlášená správa, skutečné doručení, oprávnění příjemců, čtenost, archiv a fyzický iPhone a Android. Při přípravě návodu nevzniklo žádné oznámení, párování ani e-mail.

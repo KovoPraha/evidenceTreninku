@@ -166,3 +166,9 @@ CI main a srovnání metadat PASS, spuštěn schválený workflow 49628554381. D
 16. 12. 2026 · Vlastník schválil aktivaci pro testování. Připravuje se ruční chráněný workflow s možností vypnutí po samostatném pokynu. Výchozí aplikace d13bad8e, větev codex/kis-board-enable-20261216 z 9c1e0cbf ve worktree kis-board-db. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 
 16. 12. 2026 · Technická aktivace schválená vlastníkem dokončena přes #634, kontrola zapnutí PASS. Další krok je přihlášené ověření správy a členského zobrazení vlastníkem a testery. Bez rozesílky a vytvoření zprávy v této etapě. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
+
+## Návod pro testery 16. 12. 2026
+
+KIS-NASTENKA-01 / KIS-WIDGET-01 · Marek a vývoj KIS. Zadáno připravit předatelný návod pro správu, člena a oba widgety. Větev codex/kis-board-tester-guide-20261216 z 0990bf70, worktree kis-board-db. Ověřit postup proti vydané verzi, oprávnění, bezpečné pořadí nutné pro test přečtení, odkazy, tisk a způsob hlášení. Bez provozních zásahů, publikace a pošty. Lidské testy zůstávají otevřené.
+
+16. 12. 2026 · [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) připraven včetně PDF s formulářem a souboru KOLO 27. [Kontrola podkladů](verification/kis-combined-release-20261215/RESULTS.md#návod-pro-testery-nástěnky) PASS. Další krok je domluvit testovací soupisku, připravit oba telefony a vyhodnotit výsledky přihlášených testerů. Přejímka NOT RUN.

@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-16-KIS-BOARD-TEST
+
+Vývoj odlišuje zobrazení stavu přečtení podle vydaného klienta. Před otevřením detailu se kontrolují náhledy na všech telefonech téhož účtu. Android 0.1.1 nemá indikátor nově přidaný do zdrojů. Tuto odlišnost v [návodu](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) nehodnotíme jako selhání.
+
 ## D2026-12-16-KIS-BOARD-ACTIVE
 
 Technická aktivace na žádost vlastníka uzavřena. [Výsledek a meze ověření](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Původní zákaz zapnutí byl nahrazen souhlasem s aktivací pro testování. Odeslání skutečných zpráv agentem schváleno nebylo.
