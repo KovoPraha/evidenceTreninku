@@ -1,6 +1,6 @@
 # KIS-NASTENKA-01 — centrální klubová nástěnka (15. 12. 2026)
 
-**Technické vydání 15. 12. dokončeno.** [Protokol a otevřené kroky](verification/kis-combined-release-20261215/RESULTS.md#výsledek-nasazení-a-čtecí-kontroly). Stav přepínačů uvádí [CURRENT](CURRENT_STATE.md).
+**Technické vydání 15. 12. a [aktivace pro testování 16. 12.](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování) dokončeny.** [Protokol a otevřené kroky](verification/kis-combined-release-20261215/RESULTS.md#výsledek-nasazení-a-čtecí-kontroly). Stav přepínačů uvádí [CURRENT](CURRENT_STATE.md).
 
 ### Původní zadání a průběh
 
@@ -164,3 +164,5 @@ CI main a srovnání metadat PASS, spuštěn schválený workflow 49628554381. D
 [Oprava #632](https://github.com/KovoPraha/evidenceTreninku/pull/632), nasazení 49628554381 a postcheck 49629557385 PASS. Technické vydání dokončeno, uživatelská aktivace, pošta a přihlášená přejímka mimo rozsah. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 16. 12. 2026 · Vlastník schválil aktivaci pro testování. Připravuje se ruční chráněný workflow s možností vypnutí po samostatném pokynu. Výchozí aplikace d13bad8e, větev codex/kis-board-enable-20261216 z 9c1e0cbf ve worktree kis-board-db. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
+
+16. 12. 2026 · Technická aktivace schválená vlastníkem dokončena přes #634, kontrola zapnutí PASS. Další krok je přihlášené ověření správy a členského zobrazení vlastníkem a testery. Bez rozesílky a vytvoření zprávy v této etapě. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).

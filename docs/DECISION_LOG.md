@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-16-KIS-BOARD-ACTIVE
+
+Technická aktivace na žádost vlastníka uzavřena. [Výsledek a meze ověření](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Původní zákaz zapnutí byl nahrazen souhlasem s aktivací pro testování. Odeslání skutečných zpráv agentem schváleno nebylo.
+
 ## D2026-12-16-KIS-BOARD-ENABLE
 
 Vlastník schválil zapnutí [nástěnky](KIS_NASTENKA_2026-12-15.md) pro testování v KIS. Přepínač platí globálně podle existujících oprávnění. Měníme pouze konfiguraci hostingu, protože schéma a kód jsou nasazené. Bez vytváření oznámení a skutečné rozesílky. Přihlášená přejímka zůstává otevřená.

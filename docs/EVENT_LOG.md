@@ -2,6 +2,10 @@
 
 ## 16. 12. 2026 · KIS-NASTENKA-01
 
+16. 12. 2026 · Technická aktivace schválená vlastníkem dokončena přes #634, kontrola zapnutí PASS. Další krok je přihlášené ověření správy a členského zobrazení vlastníkem a testery. Bez rozesílky a vytvoření zprávy v této etapě. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
+
+## 16. 12. 2026 · KIS-NASTENKA-01
+
 16. 12. 2026 · Vlastník schválil aktivaci pro testování. Připravuje se ruční chráněný workflow s možností vypnutí po samostatném pokynu. Výchozí aplikace d13bad8e, větev codex/kis-board-enable-20261216 z 9c1e0cbf ve worktree kis-board-db. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 
 ## 15. 12. 2026 · KIS-NASTENKA-01
