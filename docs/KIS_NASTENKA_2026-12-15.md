@@ -162,3 +162,5 @@ Oprava #632 merged po 12/12 kontrolách na d13bad8e. Worktree kis-board-db, code
 CI main a srovnání metadat PASS, spuštěn schválený workflow 49628554381. Další krok je ověření výsledků a čtecí postcheck. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
 
 [Oprava #632](https://github.com/KovoPraha/evidenceTreninku/pull/632), nasazení 49628554381 a postcheck 49629557385 PASS. Technické vydání dokončeno, uživatelská aktivace, pošta a přihlášená přejímka mimo rozsah. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#obnova-vydání).
+
+16. 12. 2026 · Vlastník schválil aktivaci pro testování. Připravuje se ruční chráněný workflow s možností vypnutí po samostatném pokynu. Výchozí aplikace d13bad8e, větev codex/kis-board-enable-20261216 z 9c1e0cbf ve worktree kis-board-db. [Důkazy](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).

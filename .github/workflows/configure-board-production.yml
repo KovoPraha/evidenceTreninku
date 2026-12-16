@@ -1,0 +1,90 @@
+name: Přepnout nástěnku KIS na produkci
+
+on:
+  workflow_dispatch:
+    inputs:
+      potvrzeni:
+        description: 'ZAPNOUT-NASTENKU nebo VYPNOUT-NASTENKU'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkce-kis
+  cancel-in-progress: false
+
+env:
+  APP_HOST: ${{ vars.KIS_APP_HOST }}
+  DEPLOY_BASE: data/.kis-deploy
+  REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - name: Ověřit cíl a potvrzení
+        env:
+          POTVRZENI: ${{ inputs.potvrzeni }}
+        run: |
+          set -euo pipefail
+          [[ "$POTVRZENI" == ZAPNOUT-NASTENKU || "$POTVRZENI" == VYPNOUT-NASTENKU ]]
+          test "$APP_HOST" = 'kis.kovopraha.cz'
+          [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$REMOTE_DIR" != *..* ]] && [[ "$REMOTE_DIR" != /* ]]
+
+      - name: Stáhnout aktuální commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Připravit ověřené SSH spojení
+        env:
+          SSH_HOST_SECRET: ${{ secrets.SSH_HOST }}
+          SSH_PORT_SECRET: ${{ secrets.SSH_PORT }}
+          SSH_USER_SECRET: ${{ secrets.SSH_USER }}
+          SSH_KEY_SECRET: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS_SECRET: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST_SECRET SSH_USER_SECRET SSH_KEY_SECRET SSH_KNOWN_HOSTS_SECRET; do test -n "${!name}"; done
+          PORT="${SSH_PORT_SECRET:-22}"
+          [[ "$PORT" =~ ^[0-9]+$ ]] && [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ]
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY_SECRET" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS_SECRET" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+          if [ "$PORT" = 22 ]; then LOOKUP="$SSH_HOST_SECRET"; else LOOKUP="[$SSH_HOST_SECRET]:$PORT"; fi
+          ssh-keygen -F "$LOOKUP" -f ~/.ssh/known_hosts >/dev/null
+          echo "SSH_HOST=$SSH_HOST_SECRET" >> "$GITHUB_ENV"
+          echo "SSH_PORT=$PORT" >> "$GITHUB_ENV"
+          echo "SSH_USER=$SSH_USER_SECRET" >> "$GITHUB_ENV"
+
+      - name: Zálohovat konfiguraci při změně a ověřit nástěnku v novém procesu
+        env:
+          ACTION: ${{ inputs.potvrzeni }}
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          helper="$DEPLOY_BASE/board-flag-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php"
+          production_retry "${SSH[@]}" "set -eu; umask 077; test -s '$REMOTE_DIR/config.php'; mkdir -p '$DEPLOY_BASE' 'data/.kis-backups/config'; chmod 700 'data/.kis-backups/config'"
+          production_retry "${SCP[@]}" .github/scripts/board-flag.php "$SSH_USER@$SSH_HOST:$helper"
+          "${SSH[@]}" "php '$helper' '$REMOTE_DIR' '$ACTION' apply" > /tmp/board-apply.json
+          jq -e '.ok and .mode=="apply" and (.changed==.backup_verified)' /tmp/board-apply.json >/dev/null
+          jq -c '{mode,changed,backup_verified,enabled_at_read}' /tmp/board-apply.json
+          production_retry_capture "${SSH[@]}" "php '$helper' '$REMOTE_DIR' '$ACTION' verify" > /tmp/board-verify.json
+          jq -e --arg action "$ACTION" '.ok and .mode=="verify" and .changed==false and .enabled_at_read==($action=="ZAPNOUT-NASTENKU")' /tmp/board-verify.json >/dev/null
+          jq -c '{mode,enabled_at_read}' /tmp/board-verify.json
+
+      - name: Odstranit vlastní dočasný nástroj
+        if: always() && env.SSH_HOST != ''
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          production_retry "${SSH[@]}" "rm -f -- '$DEPLOY_BASE/board-flag-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php'"
