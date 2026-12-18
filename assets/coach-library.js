@@ -104,14 +104,37 @@
         changed();
         outline();
     }
+    function insertNodes(...nodes) {
+        if (!nodes.length) return;
+        restore();
+        const range = getSelection().getRangeAt(0);
+        if (!text.contains(range.commonAncestorContainer)) return;
+        range.deleteContents();
+        const fragment = document.createDocumentFragment();
+        fragment.append(...nodes);
+        range.insertNode(fragment);
+        range.setStartAfter(nodes[nodes.length - 1]);
+        range.collapse(true);
+        selection = range.cloneRange();
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        changed();
+        outline();
+    }
     function link(url, label) {
+        if (!/^coach_library\.php\?article=[1-9]\d*$/.test(url)) {
+            let parsed;
+            try { parsed = new URL(url); } catch { return; }
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return;
+            url = parsed.href;
+        }
         restore();
         if (!getSelection().isCollapsed) command('createLink', url);
         else {
             const anchor = document.createElement('a');
-            anchor.setAttribute('href', url);
+            anchor.href = url;
             anchor.textContent = label;
-            command('insertHTML', anchor.outerHTML);
+            insertNodes(anchor);
         }
     }
     find('toolbar').addEventListener('mousedown', e => e.preventDefault());
@@ -129,27 +152,17 @@
     text.addEventListener('paste', e => {
         e.preventDefault();
         const source = e.clipboardData.getData('text/html');
-        if (!source) return command('insertText', e.clipboardData.getData('text/plain'));
-        const template = document.createElement('template');
-        template.innerHTML = source;
+        const plain = () => command('insertText', e.clipboardData.getData('text/plain'));
         const clean = document.createElement('div');
-        function copy(node, dest) {
-            if (node.nodeType === 3) return dest.append(node.textContent);
-            if (node.nodeType !== 1 || ['style','script','iframe','object','svg','math','head'].includes(node.localName)) return;
-            let wrap = dest;
-            if (['p','div','br','strong','em','i','b','u','ol','ul','li','h2','h3','table','tr','th','td'].includes(node.localName)) {
-                wrap = document.createElement(node.localName);
-                dest.append(wrap);
-            }
-            if (node.localName === 'a' && /^https?:\/\//i.test(node.getAttribute('href'))) {
-                wrap = document.createElement('a');
-                wrap.href = node.getAttribute('href');
-                dest.append(wrap);
-            }
-            node.childNodes.forEach(child => copy(child, wrap));
-        }
-        template.content.childNodes.forEach(node => copy(node, clean));
-        command('insertHTML', clean.innerHTML);
+        if (!source || typeof clean.setHTML !== 'function') return plain();
+        try {
+            clean.setHTML(source, {sanitizer: {
+                elements: ['p','div','br','strong','em','i','b','u','ol','ul','li','h2','h3','table','tbody','tr','th','td'],
+                attributes: []
+            }});
+        } catch { return plain(); }
+        if (!clean.textContent.trim()) return plain();
+        insertNodes(...clean.childNodes);
     });
     find('template').addEventListener('change', e => {
         const parts = {
@@ -158,7 +171,13 @@
             drill: ['Cíl cvičení','Příprava','Provedení','Časté chyby']
         }[e.target.value];
         if (!parts) return;
-        text.insertAdjacentHTML('beforeend', parts.map(s => '<h2>' + s + '</h2><p><br></p>').join(''));
+        for (const title of parts) {
+            const heading = document.createElement('h2');
+            heading.textContent = title;
+            const paragraph = document.createElement('p');
+            paragraph.append(document.createElement('br'));
+            text.append(heading, paragraph);
+        }
         form.elements.namedItem('form').value = e.target.value;
         e.target.value = '';
         changed();
@@ -172,7 +191,11 @@
             img.alt = row.querySelector('[name^="altFile"]').value;
             const cap = document.createElement('figcaption');
             cap.textContent = row.querySelector('[name^="titleFile"]').value;
-            command('insertHTML', '<figure>' + img.outerHTML + cap.outerHTML + '</figure><p><br></p>');
+            const figure = document.createElement('figure');
+            figure.append(img, cap);
+            const paragraph = document.createElement('p');
+            paragraph.append(document.createElement('br'));
+            insertNodes(figure, paragraph);
         });
     }
     form.addEventListener('change', e => {
