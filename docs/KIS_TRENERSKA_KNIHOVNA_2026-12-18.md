@@ -415,3 +415,18 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 - PASS lokálně — 12 testů, 98 kontrol. Kontrola nepřímých účtů a duplicit, zachování skupin, zákaz druhého pověření, vypnutí statistik i při opakování. Přihlášená uživatelská přejímka zůstává otevřená.
 
 - PASS · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) po nasazení. Záloha, migrace, kontrola stávajících oprávnění a HTTP prošly. Import přeskočen. Anonymní vstup do knihovny vrací 302 na přihlášení a editorový JavaScript 200. Další krok je chráněná aktivace přes samostatný PR.
+
+### Výsledek pilotu 18. 12. 2026 ve 22.50 SEČ
+
+- PASS · [PR #638](https://github.com/KovoPraha/evidenceTreninku/pull/638) po 12/12 kontrolách sloučen do main jako 1be4bef1. Platí [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) z PR #637. Provozní nástroj běžel z main samostatně, bez dalšího nasazení aplikace.
+- PASS · Chráněná [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) na správném vydání ověřila migraci i soukromé úložiště. Přihlášení dodané vlastníkem odpovídalo právě jednomu aktivnímu trenérovi. Vzniklo první pověření a soukromá záloha konfigurace. Nový proces potvrdil zapnutí, jediné pověření cílového účtu, vypnutou evidenci otevření i času a prázdnou tabulku návštěv. Úklid dočasných nástrojů dokončen, dočasný vstup z production odstraněn a jeho nepřítomnost ověřena. Žádné články, zprávy ani skupiny se při aktivaci nevytvářely.
+- PASS · Po zapnutí vrátily katalog, správa trenérů, statistiky a nový článek bez přihlášení HTTP 302 na přihlášení. Obsah obou souborů CSS a JS knihovny na serveru se přesně shodoval s vydaným commitem.
+- Poznámka k ověření · Projektový PHPStan a styl v CI prošly. Samostatná lokální analýza jediného pomocného skriptu nerozpoznala funkci z připojeného souboru a označila nepoužitý návrat token_get_all. Volání s TOKEN_PARSE slouží k vyvolání výjimky při chybě syntaxe. Oba soubory byly při aktivaci použity spolu.
+- Doklad změny na větvi codex/kis-knihovna-pilot-doklad-20261218 ve worktree ep-kb-20261218. Přihlášené klubové testování provádí vlastník s vybranými trenéry.
+
+### První klubové ověření · NOT RUN
+
+1. V pozici Trenér otevřít Tréninky → Trenérská knihovna. Pověřený účet má v záhlaví Šéfredaktor, přístup do Správy trenérů a informaci o vypnutém měření ve Statistikách.
+2. Vybranému testerovi přidat Kroužek. Druhého ponechat pouze v Obecných. Ověřit, že běžný trenér nemá správu skupin ani statistiky.
+3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
+4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.

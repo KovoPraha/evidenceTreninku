@@ -2,6 +2,8 @@
 
 ## D2026-12-18-KIS-KNIHOVNA
 
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · První klubová přejímka probíhá se samostatným pověřením a bez sběru údajů o čtení. Úspěšné načtení konfigurace dokládá provozní stav, přihlášené scénáře hodnotí tester zvlášť.
+
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · Dočasný vstup jmenování v chráněném prostředí a kontrola proti skutečnému přihlášení chrání identitu vlastníka před zveřejněním a záměnou.
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · Pro první klubové testování vlastník povolil nasazení a jmenovité pověření svého účtu, oba druhy měření zůstávají vypnuté. Přihlašovací údaj nevkládat do veřejného repozitáře ani logu.
