@@ -2,7 +2,7 @@
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
-Po ověření 9f0b1f38 zpřísněno vkládání odkazů a schránky v editoru. Rozšířena zkouška úplného katalogu migrací o knihovnu. Doplněny přesné rozdíly schématu pro měření čtení v MariaDB. Anonymní kontrola PASS.
+Po 265ce06a sjednoceno vkládání odkazů a ověřeno oddělení obrázku od odkazu. Po ověření 9f0b1f38 zpřísněno vkládání odkazů a schránky v editoru. Rozšířena zkouška úplného katalogu migrací o knihovnu. Doplněny přesné rozdíly schématu pro měření čtení v MariaDB. Anonymní kontrola PASS.
 
 Push b7997218 do draft PR #637. Ověřen editor, kancelářské formáty, mobilní zobrazení a změna přístupu. Oprava HTML fragmentu po CI, cílená sada PASS. [Výsledky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#výsledky-implementace). Bez merge a nasazení.
 

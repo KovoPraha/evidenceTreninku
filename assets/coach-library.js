@@ -110,6 +110,19 @@
         const range = getSelection().getRangeAt(0);
         if (!text.contains(range.commonAncestorContainer)) return;
         range.deleteContents();
+        const container = range.startContainer;
+        const parent = container.nodeType === Node.ELEMENT_NODE ? container : container.parentElement;
+        const block = parent?.closest('p,h2,h3');
+        if (block && text.contains(block) && nodes.some(n => n.matches?.('figure,p,h2,h3,ul,ol,table,div'))) {
+            const tail = range.cloneRange();
+            tail.setEnd(block, block.childNodes.length);
+            const rest = document.createElement('p');
+            rest.append(tail.extractContents());
+            if (rest.textContent.trim() || rest.querySelector('img')) block.after(rest);
+            range.setStartAfter(block);
+            range.collapse(true);
+            if (!block.textContent.trim() && !block.querySelector('img')) block.remove();
+        }
         const fragment = document.createDocumentFragment();
         fragment.append(...nodes);
         range.insertNode(fragment);
@@ -129,13 +142,22 @@
             url = parsed.href;
         }
         restore();
-        if (!getSelection().isCollapsed) command('createLink', url);
-        else {
-            const anchor = document.createElement('a');
-            anchor.href = url;
-            anchor.textContent = label;
-            insertNodes(anchor);
+        if (getSelection().isCollapsed) {
+            const caption = document.createTextNode(label || url);
+            insertNodes(caption);
+            if (!text.contains(caption)) return;
+            selection = document.createRange();
+            selection.selectNodeContents(caption);
         }
+        command('createLink', url);
+        const end = getSelection().getRangeAt(0).endContainer;
+        const linkNode = (end.nodeType === Node.ELEMENT_NODE ? end : end.parentElement)?.closest('a');
+        if (linkNode && text.contains(linkNode)) {
+            selection = document.createRange();
+            selection.setStartAfter(linkNode);
+            selection.collapse(true);
+            restore();
+        } else getSelection().collapseToEnd();
     }
     find('toolbar').addEventListener('mousedown', e => e.preventDefault());
     find('toolbar').addEventListener('click', e => {
@@ -237,7 +259,10 @@
         target.selectedIndex = target.options.length > 1 ? 1 : 0;
     });
     find('link').addEventListener('click', () => {
-        if (target.value) link('coach_library.php?article=' + target.value, target.selectedOptions[0].text.split(' · ').slice(1).join(' · '));
+        const article = Number(target.value);
+        if (Number.isSafeInteger(article) && article > 0) {
+            link('coach_library.php?article=' + article, target.selectedOptions[0].text.split(' · ').slice(1).join(' · '));
+        }
     });
     const related = find('related');
     function order(li) {
