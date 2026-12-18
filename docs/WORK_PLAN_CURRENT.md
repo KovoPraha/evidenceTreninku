@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-01 — trenérská knihovna
+
+Marek a vývoj KIS · KONCEPT · [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · `codex/kis-trenerska-knihovna-20261218` / `ep-kb-20261218`. Připraven návrh společného katalogu osnov, soukromých konceptů a skupinového vydávání. Otevřené předání redakci, filtry a DOC/XLS. Bez realizace.
+
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
 Marek / vývoj KIS · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Plán](KIS_NASTENKA_2026-12-15.md), [výsledek](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování). Worktree kis-board-db, codex/kis-board-tester-guide-20261216 z 0990bf70.

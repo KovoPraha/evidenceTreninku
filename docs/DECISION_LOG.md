@@ -1,5 +1,13 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-18-KIS-KNIHOVNA
+
+Vlastník žádá pouze návrh [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md). Vývoj k diskusi doporučuje vlastní knihovnu v KIS s výslovným přístupem. Zprávy nástěnky mají jiné příjemce a životní cyklus. Volba je KONCEPT, realizace ani přenos obsahu nejsou schválené.
+
+Vlastník upřesnil samostatné skupiny trenérů s možností omezit publikum každého článku a společnou redakci. Každý pověřený vydavatel může upravit a vydat i cizí článek. Tím odpadá odvozování přístupu od soupisek i omezení redakčních změn na autora. Pozdější upřesnění níže omezuje rozsah společné redakce.
+
+Vlastník následně výslovně žádá společný přehled všech vydaných názvů a generovaných osnov pro členy knihovny. Trenér tak zjistí, že existuje materiál pro jinou skupinu. Plné znění je omezené. Každý zapojený trenér může publikovat pro vlastní skupinu, koncept je soukromý. Právo šéfredaktora je samostatné, protože správci systému nemají mít automatický přístup k metodice. Správce jej smí přidělit osobě určené vlastníkem.
+
 ## D2026-12-16-KIS-BOARD-TEST
 
 Vývoj odlišuje zobrazení stavu přečtení podle vydaného klienta. Před otevřením detailu se kontrolují náhledy na všech telefonech téhož účtu. Android 0.1.1 nemá indikátor nově přidaný do zdrojů. Tuto odlišnost v [návodu](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) nehodnotíme jako selhání.

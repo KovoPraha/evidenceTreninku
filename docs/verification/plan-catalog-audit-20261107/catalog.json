@@ -4,6 +4,17 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-kis-knihovna-20261218",
+      "path": "docs/KIS_TRENERSKA_KNIHOVNA_2026-12-18.md",
+      "title": "Trenérská knihovna",
+      "primary": true,
+      "role": "concept",
+      "status": "CONCEPT",
+      "registry": "KIS-KNIHOVNA-01",
+      "disposition": "Návrh interní redakce pro vybrané trenéry, k diskusi s vlastníkem.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-nastenka-tester-20261216",
       "path": "docs/TESTER_KIS_NASTENKA_2026-12-16.md",
       "title": "Nástěnka KIS a widgety pro iOS a Android",

@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+## 18. 12. 2026 · KIS-KNIHOVNA-01
+
+Doplněn požadavek na společný katalog s osnovami, vlastní tvorbu trenérů, soukromí konceptů a oddělení role šéfredaktora od správce systému.
+
+Vlastník zvolil samostatné skupiny čtenářů, cílení jednotlivých článků a společnou redakci. [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna).
+
+Zahájeno plánování [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) pro vybrané trenéry na žádost vlastníka. Bez zásahu do aplikace.
+
 ## 16. 12. 2026 · KIS-NASTENKA-01 a KIS-WIDGET-01 · Podklady k přejímce
 
 [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) a zkušební příloha připraveny. Formulář ověřen na zkušební kopii. Bez změny produkce a bez rozesílky. Přihlášená přejímka a fyzické telefony NOT RUN. [Výsledky](verification/kis-combined-release-20261215/RESULTS.md#návod-pro-testery-nástěnky).
