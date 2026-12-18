@@ -17,6 +17,7 @@ autorizace implementace. P01–P14 a konkrétní PR nadále řídí společný r
 
 | ID | Soubor | Stav / registr | Dispozice a důkaz |
 | --- | --- | --- | --- |
+| PL-kis-knihovna-20261218 | [Trenérská knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) | PARTIAL / KIS-KNIHOVNA-01 | Implementace knihovny pro trenéry, před pilotem. |
 | PL-kis-nastenka-20261215 | [KIS nástěnka a oznámení](KIS_NASTENKA_2026-12-15.md) | PARTIAL / KIS-NASTENKA-01 | Implementační řez, 42 izolovaných kontrol + 24 regresí PASS; další ověření otevřené. |
 | PL-kis-multi-subject-20261215 | [KIS — více subjektů](KIS_MULTI_SUBJECT_2026-12-15.md) | IN_PROGRESS / KIS-MULTI-SUBJECT-01 | E1/E2 kód, SQLite a MariaDB smoke PASS; UI a pilot otevřeny. |
 | PL-kis-admin-ux-20261213 | [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md) | IN_PROGRESS / KIS-ADMIN-UX-01 | Návrh názvů, [záložky](verification/kis-admin-ux-20261213/zalozky.html) a [pozice](verification/kis-admin-ux-20261213/pozice.md). Schváleno k realizaci a vydání. |

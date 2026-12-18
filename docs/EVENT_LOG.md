@@ -1,5 +1,29 @@
 # Deník událostí projektu
 
+## 18. 12. 2026 · KIS-KNIHOVNA-01
+
+Po 265ce06a sjednoceno vkládání odkazů a ověřeno oddělení obrázku od odkazu. Po ověření 9f0b1f38 zpřísněno vkládání odkazů a schránky v editoru. Rozšířena zkouška úplného katalogu migrací o knihovnu. Doplněny přesné rozdíly schématu pro měření čtení v MariaDB. Anonymní kontrola PASS.
+
+Push b7997218 do draft PR #637. Ověřen editor, kancelářské formáty, mobilní zobrazení a změna přístupu. Oprava HTML fragmentu po CI, cílená sada PASS. [Výsledky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#výsledky-implementace). Bez merge a nasazení.
+
+Implementace v1 ve worktree. První průchod MariaDB a Chrome s testovacími trenéry prošel, stejně jako 5 testů PHPUnit. Audit závislostí opraven v 2029fb44.
+
+Vlastník zadal kompletní první verzi. Vývoj pokračuje v PR #637 po koncepční části 955a2260.
+
+Vlastník potvrdil ruční zařazování mimo Obecné, pevná označení a disciplíny. Doplněno povýšení článku, filtr, informace o přístupu a návrh statistik bez potvrzování přečtení. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-označení-a-statistik-18-12-2026) PASS, sběr údajů a implementace NOT RUN.
+
+[Revize přístupů](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přístupy-a-správa-trenérů) doplněna do PR #637. Každý trenér čte a publikuje v Obecných. Další skupiny bez dědění spravuje pouze jmenovaný šéfredaktor. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-skupin-a-přepínání-18-12-2026) PASS, bez změn účtů a blogu.
+
+Vlastník upřesnil práci trenérů výhradně v prohlížeči a viditelnost návrhů. Aktualizován [návrh editoru, rolí a etap](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#vizuální-editor-v-prohlížeči). Soukromý koncept vidí autor a šéfredaktor. Vstup z chatu pouze pro vlastníka později. Kontrola dokumentace a samostatná ukázka editoru na čtyřech šířkách PASS. Audit závislostí FAIL před testy PHP, viz [výsledky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-editoru-a-oprávnění-18-12-2026).
+
+Předán [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) s návrhem, ukázkou použití a scénáři přejímky. Kontroly dokumentace PASS. Bez merge, změny aplikace či provozu.
+
+Doplněn požadavek na společný katalog s osnovami, vlastní tvorbu trenérů, soukromí konceptů a oddělení role šéfredaktora od správce systému.
+
+Vlastník zvolil samostatné skupiny čtenářů, cílení jednotlivých článků a společnou redakci. [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna).
+
+Zahájeno plánování [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) pro vybrané trenéry na žádost vlastníka. Bez zásahu do aplikace.
+
 ## 16. 12. 2026 · KIS-NASTENKA-01 a KIS-WIDGET-01 · Podklady k přejímce
 
 [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) a zkušební příloha připraveny. Formulář ověřen na zkušební kopii. Bez změny produkce a bez rozesílky. Přihlášená přejímka a fyzické telefony NOT RUN. [Výsledky](verification/kis-combined-release-20261215/RESULTS.md#návod-pro-testery-nástěnky).

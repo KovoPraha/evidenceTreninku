@@ -483,6 +483,7 @@ const EVIDENCE_TABLES = [
     'announcement_board_dispatch',
     'announcement_board_audit',
     'announcement_board_attachments',
+    'kb_access', 'kb_articles', 'kb_versions', 'kb_audit', 'kb_visits',
     'kis_widget_devices',
     'payments',
     'password_reset_tokens',

@@ -204,6 +204,7 @@ final class AuthSecurityMigrationTest extends TestCase
                 '20261215135959_announcement_unsigned_keys',
                 '20261215140000_kis_announcement_board',
                 '20261215180000_club_subject_memberships',
+                '20261218210000_coach_library',
             ],
             array_keys($catalog)
         );
@@ -216,6 +217,9 @@ final class AuthSecurityMigrationTest extends TestCase
         self::assertTrue($this->tableExists($pdo, 'training_rsvps'));
         self::assertTrue($this->tableExists($pdo, 'training_rsvp_events'));
         self::assertTrue($this->tableExists($pdo, 'training_plan_coaches'));
+        foreach (['kb_access', 'kb_articles', 'kb_versions', 'kb_audit', 'kb_visits'] as $table) {
+            self::assertTrue($this->tableExists($pdo, $table), $table);
+        }
         self::assertTrue($this->indexExists($pdo, 'idx_training_plan_coaches_trainer'));
         self::assertTrue($this->tableExists($pdo, 'email_log'));
         self::assertTrue($this->tableExists($pdo, 'public_profile_access_tokens'));

@@ -28,6 +28,12 @@ $jeLokalne = PHP_OS_FAMILY === 'Windows'
 
 define('JE_LOKALNE', $jeLokalne);
 
+// Trenérská knihovna až po migraci a nastavení privátního úložiště.
+// Měření vyžaduje samostatné rozhodnutí a denní php bin/coach-library.php --purge.
+define('KIS_LIBRARY', getenv('KIS_LIBRARY') === '1');
+define('KIS_LIBRARY_STATS', getenv('KIS_LIBRARY_STATS') === '1');
+define('KIS_LIBRARY_TIME', getenv('KIS_LIBRARY_TIME') === '1');
+
 // Jediny duveryhodny zaklad pro odkazy v e-mailech a notifikacich.
 // Hodnota z HTTP Host se z bezpecnostnich duvodu nepouziva.
 // Pro Stripe je APP_BASE_URL povinne a na produkci musi byt platna https:// URL

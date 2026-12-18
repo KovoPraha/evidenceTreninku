@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__.'/includes/init.php';
+require_once __DIR__.'/csrf_helper.php';
+require_once __DIR__.'/includes/library/editor.php';
+require_once __DIR__.'/includes/library/admin.php';
+
+header('Cache-Control: no-store, private');
+header('Referrer-Policy: no-referrer');
+if (!isset($_SESSION['trener_id'])) {
+    header('Location: login.php', true, 302);
+    exit;
+}
+if (!kbEnabled()) {
+    http_response_code(404);
+    exit;
+}
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    http_response_code(503);
+    exit;
+}
+$libraryPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+$libraryJson = $libraryPost && ($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json';
+$kbBuffer = ob_get_level();
+try {
+    $kbUser = kbActor($pdo);
+    if ($libraryPost) {
+        kbCheck(csrf_verify((string)($_POST['csrf_token'] ?? '')), 'Formulář vypršel nebo jsou přílohy příliš velké. Zkontrolujte velikost a přihlášení.');
+        $action = $_POST['action'] ?? '';
+        if ($action === 'visit') {
+            kbVisit($pdo, (int)($_POST['version'] ?? 0), (int)($_POST['seconds'] ?? 0));
+            http_response_code(204);
+            exit;
+        }
+        if ($action === 'groups') {
+            kbAssign($pdo, (int)($_POST['trainer'] ?? 0), (int)($_POST['revision'] ?? -1), null, (array)($_POST['groups'] ?? []));
+            $dest = 'tab=coaches';
+            $_SESSION['kb_message'] = 'Skupiny byly aktualizovány.';
+        } else {
+            $dest = kbWrite($pdo, $_POST, $_FILES['uploads'] ?? []);
+            $_SESSION['kb_message'] = match ($action) {
+                'publish' => 'Článek byl vydán.',
+                'promote' => 'Vydání získalo označení Klubová metodika.',
+                'archive' => 'Článek je v archivu.',
+                'discard' => 'Koncept byl zahozen.',
+                default => 'Koncept je uložený.',
+            };
+        }
+        if ($libraryJson) {
+            header('Content-Type: application/json');
+            echo kbJson(['url' => 'coach_library.php?'.$dest]);
+        } else {
+            header('Location: coach_library.php?'.$dest, true, 303);
+        }
+        exit;
+    }
+    if (isset($_GET['file'])) {
+        kbSendFile(kbAccessibleVersion($pdo, $kbUser, (int)($_GET['version'] ?? 0)), (string)$_GET['file']);
+    }
+    $kbTab = $_GET['tab'] ?? 'index';
+    $kbTabs = ['index' => 'Katalog','drafts' => $kbUser['chief'] ? 'Koncepty' : 'Moje koncepty'];
+    if ($kbUser['chief']) {
+        $kbTabs += ['coaches' => 'Správa trenérů','archive' => 'Archiv','stats' => 'Statistiky'];
+    }
+    kbCheck(isset($kbTabs[$kbTab]));
+    $kbCatalog = kbCatalog($pdo, $kbUser);
+    ob_start();
+    if (isset($_GET['edit'])) {
+        $kbDraft = $_GET['edit'] === 'new' ? null : kbAccessibleVersion($pdo, $kbUser, (int)$_GET['edit']);
+        kbCheck(!$kbDraft || (!$kbDraft['published'] && $kbDraft['owner'] === (int)$kbUser['id']));
+        kbEditor($kbUser, $kbDraft, $kbCatalog);
+    } elseif (isset($_GET['article']) || isset($_GET['version'])) {
+        $kbPreview = isset($_GET['version']);
+        $kbItem = $kbPreview ? kbAccessibleVersion($pdo, $kbUser, (int)$_GET['version']) : ($kbCatalog[(int)$_GET['article']] ?? null);
+        kbCheck((bool)$kbItem);
+        kbRead($pdo, $kbUser, $kbItem, $kbCatalog, $kbPreview);
+    } elseif ($kbTab === 'coaches') {
+        kbRoster($pdo, $kbUser, $_GET);
+    } elseif ($kbTab === 'stats') {
+        kbStatistics($pdo, $_GET);
+    } elseif ($kbTab === 'drafts' || $kbTab === 'archive') {
+        $kbRows = $kbTab === 'drafts' ? kbDrafts($pdo, $kbUser) : kbCatalog($pdo, $kbUser, true);
+        echo '<h2>'.$kbTabs[$kbTab].' · '.count($kbRows).'</h2>';
+        foreach ($kbRows as $row) {
+            echo '<article class="kb-box">'.($row['published'] ? kbBadge($row['method']) : 'Soukromý koncept');
+            echo '<h3><a href="?version='.$row['id'].'">'.kbH($row['title'] ?: 'Bez názvu').'</a></h3>';
+            echo kbH($row['editor']).' · '.date('j. n. Y H:i', $row['modified']);
+            if (!$row['published'] && $row['owner'] === (int)$kbUser['id']) {
+                echo ' · <a href="?edit='.$row['id'].'">Pokračovat v psaní</a>';
+            }
+            echo '</article>';
+        }
+    } else {
+        kbIndex($kbCatalog, $kbUser, $_GET);
+    }
+    $kbHtml = ob_get_clean();
+} catch (Throwable $e) {
+    while (ob_get_level() > $kbBuffer) {
+        ob_end_clean();
+    }
+    $expected = $e instanceof DomainException || $e instanceof SecureUploadException;
+    if (!$expected) {
+        error_log('KIS library error '.get_class($e).' in '.basename($e->getFile()).':'.$e->getLine());
+    }
+    $message = $expected ? $e->getMessage() : 'Knihovna není dostupná. Zkuste to znovu za chvíli.';
+    http_response_code($expected ? 403 : 500);
+    if ($libraryJson) {
+        header('Content-Type: application/json');
+        echo kbJson(['error' => $message]);
+    } else {
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<p>'.kbH($message).'</p><a href="coach_library.php">Trenérská knihovna</a>';
+    }
+    exit;
+}
+?>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trenérská knihovna · KIS</title>
+<link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/coach-library.css">
+<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js"></script>
+</head>
+<body class="bg-light">
+<?php require __DIR__.'/hlavicka.php'; ?>
+<main id="kb">
+<header class="kb-row kb-between"><div><div class="kb-eyebrow">KIS · <?= $kbUser['chief'] ? 'Šéfredaktor' : 'Trenér' ?></div>
+<h1><a href="coach_library.php">Trenérská knihovna</a></h1></div>
+<a class="btn btn-primary" href="?edit=new">+ Napsat článek</a></header>
+<nav class="kb-row kb-tabs"><?php foreach ($kbTabs as $key => $label): ?>
+<a href="?tab=<?= $key ?>" <?= $key === $kbTab ? 'aria-current="page"' : '' ?>><?= $label ?></a>
+<?php endforeach; ?></nav>
+<?php if (kbFlag('KIS_LIBRARY_STATS')): ?>
+<p class="kb-muted">Šéfredaktor vidí, kdo otevřel plné znění cizího článku<?= kbFlag('KIS_LIBRARY_TIME') ? ' a odhad aktivního času' : '' ?>. Údaje uchováváme až 90 dní.</p>
+<?php endif; ?>
+<?php if (!empty($_SESSION['kb_message'])): ?><p class="kb-notice" role="status"><?= kbH($_SESSION['kb_message']) ?></p><?php unset($_SESSION['kb_message']); endif; ?>
+<?= $kbHtml ?>
+</main>
+</body></html>

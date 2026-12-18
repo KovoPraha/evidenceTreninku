@@ -1,0 +1,407 @@
+# KIS-KNIHOVNA-01 · Trenérská knihovna
+
+**V1 K REVIZI · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
+
+Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Přenos podkladů, změny reálných účtů, aktivace a provozní pilot zůstávají mimo zadání.
+
+**Revize zadání 18. 12.** Trenér obslouží celý článek ve vizuálním editoru KIS. Koncept vidí pouze autor a šéfredaktor. Založení z vlákna se týká výhradně Marka a je oddělené od první verze.
+
+**Revize přístupů a obsahu 18. 12.** Jen Obecné je automatické. Další skupiny přiřazuje ručně šéfredaktor. [Přístupy](#přístupy-a-správa-trenérů) · [Pevné označení vydání](#článek-trenéra-a-klubová-metodika) · [Návrh statistik](#statistiky-využití-pro-šéfredaktora). Reálný sběr dat není součástí plánování.
+
+## Jaký problém řešíme
+
+Trenér přijde před kroužkem na hřiště. Má mladší žáky, kola a pár kuželů. Potřebuje rychle vybrat cvičení, podívat se na nákres a vědět, čeho si při provedení všímat. Vedoucí chce tentýž postup popsat jednou, v dalších lekcích na něj odkazovat a průběžně ho zlepšovat.
+
+Doporučuji položku **Trenérská knihovna** v menu Trenér → Moje práce. „Znalostní databáze“ vystihuje rozsah. Každé vydání se označí jako Článek trenéra nebo Klubová metodika. Knihovna pojme i vzorovou lekci, organizační pokyn nebo tabulku pomůcek. Zpočátku stačí jeden typ záznamu, článek s volitelnými soubory. Každý soubor tak dostane vysvětlení, autora a publikum.
+
+### Co určil vlastník
+
+- Všichni současní i noví trenéři čtou a vydávají v **Obecných** a vidí katalog všech vydaných článků. U článku mimo své skupiny vidí pouze označení, název, osnovu a informaci o chybějícím oprávnění. Kroužek, Závodní tým mladší, Závodní tým starší a High Level Performance jsou samostatné skupiny bez dědění přístupu.
+- Každý zapojený trenér může psát, ukládat koncepty a publikovat ve své skupině. **Koncept vidí jen jeho autor a šéfredaktor.** Toto pravidlo platí i pro obrázky, přílohy a dosud nevydané změny.
+- **Šéfredaktorem** má být Marek, případně další člověk, kterého určí. Správce systému může toto pověření přidělit. Samotné přepnutí pozice je nikdy neudělí. Správu trenérů knihovny má výhradně šéfredaktor, včetně jmenovitého přiřazení High Level Performance.
+- Hlavní cestou je kompletní WYSIWYG editor v prohlížeči včetně názvu, štítků, kategorií, souborů, odkazů a publika. Pouze Marek má mít později i možnost založit koncept z vlákna ChatGPT.
+- Více disciplín i věkových kategorií na článek, ruční odkazy, automatické návrhy podobných článků, dokumenty a obrázky přímo v textu. Automatické štítky a další členění jsou k diskusi.
+- Šéfredaktor vydává Klubovou metodiku a může na ni povýšit Článek trenéra. Každé vydání má označení viditelné už v seznamu a dostupné jako filtr.
+- Bez komentářů, hodnocení a potvrzení přečtení. Pro šéfredaktora navrhnout jmenovitý přehled otevření článků, případně odhad času. High Level Performance a kód pro blog mají nyní nízkou prioritu.
+
+Následující technické provedení, návrhy rozšíření a ilustrační příklady jsou k diskusi. Žádné skutečné účty jsme nezařadili.
+
+## Co uvidí trenér
+
+**Knihovna.** Výchozí seznam zahrnuje všechna aktuální vydání včetně zamčených. Každý řádek začíná označením „Článek trenéra“ nebo „Klubová metodika“. Odemčený řádek obsahuje název, jednu větu o použití, určení a typ přílohy. U ostatních jen označení, název, zámek a „Pouze osnova“. Nahoře hledání a filtry Označení, Disciplína a Věková kategorie. Další filtry otevřou formu a štítky. Na mobilu se filtry zalomí. Návrat z detailu zachová výběr a místo v seznamu. Prázdný výsledek nabídne zrušení filtrů.
+
+**Celý článek.** Označení, titulek, stručné použití, určení, autor a datum poslední vydané změny. Následuje rozbalovací osnova s odkazy na kapitoly, vlastní text s obrázky a popisky, pojmenované soubory s typem a velikostí, ruční odkazy „Autor doporučuje“ a „Podobné články“. Zkopírovaná adresa vede po přihlášení na aktuální povolenou podobu článku.
+
+**Pouze osnova.** Trenér kroužků otevře „První trénink na dráze“. Uvidí přesně tento obsah.
+
+> **Klubová metodika · První trénink na dráze**
+>
+> 1. Seznámení s velodromem
+> 2. Rozdělení jezdců do skupin
+> 3. První jízda na dráhovém kole
+> 4. Společné vyhodnocení
+>
+> K plnému textu a přílohám tohoto článku nemáte přístup. Pokud je potřebujete k trénování, požádejte šéfredaktora o rozšíření přístupu.
+
+Stejnou informaci zobrazit u přehledu vlastních skupin. Stačí text bez formuláře, automatické žádosti či odesílání zprávy.
+
+Osnova vznikne automaticky ze skutečných nadpisů druhé a třetí úrovně v pořadí textu. Při každém uložení se přepočte v soukromém náhledu. Zachovat jen text nadpisů a jejich pořadí, odstranit odkazy, obrázky, skryté poznámky a formátování. Před vydáním vyžadovat alespoň jeden smysluplný nadpis i u krátkého textu. Pokud nadpisy chybějí, editor nabídne označení odstavce jako nadpisu. Žádné automatické výpisky z odstavců. Náhled „Co uvidí ostatní trenéři“ umožní zkontrolovat, že už samotné nadpisy neprozrazují citlivé údaje. Vydaná osnova se nemění až do vydání nové verze.
+
+Přirovnání k prémiovému přístupu u Rikyho se týká způsobu zobrazení. Přístup přiděluje klub podle skupin, bez plateb a předplatného.
+
+**Moje články.** Každý zapojený trenér má akci Nový článek, vlastní koncepty a vydané články. Šéfredaktor má navíc přehled všech konceptů s filtrem autora. Trenér může přímo v KIS otevřít rozepsaný článek, upravit ho, uložit, zobrazit oba náhledy a vydat.
+
+### Příklad jednoho článku
+
+| Pole | Ilustrační obsah |
+| --- | --- |
+| Název a označení | Kam se dívat v zatáčce · Článek trenéra |
+| Forma | Cvičení |
+| Použití | Krátké stanoviště pro nácvik pohledu k výjezdu. |
+| Disciplíny a věk | MTB, silnice · přípravka, mladší žáci |
+| Štítky | zatáčení, pohled, práce s kužely |
+| Přístup | Kroužek. Šéfredaktor může přidat Závodní tým mladší ke stejnému článku. |
+| V těle | Cíl, pomůcky, postup, nákres stanoviště, co sledovat, snadnější a těžší varianta |
+| Ke stažení | Plánek stanoviště v PDF a volitelně rozpis skupin v Excelu |
+| Autor doporučuje | Jak učit děti pracovat s pohledem |
+| Podobné články | Dvě branky, jeden výjezd, pokud jej čtenář smí číst celý. |
+
+**Jak z článků vznikne metodika.** První rozcestník „První čtyři lekce kroužku“ je obyčejný článek s očíslovanými odkazy. U každé lekce je cílem jedna dovednost, odkaz na cvičení a poznámka, podle čeho poznat, že skupina může pokračovat. Tentýž článek o zatáčce může být součástí výuky MTB i silnice. Úprava se projeví v obou cestách. Pořadí výuky určí trenér, automatika nabídne další náměty.
+
+Pro začátek stačí nabídnout dvě nepovinné osnovy jako předvyplněný text.
+
+- **Cvičení** — cíl, pro koho, čas a pomůcky, rozestavení, postup, co sledovat, typická chyba, zjednodušení a ztížení.
+- **Lekce** — cíl lekce, časový plán, odkazy na cvičení v pořadí, varianta pro jiný počet dětí, krátké vyhodnocení.
+
+Metodický text, tabulka nebo pokyn může začít prázdnou stránkou. Každá nová kolonka znamená práci při vydávání. Čas, prostor a pomůcky bych změnil na filtry teprve podle skutečného hledání trenérů.
+
+## Přístupy a správa trenérů
+
+### Rozhodnutí vlastníka
+
+Každý stávající i nový trenér má automaticky **Obecné**, může tam číst i samostatně vydávat a vidí katalog všech vydaných článků. Vedle Obecných jsou čtyři samostatné skupiny. Příslušnost k jedné nedává práva v jiné. Trenér může patřit do více skupin. High Level Performance je výběrová skupina s vlastním obsahem. Označení nejvyšší úrovně nezavádí dědění oprávnění.
+
+| Kdo je přihlášen | Obecné | Kroužek | Závodní tým mladší | Závodní tým starší | High Level Performance |
+| --- | --- | --- | --- | --- | --- |
+| Nový trenér bez dalšího zařazení | Plné | Osnova | Osnova | Osnova | Osnova |
+| Trenér kroužku | Plné | Plné | Osnova | Osnova | Osnova |
+| Trenér mladšího týmu | Plné | Osnova | Plné | Osnova | Osnova |
+| Trenér staršího týmu | Plné | Osnova | Osnova | Plné | Osnova |
+| Trenér kroužku a staršího týmu | Plné | Plné | Osnova | Plné | Osnova |
+| Pouze High Level Performance | Plné | Osnova | Osnova | Osnova | Plné |
+| Šéfredaktor | Plné | Plné | Plné | Plné | Plné |
+
+„Plné“ znamená čtení vydaného článku včetně souborů a možnost vydat vlastní článek pro uvedené publikum. „Osnova“ znamená pouze označení, vydaný název, kapitoly a upozornění na omezený přístup. Práva k úpravě cizí práce z tabulky neplynou. Koncept je dostupný jen autorovi a výslovně pověřenému šéfredaktorovi. Kód pro blog má samostatné pravidlo.
+
+**Jednoduché pravidlo vydání.** V editoru je zvlášť „Koho trénujeme“ (věk, disciplíny) a „Kdo může číst celý článek“ (publikum). Článek o přípravce může být určen jen trenérům závodního týmu. Článek o dráze může být v Obecných. Věk, disciplína, štítky ani úroveň odbornosti nemění práva.
+
+- Autor zvolí **Obecné – všichni trenéři** nebo jednu svoji přidělenou skupinu. Šéfredaktor může cílit jeden text na více skupin, např. oba závodní týmy. Plný přístup stačí přes jednu z cílových skupin. Obecné je samostatná volba a nelze ji kombinovat s omezením. Nikdy automaticky nenahradí prázdné nebo ztracené publikum.
+- Před vydáním výslovně ukázat publikum. Přesun z omezené skupiny do Obecných vyžaduje potvrzení, že se zpřístupní také všechny přílohy. Jde o potvrzení vydávajícího trenéra, bez dalšího schvalování šéfredaktorem. Volba příkladu „Vydat všem trenérům“ má být viditelně odlišná od „Vydat pro Kroužek“.
+- Přidáním do skupiny se zpřístupní i její starší vydání. Odebrání poslední nadstavbové skupiny ponechá Obecné a osnovy. Při dalším požadavku se znovu ověří práva i pro přímé odkazy, obrázky, přílohy a již otevřený editor. Již získané kopie tím zneplatnit nelze.
+- Při ztrátě skupiny zablokovat vydání do původního cíle. U rozpracované opravy dřívějšího skupinového vydání odepřít další přístup k převzatému chráněnému obsahu bez plného oprávnění. Zachovat práci pro šéfredaktora a nešířit ji automaticky. Vlastní dosud nevydaný původní text může aktivní autor dál připravovat. Opuštěnému vydanému textu lze změnit správu při zachování původního autorství.
+
+### Administrace přímo v knihovně
+
+**Trenérská knihovna → Správa trenérů** je samostatná obrazovka dostupná pouze šéfredaktorovi. Vystačí jeden vyhledávatelný seznam současných trenérů. Skupiny se spravují na řádku nebo v detailu na telefonu. Ukázka stavu bez skutečných jmen:
+
+| Trenér | Obecné | Kroužek | Mladší | Starší | High Level Performance |
+| --- | --- | --- | --- | --- | --- |
+| Nový trenér | Automaticky | — | — | — | — |
+| Trenér dvou programů | Automaticky | Ano | Ano | — | — |
+| Specialista | Automaticky | — | — | Ano | Ano |
+
+1. Existující účty použít přímo. Obecné je viditelné jako automatické a nelze je odškrtnout. Při vzniku trenéra se nic nekopíruje a nečeká se na noční úlohu. Šéfredaktor vidí filtr „Jen Obecné“, který usnadní kontrolu nových trenérů.
+2. Šéfredaktor zaškrtne nebo odebere konkrétní skupiny. Před uložením uvidí změnu, po uložení skutečný stav. High Level Performance přiděluje výhradně jmenovitě. Bez převzetí z hromadné volby, úrovně účtu nebo tréninkového plánu. Přiřazení určují plné čtení i cíle vlastního vydání.
+3. Zaznamenat kdo, co, komu a kdy změnil. Při souběhu zabránit přepsání novější změny. Volitelný konec platnosti je užitečný pro dočasnou výpomoc. Při odchodu z oddílu nebo odebrání pozice ukončit účinnost dalších oprávnění. Při návratu ověřit stará pověření, automaticky obnovit jen Obecné.
+4. Správa knihovny nedává právo založit pracovní účet, měnit jeho heslo, zasahovat do soupisek ani otevřít karty dětí. Ostatní trenéři vidí vlastní přístupy a vysvětlení, proč se jim zobrazuje jen osnova, bez seznamu členů cizí skupiny.
+
+### Šéfredaktor mimo přepínač pracovních pozic
+
+Ve [stávajícím registru](../includes/staff_workspaces.php) nabízí `staffAvailablePositions()` superadministrátorovi všechny registrované pracovní pozice. [Horní menu](../hlavicka.php), [přepnutí](../prepnout_pracovni_pozici.php) a obnova relace s tímto modelem počítají. Pouhé přidání pozice do registru by tedy odporovalo zadání.
+
+- **Šéfredaktor je výslovné pověření konkrétního pracovního účtu v knihovně.** Nezařazovat do `staffPositionDefinitions()`, seznamu přepínatelných pozic, kompatibilních balíčků, ani do výjimek pro superadministrátora. Pověřený trenér dostane v knihovně přímo správu trenérů a přehled konceptů bez přepínání na novou pozici.
+- Běžný přístup vyžaduje aktivní pracovní účet, skutečný řádek `staff_user_positions` s `position_code='coach'` a práci v kontextu Trenér. Kontrola přímo v databázi, bez náhradního oprávnění z hodnoty role, přepínače nebo pouhé existence účtu v `treneri`. Selhání ověření nesmí otevřít obsah. Pro správu, statistiky, povyšování a čtení cizích konceptů je navíc nutné platné jmenovité pověření šéfredaktora. Ověřit i v každé pomocné cestě a uvnitř zápisové transakce.
+- **Praktický důsledek.** [Balíčky při založení nebo změně účtu](../includes/staff_account_lifecycle.php) v `staffAccountRolePositions()` obsahují `coach` také pro `hlavni`, `admin` a `superadmin`. Mají-li tito lidé skutečně uloženou pozici Trenér, pravidlo pro všechny trenéry jim otevře Obecné včetně publikování a katalog ostatních osnov. Nedá jim správu knihovny, cizí koncepty, výběrové skupiny ani kód. Pouhé přepnutí bez uloženého přiřazení nestačí. Před pilotem ověřit, že okruh těchto účtů odpovídá zamýšleným trenérům. Pokud jde jen o technické výchozí pozice, upravit pravidla zakládání účtů samostatně.
+- **Kdo pověřuje šéfredaktora.** Podle dřívějšího zadání nastaví správce systému v samostatné správě pracovních účtů výslovné pověření osobě určené Markem. Správa trenérů v knihovně zůstává výhradně šéfredaktorovi. Navrhuji zakázat přidělení sobě samému, evidovat změny a zabránit odebrání posledního aktivního šéfredaktora bez nástupce. Před prvním spuštěním jmenovitě nastavit Marka samostatným řízeným krokem. Žádné automatické povýšení podle jména nebo e-mailu.
+- **Zbývající hranice důvěry.** Správce s právem jmenovat jiného člověka nebo změnit přihlašovací údaje nadále drží citlivou pravomoc. V [řízení přístupů](../includes/staff_access_management.php) a [životním cyklu účtů](../includes/staff_account_lifecycle.php) zohlednit pověření šéfredaktora při ochraně jeho účtu před běžně delegovanou správou. Zákaz přepnutí řeší pracovní rozhraní. Úplná nezávislost na správci účtů by vyžadovala jiné pověřování a obnovu přístupu.
+
+### Co ukazuje fungování oddílu
+
+| Pozorování ve zdrojích | Důsledek pro návrh |
+| --- | --- |
+| [Mapa oddílu](MEMBER_EVIDENCE_APPROVED_MAP_2026-11-02.md) rozlišuje sportovní kroužky, Točnou, Kunratice i pohybové kurzy nejmenších stejným typem `circle`. KDC a Bikros jsou samostatné skupiny typu `other`. | Samotný typ by zahrnul i necílové skupiny a vynechal jiné. KDC ani Bikros automaticky nezařazovat do závodních týmů. Specialista může mít více ručně přidělených skupin. |
+| Rexonix v téže mapě obsahuje společnou soupisku Ž/K/J a soupisky podle disciplín. [Nastavení Závodního týmu](../includes/membership_setup.php) rozlišuje MTB, silnici a dráhu. | Z označení I/III, disciplíny, tarifu či věku jednoho dítěte nelze spolehlivě vybrat mladší nebo starší tým. Rozhodnutí náleží šéfredaktorovi. |
+| [Moje skupiny a soupisky](COACH_GROUP_ROSTERS_2026-11-10.md) a [služba čtení](../includes/coach_roster_read.php) používají přímá, časově platná svěření. [Zastupování](../includes/coach_training_access.php) a [více trenérů termínu](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01) umožňují práci u tréninku i jinak. | Záskok, historie docházky, vedení jedné lekce ani přiřazení k rodičovské skupině nezmění přístup do knihovny. Členství v knihovně nikdy neudělí práva k osobním údajům sportovců. |
+| Přidělení trenérům nemusí pokrývat všechny, viz [historický souhrn](verification/trainer-pilot-20261101/trainer-readiness.json). | Aktuální obsazení nebylo ověřeno. Obecné musí fungovat i trenérovi bez svěřené soupisky. Při pilotu zkontrolovat jen zařazení účtů, bez načítání údajů o dětech. |
+
+**Rozhodnutí vlastníka.** Automaticky se odvozuje pouze Obecné. Všechna ostatní přiřazení a odebrání provádí šéfredaktor ručně. Bez propojení na soupisky nebo automatického rozšiřování podle vedených lekcí.
+
+### High Level Performance a Pohledem trenéra
+
+**Odloženo.** High Level Performance zůstává mezi čtyřmi ručně přidělovanými skupinami. Pilot nevyžaduje její naplnění. Kód pro blog a veškeré zvláštní funkce této skupiny jsou mimo první verzi. Blog zůstane oddělený, bez přenosu a duplikování textů.
+
+**Budoucí možnost bez integrace.** Pouze platný jmenovitý člen High Level Performance by měl samostatnou položku „Pohledem trenéra“ s ručně aktualizovaným kódem a odkazem na blog. Členství přiděluje výhradně šéfredaktor. Samotné plné čtení z titulu šéfredaktora nezakládá nárok na zobrazení kódu. Způsob zadání kódu vlastníkem řešit zvlášť. Žádný skutečný kód do článků, osnov, historie verzí, adresy odkazu, oznámení, záznamů událostí či Gitu.
+
+**Provozní omezení.** Odebrání skupiny v KIS zabrání dalšímu zobrazení kódu, neodvolá již opsaný kód na odděleném blogu. Pokud bude jeden společný kód, vlastník jej při potřebě odebrat přístup změní nejdřív na blogu a poté v KIS. Pro snazší individuální odvolání lze později zvážit jednotlivé kódy, jen pokud je blog již podporuje. Podpora ani účinek změny na přihlášené relace blogu nebyly ověřeny. V první verzi neukládat ani nezobrazovat žádný kód, dokud nebude zvlášť dohodnutý postup.
+
+### Práce s konceptem a vydáním
+
+- **Koncept** má jednoho autora. Autor a šéfredaktor vidí jeho název, obsah, osnovu, obrázky, přílohy, náhledy a rozpracované změny. Nikomu jinému se neukáže ani existence konceptu, včetně účtů ze stejné skupiny a správce systému bez dalšího pověření. Volba skupiny určuje budoucí publikum a nijak nerozšíří přístup ke konceptu.
+- **Vydat** umožní každému trenérovi vydat vlastní práci do Obecných nebo do jedné své přiřazené skupiny bez dalšího schvalování. Katalog zpřístupní označení, název a osnovu všem trenérům. Společné cílení na několik vybraných skupin nastaví šéfredaktor.
+- **Po vydání** se úprava otevře jako nový koncept nad poslední vydanou verzí. Čtenáři do potvrzení vidí původní text, obrázky, soubory, osnovu i původní publikum. U článku určeného několika vybraným skupinám doporučuji svěřit nové vydání šéfredaktorovi. Změnu publika nebo stažení článku z oběhu provést výslovně. Návrat ke starší verzi založí koncept.
+- **Šéfredaktor** má přehled všech konceptů a plný náhled bez ohledu na skupinu. Pro první verzi doporučuji ponechat úpravu a vydání rozpracovaného textu jeho autorovi. Dříve požadovanou společnou správu vydaných článků mohou zajistit výslovně jmenovaní šéfredaktoři. Otevře-li šéfredaktor úpravu vydaného článku jiného trenéra, vytváří vlastní koncept, původní autorství článku se zachová. Rozpracované kopie druhých nepřepisuje.
+- **Bez dalšího sdílení.** Žádné předávání kopie do redakce, skupinové koncepty, veřejný odkaz na náhled ani mezistupeň ke schválení. Změna pověření šéfredaktora se uplatní při příštím načtení včetně souborů. Pro údaje konceptů platí stejná omezení v našeptávači, výpisech, vyhledávání a historii. Nepublikované štítky nebo návrhy nových pojmů se ostatním nesmějí objevit v nabídkách.
+
+## Vizuální editor v prohlížeči
+
+**Trenér → Trenérská knihovna → Moje články → Nový článek.** Jedna stránka pro celý postup od prázdného článku po vydání a pozdější opravy. Trenér píše jako v běžném textovém procesoru. Veškeré formátování vidí přímo při psaní. Nepotřebuje znát HTML, Markdown, pracovat se souborem zdrojového textu ani používat externí službu.
+
+### Rozložení a ovládání
+
+| Místo | Co zde trenér udělá |
+| --- | --- |
+| Horní lišta | Vidí stav „Koncept · vidíte vy a šéfredaktor“, čas posledního úspěšného uložení a případné neuložené změny. Má po ruce Uložit koncept, Náhled a Vydat. |
+| Název a úvod | Napíše název a krátké shrnutí pro oprávněné čtenáře. Titulek tvoří hlavní nadpis stránky. |
+| Velká plocha WYSIWYG | Píše přímo do formátovaného textu. Volí Odstavec, Nadpis kapitoly a Podnadpis, tučné, kurzívu, odrážky, číslování, odkaz, obrázek, odstranit formátování, zpět a znovu. Při vložení z Wordu má zůstat čitelný text a podporované formátování. |
+| Osnova | Z nadpisů se při psaní sestavuje pořadí kapitol. Volba bodu vrátí kurzor na dané místo v textu. Uložená osnova se odvodí z konečné podoby textu na serveru. |
+| Zařazení | Zaškrtne jednu nebo více disciplín a věkových kategorií, případně všechny. Volitelně vybere formu. Označení při vydání určuje oprávnění vydávajícího a nelze je ručně přepsat. Štítky napíše, potvrdí klávesou Enter, vybere z nabídky nebo odebere. Vše vyřídí v editoru. |
+| Obrázky a přílohy | Nahraje fotografii, vloží ji do místa kurzoru, doplní popisek a alternativní text. Dokumentům přidá čitelný název, upraví pořadí nebo je odebere. Zobrazí se povolené formáty a limity. |
+| Odkazy | Označí slova v textu, vyhledá vydaný článek podle názvu nebo vloží externí adresu. Může seřadit ruční doporučení. Automaticky podobné články se zobrazí samostatně. |
+| Publikum po vydání | Vždy nabídnout Obecné a jen přidělené skupiny. Bez automatického výběru Obecných. Šéfredaktor může cílit i na více vybraných skupin. Před vydáním ukázat přesně, kdo může číst celý text a kdo jen osnovu. |
+
+Na počítači je vlevo široká plocha pro psaní a vpravo užší sloupec se zařazením, osnovou a publikem. Na telefonu se vše poskládá pod sebe, nástroje se zalomí a uložení zůstane dostupné i s otevřenou klávesnicí. Všechny úkony musejí fungovat bez přetahování myší.
+
+### Uložení, náhled a vydání
+
+1. **Uložit koncept** funguje i pro neúplný článek bez kategorií. Při prvním uložení stačí název nebo část textu. Před prvním nahráním souboru editor zajistí vlastní ID konceptu. Další uložení aktualizuje stejný koncept. Po návratu přes Moje články lze pokračovat se všemi poli a přílohami.
+2. Stav „Uloženo“ se objeví až po potvrzení serveru. Při chybě zůstanou rozepsané údaje ve formuláři a nabídne se opakování. Před opuštěním neuložené práce varovat. Dvě otevřené karty si nesmějí přepsat změny. Průběžné automatické ukládání lze přidat později.
+3. **Náhled** přepíná úplné znění a „Pouze osnova“. Náhled se řídí pravidly konceptu, i když simuluje jinou skupinu. Členové této skupiny ho nemohou otevřít před vydáním.
+4. **Vydat** ověří název, text, osnovu, disciplínu, věk a povolené publikum. Shrnutí, štítky a přílohy mohou chybět. Nedostatky označit přímo u polí. Pro Obecné uvést „Celý článek včetně příloh uvidí všichni trenéři“. Jinak ukázat vybrané skupiny a informaci, že ostatní uvidí jen označení, název a osnovu. Po výslovném potvrzení se zpřístupní jediná konzistentní verze včetně souborů. Bez rozesílky a zápisu na nástěnku.
+
+## Volitelné pozdější vložení z vlákna pouze pro Marka
+
+Webová redakce je samostatně použitelná a její přejímka nevyžaduje napojení chatu. [Dokumentace Rikyho](https://github.com/mmmixamarek-source/riki-nanoclaw/blob/HEAD/docs/riki-roadmap/article-draft-intake.md) dokládá oddělení přípravy textu a vydání. Přesná implementace Rikyho vizuálního editoru a doporučování na blogu Pohledem trenéra zde ověřena nebyla.
+
+- Jen Marek může později ve svém propojeném vlákně výslovně požádat o založení nového konceptu. Toto zvláštní právo nedostane jiný šéfredaktor, správce ani trenér. Oprávnění musí být vázané na konkrétní ověřené propojení a účet vlastníka. Zadané jméno nebo ID v textu požadavku nestačí.
+- Navrhovaná samostatná akce `create_library_draft` přenese vybraný text a případné návrhy názvu, shrnutí a zařazení. Žádný celý rozhovor, hlas, soukromé poznámky, soubory, přidělování publika, čtení knihovny, přepis starší práce nebo vydání. Případný formát přenosu převede KIS na stejný obsah, jaký používá vizuální editor.
+- Vrátí ID a přihlášením chráněný odkaz přímo do běžného editoru. Marek článek doplní, zkontroluje a vydá v prohlížeči. Výsledný koncept má stejné pravidlo čtení jako ostatní, tedy autor a šéfredaktor. Výlučnost Marka se vztahuje na založení z vlákna.
+- Ověřit proveditelnost až v této etapě. Vlastní odvolatelné propojení, kontrola účtu při každém požadavku, omezení velikosti a četnosti, bez hesel v chatu. Opakování téhož požadavku se stejným ID a obsahem vrátí stejný koncept. Změněný obsah pod stejným ID odmítnout. Bez potvrzení KIS nehlásit úspěch. Nepoužívat přístup k Rikymu ani [tréninkovému botu](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
+
+## Článek trenéra a Klubová metodika
+
+Každé vydání má právě jedno pevné označení. Viditelné textové označení patří už před název ve výpisu, do detailu, výsledků hledání, odkazů na související články i do přehledu šéfredaktora. Filtr **Vše · Článek trenéra · Klubová metodika** se kombinuje s hledáním, disciplínou a věkem. Doporučuji zobrazit označení i u zamčeného řádku, aby filtr fungoval nad celým katalogem. Je to jediný nový údaj navíc k názvu, osnově a zámku.
+
+| Událost | Označení viditelné čtenářům | Dopad |
+| --- | --- | --- |
+| Trenér vydá vlastní text | Článek trenéra | Platí i pro Obecné. |
+| Šéfredaktor vydá článek | Klubová metodika | Rozhoduje platné pověření při vydání. Vydání v konkrétní skupině zůstane omezené. |
+| Šéfredaktor zvolí „Povýšit na klubovou metodiku“ | Klubová metodika | Zachovat autora, text, soubory, publikum, odkazy i statistiky. Nevytvářet druhý článek. |
+| Autor připravuje změny už povýšeného textu | Dosavadní označení do vydání nové verze | Soukromá úprava nemění katalog. |
+
+**Doporučené řešení dalších úprav.** Povýšení se vztahuje na konkrétní vydanou verzi. Vydá-li novou verzi běžný trenér, nese označení Článek trenéra. Před potvrzením upozornit na změnu. Šéfredaktor může novou verzi znovu povýšit. Předchozí metodika zůstane v historii. Změna role po vydání sama nezmění označení starších vydání. Pouhé otevření konceptu šéfredaktorem nic nepovyšuje.
+
+V editoru zobrazit budoucí označení jen pro informaci. Vydání ani povýšení nesmí přijmout libovolný typ z formuláře. Server ověří oprávnění a ID očekávané vydané verze. Při souběžné změně vyžádá novou kontrolu. Uloží původního autora, vydávajícího a při povýšení kdo, kdy a kterou verzi povýšil. Povýšení oddělit od změny publika. Šéfredaktor může takto uznat přínos trenéra bez přepsání jeho jména.
+
+**Příklad.** Trenér vloží „Semafor na kolech“ do Obecných. Zvolí Cyklokroužek a MTB, věk přípravka, štítky hra a reakce. V katalogu přibude Článek trenéra. Po povýšení se stejná adresa objeví ve filtru Klubová metodika. Žádné nové soubory, žádná změna přístupů. Stejná hra vydaná jen pro Kroužek zůstane ostatním i po povýšení dostupná pouze jako označená osnova.
+
+## Jak obsah třídit a hledat
+
+| Osa | Návrh pro první verzi |
+| --- | --- |
+| Označení | Povinné právě jedno z dvojice Článek trenéra a Klubová metodika. Automaticky při vydání, samostatný filtr. |
+| Disciplína | MTB, silnice, dráha, cyklokros, všeobecná pohybová příprava, atletika a cyklokroužek. Jedna nebo více ze sedmi možností, případně souhrnná volba „Všechny disciplíny“. Cyklokroužek zahrnuje hry pro děti. |
+| Věková kategorie | Pracovní seznam předpřípravka, přípravka, mladší žáci, starší žáci, kadeti, junioři, dospělí. Více hodnot nebo „Všechny věkové kategorie“. Klubu zbývá potvrdit názvy. Neodvozovat z letošních ročníků narození. |
+| Forma | Volitelně např. cvičení, hra, lekce, organizační pokyn, pomůcka nebo rozcestník. Forma může pomoci při hledání a je nezávislá na označení. |
+| Štítky | Volitelné konkrétní pojmy napříč disciplínami, např. rovnováha, zatáčení, dvojice, déšť. Autor je zadá v prohlížeči s našeptávačem existujících pojmů. Později lze doplnit návrhy ke schválení. |
+
+Hodnota „Všechny“ pokrývá i budoucí položky. Neslučuje se s jednotlivými položkami. Neurčeno u konceptu nelze při vydání vyložit jako „Všechny“. V rámci jedné osy stačí shoda s jednou z vybraných hodnot, mezi osami musí platit všechny použité filtry. Například MTB + mladší žáci najde článek určený pro MTB i silnici a pro dvě kategorie, stejně jako obecnou metodiku pro každý věk. Výsledek se nikdy neopakuje.
+
+Pro desítky až stovky článků začít stránkovaným hledáním. V celém katalogu prohledávat názvy a vydané osnovy. Jen u přístupných textů hledat také ve shrnutí, těle a štítcích. Slovo obsažené pouze v zamčeném odstavci nesmí ovlivnit výsledky, našeptávač, řazení ani počty. Ověřit češtinu s diakritikou i bez ní. Soubory neindexovat.
+
+Filtr označení platí pro celý katalog. Navrhuji vztáhnout ostatní filtry (věk, disciplína, forma, štítky) na plně dostupné články, aby neprozrazovaly další údaje o zamčeném obsahu. Při jejich použití označit výpis „Dostupné v plném znění“ a nabídnout návrat na „Celý katalog“.
+
+### Odkazy a podobné články
+
+- Editor vybere článek podle názvu. V textu se uloží stabilní ID, aktuální název a adresu doplní KIS při zobrazení. Další ručně seřazené odkazy tvoří blok „Autor doporučuje“. Přejmenování cíle odkaz nezruší.
+- Odkaz na vydaný článek s jiným publikem zůstane funkční. Zobrazí označení a název se zámkem a otevře pouze osnovu. Nepřístupný cíl nikdy nepřidá úryvek ani obrázek. Koncept či archivovaný cíl z odkazů odstranit včetně názvu. Při vydávání rozcestníku upozornit na kapitoly dostupné některým skupinám jen jako osnova.
+- Automatiku počítat jen mezi aktuálními vydáními dostupnými danému čtenáři v plném znění. Vynechat sebe, ruční cíle a duplicity. Zkusit 3 body za společný štítek (nejvýše dva), 2 za překryv konkrétních disciplín a 1 za překryv konkrétního věku. „Všechny“ body nepřidává. Zobrazit nejvýše tři výsledky od 3 bodů, při shodě rozhodne novější vydání a stabilní ID. Bez dobré shody blok skrýt.
+- Příklad pro stejný věk a společný štítek „zatáčení“ dává 4 body i napříč disciplínami. Pouze společný věk dává 1 bod a nestačí. Po pilotu nechat trenéry posoudit několik skutečných dvojic. Samostatnou službu AI ani vektorové vyhledávání zatím nepotřebujeme.
+
+## Přílohy a fotografie
+
+- PDF, fotografie a nákresy dát už do první etapy. Do textu vložit vlastní obrázek ze souborů konceptu, přidat popisek a alternativní text. Umět změnit pořadí a odebrat obrázek z textu. Před vydáním ověřit existenci každého odkazu, úmyslné zařazení každého souboru a oprávnění k použití fotografií. Pro pilot použít schémata bez identifikovatelných dětí.
+- Pro Word a Excel doporučuji nejprve DOCX a XLSX jako přílohy ke stažení. **Starší DOC a XLS zůstávají v požadavku**. Pro nejjednodušší začátek navrhuji převod před nahráním do moderního formátu nebo PDF. Pokud musí být původní soubory přijímány beze změny, doplnit samostatné rozpoznání a kontrolu těchto formátů před zpřístupněním. Bez rozhodnutí o tomto bodu nelze podporu DOC označit za splněnou.
+- Přebrat jako výchozí limity KIS 10 MiB na soubor, 12 souborů a 30 MiB dohromady na verzi včetně obrázků. Před implementací porovnat s hostingem. Fotografie a náhledy převést přes stávající obrazové funkce. U schémat ověřit čitelnost drobných popisků po převodu.
+- Samostatná kategorie privátního úložiště, náhodný klíč, kontrola skutečného typu a limitů na serveru. Office vyžaduje kontrolu vnitřní struktury balíčku, limit po rozbalení a odmítnutí maker, šifrovaných a nepodporovaných balíčků. Ověřit dostupnost kontroly škodlivého obsahu. Obecný seznam typů pro ostatní agendy nerozšiřovat. Bez vykonávání dokumentů a bez odesílání do externího prohlížeče.
+- Obrázek, náhled i stažení vždy přes autorizovanou cestu s vazbou na konkrétní verzi a soubor. Soubory vydané verze zpřístupnit pouze při plném čtení, u konceptu jen jeho autorovi a šéfredaktorovi. Dokumenty ke stažení, bezpečný název, soukromá odpověď bez ukládání do sdílené mezipaměti. Při chybě zápisu uklidit nově uložený soubor. Při změně verze zachovat soubory používané historií.
+
+## Statistiky využití pro šéfredaktora
+
+**Důležitý požadavek k přípravě.** Šéfredaktor potřebuje zjistit, zda se knihovna používá, kdo otevřel který článek a k čemu se trenéři vracejí. Požadavek na odhad času je zatím volitelný. Komentáře, hodnocení, potvrzení přečtení, stavy „přečteno/nepřečteno“ a upomínky do knihovny nepatří. Z otevření ani ze zobrazené doby nelze vyvodit, že uživatel článek dočetl nebo mu porozuměl.
+
+### Jedna obrazovka se dvěma pohledy
+
+V **Trenérská knihovna → Statistiky** vidí jen výslovně pověřený šéfredaktor za zvolené období přehled „Kolik různých trenérů otevřelo alespoň jeden článek“, „Kolik různých článků otevřeli“ a „Kolik otevření celkem“. Nabídnout posledních 7 a 30 dní a vlastní období v rozsahu uchovaných dat. Počítat unikátní účty za celé období, nesčítat denní počty unikátních účtů.
+
+| Pohled | Otázka | Co zobrazit |
+| --- | --- | --- |
+| Podle článku | Které materiály se používají? | Název, označení, počet různých trenérů, otevření a poslední otevření. Po rozkliknutí jména, počet návštěv, poslední otevření a případně odhad času. Zobrazit i vydané materiály bez evidovaného otevření. |
+| Podle trenéra | Co konkrétní trenér otevřel? | Trenér, počet různých článků, celkem otevření a poslední návštěva článku. Po rozkliknutí názvy a verze s počty a případně časem. |
+
+Filtry období, trenér, článek, označení a disciplína. Pro údaj „otevřelo“ se počítá osoba jednou i při více skupinách a více návštěvách. U titulu vydaného v několika verzích ukázat celkový součet a možnost rozlišit konkrétní verzi. U povýšení bez změny obsahu zůstane historie zachovaná. Ve výpisu filtrovat podle současného označení, v detailu odlišit otevření před povýšením od pozdějších. Žádný žebříček, kontrolní seznam osob, které něco údajně nedočetly, ani posuzování kvality práce trenéra.
+
+### Jak počítat otevření a čas
+
+1. **Otevření** zaznamenat po skutečném zobrazení autorizovaného plného vydaného článku v popředí. Vyřadit výpis, zamčenou osnovu, přednačtení, náhledy, koncepty, úpravy, stažení souboru a přístupy autora k vlastnímu článku. Běžné čtení cizího vydaného článku šéfredaktorem počítat stejně jako u trenéra. Chyba měření nikdy nezablokuje čtení.
+2. **Opakování** počítat jako jednu návštěvu stejného trenéra a verze až do 30 minut bez aktivity. Obnovení stránky, dvě karty či opakování požadavku nesmějí navyšovat počty. Nová návštěva po tomto intervalu je další otevření téhož člověka. Délka intervalu je návrh pro pilot. Přechod přes půlnoc návštěvu nerozdělí, otevření patří do dne začátku v časovém pásmu Europe/Prague. Aktivní čas rozdělit podle skutečného dne zobrazení.
+3. **Odhad aktivního času** zapnout nezávisle až po ověření potřeby. Přičítat jen dobu zobrazení plného textu ve viditelné aktivní kartě. Při přepnutí, minimalizaci, zamknutí telefonu a odchodu měření zastavit. Viditelnost karty lze ověřovat pomocí [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilityState). Po navržených 120 sekundách bez místní aktivity měření pozastavit, po návratu obnovit bez dopočtu mezery. Dlouhé klidné čtení tak může být podhodnoceno. Viditelná karta také nezaručuje pozornost.
+4. **Technické meze** — klient posílá jen krátké časové přírůstky, například po 15 sekundách. Server znovu zkontroluje pověření ke čtení, přijímá nejvýše uplynulý interval, překryvy karet a zařízení téhož účtu započítá jen jednou. Nedopočítávat interval mezi posledním signálem a koncem přihlášení. Bez měření času zobrazit „Neměřeno“. Při výpadku měření označit neúplné období. Žádný čas z PDF, Wordu, Excelu ani externího blogu.
+
+**Ilustrace se smyšlenými údaji.** Trenér A otevře článek, dvakrát obnoví stránku a vrátí se za hodinu. Trenér B otevře jen zamčenou osnovu. Trenér C otevře celé vydání jednou. Výsledek daného článku je 2 různí trenéři a 3 otevření. Dvě viditelné minuty, deset minut na pozadí a další minuta v popředí znamenají nejvýše 3 minuty odhadovaného času.
+
+### Rozsah dat a podmínky pilotu
+
+- [Nástěnka](../includes/announcement_board.php) pomocí `announcementBoardMarkRead()` ukládá první otevření příjemce do `first_read_at`. Toto pole ani označování zpráv v [KIS-NASTENKA-01](KIS_NASTENKA_2026-12-15.md) pro knihovnu nepřebírat. Statistiky vyžadují samostatný souhrn požadavků na vydaný text.
+- Navrhuji denní souhrn podle pracovního účtu, článku, verze a označení při návštěvě. Uchovat počet otevření, poslední otevření a volitelně sekundy. Krátkodobý stav pro sloučení návštěv a překryvů oddělit od výsledných souhrnů. Bez ukládání pohybů myši, kláves, textů, přesné polohy na stránce, IP či otisků zařízení do statistik. Bez externí analytické služby, jmenovitých exportů nebo rozesílání.
+- Přístup k přehledům, detailům a všem datovým požadavkům ověřovat na serveru podle aktuálního jmenovitého pověření šéfredaktora. Autor, trenér, vedoucí sportu, správce systému ani superadministrátor bez pověření statistiku nedostanou. Odebrání role se projeví při následujícím dotazu. Nezapisovat jmenné výsledky do obecných auditních logů ani do dokumentace.
+- **Před skutečným sběrem** klub vymezí účel, nezbytnost jmen a měření času oproti souhrnům, právní základ, přístup, dobu uchování a informování trenérů. Zohlednit konkrétní vztah trenérů ke klubu. U zaměstnanců posoudit rovněž použitelnost pravidel kontroly zaměstnanců. Viz [GDPR, zejména čl. 5, 6 a 13](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX%3A32016R0679) a [zákoník práce, § 316](https://ppropo.mpsv.cz/zakon_262_2006). Tato koncepce neurčuje právní titul ani nepovoluje provozní sběr.
+- Pro pilot navrhuji nejvýše 90 dní jmenovitých údajů s automatickým výmazem, pokud klub takovou dobu odůvodní. Jde o pracovní variantu. Delší přehled případně jen po skutečné anonymizaci, u malého počtu osob raději smazat. Rozlišit období bez sběru od období s nulou otevření. Zapnutí a vypnutí jmenovité evidence a měření času ověřovat zvlášť. Do rozhodnutí obě funkce vypnuté.
+- **Informace před prvním měřením**, podle skutečně zapnutého rozsahu doplněná odkazem na podrobnosti o zpracování. „Pro vyhodnocení využití knihovny evidujeme, které články otevřete a kdy. Jmenovitý přehled je v knihovně dostupný pouze šéfredaktorovi.“ Při měření času navíc „U otevřeného článku také odhadujeme dobu aktivního zobrazení.“
+
+## Technický návrh pro KIS
+
+| Ověřená výchozí část v main | Doporučené využití |
+| --- | --- |
+| [Pracovní kontexty](../includes/staff_workspaces.php), [správa pracovních pozic](../sprava_pracovnich_pozic.php), [přehled přístupů](ACCESS_OVERVIEW_2026-11-07.md), [správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) | Zaregistrovat stránky v `staffRouteOwners()`, nabídku podmínit právem ke knihovně. Správa trenérů uvnitř knihovny patří šéfredaktorovi. Vlastníkem tras knihovny je pracovní pozice Trenér, právo šéfredaktora se ověří zvlášť. Bez změny původních rolí. |
+| [Svěření trenérům](../includes/coach_scope.php) a [více subjektů](KIS_MULTI_SUBJECT_2026-12-15.md) | Svěření řeší skutečné osoby a skupiny sportovců. Knihovna má vlastní členství pracovních účtů bez dopadu na přístup k osobám či financím. |
+| [Nástěnka](KIS_NASTENKA_2026-12-15.md), [logika vydání](../includes/announcement_board.php) | Využít postup koncept, náhled, kontrola revize a audit. Zprávy používají jiné příjemce, termíny a distribuci. Nezapisovat do `oznameni`, nevytvářet kopie na každého čtenáře, nepouštět odesílání. |
+| [Přílohy nástěnky](../includes/announcement_board_attachments.php), [privátní úložiště](../includes/private_storage.php), [obrázky](../includes/secure_upload.php) | Nástěnka přijímá PDF, JPG, PNG a WebP, obrázky převádí na JPEG. Běžné úložiště podporuje PDF, JPEG a PNG. Dočasný import UCI XLSX má vlastní cestu. Pro trvalé Office přílohy vytvořit oddělené ukládání a čtení. |
+
+**Jednoduchá architektura.** Modul v existujícím PHP/PDO, MariaDB a Bootstrapu. Seznam, detail, jeden redakční formulář s náhledem a historií, chráněné soubory a správa přístupu. Žádný další web, druhé přihlašování, publikační server ani synchronizace s veřejným blogem.
+
+Jedna společná služba rozhodne mezi žádným přístupem, osnovou a plným čtením. Pro katalog bez plného oprávnění načte z vydané verze jen stabilní identifikátor odkazu, označení, název a textovou osnovu. Tělo, popis, autor, štítky, názvy příloh, fotografie, data pro tisk ani skryté úryvky se do klienta vůbec neodešlou. Přístup ke konceptům a jejich souborům vyhodnocovat samostatně podle autora pracovní kopie nebo výslovné role šéfredaktora. Stejná pravidla použít pro výsledky před stránkováním a ve všech pomocných voláních.
+
+**Editor a uložení textu.** V [oznámeních](../oznameni.php) i [správě nástěnky](../announcement_board_admin.php) se již načítá TinyMCE s nástroji pro formátování, seznamy a odkazy. Pro knihovnu doporučuji nejdřív prověřit rozšíření tohoto řešení. Před nasazením zvlášť ověřit vhodnost verze, způsob distribuce, české ovládání a možnost provozu bez závislosti na dostupnosti externího skriptu. Při chybě načtení editoru zabránit přepsání existujícího článku prázdným formulářem.
+
+Ukládat na serveru vyčištěné HTML s omezeným výběrem značek a atributů. Z něj odvozovat text pro hledání a osnovu. Ověřit vložení z Wordu, opakované otevření bez ztráty formátu i soulad s náhledem. Stávající filtr nástěnky nezachová nadpisy a obrázky. Pro knihovnu doplnit vlastní pravidla bez změny filtru nástěnky. Obrázky a interní odkazy svázat s ověřenými ID, externí odkazy omezit na povolené protokoly. Žádné načítání cizích obrázků nebo ukládání příloh jako vložených dat v HTML.
+
+### Co ukládat
+
+| Oblast | Minimální návrh vazeb |
+| --- | --- |
+| Přístupy | Obecné se odvozuje z aktivní pozice trenéra bez samostatného zápisu. U čtyř dalších skupin evidovat účet, skupinu, platnost, kdo přidělil a kdy odebral. Pověření šéfredaktora odděleně mimo registr pracovních pozic. |
+| Článek | Stabilní ID, původní autor, zdrojové publikum, odkaz na právě vydanou verzi, archivace. Pracovní kopie podle autora úpravy a výchozí vydané revize. Původní autorství samo neotevře cizí pracovní kopii. |
+| Verze | Článek, číslo revize, výchozí revize, vlastník pracovní kopie, stav, název, odvozená osnova, shrnutí, text, čistý text pro hledání, režim Obecné nebo vybrané skupiny, příznaky „všechny“, editor a čas, vydavatel a čas. Vazby na vybrané skupiny patří verzi. Vydané verze jsou neměnné. Při konfliktu dvou úprav odmítnout přepis, zachovat rozepsanou práci a nabídnout načtení aktuální revize. |
+| Členění | Jedna sada pojmů s druhem osy a stabilním kódem, vazba více pojmů na jednu verzi. Přejmenování pojmu neztratí přiřazení. |
+| Označení vydání | Výchozí hodnota podle skutečného vydavatele a samostatná auditovaná událost povýšení pro konkrétní vydanou verzi. Výsledné označení používat i při filtrování před stránkováním. |
+| Statistiky | Oddělené denní souhrny a krátkodobá evidence aktivní návštěvy. Zapnout jen po samostatném rozhodnutí o účelu, rozsahu a uchování. |
+| Soubory a odkazy | Metadata privátního souboru a vazba na verzi s popiskem a pořadím. Ruční odkaz z verze na stabilní ID cílového článku. Automatické návrhy počítat při čtení. |
+| Historie | Události změn oprávnění, uložení, vydání, změny publika a archivace s aktérem a časem. Pro import jedinečná dvojice ověřeného účtu a ID požadavku, otisk vstupu a výsledek. |
+
+Pracovní verzi lze upravovat s kontrolou čísla změny. Vydání zamkne článek, znovu prověří oprávnění, aktuální členství a očekávanou revizi, ověří cíle, soubory a publikum a v jedné transakci přepne ukazatel a zapíše audit. Formulářové zápisy s CSRF. Oddělená migrace podle [pravidel KIS](../migrations/README.md), kontrola záloh tabulek i privátních souborů a zkušební obnova. Při potížích vypnout přístup k modulu i integraci a zachovat obsah.
+
+### Co ještě doplnit a co zjednodušit
+
+1. **Dvě označení stačí.** Volba Obecné rozhoduje o přístupu. Označení Klubová metodika vypovídá o vydání šéfredaktorem nebo jeho následném rozhodnutí. Jedno z druhého neplyne.
+2. **Připravit předání při změně trenéra.** U vydání zachovat autora a datum poslední věcné změny. Umožnit šéfredaktorovi převzít údržbu vydaného materiálu nebo jej archivovat. Před začátkem období stačí projít přístupy a rozcestníky, zejména odkazy, na které nová skupina nedosáhne. Nepřidávat povinné termíny a upomínky ke každému cvičení.
+3. **Oddělit disciplínu a publikum.** Cyklokroužek znamená obsah, například hry pro děti. Kroužek je skupina trenérů s přístupem k plnému textu. Stejnou hru lze vydat i v Obecných. Atletika ani jiná disciplína nezakládá novou skupinu přístupů.
+4. **Začít jedním přehledem.** Jedno místo pro články, jeden editor, jeden seznam přístupů. V úvodu ukázat společný rozcestník „Začínám trénovat v oddíle“ v Obecných, vedle něj konkrétní lekce. Pro první pilot stačí ruční odkazy a štítky. Automatické návrhy článků mají větší hodnotu až při dostatku textů. Odložit samostatné skupiny podle disciplín, dědění, matici jednotlivých oprávnění pro každý článek, automatickou synchronizaci soupisek a služby pro blog.
+
+## Doporučené pořadí a hranice
+
+| Etapa po schválení | Co odevzdat | Jak poznáme výsledek |
+| --- | --- | --- |
+| 1. Samostatná webová knihovna | Obecné, čtyři skupiny, jmenovitý šéfredaktor, povýšení článku, filtr označení, sedm disciplín, správa trenérů, publikum, plný WYSIWYG editor, všechny údaje a štítky, koncepty, katalog, osnova, oba náhledy, vydání, úprava, archiv, hledání a filtry. PDF, fotografie, ruční odkazy a ukázkový rozcestník. | S vypnutým napojením chatu trenér založí článek, uloží, znovu otevře a vydá v Obecných i ve své skupině. Koncept předtím vidí pouze autor a šéfredaktor. U omezeného vydání vidí ostatní skupiny označení, název a osnovu. |
+| 1b. Statistiky pro šéfredaktora | Připravit s první verzí na syntetických datech. Přehledy podle článku a trenéra, přípustnost jmenovitého měření řešit zvlášť. Odhad času volitelně. | Ověřit počty a soukromí i při vypnutém sběru. Před případným spuštěním vyhodnotit nezbytnost, právní základ a informování trenérů. |
+| 2. Doplnění webové verze | Podobné články, Word a Excel podle potvrzených formátů, vše obsluhované ve stejném editoru. | Dokumenty a doporučení respektují stejná práva jako článek. |
+| 3. Malý pilot | Po samostatném souhlasu dvě skupiny, dva trenéři a šéfredaktor, přibližně 8 až 12 krátkých textů, jeden rozcestník a dvě cvičení použitelná napříč disciplínami. | Trenér bez nápovědy do minuty najde použitelné cvičení, otevře plánek a navazující článek. Zapsat potíže s editorem a hledáním. |
+| 4. Volitelné napojení vlastníka | Odděleně ověřit a případně doplnit osobní vstup z vlákna. | Jen Marek založí koncept tímto způsobem. Otevře ho v témže editoru. Opakování přenosu nevytvoří duplicitu. Chat nic nevydá. |
+
+**Mimo rozsah podle vlastníka** jsou komentáře, hodnocení a sledování stavu přečtení.
+
+**Odložit** veřejné publikování, import blogu, povinné školení, automatické e-maily, kalendář vydávání, složitý strom kapitol, vlastní videoarchiv, chatbot nad knihovnou, vyhledávání v přílohách a živou souběžnou editaci. Propojení s plánovačem později jen jako interní odkaz dostupný oprávněnému trenérovi. Do pokynů pro sportovce se obsah sám nepřenese.
+
+### Budoucí přejímka
+
+- **Nový i stávající trenér** — bez další skupiny čte Obecné, vydá do Obecných a jinde otevře pouze osnovu. Nemůže vydat do nepřidělené skupiny. Ověřit i pokus přepsat publikum v požadavku, odebrání pozice, deaktivaci a opětovné zařazení.
+- **Správa** — superadministrátor bez skutečné pozice trenéra nezíská knihovnu přepnutím na Trenéra. Se skutečnou pozicí má Obecné. Bez pověření se šéfredaktor nenabídne, přímé přepnutí, adresa správy, požadavek na změnu i čtení cizího konceptu selžou. Po jmenovitém pověření ověřit správu a odebrání v již otevřené relaci.
+- **Průnik skupin** — otestovat 16 kombinací členství proti 16 možným publikům článku. Jen High Level Performance neotevře Kroužek ani závodní tým, samotná role šéfredaktora neotevře případný kód. Přiřazení na trénink, záskok a nové svěření nemění přístup. Odebrání poslední skupiny ponechá Obecné. Blog není volán.
+- **Hranice katalogu** — cizí skupina uvidí označení, vydaný název a osnovu včetně nových nadpisů až po vydání. Ve zdroji stránky, odpovědi aplikace, hledání, souvisejících článcích ani přímým stažením nezíská žádné další údaje. Otestovat unikátní výraz v těle, v titulku, v neveřejném konceptu a v názvu souboru. Po zúžení publika v otevřené relaci zbude při dalším načtení označená osnova, po archivaci zmizí i ta.
+- **Koncepty** — trenér A vytvoří návrh s obrázkem a souborem. A a šéfredaktor jej otevřou. Jiný trenér ve stejné i jiné skupině, správce bez pověření a anonym nezjistí ani titulek, štítky či počet. Ověřit přímá ID náhledu a souboru i odebrání role šéfredaktora v otevřené relaci.
+- **Webový editor** — s vypnutou integrací od prázdného formuláře na počítači i telefonu vyplnit název, shrnutí, formátovaný text, dva nadpisy, více disciplín a věkových kategorií, štítky, obrázek v textu, přílohu a oba druhy odkazů. Uložit i neúplný koncept, zavřít a znovu otevřít, změnit nadpis a ověřit osnovu. Zkontrolovat odstranění štítku, výpadek při uložení a konflikt dvou karet. Oba náhledy musejí odpovídat výsledku po vydání.
+- **Vydání** — ověřit přímé vydání do vlastní skupiny a odmítnutí cizí skupiny. Rozpracovanou změnu původního článku uvidí jen její autor a šéfredaktor, ostatní do vydání dál uvidí původní verzi podle oprávnění. Archivace skryje vše, obnova vyžaduje vydání.
+- **Členění** — vícenásobné hodnoty, všechny, průnik filtrů, české hledání, návrat k výběru, přejmenování cíle, shodné výsledky bez duplicit. Rozcestník s omezenou lekcí a čtenář v obou skupinách.
+- **Označení** — trenér i šéfredaktor vydají do Obecných a do omezené skupiny. Ověřit obě označení, filtr včetně osnov a povýšení bez duplicity, zásahu do autorství a rozšíření práv. Odmítnout povýšení bez oprávnění a povýšení zastaralé verze. Ověřit další vydání po povýšení. U hry pro děti ověřit kombinaci Cyklokroužek + MTB a dostupnost nezávislou na disciplíně.
+- **Statistiky** — otestovat na syntetických účtech nulu otevření, dva uživatele a tři návštěvy jednoho textu, přechod přes půlnoc, souběh karet, pozadí, čas bez aktivity, chybějící údaje a opakovaný přenos. Při vypnutém měření musí být sběr nulový. Ověřit výmaz, zprávu pro trenéry, odebrání role a odmítnutí přímých dotazů i od správce a autora. Záznamy nesmějí ovlivnit stav nástěnky.
+- **Obsah** — neplatný formát, nadlimitní soubor, aktivní obsah, chybná vazba obrázku a selhání ukládání. U každého povoleného formátu ověřit stažení, historii a obnovu ze zálohy.
+- **Volitelný import** — teprve při samostatném napojení ověřit povolený účet Marka, odmítnutí jiného šéfredaktora, trenéra i správce, odvolané propojení, dvojí pokyn po výpadku, jiné tělo se stejným ID a pokus předepsat autora, publikum či vydání. Přenést jen syntetický text.
+- **Technika a lidé** — PHPUnit, MariaDB, registr tras, `php tests/Support/AnonymousSweep.php`, izolované HTTP a prohlížeč pro mobil i desktop. Zvlášť doložit přihlášenou a lidskou přejímku na telefonu. Vydání aplikace, aktivace, pilot a první ostrý článek jsou samostatné kroky.
+
+## Výsledek plánování a další rozhodnutí
+
+Před zahájením vývoje zkontrolovat rozsah skutečně uložené pozice Trenér i u správců a dohodnout první jmenovité pověření šéfredaktora. K potvrzení zbývá postup u následného vydání už povýšeného textu, názvy věkových kategorií, podpora DOC/XLS a rozsah jmenovité statistiky včetně doby uchování a volitelného měření času. Osobní vstup z vlákna a případné kódy pro blog jsou oddělené od provozu knihovny. Žádný bod zde sám nezahajuje realizaci.
+
+- PASS — čtecí průchod pracovních pozic, svěření, nástěnky, soukromých příloh a dokumentace přípravy článku u Rikyho. Ověřený rozsah uvádějí odkazy výše.
+- PASS — samostatná ilustrační ukázka se čtyřmi smyšlenými články v lokálním Playwrightu / Chrome na šířkách 320, 390 a 736 px. Zamčený detail má čtyři body, upozornění a žádný odstavec těla, odkaz ani obrázek. Výběr MTB a přípravky vrátí dva výsledky, přechod na podobné cvičení a návrat zachová oba, vyčištění filtrů vrátí všechny čtyři. Bez vodorovného přetečení. Ukázka neprověřuje KIS, práva ani stažení souborů.
+- NOT RUN — implementace, změny dat, přenos z ChatGPT, runtime testy KIS, nasazení, aktivace a lidská přejímka. Bez publikace článků.
+
+### Předání dokumentace
+
+- PASS — Windows, PHP CLI, `php tools/check-current-docs.php`, `git diff --check` a kontrola připravených změn `git diff --cached --check`. Katalog JSON je čitelný, původní záznamy zachovány, nový plán je v obou indexech, přehledech, registru a obou denících.
+- Lokální zpracování, commit a push větve proběhly. [Rozpracovaný PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) do `main` obsahuje pouze dokumentaci. Kontroly GitHubu sledovat přímo v PR. Bez sloučení a bez změny aplikace.
+
+### Revize editoru a oprávnění 18. 12. 2026
+
+- PASS — ověřeny oba stávající vstupy TinyMCE v PHP, pravidla pro koncepty, oddělení volitelného vstupu z vlákna a dohledatelnost kroků v návrhu. Kontroly dokumentace a rozdílů prošly. Samotný editor knihovny ani jeho ukládání zatím nejsou implementované.
+- FAIL — u předchozí revize `4c36ebbe` [běh na PHP 8.2](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50367256630/job/155384535831) skončil při `composer audit --locked` na hlášení `PKSA-m2sm-vwsc-j9wy` pro `guzzlehttp/guzzle`. PHPUnit se nespustil. Ověřeno proti `origin/main`, že se v tomto PR nemění `composer.json` ani `composer.lock`. Závislost vyžaduje samostatné posouzení. Výsledky nových běhů sledovat v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637).
+- PASS — samostatná interaktivní ukázka webového editoru s fiktivním článkem. Chrome / Playwright, šířky 320, 390, 736 a 1024 px. Změna názvu a úrovně nadpisu, přepnutí úplného náhledu a tříbodové osnovy, zobrazení publika a návrat bez vodorovného přetečení. Uložení a vydání byly jen simulované, bez trvalého zápisu. Připojování souborů ani skutečná oprávnění se ukázkou netestovala.
+- Revize `d9302209` v #637 — [kontrola dokumentace PASS](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50368488874/job/155388829646), [audit závislostí FAIL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50368488846/job/155388830865) se stejným nálezem před testy PHP.
+
+### Revize skupin a přepínání 18. 12. 2026
+
+- PASS — čtecí průchod rolí, přepínače, přímých svěření, záskoků a [mapy oddílu](MEMBER_EVIDENCE_APPROVED_MAP_2026-11-02.md) na `63de4870`. Mapa obsahuje 33 soupisek typu `circle`, 6 typu `competitive` a 5 typu `other` včetně 3 testovacích. Jde o stav schválené mapy z 2. 11., nikoli dnešní inventuru účtů.
+- PASS — kontrola rozhodovací tabulky z tohoto dokumentu proti požadovaným členstvím, 35/35 buněk. V pomocné kontrole byl opraven chybný číselný zápis kombinace Kroužek + starší. Ověřený model pro běžného aktivního trenéra má 16 kombinací členství × 16 publik (Obecné nebo neprázdný výběr čtyř skupin). Výsledek podle průniku množin a nezávislého porovnání bitových příznaků se shodl ve 256/256 dvojicích, z toho 191 plných zobrazení a 65 osnov. Kontrola logiky návrhu nepředstavuje test aplikace ani provozních oprávnění.
+- PASS — místní kontrola dokumentace a rozdílů. Předchozí revize `bc019bd5` měla [kontrolu dokumentace PASS](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50368943878/job/155390405076) a [audit závislostí FAIL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50368943908/job/155390406269) se stejným hlášením o Guzzle. Poslední běhy patří k [rozpracovanému PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637).
+- NOT RUN — produkční čtení účtů, změny rolí, implementace, přenos nebo uložení kódu pro blog, napojení blogu, aktivace a uživatelská přejímka. Bez sloučení.
+
+### Revize označení a statistik 18. 12. 2026
+
+- PASS — ověřena návaznost na zdroj první návštěvy detailu nástěnky a zachování oddělených přístupů. V dokumentaci ověřeno 7 disciplín, filtr obou označení, 35 buněk oprávnění a teoretických 256 kombinací členství a cílení. Místní kontrola dokumentace a rozdílů PASS.
+- PASS — pomocný výpočet nad smyšlenými návštěvami. Po vyloučení osnovy, autora a náhledu a sloučení obnovení vycházejí 2 účty a 3 otevření. Při vypnutém sběru 0 záznamů. Ověřen přechod přes půlnoc a nová návštěva po 30 minutách. Překryv 20 sekund ze dvou karet nezvýšil 180 sekund viditelného času. Jde o kontrolu příkladů návrhu.
+- NOT RUN — skutečné měření v prohlížeči, aktivace, jmenovité záznamy, provozní a právní přejímka. Před případným pilotem rozhodnout o přiměřenosti, informování a době uchování. [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) je návrh dokumentace, bez merge a nasazení.
+
+## První funkční verze
+
+**KIS-KNIHOVNA-01 · 18. 12. 2026** · Vlastník Marek, vývoj KIS. [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) na větvi a v pracovním stromu uvedeném v záhlaví. Předchozí záznamy o přípravě popisují stav před zadáním realizace.
+
+- [Vstup do modulu](../coach_library.php) je v pracovní pozici Trenér pod Tréninky. [Pověření](../includes/library/access.php) se ověřuje i při přímém přístupu. Lidé a přístupy umožňují skutečnému správci systému pověřit jiného aktivního trenéra. Samojmenování přes web je zakázané. Šéfredaktor mění členství ve Správě trenérů. Žádné skutečné osobě nebyla přidělena práva.
+- [Vizuální editor](../includes/library/editor.php) a [ovládání](../assets/coach-library.js) nabízejí ruční uložení i neúplného konceptu, šablony, automatickou osnovu, návrhy štítků podle slov v textu, odkazy a přílohy. Obrázek se po uložení vkládá do textu tlačítkem. Náhled kontroluje uloženou verzi. Vydání vyžaduje potvrzení publika i příloh. [Změny a historie](../includes/library/articles.php) umožňují rozpracovat jinou verzi bez změny veřejné části katalogu. Zastaralý koncept nelze vydat přes novější změnu. Text lze přenést do nové kopie aktuálního vydání. Šéfredaktor spravuje archiv a může obnovit vydání jako koncept.
+- [Obsah, osnova a doporučení](../includes/library/content.php) se odvozují na serveru. Pro první klubový objem se výběr počítá z aktuálních verzí v PHP. Před větším importem změřit paměť a odezvu. [Soubory](../includes/library/media.php) jsou v samostatné privátní složce coach-library a stahují se po ověření konkrétní verze. Staré DOC/XLS přijímáme konzervativně podle typu a struktury OLE, DOCX/XLSX podle balíčku. Podezřelé či nerozpoznané soubory odmítnout a převést do PDF. Validace nenahrazuje antivirovou kontrolu.
+- [Statistiky](../includes/library/stats.php) používají denní agregace v Praze, třicetiminutové slučování a oddělený volitelný čas. Vidí je jen šéfredaktor. Čas v otevřeném souboru se nepočítá. Bez samostatného provozního rozhodnutí se žádná analytika nezapíná. Komentáře, hodnocení, potvrzení přečtení, přenos z vlákna a propojení blogu jsou mimo v1.
+
+### Příprava případného pilotu
+
+1. Po schválení vydání standardním postupem aplikovat a ověřit [migraci](../migrations/20261218210000_coach_library.php). Ověřit skutečnou pozici coach, PHP DOM, mbstring, fileinfo, GD a ZIP, privátní adresář APP_PRIVATE_STORAGE_ROOT mimo web a jeho zálohy spolu s databází. Pro plný limit nastavit upload_max_filesize alespoň 10M, post_max_size alespoň 32M a max_file_uploads alespoň 12.
+2. V odděleném testovacím prostředí povolit KIS_LIBRARY=1. Jmenování přes Lidé a přístupy. Pouze pokud není žádný aktivní šéfredaktor a nelze jmenovat přes jiného správce, po určení vlastníkem existuje náhradní `php bin/coach-library.php --first-chief ID --confirm` s auditním záznamem. Členství přidělit jednotlivě. Při odebrání pozice nebo deaktivaci přes správu účtu se pověření ruší.
+3. Pro jmenovitou evidenci platí podmínky výše. Před zapnutím nastavit denní úlohu `php bin/coach-library.php --purge` i pro období po vypnutí sběru. Automatický úklid ponechá dnešek a 89 předchozích kalendářních dní. KIS_LIBRARY_STATS=1 eviduje otevření, teprve souběžné KIS_LIBRARY_TIME=1 přidá odhad času. Zastavení pilotu vypnutím přepínačů zachová obsah. [Vzor konfigurace](../config.example.php).
+4. Potvrdit na skutečném telefonu ovládání editoru a čitelnost schémat. Ověřit ukázkové klubové soubory, obnovu ze zálohy a zvolená oprávnění. Bez provozního souhlasu neměnit účty a nezapínat modul.
+
+### Výsledky implementace
+
+- PASS lokálně — [PHPUnit](../tests/Unit/CoachLibraryTest.php) 5 testů a 54 kontrol. MariaDB 10.4 v samostatné instanci LOCALHOST/NEPLATIT, opakovaná migrace a verify. Chromium přes Chrome při šířce 390 px i desktop. Vytvoření konceptu s H2, dvěma disciplínami, štítky, PDF a PNG převedeným do JPEG. Uložení, vložení obrázku, náhled, vydání pro Kroužek, přímé zamítnutí konceptu a souboru cizímu účtu, zamčená osnova, povýšení a statistika jedné návštěvy. Výhradně smyšlené údaje.
+- NOT RUN — produkční migrace, reálné účty, aktivace, nasazení, skutečný sběr statistiky a lidská přejímka. Další krok je revize PR a případné rozhodnutí o pilotu.
+
+- PASS — [první implementační commit](https://github.com/KovoPraha/evidenceTreninku/commit/b79972180f241a91bd0f8cb002eb3ac41878febf) push do draft PR #637. Souborové zkoušky na izolované instanci zahrnuly i nově vytvořené dokumenty Microsoft Word a Excel ve formátech DOC, DOCX, XLS a XLSX. Všechny čtyři šlo v prohlížeči uložit do konceptu, stáhnout a vydat v Obecných. Ruční doporučení k zamčenému článku zachovalo označení a zámek.
+- PASS — Šéfredaktor jmenovitě přidal a opět odebral Kroužek. Již přihlášený účet po obnovení získal a následně ztratil plný text. Při časově omezené syntetické zkoušce se zaznamenalo 15 s, obnovení nezvýšilo počet návštěv. Kontrola cizích statistik a chybějícího CSRF vrátila HTTP 403. Mobilní šířka 390 px i desktop 1250 px bez vodorovného přesahu.
+- PASS — composer validate --strict, audit --locked, PHPStan 5, Node syntaxe. První kontrola společného rozhraní v CI identifikovala pomocný HTML fragment v sanitizaci jako stránku. Odstraněn nadbytečný obal dokumentu. Následně lokálně 41 testů a 3 118 kontrol včetně SharedUiShell, registru pozic, ochrany anonymních cest a knihovny. Několik dalších úloh na b7997218 nedokončilo checkout kvůli nedostupnosti GitHubu. Aktuální výsledky patří k [poslední revizi PR](https://github.com/KovoPraha/evidenceTreninku/pull/637/checks).
+
+- PASS — anonymní HTTP kontrola v izolovaném stromu. 278 chráněných cest, 38 veřejných a 2 CLI, žádná chyba. CLI výmazu proběhlo na syntetické MariaDB. Veškeré lokální testovací služby byly zastaveny.
+- Lokální celá sada přes composer test překročila na Windows limit 300 sekund před souhrnem, v průběhu také zaznamenala neúspěšnou kontrolu. Kompletní výsledek sledovat v Linux CI. Kontrola porovnatelnosti měření nad MariaDB 11.4 na b7997218 správně odmítla rozdíl schématu. Pro knihovnu připočteno přesně pět tabulek a jeden záznam migrace ve třech porovnávačích, bez úpravy měřených výstupů, mezí a pravidel oprávnění.
+- Kontrola katalogu v Linux CI na 49563c11 rozpoznala novou migraci mimo očekávaný výčet. Doplněna do [integrační zkoušky](../tests/Integration/AuthSecurityMigrationTest.php) i s výslovným ověřením existence všech pěti tabulek po dvou průchodech migračního nástroje.
+
+### Kontrola poslední revize
+
+- PASS na 9f0b1f38 — společný běh integrace migrací a testů knihovny lokálně 6 testů, 155 kontrol. Linux CI prošlo krokem PHPUnit, kontrolou PHPStan, stylem, kontrolou dokumentace a parity JavaScriptu v prohlížeči. Místní kontrola stylu následně vyžadovala sjednotit konce řádků integračního testu na LF.
+- CodeQL označil zpracování adresy a HTML schránky v editoru. Odkazy teď kontrolují protokol nebo pevný formát interního cíle. Fotografii, šablonu a odkaz vkládáme přes DOM. Formátovaný obsah schránky se přijímá přes vestavěný sanitizér s výčtem prvků a bez atributů. Pokud jej prohlížeč nenabízí, vloží se prostý text. Při uložení běží ještě samostatná kontrola obsahu v PHP.
+- PASS — zkouška výsledného editoru v Chrome s vložením H2 a zvýraznění ze schránky. Obsluha události, externí obrázek a odkaz s nepovoleným protokolem se do textu nepřenesly. Interní odkaz s HTML v názvu zůstal textovým odkazem, prošel také HTTPS odkaz, fotografie a vložení šablony. Aktuální výsledky celé sady jsou dostupné v [kontrolách PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637/checks).
+- 265ce06a — PASS PHPUnit PHP 8.2, PHPStan a styl, dokumentace, Chrome a profily čtení v obou verzích MariaDB. Kontrola pracovního stromu, kontrola stylu 24 PHP souborů PASS. CodeQL ještě označil přímé přiřazení adresy odkazu. V editoru proto oba způsoby vytvoření odkazu používají shodně výběr textu, číselné ID u interního cíle a povolený protokol u externího cíle. PASS v Chrome i s označeným textem, navazující fotografií mimo odkaz a formátovanou schránkou bez nepovolených atributů.

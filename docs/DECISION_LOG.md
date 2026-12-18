@@ -1,5 +1,24 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-18-KIS-KNIHOVNA
+
+Guzzle 7.19.1 vyžaduje také PSR-7 2.13.8. Obojí je v odděleném commitu kvůli PKSA-m2sm-vwsc-j9wy. První jmenování může při absenci jiného správce vyřešit pouze řízené CLI. Vydání z vlastního konceptu zachová autora článku. Povýšení náleží vydání.
+
+Přístup ověřovat podle skutečného přidělení. Kvůli ochraně soukromí mají otevření a čas samostatné vypínače, výchozí stav vypnuto.
+
+Vlastník žádá pouze návrh [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md). Vývoj k diskusi doporučuje vlastní knihovnu v KIS s výslovným přístupem. Zprávy nástěnky mají jiné příjemce a životní cyklus. Volba je KONCEPT, realizace ani přenos obsahu nejsou schválené.
+
+Vlastník upřesnil samostatné skupiny trenérů s možností omezit publikum každého článku a společnou redakci. Každý pověřený vydavatel může upravit a vydat i cizí článek. Tím odpadá odvozování přístupu od soupisek i omezení redakčních změn na autora. Pozdější upřesnění níže omezuje rozsah společné redakce.
+
+Vlastník následně výslovně žádá společný přehled všech vydaných názvů a generovaných osnov pro členy knihovny. Trenér tak zjistí, že existuje materiál pro jinou skupinu. Plné znění je omezené. Každý zapojený trenér může publikovat pro vlastní skupinu, koncept je soukromý. Právo šéfredaktora je samostatné, protože správci systému nemají mít automatický přístup k metodice. Správce jej smí přidělit osobě určené vlastníkem.
+
+**Aktuální upřesnění vlastníka 18. 12.** Návrh sdílené redakční kopie i dřívější režim pouze pro autora jsou nahrazeny. Každý koncept včetně příloh vidí výhradně jeho autor a šéfredaktor. Trenér samostatně píše, ukládá koncepty a vydává ve své skupině. Veškerá práce včetně štítků a kategorizace probíhá ve vizuálním editoru KIS v prohlížeči. Tím není žádný trenér závislý na chatu. Volitelné pozdější založení konceptu z vlákna je jen pro Marka a neplyne ani z role šéfredaktora. Pověření k vývoji či vydání tím nevzniká.
+
+**Přístupy, další upřesnění 18. 12.** Vlastník přidává Obecné automaticky pro každého současného i nového trenéra. Další zařazení spravuje pouze výslovně pověřený šéfredaktor. Přepnutí pracovní pozice superadministrátora nesmí toto pověření vytvořit. Požadovaná publika jsou Kroužek, Závodní tým mladší, Závodní tým starší a High Level Performance. Blog zůstane oddělený, bez synchronizace a duplicit článků. Případné zobrazení měnitelného kódu pro nejvyšší skupinu se zatím jen zvažuje.
+**Upřesněno vlastníkem pro KIS-KNIHOVNA-01.** Každý trenér čte i samostatně vydává v Obecných. Další publika jsou rovnocenná bez dědění. High Level Performance přiděluje výhradně šéfredaktor jmenovitě. [Pravidla](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přístupy-a-správa-trenérů). Vývoj doporučuje pověření šéfredaktora mimo registr pracovních pozic kvůli plošnému přepínání superadministrátorů. Záskok a smíšené soupisky neprokazují zařazení do mladšího či staršího týmu.
+
+**Označení a využití knihovny 18. 12.** Vlastník potvrzuje automaticky jen Obecné, další přístupy přiděluje ručně šéfredaktor. Vydání trenérem je Článek trenéra, vydání šéfredaktorem i povýšení existujícího článku je Klubová metodika. Označení musí být ve výpisu a filtru. Disciplíny jsou MTB, silnice, dráha, cyklokros, všeobecná pohybová příprava, atletika a cyklokroužek. Bez komentářů, hodnocení a příznaku přečtení. High Level Performance zatím odložit. Připravit přehled otevření podle trenéra a článku jen pro šéfredaktora, zvážit odhad času. Provozní sběr nebyl schválen. Vývoj doporučuje vázat [označení](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#článek-trenéra-a-klubová-metodika) na vydání, aby úpravy po povýšení nepřevzaly automaticky předchozí stanovisko. [Statistiky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#statistiky-využití-pro-šéfredaktora) oddělit od stavu nástěnky, protože otevření neprokazuje dočtení.
+
 ## D2026-12-16-KIS-BOARD-TEST
 
 Vývoj odlišuje zobrazení stavu přečtení podle vydaného klienta. Před otevřením detailu se kontrolují náhledy na všech telefonech téhož účtu. Android 0.1.1 nemá indikátor nově přidaný do zdrojů. Tuto odlišnost v [návodu](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) nehodnotíme jako selhání.

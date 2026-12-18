@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+const PRIVATE_STORAGE_KB = 'coach-library';
 const PRIVATE_STORAGE_RECEIPTS = 'receipts';
 const PRIVATE_STORAGE_ANNOUNCEMENTS = 'announcements';
 const PRIVATE_STORAGE_STRESS_TESTS = 'stress-tests';
@@ -93,6 +94,7 @@ function privateStorageRoot(): string
 function privateStorageEnsureDirectory(string $category): string
 {
     if (!in_array($category, [
+        PRIVATE_STORAGE_KB,
         PRIVATE_STORAGE_RECEIPTS,
         PRIVATE_STORAGE_ANNOUNCEMENTS,
         PRIVATE_STORAGE_STRESS_TESTS,

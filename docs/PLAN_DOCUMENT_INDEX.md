@@ -8,6 +8,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-kis-knihovna-20261218 | [Trenérská knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) | plan / PARTIAL | KIS-KNIHOVNA-01 |
 | PL-kis-nastenka-tester-20261216 | [Nástěnka KIS a widgety pro iOS a Android](TESTER_KIS_NASTENKA_2026-12-16.md) | reference / SUPPORT | KIS-NASTENKA-01 |
 | PL-kis-nastenka-20261215 | [KIS nástěnka a oznámení](KIS_NASTENKA_2026-12-15.md) | plan / PARTIAL | KIS-NASTENKA-01 |
 | PL-kis-multi-subject-20261215 | [KIS — více subjektů](KIS_MULTI_SUBJECT_2026-12-15.md) | plan / IN_PROGRESS | KIS-MULTI-SUBJECT-01 |
