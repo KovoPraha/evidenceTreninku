@@ -144,6 +144,10 @@ function staffAccessRecord(PDO $pdo, int $targetId, int $actorId, string $action
 function staffAccessWritePositions(PDO $pdo, int $target, int $actor, array $before, array $positions, string $default): void
 {
     $existing = array_column($before, 'is_default', 'position_code');
+    if (isset($existing['coach']) && !in_array('coach', $positions, true)) {
+        require_once __DIR__.'/library/access.php';
+        kbEndAccess($pdo, $target, $actor);
+    }
     $delete = $pdo->prepare('DELETE FROM staff_user_positions WHERE trainer_id=? AND position_code=?');
     foreach (array_diff(array_keys($existing), $positions) as $code) {
         $delete->execute([$target, $code]);

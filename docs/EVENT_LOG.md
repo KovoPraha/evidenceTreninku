@@ -2,6 +2,10 @@
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
+Implementace v1 ve worktree. První průchod MariaDB a Chrome s testovacími trenéry prošel, stejně jako 5 testů PHPUnit. Audit závislostí opraven v 2029fb44.
+
+Vlastník zadal kompletní první verzi. Vývoj pokračuje v PR #637 po koncepční části 955a2260.
+
 Vlastník potvrdil ruční zařazování mimo Obecné, pevná označení a disciplíny. Doplněno povýšení článku, filtr, informace o přístupu a návrh statistik bez potvrzování přečtení. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-označení-a-statistik-18-12-2026) PASS, sběr údajů a implementace NOT RUN.
 
 [Revize přístupů](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přístupy-a-správa-trenérů) doplněna do PR #637. Každý trenér čte a publikuje v Obecných. Další skupiny bez dědění spravuje pouze jmenovaný šéfredaktor. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-skupin-a-přepínání-18-12-2026) PASS, bez změn účtů a blogu.

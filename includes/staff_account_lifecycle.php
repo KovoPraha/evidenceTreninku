@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/staff_access_management.php';
 require_once __DIR__ . '/password_security.php';
+require_once __DIR__ . '/library/access.php';
 
 final class StaffAccountLifecycleException extends RuntimeException
 {
@@ -128,6 +129,9 @@ function staffAccountSave(
         }
         if ($before !== null) {
             staffAccountRequireTargetAccess($actorIsSuperadmin, $before, $accessBefore);
+            if (!$actorIsSuperadmin && !empty(kbStaffGrant($pdo, $id)['chief'])) {
+                throw new StaffAccountLifecycleException('Účet šéfredaktora může změnit jen správce systému.');
+            }
         }
         $emailChanged = $email !== (string)($before['email'] ?? '');
         if ($emailChanged) {
@@ -217,7 +221,13 @@ function staffAccountSetActive(PDO $pdo, int $trainerId, int $actorId, bool $act
         }
         $access = staffAccessSnapshot($pdo, $trainerId);
         staffAccountRequireTargetAccess($actorIsSuperadmin, $before, $access);
+        if (!$actorIsSuperadmin && !empty(kbStaffGrant($pdo, $trainerId)['chief'])) {
+            throw new StaffAccountLifecycleException('Účet šéfredaktora může změnit jen správce systému.');
+        }
         $changed = (bool)$before['aktivni'] !== $active;
+        if ($changed && !$active) {
+            kbEndAccess($pdo, $trainerId, $actorId);
+        }
         if ($changed) {
             if ($active) {
                 staffAccountCheckEmail($pdo, $trainerId, $before['email']);

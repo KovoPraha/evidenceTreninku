@@ -1,8 +1,8 @@
 # KIS-KNIHOVNA-01 · Trenérská knihovna
 
-**KONCEPT k diskusi · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
+**OVĚŘOVÁNÍ · v1 · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
 
-Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Zadání zahrnuje plánování, návrh a dokumentaci. Implementace, přenos podkladů, změny účtů, aktivace a provozní pilot zůstávají mimo zadání.
+Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Přenos podkladů, změny reálných účtů, aktivace a provozní pilot zůstávají mimo zadání.
 
 **Revize zadání 18. 12.** Trenér obslouží celý článek ve vizuálním editoru KIS. Koncept vidí pouze autor a šéfredaktor. Založení z vlákna se týká výhradně Marka a je oddělené od první verze.
 
@@ -369,3 +369,24 @@ Před zahájením vývoje zkontrolovat rozsah skutečně uložené pozice Trené
 - PASS — ověřena návaznost na zdroj první návštěvy detailu nástěnky a zachování oddělených přístupů. V dokumentaci ověřeno 7 disciplín, filtr obou označení, 35 buněk oprávnění a teoretických 256 kombinací členství a cílení. Místní kontrola dokumentace a rozdílů PASS.
 - PASS — pomocný výpočet nad smyšlenými návštěvami. Po vyloučení osnovy, autora a náhledu a sloučení obnovení vycházejí 2 účty a 3 otevření. Při vypnutém sběru 0 záznamů. Ověřen přechod přes půlnoc a nová návštěva po 30 minutách. Překryv 20 sekund ze dvou karet nezvýšil 180 sekund viditelného času. Jde o kontrolu příkladů návrhu.
 - NOT RUN — skutečné měření v prohlížeči, aktivace, jmenovité záznamy, provozní a právní přejímka. Před případným pilotem rozhodnout o přiměřenosti, informování a době uchování. [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) je návrh dokumentace, bez merge a nasazení.
+
+## První funkční verze
+
+**KIS-KNIHOVNA-01 · 18. 12. 2026** · Vlastník Marek, vývoj KIS. [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) na větvi a v pracovním stromu uvedeném v záhlaví. Předchozí záznamy o přípravě popisují stav před zadáním realizace.
+
+- [Vstup do modulu](../coach_library.php) je v pracovní pozici Trenér pod Tréninky. [Pověření](../includes/library/access.php) se ověřuje i při přímém přístupu. Lidé a přístupy umožňují skutečnému správci systému pověřit jiného aktivního trenéra. Samojmenování přes web je zakázané. Šéfredaktor mění členství ve Správě trenérů. Žádné skutečné osobě nebyla přidělena práva.
+- [Vizuální editor](../includes/library/editor.php) a [ovládání](../assets/coach-library.js) nabízejí ruční uložení i neúplného konceptu, šablony, automatickou osnovu, návrhy štítků podle slov v textu, odkazy a přílohy. Obrázek se po uložení vkládá do textu tlačítkem. Náhled kontroluje uloženou verzi. Vydání vyžaduje potvrzení publika i příloh. [Změny a historie](../includes/library/articles.php) umožňují rozpracovat jinou verzi bez změny veřejné části katalogu. Zastaralý koncept nelze vydat přes novější změnu. Text lze přenést do nové kopie aktuálního vydání. Šéfredaktor spravuje archiv a může obnovit vydání jako koncept.
+- [Obsah, osnova a doporučení](../includes/library/content.php) se odvozují na serveru. Pro první klubový objem se výběr počítá z aktuálních verzí v PHP. Před větším importem změřit paměť a odezvu. [Soubory](../includes/library/media.php) jsou v samostatné privátní složce coach-library a stahují se po ověření konkrétní verze. Staré DOC/XLS přijímáme konzervativně podle typu a struktury OLE, DOCX/XLSX podle balíčku. Podezřelé či nerozpoznané soubory odmítnout a převést do PDF. Validace nenahrazuje antivirovou kontrolu.
+- [Statistiky](../includes/library/stats.php) používají denní agregace v Praze, třicetiminutové slučování a oddělený volitelný čas. Vidí je jen šéfredaktor. Čas v otevřeném souboru se nepočítá. Bez samostatného provozního rozhodnutí se žádná analytika nezapíná. Komentáře, hodnocení, potvrzení přečtení, přenos z vlákna a propojení blogu jsou mimo v1.
+
+### Příprava případného pilotu
+
+1. Po schválení vydání standardním postupem aplikovat a ověřit [migraci](../migrations/20261218210000_coach_library.php). Ověřit skutečnou pozici coach, PHP DOM, mbstring, fileinfo, GD a ZIP, privátní adresář APP_PRIVATE_STORAGE_ROOT mimo web a jeho zálohy spolu s databází. Pro plný limit nastavit upload_max_filesize alespoň 10M, post_max_size alespoň 32M a max_file_uploads alespoň 12.
+2. V odděleném testovacím prostředí povolit KIS_LIBRARY=1. Jmenování přes Lidé a přístupy. Pouze pokud není žádný aktivní šéfredaktor a nelze jmenovat přes jiného správce, po určení vlastníkem existuje náhradní `php bin/coach-library.php --first-chief ID --confirm` s auditním záznamem. Členství přidělit jednotlivě. Při odebrání pozice nebo deaktivaci přes správu účtu se pověření ruší.
+3. Pro jmenovitou evidenci platí podmínky výše. Před zapnutím nastavit denní úlohu `php bin/coach-library.php --purge` i pro období po vypnutí sběru. Automatický úklid ponechá dnešek a 89 předchozích kalendářních dní. KIS_LIBRARY_STATS=1 eviduje otevření, teprve souběžné KIS_LIBRARY_TIME=1 přidá odhad času. Zastavení pilotu vypnutím přepínačů zachová obsah. [Vzor konfigurace](../config.example.php).
+4. Potvrdit na skutečném telefonu ovládání editoru a čitelnost schémat. Ověřit ukázkové klubové soubory, obnovu ze zálohy a zvolená oprávnění. Bez provozního souhlasu neměnit účty a nezapínat modul.
+
+### Výsledky implementace
+
+- PASS lokálně — [PHPUnit](../tests/Unit/CoachLibraryTest.php) 5 testů a 54 kontrol. MariaDB 10.4 v samostatné instanci LOCALHOST/NEPLATIT, opakovaná migrace a verify. Chromium přes Chrome při šířce 390 px i desktop. Vytvoření konceptu s H2, dvěma disciplínami, štítky, PDF a PNG převedeným do JPEG. Uložení, vložení obrázku, náhled, vydání pro Kroužek, přímé zamítnutí konceptu a souboru cizímu účtu, zamčená osnova, povýšení a statistika jedné návštěvy. Výhradně smyšlené údaje.
+- NOT RUN — produkční migrace, reálné účty, aktivace, nasazení, skutečný sběr statistiky a lidská přejímka. Další krok je dokončení testů a kontrola PR.

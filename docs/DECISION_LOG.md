@@ -2,6 +2,10 @@
 
 ## D2026-12-18-KIS-KNIHOVNA
 
+Guzzle 7.19.1 vyžaduje také PSR-7 2.13.8. Obojí je v odděleném commitu kvůli PKSA-m2sm-vwsc-j9wy. První jmenování může při absenci jiného správce vyřešit pouze řízené CLI. Vydání z vlastního konceptu zachová autora článku. Povýšení náleží vydání.
+
+Přístup ověřovat podle skutečného přidělení. Kvůli ochraně soukromí mají otevření a čas samostatné vypínače, výchozí stav vypnuto.
+
 Vlastník žádá pouze návrh [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md). Vývoj k diskusi doporučuje vlastní knihovnu v KIS s výslovným přístupem. Zprávy nástěnky mají jiné příjemce a životní cyklus. Volba je KONCEPT, realizace ani přenos obsahu nejsou schválené.
 
 Vlastník upřesnil samostatné skupiny trenérů s možností omezit publikum každého článku a společnou redakci. Každý pověřený vydavatel může upravit a vydat i cizí článek. Tím odpadá odvozování přístupu od soupisek i omezení redakčních změn na autora. Pozdější upřesnění níže omezuje rozsah společné redakce.

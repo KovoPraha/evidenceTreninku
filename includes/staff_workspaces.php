@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+function kbEnabled(): bool
+{
+    return in_array(defined('KIS_LIBRARY') ? constant('KIS_LIBRARY') : getenv('KIS_LIBRARY'), [true,1,'1'], true);
+}
+
 /**
  * Kanonicky registr pracovnich pozic, jejich rozcestniku a vlastnictvi tras.
  *
@@ -30,6 +35,8 @@ function staffPositionDefinitions(): array
                     ['route' => 'planovac.php', 'label' => 'Plánovač', 'description' => 'Naplánované tréninky',
 
      'icon' => 'calendar3-week'],
+                    ...(kbEnabled() ? [['route' => 'coach_library.php','label' => 'Trenérská knihovna','icon' => 'journal-bookmark',
+                         'description' => 'Klubová metodika, cvičení a články trenérů']] : []),
                     ['route' => 'moje_treninky.php', 'label' => 'Moje tréninky', 'description' => 'Vlastní historie a úpravy',
 
      'icon' => 'list-check'],
@@ -552,7 +559,7 @@ function staffRouteOwners(): array
         'bar_operator' => ['bar/image.php', 'bar/receipt.php', 'bar/request-status.php'],
         'bar_admin' => ['bar/invoice-file.php', 'bar/menu-pdf.php'],
         'coach' => [
-            'ajax_denny_rozvrh.php','ajax_dostupnost_sportovist.php','ajax_nova_oznameni.php',
+            'coach_library.php','ajax_denny_rozvrh.php','ajax_dostupnost_sportovist.php','ajax_nova_oznameni.php',
             'ajax_podskupiny.php','ajax_roster_target_selector.php','ajax_sportovci.php','ajax_treninky.php',
 
     'ajax_update_plan.php',

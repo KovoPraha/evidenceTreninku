@@ -11,7 +11,7 @@ function workspaceAreas(): array
         'coach' => [
             'Tréninky' => [
                 'planovac.php', 'formular.php', 'training_closure_admin.php',
-                'moje_treninky.php', 'nova_cinnost.php', 'cviky.php',
+                'moje_treninky.php', 'nova_cinnost.php', 'cviky.php', 'coach_library.php',
             ],
             'Sportovci a soupisky' => [
                 'moje_soupisky.php', 'prehled_sportovcu.php', 'moje_skupiny.php', 'announcement_board_admin.php',

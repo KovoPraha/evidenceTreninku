@@ -44,6 +44,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 throw new InvalidArgumentException('Uveďte stručný důvod změny (alespoň 5 znaků).');
             }
 
+            if ($action === 'library_chief') {
+                kbCheck(($_POST['confirmed'] ?? '') === '1' && in_array($_POST['chief'] ?? '', ['1','0'], true), 'Potvrďte změnu pověření.');
+                kbAssign($pdo, (int)$targetId, (int)($_POST['revision'] ?? -1), $_POST['chief'] === '1', [], $reason);
+                $_SESSION['flash_success'] = 'Pověření šéfredaktora bylo změněno.';
+                header('Location: sprava_pracovnich_pozic.php?trainer_id='.(int)$targetId, true, 303);
+                exit;
+            }
             if ($action === 'rename_trainer') {
                 if (!is_string($_POST['jmeno'] ?? null)) {
                     throw new InvalidArgumentException('Zadejte jméno trenéra.');
@@ -296,6 +303,20 @@ Odebrat pozici</button>
 <?= (int)$selected['aktivni'] === 1
     ? 'Deaktivace člověka ihned odhlásí a zabrání dalšímu přihlášení. Účet, pozice i historické záznamy se nemažou.'
     : 'Aktivace znovu povolí přihlášení se zachovanými pracovními pozicemi.' ?></p>
+<?php if (kbEnabled() && $canManageAccess && $selectedId !== $actorId && (int)$selected['aktivni'] === 1
+    && in_array('coach', array_column($snapshot['positions'], 'position_code'), true)):
+    $grant = kbStaffGrant($pdo, $selectedId); ?>
+<details class="card p-3 mb-3"><summary>Trenérská knihovna · <?= empty($grant['chief']) ? 'Trenér' : 'Šéfredaktor' ?></summary>
+<form method="post" class="mt-3"><?= csrf_field() ?>
+<input type="hidden" name="action" value="library_chief">
+<input type="hidden" name="trainer_id" value="<?= $selectedId ?>">
+<input type="hidden" name="revision" value="<?= (int)($grant['revision'] ?? 0) ?>">
+<input type="hidden" name="chief" value="<?= empty($grant['chief']) ? 1 : 0 ?>">
+<p>Šéfredaktor může číst i cizí koncepty, spravovat skupiny, vydávat metodiku a vidět statistiky.</p>
+<label>Důvod pověření nebo odebrání <input class="form-control" name="reason" minlength="5" required></label>
+<label><input required type="checkbox" name="confirmed" value="1"> Potvrzuji rozhodnutí vlastníka</label>
+<button class="btn btn-outline-primary"><?= empty($grant['chief']) ? 'Jmenovat šéfredaktorem' : 'Odebrat pověření' ?></button></form></details>
+<?php endif; ?>
 <?php if ($selectedId === $actorId && (int)$selected['aktivni'] === 1): ?><div class="alert alert-secondary mb-0">
 Vlastní pracovní účet zde nelze deaktivovat.</div>
 <?php else: ?><form method="post" class="row g-2 align-items-end">

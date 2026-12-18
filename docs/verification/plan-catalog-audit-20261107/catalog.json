@@ -8,10 +8,10 @@
       "path": "docs/KIS_TRENERSKA_KNIHOVNA_2026-12-18.md",
       "title": "Trenérská knihovna",
       "primary": true,
-      "role": "concept",
-      "status": "CONCEPT",
+      "role": "plan",
+      "status": "PARTIAL",
       "registry": "KIS-KNIHOVNA-01",
-      "disposition": "Návrh interní redakce pro vybrané trenéry, k diskusi s vlastníkem.",
+      "disposition": "Implementace knihovny pro trenéry, před pilotem.",
       "evidence": []
     },
     {
