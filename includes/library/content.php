@@ -42,7 +42,7 @@ function kbClean(string $html, array $files, int $version): array
     kbCheck(strlen($html) <= 300000 && mb_check_encoding($html, 'UTF-8'), 'Text je příliš dlouhý nebo poškozený.');
     $doc = new DOMDocument();
     $doc->loadHTML(
-        '<!doctype html><html><head><meta charset="utf-8"></head><body>'.$html.'</body></html>',
+        '<meta charset="utf-8"><body>'.$html.'</body>',
         LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
     );
     $outline = $links = $images = [];

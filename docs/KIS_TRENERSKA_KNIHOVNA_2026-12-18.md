@@ -1,6 +1,6 @@
 # KIS-KNIHOVNA-01 · Trenérská knihovna
 
-**OVĚŘOVÁNÍ · v1 · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
+**V1 K REVIZI · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
 
 Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Přenos podkladů, změny reálných účtů, aktivace a provozní pilot zůstávají mimo zadání.
 
@@ -389,4 +389,8 @@ Před zahájením vývoje zkontrolovat rozsah skutečně uložené pozice Trené
 ### Výsledky implementace
 
 - PASS lokálně — [PHPUnit](../tests/Unit/CoachLibraryTest.php) 5 testů a 54 kontrol. MariaDB 10.4 v samostatné instanci LOCALHOST/NEPLATIT, opakovaná migrace a verify. Chromium přes Chrome při šířce 390 px i desktop. Vytvoření konceptu s H2, dvěma disciplínami, štítky, PDF a PNG převedeným do JPEG. Uložení, vložení obrázku, náhled, vydání pro Kroužek, přímé zamítnutí konceptu a souboru cizímu účtu, zamčená osnova, povýšení a statistika jedné návštěvy. Výhradně smyšlené údaje.
-- NOT RUN — produkční migrace, reálné účty, aktivace, nasazení, skutečný sběr statistiky a lidská přejímka. Další krok je dokončení testů a kontrola PR.
+- NOT RUN — produkční migrace, reálné účty, aktivace, nasazení, skutečný sběr statistiky a lidská přejímka. Další krok je revize PR a případné rozhodnutí o pilotu.
+
+- PASS — [první implementační commit](https://github.com/KovoPraha/evidenceTreninku/commit/b79972180f241a91bd0f8cb002eb3ac41878febf) push do draft PR #637. Souborové zkoušky na izolované instanci zahrnuly i nově vytvořené dokumenty Microsoft Word a Excel ve formátech DOC, DOCX, XLS a XLSX. Všechny čtyři šlo v prohlížeči uložit do konceptu, stáhnout a vydat v Obecných. Ruční doporučení k zamčenému článku zachovalo označení a zámek.
+- PASS — Šéfredaktor jmenovitě přidal a opět odebral Kroužek. Již přihlášený účet po obnovení získal a následně ztratil plný text. Při časově omezené syntetické zkoušce se zaznamenalo 15 s, obnovení nezvýšilo počet návštěv. Kontrola cizích statistik a chybějícího CSRF vrátila HTTP 403. Mobilní šířka 390 px i desktop 1250 px bez vodorovného přesahu.
+- PASS — composer validate --strict, audit --locked, PHPStan 5, Node syntaxe. První kontrola společného rozhraní v CI identifikovala pomocný HTML fragment v sanitizaci jako stránku. Odstraněn nadbytečný obal dokumentu. Následně lokálně 41 testů a 3 118 kontrol včetně SharedUiShell, registru pozic, ochrany anonymních cest a knihovny. Několik dalších úloh na b7997218 nedokončilo checkout kvůli nedostupnosti GitHubu. Aktuální výsledky patří k [poslední revizi PR](https://github.com/KovoPraha/evidenceTreninku/pull/637/checks).
