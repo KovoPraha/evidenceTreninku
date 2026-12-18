@@ -8,6 +8,8 @@ Vlastník upřesnil samostatné skupiny trenérů s možností omezit publikum k
 
 Vlastník následně výslovně žádá společný přehled všech vydaných názvů a generovaných osnov pro členy knihovny. Trenér tak zjistí, že existuje materiál pro jinou skupinu. Plné znění je omezené. Každý zapojený trenér může publikovat pro vlastní skupinu, koncept je soukromý. Právo šéfredaktora je samostatné, protože správci systému nemají mít automatický přístup k metodice. Správce jej smí přidělit osobě určené vlastníkem.
 
+**Aktuální upřesnění vlastníka 18. 12.** Návrh sdílené redakční kopie i dřívější režim pouze pro autora jsou nahrazeny. Každý koncept včetně příloh vidí výhradně jeho autor a šéfredaktor. Trenér samostatně píše, ukládá koncepty a vydává ve své skupině. Veškerá práce včetně štítků a kategorizace probíhá ve vizuálním editoru KIS v prohlížeči. Tím není žádný trenér závislý na chatu. Volitelné pozdější založení konceptu z vlákna je jen pro Marka a neplyne ani z role šéfredaktora. Pověření k vývoji či vydání tím nevzniká.
+
 ## D2026-12-16-KIS-BOARD-TEST
 
 Vývoj odlišuje zobrazení stavu přečtení podle vydaného klienta. Před otevřením detailu se kontrolují náhledy na všech telefonech téhož účtu. Android 0.1.1 nemá indikátor nově přidaný do zdrojů. Tuto odlišnost v [návodu](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) nehodnotíme jako selhání.

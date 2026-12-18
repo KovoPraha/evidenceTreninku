@@ -2,6 +2,8 @@
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
+Vlastník upřesnil práci trenérů výhradně v prohlížeči a viditelnost návrhů. Aktualizován [návrh editoru, rolí a etap](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#vizuální-editor-v-prohlížeči). Soukromý koncept vidí autor a šéfredaktor. Vstup z chatu pouze pro vlastníka později. Kontrola dokumentace PASS, předchozí audit závislostí FAIL před testy PHP.
+
 Předán [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) s návrhem, ukázkou použití a scénáři přejímky. Kontroly dokumentace PASS. Bez merge, změny aplikace či provozu.
 
 Doplněn požadavek na společný katalog s osnovami, vlastní tvorbu trenérů, soukromí konceptů a oddělení role šéfredaktora od správce systému.
