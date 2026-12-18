@@ -2,6 +2,8 @@
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
+Předán [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) s návrhem, ukázkou použití a scénáři přejímky. Kontroly dokumentace PASS. Bez merge, změny aplikace či provozu.
+
 Doplněn požadavek na společný katalog s osnovami, vlastní tvorbu trenérů, soukromí konceptů a oddělení role šéfredaktora od správce systému.
 
 Vlastník zvolil samostatné skupiny čtenářů, cílení jednotlivých článků a společnou redakci. [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna).

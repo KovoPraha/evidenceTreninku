@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-Marek a vývoj KIS · KONCEPT · [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · `codex/kis-trenerska-knihovna-20261218` / `ep-kb-20261218`. Připraven návrh společného katalogu osnov, soukromých konceptů a skupinového vydávání. Otevřené předání redakci, filtry a DOC/XLS. Bez realizace.
+Marek a vývoj KIS · KONCEPT · [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · `codex/kis-trenerska-knihovna-20261218` / `ep-kb-20261218`. V [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) připraven návrh společného katalogu osnov, soukromých konceptů a skupinového vydávání. Otevřené předání redakci, filtry a DOC/XLS. Bez realizace.
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
