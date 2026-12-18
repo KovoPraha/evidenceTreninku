@@ -2,6 +2,8 @@
 
 ## D2026-12-18-KIS-KNIHOVNA
 
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · Pro první klubové testování vlastník povolil nasazení a jmenovité pověření svého účtu, oba druhy měření zůstávají vypnuté. Přihlašovací údaj nevkládat do veřejného repozitáře ani logu.
+
 Guzzle 7.19.1 vyžaduje také PSR-7 2.13.8. Obojí je v odděleném commitu kvůli PKSA-m2sm-vwsc-j9wy. První jmenování může při absenci jiného správce vyřešit pouze řízené CLI. Vydání z vlastního konceptu zachová autora článku. Povýšení náleží vydání.
 
 Přístup ověřovat podle skutečného přidělení. Kvůli ochraně soukromí mají otevření a čas samostatné vypínače, výchozí stav vypnuto.
