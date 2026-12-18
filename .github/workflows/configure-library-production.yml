@@ -1,0 +1,115 @@
+name: Trenérská knihovna KIS – produkční pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Zapnutí pilotu nebo jeho vypnutí bez sběru statistik
+        required: true
+        type: choice
+        options: [enable, disable]
+      release:
+        description: Přesné SHA aplikace na serveru
+        required: true
+        type: string
+      potvrzeni:
+        description: ZAPNOUT-KNIHOVNU nebo VYPNOUT-KNIHOVNU
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkce-kis
+  cancel-in-progress: false
+
+env:
+  APP_HOST: ${{ vars.KIS_APP_HOST }}
+  DEPLOY_BASE: data/.kis-deploy
+  REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - name: Ověřit cíl a potvrzení
+        env:
+          ACTION: ${{ inputs.operation }}
+          RELEASE: ${{ inputs.release }}
+          POTVRZENI: ${{ inputs.potvrzeni }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$ACTION:$POTVRZENI" == enable:ZAPNOUT-KNIHOVNU || "$ACTION:$POTVRZENI" == disable:VYPNOUT-KNIHOVNU ]]
+          test "$APP_HOST" = 'kis.kovopraha.cz'
+          [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$REMOTE_DIR" != *..* ]] && [[ "$REMOTE_DIR" != /* ]]
+
+      - name: Stáhnout aktuální commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Připravit ověřené SSH spojení
+        env:
+          SSH_HOST_SECRET: ${{ secrets.SSH_HOST }}
+          SSH_PORT_SECRET: ${{ secrets.SSH_PORT }}
+          SSH_USER_SECRET: ${{ secrets.SSH_USER }}
+          SSH_KEY_SECRET: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS_SECRET: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST_SECRET SSH_USER_SECRET SSH_KEY_SECRET SSH_KNOWN_HOSTS_SECRET; do test -n "${!name}"; done
+          PORT="${SSH_PORT_SECRET:-22}"
+          [[ "$PORT" =~ ^[0-9]+$ ]] && [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ]
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY_SECRET" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS_SECRET" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+          if [ "$PORT" = 22 ]; then LOOKUP="$SSH_HOST_SECRET"; else LOOKUP="[$SSH_HOST_SECRET]:$PORT"; fi
+          ssh-keygen -F "$LOOKUP" -f ~/.ssh/known_hosts >/dev/null
+          echo "SSH_HOST=$SSH_HOST_SECRET" >> "$GITHUB_ENV"
+          echo "SSH_PORT=$PORT" >> "$GITHUB_ENV"
+          echo "SSH_USER=$SSH_USER_SECRET" >> "$GITHUB_ENV"
+
+      - name: Připravit soukromé nástroje
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          folder="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          production_retry "${SSH[@]}" "set -eu; umask 077; test -s '$REMOTE_DIR/config.php'; mkdir -p '$folder' 'data/.kis-backups/config'; chmod 700 '$folder' 'data/.kis-backups/config'"
+          production_retry "${SCP[@]}" .github/scripts/library-pilot.php .github/scripts/board-flag.php "$SSH_USER@$SSH_HOST:$folder/"
+
+      - name: Ověřit vydání, jmenovat prvního šéfredaktora a zkontrolovat konfiguraci v novém procesu
+        env:
+          ACTION: ${{ inputs.operation }}
+          RELEASE: ${{ inputs.release }}
+          LOGIN: ${{ secrets.KIS_LIBRARY_PILOT_LOGIN }}
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          helper="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/library-pilot.php"
+          if [[ "$ACTION" == disable ]]; then LOGIN=''; else test -n "$LOGIN"; fi
+          for mode in apply verify; do
+            result=$(printf '%s' "$LOGIN" | "${SSH[@]}" "php '$helper' '$REMOTE_DIR' '$ACTION' '$mode' '$RELEASE'")
+            jq -e --arg mode "$mode" --arg release "$RELEASE" --arg action "$ACTION" '
+              .ok and .mode==$mode and .release==$release and
+              ($mode=="apply" or (.enabled_at_read==($action=="enable") and .stats==false and .time==false and .unique_chief_checked==($action=="enable")))
+            ' <<< "$result" >/dev/null
+            jq -c '{mode,release,backup_and_change,grant_created,unique_chief_checked,enabled_at_read,stats,time}' <<< "$result"
+          done
+
+      - name: Odstranit vlastní dočasné nástroje
+        if: always() && env.SSH_HOST != ''
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          folder="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          production_retry "${SSH[@]}" "rm -f -- '$folder/library-pilot.php' '$folder/board-flag.php'; if [ -d '$folder' ]; then rmdir '$folder'; fi"

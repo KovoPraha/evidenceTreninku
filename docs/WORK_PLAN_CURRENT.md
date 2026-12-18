@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · PŘÍPRAVA PILOTU · Vlastník povolil produkční testování s prvním šéfredaktorem. Ověřit vydání a přístup. Bez statistik. · Marek a vývoj KIS, codex/kis-knihovna-pilot-20261218 / ep-kb-20261218.
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · NASAZENO, PŘED AKTIVACÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) PASS, knihovna čeká na ověřené pověření. Obě statistiky vypnuté. · Marek a vývoj KIS, codex/kis-knihovna-pilot-20261218 / ep-kb-20261218.
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 

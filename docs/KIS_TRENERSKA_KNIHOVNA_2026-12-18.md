@@ -1,8 +1,8 @@
 # KIS-KNIHOVNA-01 · Trenérská knihovna
 
-**V1 K REVIZI · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
+**V1 · [produkční pilot](#produkční-pilot-18-12-2026) · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
 
-Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Přenos podkladů, změny reálných účtů, aktivace a provozní pilot zůstávají mimo zadání.
+Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Původní zadání implementace následně rozšířil vlastník o produkční pilot uvedený na konci dokumentu.
 
 **Revize zadání 18. 12.** Trenér obslouží celý článek ve vizuálním editoru KIS. Koncept vidí pouze autor a šéfredaktor. Založení z vlákna se týká výhradně Marka a je oddělené od první verze.
 
@@ -409,3 +409,9 @@ Před zahájením vývoje zkontrolovat rozsah skutečně uložené pozice Trené
 ## Produkční pilot 18. 12. 2026
 
 Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlášení jediným prvním šéfredaktorem. Nepovolil sběr statistik. Větev codex/kis-knihovna-pilot-20261218 v ep-kb-20261218. Převzetí implementace [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) na 42b036a0, 13/13 kontrol PASS. Po sloučení provést chráněné vydání bez importu. Aktivovat odděleně přes production po kontrole migrace, soukromého úložiště, jednoznačného účtu a aktivní pozice Trenér. Auditovat pouze pověření. Ověřit v novém procesu oba přepínače statistik, přístup a anonymní HTTP odpověď. Bez publikace, zpráv, změn hesel a členství. Pro přerušení pilotu vypnout modul se zachováním obsahu. Lidské ověření je samostatné.
+
+- [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) po 13/13 kontrolách sloučen jako fd74ac25 se shodným stromem. [Nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) s označením pro produkční UAT bez importu. Záloha databáze ověřena. Výchozí aplikace d13bad8e.
+- [Ruční workflow](../.github/workflows/configure-library-production.yml) má společný zámek produkce, ověřenou SSH identitu, kontrolu SHA a privátní zálohu konfigurace. Operace enable se ZAPNOUT-KNIHOVNU vyžaduje dočasný vstup KIS_LIBRARY_PILOT_LOGIN v prostředí production, po ověření jej odstranit. Operace disable s VYPNOUT-KNIHOVNU vypne modul bez zrušení jmenování. [Kontrola pilotu](../.github/scripts/library-pilot.php) ověří hash migrace, pět tabulek, rozšíření, zapisovatelnou složku, vypnuté měření i prázdné návštěvy. Stejná jednoznačná identifikace jako při přihlášení. Bez přepínání účtu či automatického udělení pozice. Pověření probíhá pod zámkem před aktivací. Nový proces čte skutečný stav. Při chybě zápisu konfigurace lze zopakovat bez druhého pověření.
+- PASS lokálně — 12 testů, 98 kontrol. Kontrola nepřímých účtů a duplicit, zachování skupin, zákaz druhého pověření, vypnutí statistik i při opakování. Přihlášená uživatelská přejímka zůstává otevřená.
+
+- PASS · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) po nasazení. Záloha, migrace, kontrola stávajících oprávnění a HTTP prošly. Import přeskočen. Anonymní vstup do knihovny vrací 302 na přihlášení a editorový JavaScript 200. Další krok je chráněná aktivace přes samostatný PR.
