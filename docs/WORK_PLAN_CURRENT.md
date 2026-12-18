@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-Marek a vývoj KIS · KONCEPT · [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · `codex/kis-trenerska-knihovna-20261218` / `ep-kb-20261218`. V [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) navržen celý postup ve WYSIWYG v KIS. Koncept vidí jen autor a šéfredaktor. Pozdější vstup z vlákna pouze pro Marka. Obecné automaticky pro čtení i vydání, čtyři další skupiny bez dědění spravuje šéfredaktor mimo přepínač. Blog oddělený. Ověřit účty s pozicí Trenér a první pověření, CI viz návrh. Bez realizace.
+Marek a vývoj KIS · KONCEPT · [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · `codex/kis-trenerska-knihovna-20261218` / `ep-kb-20261218`. V [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) navržen celý postup ve WYSIWYG v KIS. Koncept vidí jen autor a šéfredaktor. Pozdější vstup z vlákna pouze pro Marka. Obecné automaticky pro čtení i vydání, čtyři další skupiny bez dědění spravuje šéfredaktor mimo přepínač. Pevná označení, sedm disciplín a [statistiky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#statistiky-využití-pro-šéfredaktora) navrženy. Posoudit rozsah a dobu uchování před pilotem. HLP má nízkou prioritu, blog odložený. Bez realizace.
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 

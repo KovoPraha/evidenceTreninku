@@ -2,6 +2,8 @@
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
+Vlastník potvrdil ruční zařazování mimo Obecné, pevná označení a disciplíny. Doplněno povýšení článku, filtr, informace o přístupu a návrh statistik bez potvrzování přečtení. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-označení-a-statistik-18-12-2026) PASS, sběr údajů a implementace NOT RUN.
+
 [Revize přístupů](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přístupy-a-správa-trenérů) doplněna do PR #637. Každý trenér čte a publikuje v Obecných. Další skupiny bez dědění spravuje pouze jmenovaný šéfredaktor. [Kontrola modelu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-skupin-a-přepínání-18-12-2026) PASS, bez změn účtů a blogu.
 
 Vlastník upřesnil práci trenérů výhradně v prohlížeči a viditelnost návrhů. Aktualizován [návrh editoru, rolí a etap](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#vizuální-editor-v-prohlížeči). Soukromý koncept vidí autor a šéfredaktor. Vstup z chatu pouze pro vlastníka později. Kontrola dokumentace a samostatná ukázka editoru na čtyřech šířkách PASS. Audit závislostí FAIL před testy PHP, viz [výsledky](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#revize-editoru-a-oprávnění-18-12-2026).
