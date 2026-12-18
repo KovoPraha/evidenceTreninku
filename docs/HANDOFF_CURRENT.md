@@ -1,5 +1,5 @@
 # Aktuální session handoff
-[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · KONCEPT · [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) · Webový editor navržen, ověřit práva úprav. CI viz plán.
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · KONCEPT · [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) · Před vývojem ověřit účty s pozicí Trenér a první pověření šéfredaktora.
 KIS-NASTENKA-01 · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 KIS-MULTI-SUBJECT-01 · [Vydání 0ec0bd02](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) zachováno v d13bad8e. Ověřeno 7 tabulek, checksum a ochrana přístupu. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny.
 KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Nasazení čeká na ověření.

@@ -10,6 +10,9 @@ Vlastník následně výslovně žádá společný přehled všech vydaných ná
 
 **Aktuální upřesnění vlastníka 18. 12.** Návrh sdílené redakční kopie i dřívější režim pouze pro autora jsou nahrazeny. Každý koncept včetně příloh vidí výhradně jeho autor a šéfredaktor. Trenér samostatně píše, ukládá koncepty a vydává ve své skupině. Veškerá práce včetně štítků a kategorizace probíhá ve vizuálním editoru KIS v prohlížeči. Tím není žádný trenér závislý na chatu. Volitelné pozdější založení konceptu z vlákna je jen pro Marka a neplyne ani z role šéfredaktora. Pověření k vývoji či vydání tím nevzniká.
 
+**Přístupy, další upřesnění 18. 12.** Vlastník přidává Obecné automaticky pro každého současného i nového trenéra. Další zařazení spravuje pouze výslovně pověřený šéfredaktor. Přepnutí pracovní pozice superadministrátora nesmí toto pověření vytvořit. Požadovaná publika jsou Kroužek, Závodní tým mladší, Závodní tým starší a High Level Performance. Blog zůstane oddělený, bez synchronizace a duplicit článků. Případné zobrazení měnitelného kódu pro nejvyšší skupinu se zatím jen zvažuje.
+**Upřesněno vlastníkem pro KIS-KNIHOVNA-01.** Každý trenér čte i samostatně vydává v Obecných. Další publika jsou rovnocenná bez dědění. High Level Performance přiděluje výhradně šéfredaktor jmenovitě. [Pravidla](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přístupy-a-správa-trenérů). Vývoj doporučuje pověření šéfredaktora mimo registr pracovních pozic kvůli plošnému přepínání superadministrátorů. Záskok a smíšené soupisky neprokazují zařazení do mladšího či staršího týmu.
+
 ## D2026-12-16-KIS-BOARD-TEST
 
 Vývoj odlišuje zobrazení stavu přečtení podle vydaného klienta. Před otevřením detailu se kontrolují náhledy na všech telefonech téhož účtu. Android 0.1.1 nemá indikátor nově přidaný do zdrojů. Tuto odlišnost v [návodu](KIS_NASTENKA_2026-12-15.md#návod-pro-testery-16-12-2026) nehodnotíme jako selhání.
