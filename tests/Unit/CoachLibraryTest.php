@@ -191,9 +191,9 @@ final class CoachLibraryTest extends TestCase
         self::assertSame(1, $a['method']);
         self::assertSame([2], kbSimilar($a, [1 => $a,2 => ['article' => 2] + $a,3 => ['locked' => true],4 => ['article' => 4,'tags' => []] + $a]));
         $this->user(2);
-        kbWrite($db,['body' => '<p>Bez nadpisu</p>'] + self::SAVE);
-        $this->denied(fn () => kbWrite($db,['version' => 2] + self::PUBLISH));
-        kbWrite($db,['groups' => []] + self::SAVE);
-        $this->denied(fn () => kbWrite($db,['version' => 3] + self::PUBLISH));
+        kbWrite($db, ['body' => '<p>Bez nadpisu</p>'] + self::SAVE);
+        $this->denied(fn () => kbWrite($db, ['version' => 2] + self::PUBLISH));
+        kbWrite($db, ['groups' => []] + self::SAVE);
+        $this->denied(fn () => kbWrite($db, ['version' => 3] + self::PUBLISH));
     }
 }

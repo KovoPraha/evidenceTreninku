@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-Marek a vývoj KIS · V1 K REVIZI · [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) · Implementace v PR, syntetický průchod PASS. Před pilotem kontrola účtů a úložiště. Bez merge či aktivace. [Plán](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · codex/kis-trenerska-knihovna-20261218 / ep-kb-20261218
+Marek a vývoj KIS · V1 K REVIZI · [draft PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) · Implementace v PR, syntetické ověření knihovny a anonymních cest PASS. Před pilotem kontrola účtů a úložiště. Bez merge či aktivace. [Plán](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · codex/kis-trenerska-knihovna-20261218 / ep-kb-20261218
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
