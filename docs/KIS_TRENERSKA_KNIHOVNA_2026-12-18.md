@@ -397,3 +397,4 @@ Před zahájením vývoje zkontrolovat rozsah skutečně uložené pozice Trené
 
 - PASS — anonymní HTTP kontrola v izolovaném stromu. 278 chráněných cest, 38 veřejných a 2 CLI, žádná chyba. CLI výmazu proběhlo na syntetické MariaDB. Veškeré lokální testovací služby byly zastaveny.
 - Lokální celá sada přes composer test překročila na Windows limit 300 sekund před souhrnem, v průběhu také zaznamenala neúspěšnou kontrolu. Kompletní výsledek sledovat v Linux CI. Kontrola porovnatelnosti měření nad MariaDB 11.4 na b7997218 správně odmítla rozdíl schématu. Pro knihovnu připočteno přesně pět tabulek a jeden záznam migrace ve třech porovnávačích, bez úpravy měřených výstupů, mezí a pravidel oprávnění.
+- Kontrola katalogu v Linux CI na 49563c11 rozpoznala novou migraci mimo očekávaný výčet. Doplněna do [integrační zkoušky](../tests/Integration/AuthSecurityMigrationTest.php) i s výslovným ověřením existence všech pěti tabulek po dvou průchodech migračního nástroje.
