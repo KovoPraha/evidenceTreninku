@@ -2,7 +2,7 @@
 
 ## SEC03
 
-[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · Oprava místního režimu ověřena, širší testy běží. Další krok je ověření úplné sady v Linux CI na `codex/kis-security-review-20261219`.
+[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize. Další krok je ověření úplné sady v Linux CI na `codex/kis-security-review-20261219`.
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 

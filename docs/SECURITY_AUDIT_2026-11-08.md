@@ -2,9 +2,9 @@
 
 ## SEC03
 
-19. 12. 2026 · PROBÍHÁ · Vývoj KIS. Vlastník zadal bezpečnostní kontrolu všech modulů a přímé opravy. Základ `origin/main` 1be4bef1, větev `codex/kis-security-review-20261219`, worktree `C:\Users\Marek\Documents\Codex\kis-security-review-20261219`.
+19. 12. 2026 · V REVIZI · Vývoj KIS. Vlastník zadal bezpečnostní kontrolu všech modulů a přímé opravy. Základ `origin/main` 1be4bef1, větev `codex/kis-security-review-20261219`, worktree `C:\Users\Marek\Documents\Codex\kis-security-review-20261219`.
 
-Postup a akceptace. Zmapovat moduly a jejich ochranná pravidla, provést kontroly závislostí, testy se syntetickými daty a statickou analýzu. Opravit doložené vady s regresí, uvést PASS/FAIL/NOT RUN po oblastech a předat přes PR. Potřeba PHP, Composer a Linux CI. Volíme opakovatelnou kontrolu v izolaci kvůli živým účtům a platbám. Mimo rozsah jsou útoky na aplikaci, změny dat, merge, vydání a aktivace. [Výsledky po oblastech](verification/security-20261219/RESULTS.md). Další krok je vyhodnocení Linux CI.
+Postup a akceptace. Zmapovat moduly a jejich ochranná pravidla, provést kontroly závislostí, testy se syntetickými daty a statickou analýzu. Opravit doložené vady s regresí, uvést PASS/FAIL/NOT RUN po oblastech a předat přes PR. Potřeba PHP, Composer a Linux CI. Volíme opakovatelnou kontrolu v izolaci kvůli živým účtům a platbám. Mimo rozsah jsou útoky na aplikaci, změny dat, merge, vydání a aktivace. [Výsledky po oblastech](verification/security-20261219/RESULTS.md). Předání přes [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641). Oprava aae9b12d pushnutá, navazuje přenositelnost dvou HTTP testů bota a souhrn 21 oblastí. Další krok je ověření finálního Linux CI a revize. Merge, nasazení, aktivace a přihlášená přejímka NOT RUN.
 
 ### SEC03-1 · opraveno ve větvi
 
