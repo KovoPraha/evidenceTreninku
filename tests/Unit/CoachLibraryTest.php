@@ -224,6 +224,31 @@ final class CoachLibraryTest extends TestCase
         $this->denied(fn () => kbWrite($db, ['version' => 3] + self::PUBLISH));
     }
 
+    public function testExpandedPromptUsesImportChoicesAndProducesAValidTemplate(): void
+    {
+        $prompt = str_replace("\r\n", "\n", kbInputPrompt());
+        self::assertStringContainsString('Nic nezkracuj, nesumarizuj ani obsahově nepřepracovávej.', $prompt);
+        self::assertStringContainsString('Štítky – navrhni 5 až 10', $prompt);
+        foreach ([KB_SPORTS, KB_AGES, KB_FORMS] as $choices) {
+            self::assertStringContainsString("\n".implode(', ', $choices)."\n", $prompt);
+        }
+        self::assertStringEndsWith('Výsledek této kontroly nevypisuj.', $prompt);
+        self::assertSame(1, substr_count($prompt, "\nKIS 1\n"));
+        $template = explode("\n\nPokračuj až", explode("\nKIS 1\n", $prompt)[1])[0];
+        $data = kbInputPayload("KIS 1\n".strtr($template, [
+            '[Název článku]' => 'Jízda ve skupině',
+            '[Vybrané disciplíny]' => 'Silnice, Dráha',
+            '[Vybrané věkové kategorie]' => 'Kadeti, Junioři',
+            '[Vybraná forma]' => '',
+            '[Jednotlivé štítky oddělené čárkou]' => 'střídání, vedení',
+        ]));
+        self::assertSame('Jízda ve skupině', $data['title']);
+        self::assertSame(['road','track'], $data['sports']);
+        self::assertSame(['cadet','junior'], $data['ages']);
+        self::assertSame('', $data['form']);
+        self::assertCount(3, $data['outline']);
+    }
+
     public function testMobilePasteCreatesOnePrivateVersion(): void
     {
         $db = $this->db;

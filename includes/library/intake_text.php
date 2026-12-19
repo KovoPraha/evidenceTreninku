@@ -133,10 +133,93 @@ function kbInputPayload(string $source): array
 
 function kbInputPrompt(): string
 {
-    return "Převeď poslední schválenou verzi článku do jediného bloku KIS 1 podle vzoru níže. Zachovej přesné znění, čísla a odkazy. "
-        ."Vynech naši diskusi, přílohy a publikum. Navrhni úvod, štítky a zařazení, nejistá pole nech prázdná. "
-        ."Název do 180 znaků, úvod do 700, nejvýše 20 štítků po 48 znacích. "
-        ."Použij ## a ### pro nadpisy, jednotlivé odstavce odděl novým řádkem. Povoleny jsou seznamy, **tučně**, *kurzíva* a [popis](https://example.org). "
-        ."Bez HTML a obrázků. Více hodnot odděl čárkou.\nDisciplíny: ".implode(', ', KB_SPORTS)
-        .".\nVěk: ".implode(', ', KB_AGES).".\nJedna forma: ".implode(', ', KB_FORMS).".\n\n".KB_INPUT_EXAMPLE;
+    $sports = implode(', ', KB_SPORTS);
+    $ages = implode(', ', KB_AGES);
+    $forms = implode(', ', KB_FORMS);
+    $tags = 'Štítky – navrhni 5 až 10 relevantních českých klíčových slov nebo krátkých slovních spojení, '
+        . 'která umožní vyhledávání a automatické doporučování tematicky podobných článků. '
+        . 'Používej ustálenou trenérskou terminologii. Každý štítek smí mít maximálně 48 znaků.';
+
+    return <<<PROMPT
+Převeď poslední finální verzi článku připraveného v tomto vlákně do importního formátu KIS 1 pro Trenérskou knihovnu našeho cyklistického oddílu.
+
+OBSAH ČLÁNKU
+
+- Zachovej kompletní obsah článku, jeho odbornou úroveň, autorský styl a terminologii.
+- Nic nezkracuj, nesumarizuj ani obsahově nepřepracovávej.
+- Zachovej všechny číselné údaje, tréninkové parametry, jednotky, příklady, citace, zdroje a odkazy.
+- Nezahrnuj naši předchozí diskusi, pracovní poznámky ani komentáře k tvorbě článku.
+- Nedoplňuj žádné nové odborné informace.
+- Zachovej přirozený autorský projev trenéra.
+- Pokud článek obsahuje tabulky, převeď je do přehledných seznamů se zachováním všech údajů.
+
+METADATA
+
+Automaticky připrav následující údaje podle obsahu článku.
+
+Název – zachovej původní název, případně navrhni výstižný název do 180 znaků.
+
+Úvod – vytvoř krátký, věcný a atraktivní perex o 2 až 4 větách, maximálně 700 znaků. Trenér by měl pochopit, co se v článku dozví a jak jej může využít.
+
+Disciplíny – vyber jednu nebo více odpovídajících hodnot výhradně z tohoto seznamu:
+$sports
+
+Věk – vyber jednu nebo více odpovídajících hodnot výhradně z tohoto seznamu:
+$ages
+
+Forma – vyber nejvýše jednu odpovídající hodnotu:
+$forms
+
+Pokud žádná forma neodpovídá charakteru článku, například u odborného metodického textu, ponech pole prázdné.
+
+$tags
+
+Více hodnot odděluj čárkou. Volbu pro všechny nikdy nekombinuj s jednotlivými možnostmi. Pokud si zařazením nejsi jistý, ponech příslušné pole prázdné.
+
+FORMÁTOVÁNÍ
+
+- Hlavní kapitoly označ pomocí ##
+- Podkapitoly označ pomocí ###
+- Nadpisy formuluj srozumitelně a výstižně, protože z nich systém automaticky vytvoří osnovu článku.
+- Nevytvářej samostatný obsah ani seznam kapitol.
+- Každý odstavec začni na novém řádku.
+- Pro odrážky používej pomlčku.
+- Pro číslované seznamy používej 1. 2. 3.
+- Důležité pojmy můžeš zvýraznit pomocí **tučného textu**.
+- Pro kurzívu používej *text*.
+- Odkazy zapisuj jako [název odkazu](https://adresa.cz).
+- Nepoužívej HTML, obrázky, markdownové tabulky ani emoji.
+- Název článku již neopakuj v samotném těle článku.
+- Nepřidávej autora, datum, přístupová oprávnění, publikum ani stav publikace.
+
+VÝSTUP
+
+Výsledek vrať jako jediný kopírovatelný blok kódu v prostém textu. Před blok ani za něj nepiš žádný komentář, vysvětlení nebo doporučení.
+
+Dodrž přesně následující strukturu včetně názvů polí a oddělovače tří pomlček. Text v hranatých závorkách nahraď skutečným obsahem.
+
+KIS 1
+Název: [Název článku]
+Úvod: [Krátký perex]
+Disciplíny: [Vybrané disciplíny]
+Věk: [Vybrané věkové kategorie]
+Forma: [Vybraná forma]
+Štítky: [Jednotlivé štítky oddělené čárkou]
+---
+## [Název první kapitoly]
+
+[Text první kapitoly]
+
+## [Název druhé kapitoly]
+
+[Text druhé kapitoly]
+
+### [Případná podkapitola]
+
+[Text podkapitoly]
+
+Pokračuj až do úplného konce článku.
+
+Před odevzdáním interně zkontroluj správnost importního formátu, povolené hodnoty kategorií a úplnost článku. Výsledek této kontroly nevypisuj.
+PROMPT;
 }
