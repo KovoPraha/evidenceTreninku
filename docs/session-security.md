@@ -21,7 +21,13 @@ jej lze bezpečně zavolat z hlavního souboru i z následně vložené hlavičk
   anonymní session bez původních dat.
 
 Výjimka pro HTTP bez `Secure` platí pouze na důvěryhodně lokálním Windows a jen
-pro `localhost`, loopback adresu nebo jméno končící `.local` či `.test`. Samotný
+pro `localhost`, loopback adresu nebo jméno končící `.local` či `.test`. [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03)
+vyžaduje platný název hostitele a přímé spojení, kde klient i server mají adresu
+`127.0.0.1` nebo `::1`. Vestavěný PHP server bez `SERVER_ADDR` musí mít tuto
+číselnou adresu v `SERVER_NAME`. Při přítomnosti `Forwarded`, `X-Forwarded-For`
+nebo `X-Real-IP` se výjimka nepoužije. Stejné pravidlo omezuje vývojový náhled
+odkazu na obnovu hesla. Lokální vývojový server nesmí být publikován přes proxy.
+Samotný
 podvržený Host header proto na produkčním Linuxu cookie neoslabí. Na běžné
 produkční doméně je `Secure` zapnuté i v případě, že proxy nepředá PHP informaci
 o HTTPS.

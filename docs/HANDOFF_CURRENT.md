@@ -1,4 +1,5 @@
 # Aktuální session handoff
+[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize.
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · NASAZENO, PŘED AKTIVACÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) PASS, knihovna čeká na ověřené pověření. Obě statistiky vypnuté.
 KIS-NASTENKA-01 · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 KIS-MULTI-SUBJECT-01 · [Vydání 0ec0bd02](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) zachováno v d13bad8e. Ověřeno 7 tabulek, checksum a ochrana přístupu. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny.
@@ -17,7 +18,6 @@ KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-ro
 7. 12. 2026 · PRVNI-NAVSTEVA-01 · Oprava závislosti 1.6.4 k vydání po zastavení prvního pokusu. [Postup](club-programs.md#prvni-navsteva-01).
 KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
-
 TRAINING-TELEGRAM-01 v7 ROZPRACOVÁNO: vlastník 4. 12. povolil napojení pouze pro vlastní trenérský účet.
 Jeden diktát ověřen; opraven audit závislosti JWT na 4.2.10, běží nové CI a čeká párování Telegramu.
 [Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026), [PR #563](https://github.com/KovoPraha/evidenceTreninku/pull/563). Provoz dosud NOT RUN.
