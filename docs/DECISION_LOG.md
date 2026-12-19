@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## D2026-12-19-SEC03
+
+Pro místní režim Windows ověřujeme přímé spojení na obou koncích a platný lokální název. Pouhé rozpoznání názvu neplní [pravidlo lokální výjimky](session-security.md). Jedna společná kontrola platí pro příznak Secure i pro vývojový náhled obnovy hesla. Zachovává lokální XAMPP, HTTPS a linuxové chování. [Rozsah a testy](SECURITY_AUDIT_2026-11-08.md#sec03).
+
 ## D2026-12-18-KIS-KNIHOVNA
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · Dočasný vstup jmenování v chráněném prostředí a kontrola proti skutečnému přihlášení chrání identitu vlastníka před zveřejněním a záměnou.

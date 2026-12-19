@@ -1,5 +1,16 @@
 # SEC01 — Bezpečnostní audit aplikace 8. 11. 2026
 
+## SEC03
+
+19. 12. 2026 · PROBÍHÁ · Vývoj KIS. Vlastník zadal bezpečnostní kontrolu všech modulů a přímé opravy. Základ `origin/main` 1be4bef1, větev `codex/kis-security-review-20261219`, worktree `C:\Users\Marek\Documents\Codex\kis-security-review-20261219`.
+
+Postup a akceptace. Zmapovat moduly a jejich ochranná pravidla, provést kontroly závislostí, testy se syntetickými daty a statickou analýzu. Opravit doložené vady s regresí, uvést PASS/FAIL/NOT RUN po oblastech a předat přes PR. Potřeba PHP, Composer a Linux CI. Volíme opakovatelnou kontrolu v izolaci kvůli živým účtům a platbám. Mimo rozsah jsou útoky na aplikaci, změny dat, merge, vydání a aktivace. [Výsledky po oblastech](verification/security-20261219/RESULTS.md). Další krok je vyhodnocení Linux CI.
+
+### SEC03-1 · opraveno ve větvi
+
+Na Windows neodpovídalo rozpoznání lokálního vývoje [pravidlům session](session-security.md). Ovlivňuje ochranu cookie a zobrazení vývojového odkazu na obnovu hesla. Test na oddělené syntetické stránce potvrdil rozdíl. Doplněna kontrola přímého spojení, formátu hostitele a portu, zachována místní funkce. Dopad na linuxovou produkci ani zneužití nebyly doloženy. [Rozhodnutí](DECISION_LOG.md#d2026-12-19-sec03).
+
+
 ## SEC02 — hloubková kontrola současného kódu (1. 12. 2026)
 
 - Stav: NASAZENO / PŘIHLÁŠENÉ UAT OTEVŘENÉ. [PR #564](https://github.com/KovoPraha/evidenceTreninku/pull/564) sloučený jako `b7d8bc94`, společný [deploy 46761328339](https://github.com/KovoPraha/evidenceTreninku/actions/runs/46761328339) s UI-UX-AUDIT-01 na `94536963` SUCCESS. Vlastník vývoj KIS.

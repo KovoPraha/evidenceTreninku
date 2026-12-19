@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 19. 12. 2026 · SEC03
+
+Zahájena [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) na 1be4bef1 v oddělené pracovní kopii. Původní WIP zachováno. SEC03-1 před opravou 2 FAIL, po opravě 23 cílených testů PASS. [Výsledky](verification/security-20261219/RESULTS.md).
+
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) PASS, knihovna čeká na ověřené pověření. Obě statistiky vypnuté.
