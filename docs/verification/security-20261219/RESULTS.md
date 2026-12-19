@@ -17,7 +17,7 @@
 | Dokumentace a diff | PASS check-current-docs a git diff --check. |
 | První Linux CI na aae9b12d | [Krok composer test](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420108822/job/155568000292) PASS. [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420108780) PASS. |
 
-Plošná automatizovaná kontrola a cílená revize. Ruční revize každého řádku, kompletní kombinace rolí, běžící Apache, reálné integrace, účty, produkční data, průnikové testy a lidské UAT NOT RUN. Stav nasazení tímto záznamem neměníme.
+Plošná automatizovaná kontrola a cílená revize. Ruční revize každého řádku, kompletní kombinace rolí, běžící Apache, reálné integrace, účty, produkční data, průnikové testy a lidské UAT NOT RUN. Tento rozsah se vztahuje k původnímu auditu před vydáním.
 
 ## Rozsah po modulech
 
@@ -60,3 +60,24 @@ První místní běh začal před přidáním regresí. Z 2 673 případů skon�
 
 - Po načtení lokálního rozšíření OPcache pouze v procesu PHP prošel GlobalFunctionAvailabilityTest (3 testy / 13 kontrol). Publikační skript už dostupnost funkce ověřuje za běhu.
 - Dva izolované HTTP testy bota původně vyžadovaly symlink a /dev/null. Nyní přímo načítají původní službu z dočasné testovací instalace, používají systémové nulové zařízení a předávají pouze vybrané systémové proměnné a syntetická nastavení. PASS 16 testů / 122 kontrol. Rozsah práv, ověření zápisu i opakované zpracování zůstaly zachované.
+
+## Vydání SEC03
+
+- Konečný Windows běh s OPcache měl 2 666 PASS, 8 SKIP kvůli symlinkům a 1 FAIL kontroly unixových práv 0600. Při místním ověření PHP serveru na loopbacku byla zachována vývojová výjimka i HttpOnly a SameSite=Lax.
+- [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) na `60d77ac0` prošel 12/12 kontrolami. [Linux PHP 8.2](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420706486/job/155570025986) PASS 2 675 testů a 63 873 kontrol, samostatné unixové testy 3/45. [MariaDB 10.3 i 11.4](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420706486) PASS včetně revokace při čekání a souběhů, [kvalita PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420706489), [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420701122) a [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50420706394) PASS.
+- Po schválení vlastníkem proběhl squash do [main 0fdb96d9](https://github.com/KovoPraha/evidenceTreninku/commit/0fdb96d98178885bd9b1add5aff59f454faf93b1). Obsah obou Git stromů je shodný (`11b4fb21cbfe6688c55ba3347c6e0c4f0b8145e1`). Ověřeno před spuštěním [chráněného nasazení 50460583161](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50460583161) nad přesným SHA. Vstupy `uat_schvaleno=false` a `importovat_krouzky=false`.
+
+### Produkční kontrola 19. 12. 2026
+
+[Úloha nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50460583161/job/155698995635) skončila v 08.42 SEČ s výsledkem SUCCESS. Opakované testy PASS 2 675 / 63 873. Záloha mimo webroot ověřena před změnou aplikace. Migrace apply i check, shoda variabilních symbolů, zdravotní index a přístupy správce před aktivací a po ní PASS. V 08.41.58 SEČ potvrzen přenos `includes/session_security.php` do aktivní instalace. Chráněná konfigurace vrátila HTTP 403, veřejný web 200. Import kroužků SKIP. Bez samostatného přepínače SEC03.
+
+Po dokončení proběhla nezávislá anonymní kontrola HTTPS na kis.kovopraha.cz. Každý GET bez následování přesměrování a bez přenosu cookie z předchozího požadavku.
+
+| Cesta | Formulář a pole CSRF | Cookie Secure, HttpOnly, SameSite=Lax | CSP a no-store |
+| --- | --- | --- | --- |
+| `/login.php` | 200 PASS | PASS | PASS |
+| `/booking/prihlaseni.php` | 200 PASS | PASS | PASS |
+| `/booking/zapomenute_heslo.php` | 200 PASS | PASS | PASS |
+| `/booking/zapomenute_heslo.php?pro=trener` | 200 PASS | PASS | PASS |
+
+Na žádné kontrolované stránce nebyl zobrazen vývojový odkaz. GET neověřuje zpracování žádosti. Odeslání formuláře, doručení e-mailu, změna hesla, přihlášení a lidská přejímka na produkci NOT RUN. Rozlišení místního režimu Windows ověřují izolované regrese. Žádné tokeny ani hodnoty cookies se do protokolu neukládají.
