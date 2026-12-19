@@ -2,6 +2,10 @@
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
 
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · [Vydání 16473e6c](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50532712776) i [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50533399360) PASS. Ověřen jediný oprávněný účet, původní role a vypnutá měření.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Po sloučení #643 zahájeno [Vydání 16473e6c](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50532712776) bez importu kroužků.
+
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Mobilní formulář a řízené zapnutí bez změny rolí připraveny ke kontrole.
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pro vydání vybrána pouze ruční varianta a cílené ověření účtu.

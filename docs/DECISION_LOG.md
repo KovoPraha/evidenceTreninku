@@ -2,6 +2,10 @@
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
 
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pro provozní ověření stačí kontrola skutečného počtu a identity oprávněných účtů a převod v paměti. Testovací články se na produkci nezakládají.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pro aktivaci se kontroluje výsledek pro celý seznam oprávněných účtů, souhlasící identita a funkční převod bez vytvoření článku.
+
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pokyn pro převod textu a ovládání schránky jsou součástí výhradně soukromé stránky. Sdílené skripty a styly neměníme.
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Ověření identity je nezávislé na přepínači rolí. Soukromé rozhraní nesmí přidávat do veřejných skriptů návod ani informace o zdroji textu.
