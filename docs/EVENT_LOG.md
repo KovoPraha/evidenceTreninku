@@ -6,6 +6,8 @@ Zahájena [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) na 1be4bef1 v oddělené p
 
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Nový proces potvrdil zapnutí, jediné pověření a obě měření vypnutá. Dočasný vstup odstraněn. Přihlášené testy NOT RUN.
+
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) PASS, knihovna čeká na ověřené pověření. Obě statistiky vypnuté.
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637) sloučen, [produkční běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) fd74ac25. Ověřit migraci, pověření vlastníka a vypnutý sběr.

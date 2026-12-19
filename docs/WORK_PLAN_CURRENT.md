@@ -6,7 +6,7 @@
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · NASAZENO, PŘED AKTIVACÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) PASS, knihovna čeká na ověřené pověření. Obě statistiky vypnuté. · Marek a vývoj KIS, codex/kis-knihovna-pilot-20261218 / ep-kb-20261218.
+[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · AKTIVNÍ PRO TESTOVÁNÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Jediný šéfredaktor ověřen. KIS_LIBRARY=true, KIS_LIBRARY_STATS=false, KIS_LIBRARY_TIME=false. Přihlášená přejímka otevřená. · Marek a vývoj KIS, codex/kis-knihovna-pilot-doklad-20261218 / ep-kb-20261218.
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
