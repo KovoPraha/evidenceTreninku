@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/init.php';
@@ -21,13 +22,19 @@ if (!csrf_verify((string)($_POST['csrf_token'] ?? ''))) {
 
 try {
     $targetPosition = (string)($_POST['position'] ?? '');
+    $continuation = isset($_POST['continuation'])
+        ? staffConsumeContinuation((string)$_POST['continuation'], $targetPosition)
+        : null;
     staffSwitchPosition(
         $pdo,
         (int)$_SESSION['trener_id'],
         $targetPosition,
         (string)($_POST['reason'] ?? '')
     );
-    $_SESSION['flash_success'] = 'Aktivní pracovní pozice byla přepnuta.';
+    if ($continuation !== null) {
+        header('Location: ' . $continuation, true, 303);
+        exit;
+    }
     $next = staffNormalizeRoute((string)($_POST['next'] ?? ''));
     if ($next !== '' && staffRouteOwner($next) === $targetPosition) {
         $orderCode = (string)($_POST['payment_order_code'] ?? '');
@@ -37,6 +44,7 @@ try {
         header('Location: ' . $next, true, 303);
         exit;
     }
+    $_SESSION['flash_success'] = 'Aktivní pracovní pozice byla přepnuta.';
 } catch (InvalidArgumentException $exception) {
     $_SESSION['flash_error'] = $exception->getMessage();
 }

@@ -118,6 +118,27 @@ function staffDashboardH(mixed $value): string
         <?php unset($_SESSION['flash_error']); ?>
     <?php endif; ?>
 
+    <?php if (staffLibraryAvailable()): ?>
+    <section class="card border-0 shadow-sm mb-4" aria-labelledby="library-title">
+        <div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <div class="me-auto">
+                <h2 class="h5 mb-1" id="library-title"><i class="bi bi-journal-bookmark me-2" aria-hidden="true"></i>Trenérská knihovna</h2>
+                <p class="mb-0 text-muted">Klubová metodika, články trenérů a vaše koncepty</p>
+            </div>
+            <?php if ($activeCode === 'coach'): ?>
+                <a class="btn btn-primary" href="<?= staffDashboardH(appUiUrl('coach_library.php')) ?>">Otevřít články</a>
+            <?php else: ?>
+                <form method="post" action="<?= staffDashboardH(appUiUrl('prepnout_pracovni_pozici.php')) ?>">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="position" value="coach">
+                    <input type="hidden" name="next" value="coach_library.php">
+                    <button class="btn btn-primary">Přepnout na pozici Trenér a otevřít články</button>
+                </form>
+            <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($vehicleConflictCount > 0 && in_array($activeCode, staffRouteAllowedPositions('club_calendar.php'), true)): ?>
         <div class="alert alert-danger border-3 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div><strong><i class="bi bi-exclamation-octagon-fill me-2"></i>Kolize klubových vozidel: <?=

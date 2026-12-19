@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/session_security.php';
@@ -26,6 +27,7 @@ function auth_session_identity_definition(string $identity): array
                 'staff_positions',
                 'staff_is_superadmin',
                 'staff_active_position',
+                'staff_returns',
                 'velo_user_id_cached',
                 AUTH_SESSION_TRAINER_VERSION_KEY,
             ],

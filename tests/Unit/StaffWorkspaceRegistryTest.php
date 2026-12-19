@@ -15,6 +15,51 @@ final class StaffWorkspaceRegistryTest extends TestCase
         $_SESSION = [];
     }
 
+    public function testReturnsAreLocalAndIndependentAcrossTabs(): void
+    {
+        $server = $_SERVER;
+        try {
+            $_SESSION = ['trener_id' => 3, 'staff_positions' => ['bar_admin', 'sports_lead', 'registrar']];
+            $_SERVER['REQUEST_METHOD'] = 'GET';
+            $_SERVER['QUERY_STRING'] = 'q=%C4%8D+1&ids[]=1&ids[]=3';
+            $bar = staffRememberContinuation('bar/index.php');
+            $_SERVER['QUERY_STRING'] = 'tab=detail&id=8';
+            $list = staffRememberContinuation('list.php');
+            self::assertSame(['bar_admin'], staffContinuationPositions('bar/index.php'));
+            self::assertSame('list.php?tab=detail&id=8', staffConsumeContinuation($list, 'sports_lead'));
+            self::assertSame('bar/index.php?q=%C4%8D+1&ids[]=1&ids[]=3', staffConsumeContinuation($bar, 'bar_admin'));
+            self::assertSame([], $_SESSION['staff_returns']);
+            $_SERVER['QUERY_STRING'] = "q=abc\r\n";
+            self::assertNull(staffRememberContinuation('list.php'));
+            $_SERVER['QUERY_STRING'] = '';
+            $_SERVER['REQUEST_METHOD'] = 'POST';
+            self::assertNull(staffRememberContinuation('list.php'));
+        } finally {
+            $_SERVER = $server;
+        }
+    }
+
+    public function testInvalidContinuationsCannotSwitchOrRedirect(): void
+    {
+        $_SESSION = ['trener_id' => 3, 'staff_positions' => ['sports_lead', 'registrar'], 'staff_active_position' => 'registrar'];
+        $entry = ['trainer' => 3, 'expires' => time() + 60, 'route' => 'list.php', 'query' => ''];
+        foreach ([['trainer' => 2], ['expires' => 1], ['route' => '//example.org'], ['route' => 'login.php'],
+            ['route' => 'bar/index.php'], ['route' => 'coach_library.php']] as $override) {
+            $_SESSION['staff_returns']['test'] = $override + $entry;
+            try {
+                staffConsumeContinuation('test', 'sports_lead');
+                self::fail('Unexpected continuation');
+            } catch (\InvalidArgumentException) {
+                self::assertSame('registrar', staffActivePosition());
+                self::assertSame([], $_SESSION['staff_returns']);
+            }
+        }
+        $_SESSION['staff_returns']['test'] = $entry;
+        $_SESSION['staff_positions'] = ['registrar'];
+        $this->expectException(\InvalidArgumentException::class);
+        staffConsumeContinuation('test', 'sports_lead');
+    }
+
     public function testAreaMenusKeepRegisteredTasksAndRespectDelegation(): void
     {
         $_SESSION = ['trener_id' => 7, 'staff_is_superadmin' => true];

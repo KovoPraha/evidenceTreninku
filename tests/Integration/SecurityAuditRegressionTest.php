@@ -221,6 +221,7 @@ PHP;
         self::assertIsString($log);
         // Real web-SAPI enforcement, with only synthetic identity data and no DB.
         file_put_contents($router, '<?php $root=' . var_export($root, true) . ';' . <<<'PHP'
+define('APP_BASE_URL', 'http://localhost/kis');
 require $root.'/includes/staff_workspaces.php';
 $_SESSION=['trener_id'=>1,'role'=>'admin','staff_positions'=>staffPositionCodes(),
     'staff_active_position'=>(string)($_GET['position']??''),'staff_is_superadmin'=>true];
@@ -261,6 +262,10 @@ PHP);
                     self::assertSame('AUTHORIZED_GROUP_QUERY', $body);
                 } else {
                     self::assertStringNotContainsString('AUTHORIZED_GROUP_QUERY', $body, $position);
+                    self::assertStringContainsString('name="continuation"', $body);
+                    self::assertStringContainsString('name="csrf_token"', $body);
+                    self::assertStringContainsString('name="position" value="sports_lead"', $body);
+                    self::assertStringNotContainsString('position=' . $position, $body);
                 }
             }
         } finally {
