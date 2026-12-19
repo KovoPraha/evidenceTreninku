@@ -1,5 +1,15 @@
 # Deník událostí projektu
 
+## 19. 12. 2026 · KIS-KNIHOVNA-02
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Mobilní import a osobní nástroj MCP lokálně ověřeny na syntetických datech. Webové přihlášení vlastníka do OAuth a fyzický telefon NOT RUN. Produkce beze změny.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Vlastník schválil implementaci obou variant. Stav vývoj, bez produkčních změn.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Prověřeny možnosti mobilního přenosu a ukládání do editoru. Příklad formátu a přejímka v tematickém plánu. Žádné skutečné články ani provozní změny.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Zadání přenosu hotového článku z vlákna. Vlastník upřednostňuje mobilní aplikaci ChatGPT.
+
 ## 19. 12. 2026 · SEC03
 
 Zahájena [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) na 1be4bef1 v oddělené pracovní kopii. Původní WIP zachováno. SEC03-1 před opravou 2 FAIL, po opravě 23 cílených testů PASS. V [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) je aae9b12d, navazuje oprava dvou testovacích serverů pro Windows (16 testů PASS), výsledky za 21 oblastí a samostatná kontrola v CI. [Výsledky](verification/security-20261219/RESULTS.md).

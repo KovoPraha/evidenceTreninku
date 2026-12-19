@@ -82,3 +82,5 @@
   #kb .kb-search select { flex:1; }
   #kb .kb-search input[type=search] { flex-basis:100%; }
 }
+
+#kb .kb-prompt { white-space: pre-wrap; user-select: all; margin: 1rem 0; font-size: .95rem; }

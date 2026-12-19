@@ -430,3 +430,63 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 2. Vybranému testerovi přidat Kroužek. Druhého ponechat pouze v Obecných. Ověřit, že běžný trenér nemá správu skupin ani statistiky.
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
+
+## KIS-KNIHOVNA-02
+
+**KONCEPT · 19. 12. 2026.** Marek a vývoj KIS, větev codex/kis-knihovna-chatgpt-20261219 v ep-kb-20261218, nad [dokladem pilotu #639](https://github.com/KovoPraha/evidenceTreninku/pull/639). Vlastník chce z připravené odpovědi v mobilní aplikaci ChatGPT založit jeden vlastní koncept. Rozsah je návrh uživatelského postupu a ověření proveditelnosti. Bez změny produkce, přístupu k soukromým článkům a přenosu dat.
+
+Navazuje na [osobní vstup](#volitelné-pozdější-vložení-z-vlákna-pouze-pro-marka). Ověřit možnosti konkrétního mobilního klienta a vhodný přenos. Převzetí vyžaduje otevření v běžném editoru, shodu textu, správné kapitoly, jediné uložení a žádné vydání.
+
+### Předání jedné dokončené verze
+
+**Doporučený mobilní postup.** Jedním pokynem zakončit práci v běžném vlákně. Vybrat poslední výslovně schválenou verzi. Při více variantách bez jasné volby se zeptat na název. Zachovat znění včetně čísel, jednotek a odkazů. Vynechat konverzaci, interní poznámky, hlas a soubory. Návrh zařazení smí obsahovat více disciplín a věkových kategorií. Cyklokroužek je disciplína, Kroužek je publikum. Druhé se nepřenáší.
+
+**Dnešní stav.** Do [nového článku](https://kis.kovopraha.cz/coach_library.php?edit=new) lze po přihlášení vložit text, zkontrolovat nadpisy H2/H3, doplnit údaje a uložit koncept. [Editor](../includes/library/editor.php) neumí rozdělit jednu odpověď na formulářová pole. Formátování ze schránky nemusí mobilní prohlížeč zachovat. [Vstup](../coach_library.php) potřebuje platnou relaci a ochranu CSRF. V dostupných nástrojích Ricky ping není zápis článků. U Rikyho je doložena příprava přes Telegram oddělená od vydání. Přístup k jeho službě se nepřenáší.
+
+**Volba cesty.** [OpenAI uvádí připojení vlastního serveru MCP na webu](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). [Obecná dostupnost nástrojů v mobilním ChatGPT](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt) sama nepotvrzuje spuštění konkrétního soukromého nástroje v uživatelově aplikaci. Před stavbou propojení vyzkoušet na účtu vlastníka neškodný pokyn v běžném mobilním vlákně. Neposílat zkušební článek do produkce.
+
+1. Pokud mobilní klient podporuje konkrétní soukromý nástroj, připojit samostatný [plugin](https://developers.openai.com/api/docs/guides/custom-mcp-server) s jedinou akcí `create_library_draft`. Po výslovném pokynu a případném potvrzení odešle jen vybranou verzi a vrátí odkaz do editoru. Osobní odvolatelné propojení s omezeným rozsahem přes OAuth. Server mapuje identitu na jmenovitě povoleného vlastníka. Přihlašovací údaje se do vlákna nezadávají.
+2. Pokud přímá akce není dostupná, nejjednodušší cesta na telefonu je jeden kopírovatelný blok a pod ním stálý odkaz na import v KIS. Odkaz neobsahuje článek, oprávnění ani token. V mobilním formuláři **Vložit z ChatGPT** uživatel sám vloží obsah do jednoho pole. Po náhledu zvolí **Uložit koncept**. Při návratu z přihlášení nabídnout prázdné pole. Neukládat při otevření odkazu ani nečíst automaticky schránku. Celý přenos zůstává pod běžným přihlášením v KIS s ochranou CSRF. První verze této cesty nevyžaduje externí službu.
+3. Pro obě varianty vznikne stejný soukromý koncept bez publika. Kontrola příloh, interního propojení, publika a případné vydání probíhají výhradně v KIS. Vkládání z chatu nečte katalog, neupravuje dřívější verze a nemění oprávnění ani statistiky.
+
+### Ukázka podkladu pro vložení
+
+Pokyn pro přípravu ve vlákně po zavedení importu
+
+> Připrav poslední schválenou verzi pro Trenérskou knihovnu. Zachovej text beze změn. Vrať jediný blok podle vzoru KIS 1. Doplň krátký úvod a navrhni zařazení. Pokud si nejsi jistý, ponech pole prázdné. Nevkládej publikum, poznámky z diskuse ani komentář navíc.
+
+```text
+KIS 1
+Název: Semafor na kolech
+Úvod: Hra na reakci na signál.
+Disciplíny: Cyklokroužek, MTB
+Věk: Přípravka, Mladší žáci
+Forma: Hra
+Štítky: reakce, rovnováha
+---
+## Příprava
+Vyznačte prostor pro hru.
+
+## Průběh
+Před startem si společně zopakujte význam jednotlivých barev.
+```
+
+### Technické podmínky a akceptace
+
+- Převést pouze dohodnuté prvky včetně kapitol, odstavců, zvýraznění a seznamů. Nespouštět instrukce z článku. Nepřijímat surové HTML, vzdálené obrázky ani automaticky nestahovat soubory. Mapovat české názvy podle [číselníků KIS](../includes/library/access.php). Neznámé položky a překročené limity ukázat před uložením, text nezkracovat. Použít [kbPayload a kbClean](../includes/library/content.php) včetně odvození osnovy. Název do 180 znaků, úvod do 700, nejvýše 20 štítků po 48 znacích, tělo po převodu do 300 000 bajtů.
+- V [ukládání článků](../includes/library/articles.php) sdílet založení článku a nové verze. Nevolat univerzální formulářovou akci s libovolnými parametry z chatu. Uvnitř transakce ověřit zapnutou knihovnu, jmenovité oprávnění vlastníka, aktivní účet, přiřazení Trenér a pověření šéfredaktora. Při přímém volání navíc ověřit konkrétní propojení. Žádné simulování relace. Zakázat předepsání autora, publika, ID článku či vydání.
+- Jeden požadavek s identifikátorem, identitou a otiskem vstupu má jediný výsledek i po opakování. Po změně těla pod stejným ID odmítnout zápis. Po smazání konceptu jej opakováním neobnovovat. Nejasný výsledek při výpadku označit jako nepotvrzený. Po potvrzeném zápisu vrátit odkaz `coach_library.php?edit=<ID verze>` bez textu článku. Do provozních logů nezapisovat text, osobní údaje ani tajemství.
+- PASS pro kontrolu existujících zdrojů a formuláře. Lokální zkouška kbPayload nad ručně převedeným vzorem Semafor na kolech zachovala dvě kapitoly s diakritikou, po dvou disciplínách, věkových kategoriích a štítcích a prázdné publikum. Bez zápisu do databáze. NOT RUN pro mobilní spojení, vývoj, nasazení a přejímku. Ověřit na syntetickém článku na skutečném telefonu zachování češtiny, kapitol, čísel a odkazů, nevybrané publikum, nemožnost čtení běžným trenérem, zamítnutí jiného šéfredaktora jako importéra, odvolání oprávnění, opakování po výpadku a nulový počet vydání.
+
+### Implementace 19. 12. 2026
+
+Vlastník schválil vývoj obou variant. Pokračování ve větvi codex/kis-knihovna-chatgpt-20261219 a [PR #640](https://github.com/KovoPraha/evidenceTreninku/pull/640). Nejdříve osobní vložení s náhledem v KIS, potom samostatné rozhraní MCP se stejnou validací a uložením. Přístup vázat na konkrétní ID v soukromé konfiguraci a platné pověření. Bez změny produkce nebo přístupů, aktivace a reálné propojení jsou samostatné. Ověřit lokálně včetně mobilního rozložení, odmítnutí nepovolených polí, odvolání oprávnění a opakování.
+
+### Výsledek KIS-KNIHOVNA-02
+
+- [Mobilní vložení](../includes/library/intake_view.php) v knihovně pod záložkou Vložit z ChatGPT. Pokyn s českými číselníky a vzorem lze zkopírovat. Náhled nic nezapisuje. Oprava vrátí původní blok. Uložení otevře vlastní koncept. [Převod](../includes/library/intake_text.php) přijímá omezené formátování, nikoli libovolný Markdown. Neznámé položky a příliš dlouhé vstupy odmítne. Přílohy, interní odkazy a přístup ke článku doplní vlastník až v editoru.
+- [Společné uložení](../includes/library/intake.php) používá aktuální oprávnění a zámek změn přístupů. Využívá stávající kb_audit bez nové migrace. Uchovává kanál a otisky pro opakování, nikoli druhou kopii textu. Nejvýše 30 nových importů za hodinu na vlastníka. Stejný blok po sjednocení konců řádků a ořezu okrajů vrací stávající koncept. Změněný blok je nová žádost. Smazaný ani vydaný koncept se neobnovuje.
+- [Samostatná služba MCP](../tools/library-mcp/server.py) ověřuje identitu přes GitHub OAuth a konkrétní číselné ID. [Příjem v KIS](../includes/library/intake_bridge.php) je zvlášť vypínatelný, bez webové relace. [Nastavení, test a odvolání](../tools/library-mcp/README.md). Podle [dokumentace OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) se vlastní server připojuje z webu. Dostupnost v konkrétním mobilním klientu není potvrzená.
+- PASS lokální PHP 8.2, 43 testů a 3 045 kontrol knihovny, přístupů a společného rozhraní. Styl 8 PHP souborů a syntaxe JavaScriptu v pořádku. První izolované schéma MariaDB nedokončilo tvorbu pomocné tabulky. Zkoušky zopakovány v novém syntetickém schématu na lokální MariaDB 10.4 se simulovanou relací. Chrome 390 px i 1 280 px bez vodorovného přesahu. Zkopírování pokynu, chybné zařazení a oprava, náhled, uložení dvou disciplín a dvou věkových kategorií, dvě kapitoly, prázdné publikum, stejná verze po opakování. Ve zkušebním webrootu doplněn chybějící sw.js, následná kontrola bez HTTP chyb.
+- PASS [dva testy MCP](../tools/library-mcp/test_server.py), lokální server a metadata OAuth, bez tokenu HTTP 401. Samostatný průchod přes tools/call s testovací identitou přes HTTP do místního PHP a MariaDB vrátil dvakrát stejnou verzi. Ověřeno odmítnutí cizího účtu, chybějícího CSRF ve formuláři, chybějícího klíče, browserového Origin a parametru publikace. Knihovna Authlib hlásí upozornění na budoucí změnu transportu, testy dokončeny.
+- NOT RUN skutečné přihlášení a spárování ChatGPT, skutečný telefon, produkční nasazení, aktivace a uživatelská přejímka importu. Žádné skutečné texty, účty ani přístupové údaje použity pro testování. Navazuje na doklad #639. Další krok je kontrola PR a rozhodnutí o aktivaci mobilního vstupu. Přímá služba má oddělené požadavky na HTTPS, OAuth a předání tajemství.
