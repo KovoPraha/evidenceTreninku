@@ -2,7 +2,7 @@
 
 ## KIS-POZICE-01
 
-[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS. Marek / vývoj KIS, codex/kis-pozice-navrat, ep-nav-1219. Následují testy a chráněné vydání.
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Přepnutí pozice a vstup do knihovny · [PR #645](https://github.com/KovoPraha/evidenceTreninku/pull/645) sloučen po 14/14 kontrolách. Přihlášené čtení PASS. Zbývá osobní přejímka přepnutí. Marek / vývoj KIS, codex/kis-pozice-navrat-doklad, ep-nav-1219. Výsledky viz tematický plán.
 
 ## SEC03
 

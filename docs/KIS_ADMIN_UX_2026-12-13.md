@@ -206,7 +206,7 @@ U členů je filtr kontrol prohlídek podle data další kontroly oddělený od 
 
 **Pokračovat po přepnutí pozice**
 
-19. 12. 2026 · Marek a vývoj KIS · K OVĚŘENÍ · [Registr](WORK_PLAN_CURRENT.md#kis-pozice-01)
+19. 12. 2026 · Marek a vývoj KIS · IMPLEMENTACE HOTOVÁ, OSOBNÍ PŘEJÍMKA OTEVŘENÁ · [Registr](WORK_PLAN_CURRENT.md#kis-pozice-01)
 Vlastník schválil realizaci napříč KIS a nasazení. Větev codex/kis-pozice-navrat, worktree ep-nav-1219 z 16473e6c.
 Navazuje na pracovní oblasti a [knihovnu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md).
 
@@ -226,3 +226,16 @@ Pozici přepíná uživatel výslovně. Bez změny oprávnění, konfigurace, m�
 Lokální PASS na PHP 8.2 pro 57 testů a 3316 asercí, Composer validate, styl 8 souborů, kontrolu dokumentace a diff. První běh odhalil chybějící společný vzhled, nyní ověřen po připojení appUiAssets.
 Chrome 390 × 844 na syntetické MariaDB PASS. Ze správce na přímém odkazu jedním potvrzením do soukromé záložky trenéra. Z rozcestníku do prázdného katalogu s odkazy na psaní a koncepty.
 Původní cíl je vázaný na účet a relaci, nejvýše 16 odkazů na 30 minut, jen GET. Stav CI a chráněného vydání viz [CURRENT](CURRENT_STATE.md). Osobní přejímka NOT RUN.
+
+- [PR #645](https://github.com/KovoPraha/evidenceTreninku/pull/645) · 14/14 PASS na 73cb6528, shodný strom main 2a71e3ba. Doklad na codex/kis-pozice-navrat-doklad ve stejném worktree.
+- [Linux PHP 8.2](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50535551964/job/155931537753) PASS 2681 testů, 64064 asercí a zvlášť 3/45 unixových kontrol. MariaDB 10.3 i 11.4 včetně testů pracovního rozhraní PASS.
+- Windows plná sada 2681 testů, 8 přeskočeno, 2 chyby prostředí. Kontrola funkcí s načteným OPcache opakovaně PASS 3/13. POSIX 0600 ověřeno v Linuxu.
+- Syntetická HTTP relace PASS pro dvě otevřená okna, hledání s diakritikou v jednotkovém testu, přesné parametry, neplatné CSRF, opakované potvrzení, odmítnutý POST a AJAX. Tři skutečná přepnutí v lokálním auditu.
+- Z jiné pozice trenéra jedním potvrzením do katalogu PASS. Správce bez přidělení Trenéra nevidí kartu ani přechod do knihovny. Běžný trenér vidí katalog bez osobního nástroje.
+
+### Přihlášená kontrola v Chrome po vydání
+
+- PASS na živém rozcestníku v pozici Trenér. Karta Trenérská knihovna → Otevřít články → prázdný katalog s volbou Začít psát článek. Návrat na rozcestník ověřen.
+- PASS po obnovení původní karty s chybou. Osobní formulář se zobrazil uživateli v aktivní pozici Trenér.
+- PASS pro nabídku Přepnout na pozici Správce systému a pokračovat na jiné agendě. Žádné přepnutí, tvorba konceptu nebo publikace v produkční relaci.
+- NOT RUN pro osobní přejímku vlastníkem a skutečný přepínací POST v jeho relaci. Při další změně pozice otevřít odkaz do jiné oprávněné agendy a po potvrzení ověřit zachování záložky.

@@ -2,6 +2,8 @@
 
 ## 19. 12. 2026 · KIS-POZICE-01
 
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · [PR #645](https://github.com/KovoPraha/evidenceTreninku/pull/645) sloučen po 14/14 kontrolách, shoda stromu PASS. Chráněné vydání dokončeno, doklad v [aktuálním stavu](CURRENT_STATE.md). V přihlášeném prohlížeči ověřen katalog a nabídka změny pozice, bez zápisu.
+
 [KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Vlastník schválil implementaci a nasazení společného přepnutí. Na rozcestníku je z oblasti vidět jen první cíl. Lokální průchod v Chrome i cílené testy PASS, předáno ke kontrole.
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
