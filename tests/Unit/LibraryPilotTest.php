@@ -47,6 +47,29 @@ final class LibraryPilotTest extends TestCase
         return $db;
     }
 
+    public function testPrivatePasteNeedsExistingAppointmentAndDoesNotGrantIt(): void
+    {
+        $db = $this->fixture();
+        $db->exec("INSERT INTO kb_access VALUES(1,1,'[]',1)");
+        self::assertSame(1, libraryPasteOwner($db, 'pilot-a'));
+        foreach (['pilot-b', 'pilot-c', 'pilot', ''] as $login) {
+            try {
+                libraryPasteOwner($db, $login);
+                self::fail('Unexpected owner');
+            } catch (DomainException) {
+                self::assertSame(1, (int)$db->query('SELECT COUNT(*) FROM kb_access')->fetchColumn());
+            }
+        }
+        self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM kb_audit')->fetchColumn());
+        $original = libraryPilotConfig("<?php\ndeclare(strict_types=1);\n", true);
+        $on = libraryPasteConfig($original, 1);
+        self::assertSame($on, libraryPasteConfig($on, 1));
+        self::assertSame($original, str_replace("define('KIS_LIBRARY_IMPORT_OWNER', '1');\n", '', $on));
+        self::assertSame($on, libraryPasteConfig(libraryPasteConfig($on, 0), 1));
+        $this->expectException(DomainException::class);
+        libraryPasteConfig($on, 2);
+    }
+
     public function testOnlyOneGrantAndNoStatisticsOrMembershipChanges(): void
     {
         $db = $this->fixture();

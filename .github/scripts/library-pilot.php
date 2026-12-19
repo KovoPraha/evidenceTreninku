@@ -28,7 +28,9 @@ function libraryPilotConfig(string $source, bool $enabled): string
         }
         $source = $next;
     }
-    token_get_all($source, TOKEN_PARSE);
+    if (!token_get_all($source, TOKEN_PARSE)) {
+        throw new RuntimeException('Empty configuration');
+    }
     return $source;
 }
 
@@ -58,6 +60,41 @@ function libraryPilotChief(PDO $db, #[SensitiveParameter] string $login, bool $a
     return true;
 }
 
+// No grant path. Only an existing, unambiguous active coach with a current appointment qualifies.
+function libraryPasteOwner(PDO $db, #[SensitiveParameter] string $login): int
+{
+    kbCheck(trim($login) !== '' && strlen($login) <= 254);
+    $query = 'SELECT id FROM treneri WHERE aktivni=1 AND (jmeno=? OR email=?)';
+    $matches = kbQuery($db, $query, [$login,$login])->fetchAll(PDO::FETCH_COLUMN);
+    kbCheck(count($matches) === 1, 'login_not_unique_or_missing');
+    $id = (int)$matches[0];
+    kbCheck($id > 0 && !empty(kbCoaches($db, $id)[$id]['chief']), 'grant_missing');
+    return $id;
+}
+
+function libraryPasteConfig(string $source, int $id): string
+{
+    kbCheck($id >= 0);
+    $value = $id > 0 ? (string)$id : '';
+    $line = "define('KIS_LIBRARY_IMPORT_OWNER', '$value');";
+    $pattern = "~^([ \t]*)define\\('KIS_LIBRARY_IMPORT_OWNER',\\s*'([0-9]*)'\\);[ \t]*\\r?$~m";
+    $next = preg_replace_callback($pattern, static function (array $m) use ($line, $value): string {
+        kbCheck($value === '' || $m[2] === '' || $m[2] === $value, 'other_owner');
+        return $m[1].$line;
+    }, $source, -1, $count);
+    if ($count === 0 && !str_contains($source, 'KIS_LIBRARY_IMPORT_OWNER')) {
+        $next = preg_replace_callback(
+            '~\A(<\?php(?:\s*declare\s*\(\s*strict_types\s*=\s*1\s*\)\s*;)?)\R~',
+            static fn (array $m): string => $m[0].$line."\n",
+            $source,
+            1,
+            $count
+        );
+    }
+    kbCheck(is_string($next) && $count === 1 && substr_count($next, 'KIS_LIBRARY_IMPORT_OWNER') === 1 && (bool)token_get_all($next, TOKEN_PARSE));
+    return $next;
+}
+
 if (realpath($argv[0] ?? '') !== __FILE__) {
     return;
 }
@@ -71,7 +108,7 @@ try {
     $app = realpath($target);
     $private = realpath('data/.kis-backups/config');
     if (!$app || !$private || str_starts_with($private.'/', $app.'/')
-        || !in_array($action, ['enable', 'disable'], true) || !in_array($mode, ['apply', 'verify'], true)
+        || !in_array($action, ['enable', 'disable', 'paste-on', 'paste-off'], true) || !in_array($mode, ['apply', 'verify'], true)
         || !preg_match('/^[a-f0-9]{40}$/D', $release) || !is_file($app . '/coach_library.php')) {
         throw new RuntimeException();
     }
@@ -93,6 +130,45 @@ try {
         throw new RuntimeException();
     }
     require_once $app . '/includes/library/media.php';
+    if ($action === 'paste-on' || $action === 'paste-off') {
+        $step = 'paste';
+        require_once $app.'/includes/library/intake.php';
+        kbCheck(kbEnabled() && !kbFlag('KIS_LIBRARY_STATS') && !kbFlag('KIS_LIBRARY_TIME'));
+        $id = 0;
+        $eligible = [];
+        if ($action === 'paste-on') {
+            $step = 'account';
+            $db = new PDO(
+                'mysql:host='.constant('DB_HOST').';dbname='.constant('DB_NAME').';charset=utf8mb4',
+                (string)constant('DB_USER'),
+                (string)constant('DB_PASS'),
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
+            );
+            $id = libraryPasteOwner($db, trim((string)stream_get_contents(STDIN)));
+            $step = 'eligibility';
+            $existing = kbIntakeSetting('KIS_LIBRARY_IMPORT_OWNER');
+            kbCheck($existing === '' || $existing === (string)$id);
+            $eligible = array_keys(array_filter(kbCoaches($db), 'kbIntakeOwner'));
+            kbCheck(!$eligible || $eligible === [$id]);
+            $sample = kbInputPayload(KB_INPUT_EXAMPLE);
+            kbCheck(count($sample['outline']) === 2 && $sample['groups'] === []);
+        }
+        $step = 'paste_config';
+        $new = libraryPasteConfig($old, $id);
+        $changed = $mode === 'apply' && $new !== $old;
+        if ($changed) {
+            boardFlagPersist($path, $old, $new, $private);
+        }
+        if ($mode === 'verify') {
+            kbCheck($old === $new && kbIntakeSetting('KIS_LIBRARY_IMPORT_OWNER') === ($id ? (string)$id : ''));
+            kbCheck($eligible === ($id ? [$id] : []));
+        }
+        ob_end_clean();
+        echo json_encode(['ok' => true,'mode' => $mode,'release' => $release,'backup_and_change' => $changed,
+            'eligible_count' => count($eligible),'enabled_at_read' => kbEnabled(),'stats' => kbFlag('KIS_LIBRARY_STATS'),
+            'time' => kbFlag('KIS_LIBRARY_TIME'),'grant_created' => false], JSON_THROW_ON_ERROR).PHP_EOL;
+        exit(0);
+    }
     $enable = $action === 'enable';
     $new = libraryPilotConfig($old, $enable);
     $granted = $changed = false;
