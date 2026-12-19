@@ -82,6 +82,13 @@ function kbNewDraft(PDO $db, int $author, int $article, int $base, ?array $sourc
     return $id;
 }
 
+function kbStartArticle(PDO $db, int $user): int
+{
+    kbCheck($db->inTransaction());
+    kbQuery($db, 'INSERT INTO kb_articles(author) VALUES(?)', [$user]);
+    return kbNewDraft($db, $user, (int)$db->lastInsertId(), 1);
+}
+
 // Each command binds to one session principal, a specific version and, for publication changes, an article revision.
 function kbWrite(PDO $db, array $post, array $uploads = []): string
 {
@@ -94,8 +101,7 @@ function kbWrite(PDO $db, array $post, array $uploads = []): string
         $action = $post['action'] ?? '';
         $id = (int)($post['version'] ?? 0);
         if ($action === 'save' && !$id) {
-            kbQuery($db, 'INSERT INTO kb_articles(author) VALUES(?)', [$user]);
-            $id = kbNewDraft($db, $user, (int)$db->lastInsertId(), 1);
+            $id = kbStartArticle($db, $user);
         }
         $v = kbAccessibleVersion($db, $actor, $id);
         $article = $v['article'];

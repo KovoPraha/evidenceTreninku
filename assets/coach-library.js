@@ -1,6 +1,16 @@
 (() => {
     'use strict';
     const find = id => document.getElementById('kb-' + id);
+    const copy = find('copy');
+    if (copy) copy.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(find('prompt').textContent);
+            find('copy-status').textContent = 'Pokyn zkopírován.';
+        } catch {
+            find('prompt').closest('details').open = true;
+            find('copy-status').textContent = 'Označte pokyn a zkopírujte ho ručně.';
+        }
+    });
     const measure = find('measure');
     if (measure) {
         let last = Date.now(), activity = last, visible = false, started = false;

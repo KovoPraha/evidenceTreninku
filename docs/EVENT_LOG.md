@@ -2,6 +2,10 @@
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
 
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Mobilní import a osobní nástroj MCP lokálně ověřeny na syntetických datech. Webové přihlášení vlastníka do OAuth a fyzický telefon NOT RUN. Produkce beze změny.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Vlastník schválil implementaci obou variant. Stav vývoj, bez produkčních změn.
+
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Prověřeny možnosti mobilního přenosu a ukládání do editoru. Příklad formátu a přejímka v tematickém plánu. Žádné skutečné články ani provozní změny.
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Zadání přenosu hotového článku z vlákna. Vlastník upřednostňuje mobilní aplikaci ChatGPT.

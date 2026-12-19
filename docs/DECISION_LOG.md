@@ -2,6 +2,10 @@
 
 ## D2026-12-19-KIS-KNIHOVNA-02
 
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pro jednoho vlastníka se přenosy serializují přes již zavedený zámek a potvrzení uchovává audit knihovny. Pro přímý přenos zvolen oddělený proces FastMCP s ověřením GitHub OAuth a vlastním klíčem pro KIS. Samostatné mobilní vložení jej nevyžaduje.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Přístup je navíc vázán na přesně určený účet. Pouhé pověření šéfredaktora neotevírá import. Příjem MCP se zapíná samostatně.
+
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Vývoj navrhuje samostatný osobní vstup. Přímá akce závisí na ověření konkrétního mobilního klienta. Jedno ruční vložení do KIS může využít běžné přihlášení bez dalšího propojení.
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Zachovat oddělení přípravy textu a vydání. Způsob přenosu závisí na skutečné podpoře mobilního klienta.
