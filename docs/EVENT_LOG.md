@@ -1,5 +1,11 @@
 # Deník událostí projektu
 
+## 19. 12. 2026 · KIS-KNIHOVNA-02
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Prověřeny možnosti mobilního přenosu a ukládání do editoru. Příklad formátu a přejímka v tematickém plánu. Žádné skutečné články ani provozní změny.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Zadání přenosu hotového článku z vlákna. Vlastník upřednostňuje mobilní aplikaci ChatGPT.
+
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Nový proces potvrdil zapnutí, jediné pověření a obě měření vypnutá. Dočasný vstup odstraněn. Přihlášené testy NOT RUN.
