@@ -431,6 +431,15 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-03
+
+19. 12. 2026 · K OVĚŘENÍ · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-03) · Marek a vývoj KIS.
+Vlastník zadal přesné rozšířené znění pod Kopírovat pokyn a nasazení. Větev codex/kis-pokyn-knihovna v ep-nav-1219 z 2a71e3ba.
+Ponechat jediný [zdroj pokynu](../includes/library/intake_text.php) ve [stávajícím soukromém formuláři](../includes/library/intake_view.php). Zachovat zařazení, formát KIS 1 i přístup pouze pro pověřený účet. Bez změny oprávnění, konfigurace, statistik a dat.
+Ověřit celé znění včetně šablony, voleb a konce pokynu, zkopírování na mobilní šířce, kontrolu přístupu a nasazení po CI. Navazuje na [doklad zapnutí](https://github.com/KovoPraha/evidenceTreninku/pull/644).
+Lokálně PASS pro přesné znění 3456 znaků, 13 testů a 153 asercí, syntaxi a styl obou PHP souborů. Doplněný test vyplní šablonu a zkontroluje import včetně osnovy a prázdné formy.
+Chrome 390 × 844 na syntetické MariaDB PASS. Simulace schránky ověřila přesný text při kliknutí i celý výběr při zamítnutí přístupu. Bez vodorovného přesahu. CI a chráněné vydání následují. Fyzický telefon NOT RUN.
+
 ## KIS-KNIHOVNA-02
 
 ### Soukromé vložení textu · 19. 12. 2026

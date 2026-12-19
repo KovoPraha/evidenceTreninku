@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 19. 12. 2026 · KIS-KNIHOVNA-03
+
+[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Vlastník schválil náhradu krátkého pokynu rozšířeným zněním a nasazení. Přesná shoda a test záložního výběru PASS.
+
 ## 19. 12. 2026 · KIS-POZICE-01
 
 [KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Vlastník schválil implementaci a nasazení společného přepnutí. Na rozcestníku je z oblasti vidět jen první cíl. Lokální průchod v Chrome i cílené testy PASS, předáno ke kontrole.
