@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-03
 
-[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS. Marek / vývoj KIS, codex/kis-pokyn-knihovna, ep-nav-1219. Následuje CI a vydání.
+[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Rozšířený pokyn pro vložení textu · [PR #647](https://github.com/KovoPraha/evidenceTreninku/pull/647) sloučen po 12/12 kontrolách. Přihlášená kontrola PASS. Fyzický telefon NOT RUN. Marek / vývoj KIS, codex/kis-pokyn-knihovna-doklad, ep-nav-1219. Výsledky viz tematický plán.
 
 ## KIS-POZICE-01
 

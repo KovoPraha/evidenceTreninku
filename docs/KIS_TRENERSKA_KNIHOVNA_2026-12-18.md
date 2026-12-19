@@ -433,12 +433,20 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-03
 
-19. 12. 2026 · K OVĚŘENÍ · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-03) · Marek a vývoj KIS.
+19. 12. 2026 · IMPLEMENTACE A KONTROLA HOTOVÁ · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-03) · Marek a vývoj KIS.
 Vlastník zadal přesné rozšířené znění pod Kopírovat pokyn a nasazení. Větev codex/kis-pokyn-knihovna v ep-nav-1219 z 2a71e3ba.
 Ponechat jediný [zdroj pokynu](../includes/library/intake_text.php) ve [stávajícím soukromém formuláři](../includes/library/intake_view.php). Zachovat zařazení, formát KIS 1 i přístup pouze pro pověřený účet. Bez změny oprávnění, konfigurace, statistik a dat.
 Ověřit celé znění včetně šablony, voleb a konce pokynu, zkopírování na mobilní šířce, kontrolu přístupu a nasazení po CI. Navazuje na [doklad zapnutí](https://github.com/KovoPraha/evidenceTreninku/pull/644).
 Lokálně PASS pro přesné znění 3456 znaků, 13 testů a 153 asercí, syntaxi a styl obou PHP souborů. Doplněný test vyplní šablonu a zkontroluje import včetně osnovy a prázdné formy.
-Chrome 390 × 844 na syntetické MariaDB PASS. Simulace schránky ověřila přesný text při kliknutí i celý výběr při zamítnutí přístupu. Bez vodorovného přesahu. CI a chráněné vydání následují. Fyzický telefon NOT RUN.
+Chrome 390 × 844 na syntetické MariaDB PASS. Simulace schránky ověřila přesný text při kliknutí i celý výběr při zamítnutí přístupu. Bez vodorovného přesahu. Fyzický telefon NOT RUN.
+
+- [PR #647](https://github.com/KovoPraha/evidenceTreninku/pull/647) · 12/12 PASS. Kontrola shody stromu 41873028 s main 0e554e9f PASS. Doklad na codex/kis-pokyn-knihovna-doklad ve stejném worktree.
+- [Linux PHP 8.2](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50543067457/job/155955069450) PASS 2682 testů, 64077 asercí, zvlášť 3 unixové testy a 45 asercí. MariaDB 10.3 a 11.4 PASS. Windows 8 přeskočených testů a 1 odchylka režimu souboru tréninkového bota 0600 pro POSIX, příslušná kontrola v Linuxu prošla.
+- Nasazení viz [aktuální stav](CURRENT_STATE.md).
+
+### Přejímka rozšířeného pokynu
+
+V přihlášeném Chrome po vydání PASS. Soukromá záložka Vložit text zobrazila Kopírovat pokyn. Rozbalený Pokyn a vzor KIS 1 odpovídá schválenému textu délkou 3456 znaků, kontrolním součtem, začátkem, šablonou i koncem. Žádné přepsání schránky ani vytváření článků. Kopírování na fyzickém telefonu NOT RUN.
 
 ## KIS-KNIHOVNA-02
 

@@ -2,7 +2,7 @@
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-03
 
-[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Podle žádosti vlastníka zachovat schválené znění v soukromém formuláři. Kopie i ruční výběr čtou stejný text. Hodnoty zařazení vycházejí ze stejných seznamů jako kontrola importu.
+[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Podle žádosti vlastníka zachovat schválené znění v soukromém formuláři. Kopie i ruční výběr čtou stejný text. Hodnoty zařazení vycházejí ze stejných seznamů jako kontrola importu. [Doklad a omezení testu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#přejímka-rozšířeného-pokynu).
 
 ## 19. 12. 2026 · KIS-POZICE-01
 

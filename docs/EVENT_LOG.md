@@ -2,7 +2,7 @@
 
 ## 19. 12. 2026 · KIS-KNIHOVNA-03
 
-[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Vlastník schválil náhradu krátkého pokynu rozšířeným zněním a nasazení. Přesná shoda a test záložního výběru PASS.
+[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Vlastník schválil náhradu krátkého pokynu rozšířeným zněním a nasazení. Přesná shoda a test záložního výběru PASS. [PR #647](https://github.com/KovoPraha/evidenceTreninku/pull/647) sloučen. [Vydání](CURRENT_STATE.md) a přihlášená kontrola pokynu dokončeny, délka i kontrolní součet souhlasí.
 
 ## 19. 12. 2026 · KIS-POZICE-01
 
