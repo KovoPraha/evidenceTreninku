@@ -9,6 +9,7 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2).'/includes/library/stats.php';
+require_once dirname(__DIR__, 2).'/includes/library/intake.php';
 require_once dirname(__DIR__, 2).'/includes/workspace_navigation.php';
 
 final class CoachLibraryTest extends TestCase
@@ -25,6 +26,10 @@ final class CoachLibraryTest extends TestCase
         foreach (['KIS_LIBRARY','KIS_LIBRARY_STATS','KIS_LIBRARY_TIME'] as $name) {
             $this->env[$name] = getenv($name);
             putenv($name.'=1');
+        }
+        foreach (['KIS_LIBRARY_IMPORT_OWNER'] as $name) {
+            $this->env[$name] = getenv($name);
+            putenv($name);
         }
         $this->db = new PDO('sqlite::memory:');
         $this->db->exec("PRAGMA foreign_keys=ON;
@@ -195,5 +200,62 @@ final class CoachLibraryTest extends TestCase
         $this->denied(fn () => kbWrite($db, ['version' => 2] + self::PUBLISH));
         kbWrite($db, ['groups' => []] + self::SAVE);
         $this->denied(fn () => kbWrite($db, ['version' => 3] + self::PUBLISH));
+    }
+
+    public function testMobilePasteCreatesOnePrivateVersion(): void
+    {
+        $db = $this->db;
+        $this->user(3);
+        $block = KB_INPUT_EXAMPLE."\n### Druhá část\n- **3 × 20 s**\n- [Zdroj](https://example.org/a?b=1&c=2)";
+        $request = str_repeat('a', 32);
+        $this->denied(fn () => kbImportDraft($db, $block, $request));
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        self::assertTrue(kbIntakeOwner(kbActor($db)));
+        $data = kbInputPayload(str_replace("\n", "\r\n", $block));
+        self::assertSame(['kids','mtb'], $data['sports']);
+        self::assertSame(['start','young'], $data['ages']);
+        self::assertSame('game', $data['form']);
+        self::assertCount(3, $data['outline']);
+        self::assertSame(['reakce','rovnováha'], $data['tags']);
+        self::assertStringContainsString('<ul><li><strong>3 × 20 s</strong>', $data['body']);
+        self::assertStringContainsString('https://example.org/a?b=1&amp;c=2', $data['body']);
+        self::assertSame([], kbDrafts($db, kbActor($db)));
+        $id = kbImportDraft($db, $block, $request);
+        self::assertSame($id, kbImportDraft($db, $block, $request));
+        $this->denied(fn () => kbImportDraft($db, $block.'!', $request));
+        $saved = kbVersion($db, $id);
+        self::assertSame(3, $saved['owner']);
+        self::assertSame([], $saved['groups']);
+        self::assertSame($data['body'], $saved['body']);
+        self::assertSame([], kbCatalog($db, kbActor($db)));
+        $this->user(1);
+        $this->denied(fn () => kbAccessibleVersion($db, kbActor($db), $id));
+        $this->denied(fn () => kbImportDraft($db, $block, $request));
+        $db->exec("INSERT INTO kb_access VALUES(1,1,'[]',1)");
+        $this->denied(fn () => kbImportDraft($db, $block, $request));
+        self::assertFalse(kbIntakeOwner(kbActor($db)));
+        self::assertSame(1, (int)$db->query('SELECT COUNT(*) FROM kb_versions WHERE published=0')->fetchColumn());
+        self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM kb_visits')->fetchColumn());
+        self::assertStringNotContainsString('Semafor', implode('', $db->query('SELECT details FROM kb_audit')->fetchAll(PDO::FETCH_COLUMN)));
+        $this->user(3);
+        kbWrite($db, ['action' => 'discard','version' => $id,'confirmed' => 1,'revision' => 1]);
+        $this->denied(fn () => kbImportDraft($db, $block, str_repeat('a', 32)));
+        $db->exec('UPDATE kb_access SET chief=0 WHERE trainer_id=3');
+        $this->denied(fn () => kbImportDraft($db, $block.'!', str_repeat('b', 32)));
+        $db->exec('UPDATE kb_access SET chief=1 WHERE trainer_id=3');
+        $db->exec('DELETE FROM staff_user_positions WHERE trainer_id=3');
+        $this->denied(fn () => kbImportDraft($db, $block.'!', str_repeat('b', 32)));
+    }
+
+    public function testMalformedIntakeAndAuthorityFieldsAreRejected(): void
+    {
+        $example = KB_INPUT_EXAMPLE;
+        self::assertStringContainsString('<p>15. den</p><ol><li>A</li><li>B</li></ol>', kbInputPayload($example."\n15. den\n1. A\n2. B")['body']);
+        foreach (['','KIS 1',str_repeat('a', 120001),$example.'<script>bad()</script>',$example.'![foto](https://example.org)',
+            $example.'[odkaz](javascript:bad)',str_replace('MTB', 'Nesmysl', $example),
+            str_replace('MTB', 'Všechny disciplíny', $example),str_replace('Hra', 'Hra, Lekce', $example),
+            str_replace('---', "Název: znovu\n---", $example),str_replace('---', "Publikum: Obecné\n---", $example)] as $block) {
+            $this->denied(fn () => kbInputPayload($block));
+        }
     }
 }

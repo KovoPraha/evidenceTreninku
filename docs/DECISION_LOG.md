@@ -1,5 +1,13 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 19. 12. 2026 · KIS-KNIHOVNA-02
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pokyn pro převod textu a ovládání schránky jsou součástí výhradně soukromé stránky. Sdílené skripty a styly neměníme.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Ověření identity je nezávislé na přepínači rolí. Soukromé rozhraní nesmí přidávat do veřejných skriptů návod ani informace o zdroji textu.
+
+[KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Vlastník schválil produkční nasazení pouze pro vlastní účet. Bez přímého propojení a bez změn měření.
+
 ## D2026-12-19-SEC03
 
 Pro místní režim Windows ověřujeme přímé spojení na obou koncích a platný lokální název. Pouhé rozpoznání názvu neplní [pravidlo lokální výjimky](session-security.md). Jedna společná kontrola platí pro příznak Secure i pro vývojový náhled obnovy hesla. Zachovává lokální XAMPP, HTTPS a linuxové chování. Kvůli chybějícím právům k symlinkům na Windows načítají obě testovací instalace bota přímo skutečnou službu. Kontroly oprávnění zůstávají stejné. [Rozsah a testy](SECURITY_AUDIT_2026-11-08.md#sec03).

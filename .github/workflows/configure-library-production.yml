@@ -4,16 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Zapnutí pilotu nebo jeho vypnutí bez sběru statistik
+        description: Pilot knihovny nebo osobní vložení textu
         required: true
         type: choice
-        options: [enable, disable]
+        options: [enable, disable, paste-on, paste-off]
       release:
         description: Přesné SHA aplikace na serveru
         required: true
         type: string
       potvrzeni:
-        description: ZAPNOUT-KNIHOVNU nebo VYPNOUT-KNIHOVNU
+        description: ZAPNOUT-KNIHOVNU, VYPNOUT-KNIHOVNU, ZAPNOUT-VLOZENI nebo VYPNOUT-VLOZENI
         required: true
         type: string
 
@@ -44,7 +44,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
-          [[ "$ACTION:$POTVRZENI" == enable:ZAPNOUT-KNIHOVNU || "$ACTION:$POTVRZENI" == disable:VYPNOUT-KNIHOVNU ]]
+          [[ "$ACTION:$POTVRZENI" == enable:ZAPNOUT-KNIHOVNU || "$ACTION:$POTVRZENI" == disable:VYPNOUT-KNIHOVNU ||
+             "$ACTION:$POTVRZENI" == paste-on:ZAPNOUT-VLOZENI || "$ACTION:$POTVRZENI" == paste-off:VYPNOUT-VLOZENI ]]
           test "$APP_HOST" = 'kis.kovopraha.cz'
           [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$REMOTE_DIR" != *..* ]] && [[ "$REMOTE_DIR" != /* ]]
 
@@ -85,7 +86,7 @@ jobs:
           production_retry "${SSH[@]}" "set -eu; umask 077; test -s '$REMOTE_DIR/config.php'; mkdir -p '$folder' 'data/.kis-backups/config'; chmod 700 '$folder' 'data/.kis-backups/config'"
           production_retry "${SCP[@]}" .github/scripts/library-pilot.php .github/scripts/board-flag.php "$SSH_USER@$SSH_HOST:$folder/"
 
-      - name: Ověřit vydání, jmenovat prvního šéfredaktora a zkontrolovat konfiguraci v novém procesu
+      - name: Ověřit vydání, provést zvolenou změnu a zkontrolovat konfiguraci v novém procesu
         env:
           ACTION: ${{ inputs.operation }}
           RELEASE: ${{ inputs.release }}
@@ -95,14 +96,19 @@ jobs:
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
           helper="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/library-pilot.php"
-          if [[ "$ACTION" == disable ]]; then LOGIN=''; else test -n "$LOGIN"; fi
+          if [[ "$ACTION" == disable || "$ACTION" == paste-off ]]; then LOGIN=''; else test -n "$LOGIN"; fi
           for mode in apply verify; do
             result=$(printf '%s' "$LOGIN" | "${SSH[@]}" "php '$helper' '$REMOTE_DIR' '$ACTION' '$mode' '$RELEASE'")
             jq -e --arg mode "$mode" --arg release "$RELEASE" --arg action "$ACTION" '
               .ok and .mode==$mode and .release==$release and
-              ($mode=="apply" or (.enabled_at_read==($action=="enable") and .stats==false and .time==false and .unique_chief_checked==($action=="enable")))
+              (if ($action=="paste-on" or $action=="paste-off") then
+                .enabled_at_read==true and .stats==false and .time==false and .grant_created==false and
+                ($mode=="apply" or .eligible_count==(if $action=="paste-on" then 1 else 0 end))
+              else
+                ($mode=="apply" or (.enabled_at_read==($action=="enable") and .stats==false and .time==false and .unique_chief_checked==($action=="enable")))
+              end)
             ' <<< "$result" >/dev/null
-            jq -c '{mode,release,backup_and_change,grant_created,unique_chief_checked,enabled_at_read,stats,time}' <<< "$result"
+            jq -c '{mode,release,backup_and_change,grant_created,eligible_count,unique_chief_checked,enabled_at_read,stats,time}' <<< "$result"
           done
 
       - name: Odstranit vlastní dočasné nástroje

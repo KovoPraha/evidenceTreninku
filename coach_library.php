@@ -6,6 +6,7 @@ require_once __DIR__.'/includes/init.php';
 require_once __DIR__.'/csrf_helper.php';
 require_once __DIR__.'/includes/library/editor.php';
 require_once __DIR__.'/includes/library/admin.php';
+require_once __DIR__.'/includes/library/intake_view.php';
 
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
@@ -26,7 +27,34 @@ $libraryJson = $libraryPost && ($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/
 $kbBuffer = ob_get_level();
 try {
     $kbUser = kbActor($pdo);
-    if ($libraryPost) {
+    $importPage = ($_GET['tab'] ?? '') === 'import';
+    $source = $importError = '';
+    $preview = null;
+    if ($importPage) {
+        kbCheck(kbIntakeOwner($kbUser));
+        if ($libraryPost) {
+            kbCheck(csrf_verify((string)($_POST['csrf_token'] ?? '')), 'Formulář vypršel. Obnovte stránku.');
+            kbCheck(!$_FILES && !array_diff(array_keys($_POST), ['csrf_token','action','block','back']) && is_string($_POST['block'] ?? null));
+            $source = str_replace(["\r\n","\r"], "\n", $_POST['block']);
+            try {
+                if (($_POST['action'] ?? '') === 'import_preview') {
+                    $preview = kbInputPayload($source);
+                } elseif (($_POST['action'] ?? '') === 'import_save') {
+                    if (!isset($_POST['back'])) {
+                        $id = kbImportDraft($pdo, $source, hash('sha256', trim($source)));
+                        $_SESSION['kb_message'] = 'Koncept je uložený. Před vydáním zkontrolujte obsah a zvolte publikum.';
+                        header('Location: coach_library.php?edit='.$id, true, 303);
+                        exit;
+                    }
+                } else {
+                    kbCheck(false);
+                }
+            } catch (DomainException $e) {
+                $importError = $e->getMessage();
+                http_response_code(422);
+            }
+        }
+    } elseif ($libraryPost) {
         kbCheck(csrf_verify((string)($_POST['csrf_token'] ?? '')), 'Formulář vypršel nebo jsou přílohy příliš velké. Zkontrolujte velikost a přihlášení.');
         $action = $_POST['action'] ?? '';
         if ($action === 'visit') {
@@ -64,10 +92,15 @@ try {
     if ($kbUser['chief']) {
         $kbTabs += ['coaches' => 'Správa trenérů','archive' => 'Archiv','stats' => 'Statistiky'];
     }
+    if (kbIntakeOwner($kbUser)) {
+        $kbTabs['import'] = 'Vložit text';
+    }
     kbCheck(isset($kbTabs[$kbTab]));
-    $kbCatalog = kbCatalog($pdo, $kbUser);
+    $kbCatalog = $importPage ? [] : kbCatalog($pdo, $kbUser);
     ob_start();
-    if (isset($_GET['edit'])) {
+    if ($importPage) {
+        kbPasteForm($source, $preview, $importError);
+    } elseif (isset($_GET['edit'])) {
         $kbDraft = $_GET['edit'] === 'new' ? null : kbAccessibleVersion($pdo, $kbUser, (int)$_GET['edit']);
         kbCheck(!$kbDraft || (!$kbDraft['published'] && $kbDraft['owner'] === (int)$kbUser['id']));
         kbEditor($kbUser, $kbDraft, $kbCatalog);
