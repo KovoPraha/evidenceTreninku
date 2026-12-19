@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Unit;
@@ -27,21 +28,41 @@ final class SessionSecurityTest extends TestCase
 
     public function testSecureCookieDetectionCoversLocalAndProductionRequests(): void
     {
-        self::assertTrue(\app_session_request_is_local(['HTTP_HOST' => 'localhost'], 'Windows'));
-        self::assertFalse(\app_session_policy(['HTTP_HOST' => 'localhost'], [], 'Windows')['cookie_secure']);
-        self::assertFalse(\app_session_policy(['HTTP_HOST' => 'evidence.test:8080'], [], 'Windows')['cookie_secure']);
-        self::assertTrue(\app_session_policy([
-            'HTTP_HOST' => 'localhost',
-            'HTTPS' => 'on',
-        ], [], 'Windows')['cookie_secure']);
-        self::assertTrue(\app_session_policy(['HTTP_HOST' => 'data.kovopraha.cz'])['cookie_secure']);
+        $local = ['REMOTE_ADDR' => '127.0.0.1', 'SERVER_ADDR' => '127.0.0.1'];
+        foreach (['localhost', '127.0.0.1:8080', 'evidence.test:8080', 'app.local'] as $name) {
+            $server = ['HTTP_HOST' => $name] + $local;
+            self::assertTrue(\app_session_request_is_local($server, 'Windows'));
+            self::assertFalse(\app_session_policy($server, [], 'Windows')['cookie_secure']);
+            self::assertTrue(\app_session_policy($server + ['HTTPS' => 'on'], [], 'Windows')['cookie_secure']);
+            self::assertFalse(\app_session_request_is_local($server, 'Linux'));
+            self::assertTrue(\app_session_policy($server, [], 'Linux')['cookie_secure']);
+        }
+        self::assertTrue(\app_session_request_is_local([
+            'HTTP_HOST' => '[::1]:8080', 'REMOTE_ADDR' => '::1', 'SERVER_ADDR' => '::1',
+        ], 'Windows'));
+        self::assertTrue(\app_session_policy(['HTTP_HOST' => 'data.kovopraha.cz'] + $local, [], 'Windows')['cookie_secure']);
     }
 
-    public function testLinuxRequestCannotDisableSecureCookieWithLocalHostHeader(): void
+    public function testLocalModeRequiresDirectLoopbackAndValidHost(): void
     {
-        self::assertFalse(\app_session_request_is_local(['HTTP_HOST' => 'localhost'], 'Linux'));
-        self::assertTrue(\app_session_policy(['HTTP_HOST' => 'localhost'], [], 'Linux')['cookie_secure']);
-        self::assertTrue(\app_session_policy(['HTTP_HOST' => 'evidence.test'], [], 'Linux')['cookie_secure']);
+        $local = ['HTTP_HOST' => 'localhost', 'REMOTE_ADDR' => '127.0.0.1', 'SERVER_ADDR' => '127.0.0.1'];
+        foreach ([
+            ['REMOTE_ADDR' => '192.0.2.10'],
+            ['SERVER_ADDR' => '192.0.2.11'],
+            ['REMOTE_ADDR' => null],
+            ['SERVER_ADDR' => null],
+            ['HTTP_HOST' => ''],
+            ['HTTP_HOST' => '[::1]invalid'],
+            ['HTTP_HOST' => 'localhost:65536'],
+            ['HTTP_HOST' => 'invalid name.test'],
+            ['HTTP_X_FORWARDED_FOR' => '192.0.2.10'],
+            ['HTTP_FORWARDED' => 'for=192.0.2.10'],
+            ['HTTP_X_REAL_IP' => '192.0.2.10'],
+        ] as $override) {
+            self::assertFalse(\app_session_request_is_local($override + $local, 'Windows'));
+            self::assertTrue(\app_session_policy($override + $local, [], 'Windows')['cookie_secure']);
+        }
+        self::assertFalse(\app_session_request_is_local(['HTTP_HOST' => 'localhost'], 'Windows'));
     }
 
     public function testIdleExpiryHasPriorityOverRotation(): void

@@ -43,7 +43,10 @@ final class TrainingBotTest extends TestCase
         mkdir($dir, 0700);
         $p->exec('VACUUM INTO ' . $p->quote($dir . '/data.sqlite'));
         copy(dirname(__DIR__, 2) . '/training_bot_api.php', $dir . '/training_bot_api.php');
-        symlink(dirname(__DIR__, 2) . '/includes', $dir . '/includes');
+        // Load the actual service without requiring symlink privileges on Windows.
+        mkdir($dir . '/includes', 0700);
+        $service = dirname(__DIR__, 2) . '/includes/training_bot_planned.php';
+        file_put_contents($dir . '/includes/training_bot_planned.php', '<?php require_once ' . var_export($service, true) . ';');
         file_put_contents(
             $dir . '/db.php',
             '<?php $pdo = new PDO("sqlite:" . __DIR__ . "/data.sqlite", null, null, '
@@ -55,12 +58,14 @@ final class TrainingBotTest extends TestCase
         fclose($socket);
         $write = str_repeat('w', 40);
         $read = str_repeat('r', 40);
+        $nullDevice = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         $process = proc_open(
             [PHP_BINARY, '-S', $address, '-t', $dir],
-            [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
+            [0 => ['file', $nullDevice, 'r'], 1 => ['file', $nullDevice, 'w'], 2 => ['file', $nullDevice, 'w']],
             $pipes,
             $dir,
             [
+                ...array_intersect_key(getenv(), array_flip(['SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'])),
                 'TRAINING_BOT_API_ENABLED' => '1', 'TRAINING_BOT_ACTOR_ID' => '7', 'TRAINING_BOT_LEGACY_ENABLED' => '1',
                 'TRAINING_BOT_WRITE_TOKEN_SHA256' => hash('sha256', $write),
                 'TRAINING_BOT_READ_TOKEN_SHA256' => hash('sha256', $read),
@@ -104,7 +109,8 @@ final class TrainingBotTest extends TestCase
         } finally {
             proc_terminate($process);
             proc_close($process);
-            unlink($dir . '/includes');
+            unlink($dir . '/includes/training_bot_planned.php');
+            rmdir($dir . '/includes');
             foreach (glob($dir . '/*') as $file) {
                 unlink($file);
             }

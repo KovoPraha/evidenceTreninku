@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## SEC03
+
+[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize. Další krok je ověření úplné sady v Linux CI na `codex/kis-security-review-20261219`.
+
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · AKTIVNÍ PRO TESTOVÁNÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Jediný šéfredaktor ověřen. KIS_LIBRARY=true, KIS_LIBRARY_STATS=false, KIS_LIBRARY_TIME=false. Přihlášená přejímka otevřená. · Marek a vývoj KIS, codex/kis-knihovna-pilot-doklad-20261218 / ep-kb-20261218. · [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Implementováno v [PR #640](https://github.com/KovoPraha/evidenceTreninku/pull/640). Oba vstupy lokálně PASS. Bez nasazení a aktivace, přihlášení OAuth a mobilní UAT otevřené. Marek a vývoj KIS, codex/kis-knihovna-chatgpt-20261219 / ep-kb-20261218.

@@ -1,10 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
-    ini_set('display_errors','0');
-    ini_set('display_startup_errors','0');
-    ini_set('log_errors','1');
+    ini_set('display_errors', '0');
+    ini_set('display_startup_errors', '0');
+    ini_set('log_errors', '1');
 }
 
 defined('APP_SESSION_NAME') || define('APP_SESSION_NAME', 'EVIDENCESESSID');
@@ -35,19 +36,31 @@ function app_session_request_is_local(?array $server = null, ?string $platform =
         return false;
     }
 
-    $host = strtolower(trim((string)($server['HTTP_HOST'] ?? $server['SERVER_NAME'] ?? '')));
-
-    if (str_starts_with($host, '[')) {
-        $closingBracket = strpos($host, ']');
-        $host = $closingBracket === false ? $host : substr($host, 1, $closingBracket - 1);
-    } else {
-        $host = (string)preg_replace('/:\d+$/', '', $host);
+    // Local mode also controls whether a development reset link may be shown.
+    // Only trust a direct loopback connection, never a forwarded client address.
+    $loopback = ['127.0.0.1', '::1'];
+    $address = $server['SERVER_ADDR'] ?? null;
+    if ($address === null && PHP_SAPI === 'cli-server') {
+        // PHP's development server supplies its bind name instead of SERVER_ADDR.
+        $address = $server['SERVER_NAME'] ?? null;
+    }
+    if (!in_array($server['REMOTE_ADDR'] ?? null, $loopback, true)
+        || !in_array($address, $loopback, true)
+        || isset($server['HTTP_FORWARDED']) || isset($server['HTTP_X_FORWARDED_FOR'])
+        || isset($server['HTTP_X_REAL_IP'])) {
+        return false;
     }
 
-    return $host === ''
-        || in_array($host, ['localhost', '127.0.0.1', '::1'], true)
-        || str_ends_with($host, '.local')
-        || str_ends_with($host, '.test');
+    $authority = $server['HTTP_HOST'] ?? null;
+    if (!is_string($authority)
+        || preg_match('/^(\[::1\]|[a-z0-9.-]+)(?::([0-9]{1,5}))?$/iD', $authority, $parts) !== 1
+        || (isset($parts[2]) && ((int)$parts[2] < 1 || (int)$parts[2] > 65535))) {
+        return false;
+    }
+    $host = strtolower($parts[1]);
+    return in_array($host, ['localhost', '127.0.0.1', '[::1]'], true)
+        || (filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false
+            && (str_ends_with($host, '.local') || str_ends_with($host, '.test')));
 }
 
 /** @param array<string, mixed>|null $server */
@@ -180,7 +193,9 @@ function app_session_rotate_csrf_token(): string
 function app_csp_nonce(): string
 {
     static $nonce = null;
-    if (!is_string($nonce)) $nonce = base64_encode(random_bytes(18));
+    if (!is_string($nonce)) {
+        $nonce = base64_encode(random_bytes(18));
+    }
     return $nonce;
 }
 
@@ -188,19 +203,21 @@ function app_csp_nonce(): string
 function app_csp_header_value(array $attributeHashes = [], bool $pplWidget = false, bool $packetaWidget = false): string
 {
     $nonce = "'nonce-" . app_csp_nonce() . "'";
-    $pplStyle=$pplWidget?' https://www.ppl.cz':'';
-    $pplImages=$pplWidget?' https://www.ppl.cz https://api.dhl.com':'';
-    $pplConnect=$pplWidget?' https://api.dhl.com':'';
-    $packetaStyle=$packetaWidget?' https://widget.packeta.com':'';
-    $packetaImages=$packetaWidget?' https://*.packeta.com':'';
-    $packetaConnect=$packetaWidget?' https://pickup-point.api.packeta.com https://*.packeta.com':'';
-    $packetaFrames=$packetaWidget?' https://widget.packeta.com https://*.packeta.com':'';
+    $pplStyle = $pplWidget ? ' https://www.ppl.cz' : '';
+    $pplImages = $pplWidget ? ' https://www.ppl.cz https://api.dhl.com' : '';
+    $pplConnect = $pplWidget ? ' https://api.dhl.com' : '';
+    $packetaStyle = $packetaWidget ? ' https://widget.packeta.com' : '';
+    $packetaImages = $packetaWidget ? ' https://*.packeta.com' : '';
+    $packetaConnect = $packetaWidget ? ' https://pickup-point.api.packeta.com https://*.packeta.com' : '';
+    $packetaFrames = $packetaWidget ? ' https://widget.packeta.com https://*.packeta.com' : '';
     $attributePolicy = $attributeHashes === []
         ? "script-src-attr 'none'"
-        : "script-src-attr 'unsafe-hashes' " . implode(' ', array_map(static fn(string $hash): string => "'sha256-{$hash}'", $attributeHashes));
+        : "script-src-attr 'unsafe-hashes' " . implode(' ', array_map(static fn (string $hash): string => "'sha256-{$hash}'", $attributeHashes));
     return "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; "
         . "script-src 'self' https://cdn.jsdelivr.net {$nonce} 'strict-dynamic'; script-src-elem 'self' https://cdn.jsdelivr.net {$nonce} 'strict-dynamic'; {$attributePolicy}; "
-        . "style-src 'self' https://cdn.jsdelivr.net{$pplStyle}{$packetaStyle} {$nonce}; style-src-elem 'self' https://cdn.jsdelivr.net{$pplStyle}{$packetaStyle} {$nonce}; style-src-attr 'unsafe-inline'; img-src 'self'{$pplImages}{$packetaImages} data: blob:; "
+        . "style-src 'self' https://cdn.jsdelivr.net{$pplStyle}{$packetaStyle} {$nonce}; "
+        . "style-src-elem 'self' https://cdn.jsdelivr.net{$pplStyle}{$packetaStyle} {$nonce}; "
+        . "style-src-attr 'unsafe-inline'; img-src 'self'{$pplImages}{$packetaImages} data: blob:; "
         . "font-src 'self' https://cdn.jsdelivr.net{$pplStyle} data:; connect-src 'self'{$pplConnect}{$packetaConnect}; frame-src 'self'{$packetaFrames}; manifest-src 'self'; "
         . "worker-src 'self' blob:; upgrade-insecure-requests";
 }
@@ -212,8 +229,12 @@ function app_csp_approved_handler_hashes(string $html): array
     if (preg_match_all('/<[^>]+>/s', $html, $tags)) {
         $marker = 'data-app-csp-handler="' . app_csp_nonce() . '"';
         foreach ($tags[0] as $tag) {
-            if (!str_contains($tag, $marker)) continue;
-            if (!preg_match_all('/\son[a-z]+\s*=\s*(["\'])(.*?)\1/is', $tag, $matches)) continue;
+            if (!str_contains($tag, $marker)) {
+                continue;
+            }
+            if (!preg_match_all('/\son[a-z]+\s*=\s*(["\'])(.*?)\1/is', $tag, $matches)) {
+                continue;
+            }
             foreach ($matches[2] as $handler) {
                 $decoded = html_entity_decode((string)$handler, ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 $hashes[] = base64_encode(hash('sha256', $decoded, true));
@@ -226,7 +247,9 @@ function app_csp_approved_handler_hashes(string $html): array
 function app_csp_filter_output(string $html): string
 {
     foreach (headers_list() as $responseHeader) {
-        if (stripos($responseHeader, 'Content-Type:') !== 0) continue;
+        if (stripos($responseHeader, 'Content-Type:') !== 0) {
+            continue;
+        }
         $contentType = strtolower(trim(substr($responseHeader, strlen('Content-Type:'))));
         if (!str_starts_with($contentType, 'text/html') && !str_starts_with($contentType, 'application/xhtml+xml')) {
             return $html;
@@ -238,23 +261,27 @@ function app_csp_filter_output(string $html): string
     // authorize a script injected through an otherwise missed escaping bug.
     // Legacy inline handlers are approved only on source-owned elements that
     // carry this response's nonce marker. Injected markup cannot create it.
-    $route=str_replace('\\','/',(string)($_SERVER['SCRIPT_NAME']??''));
-    $pplWidget=(str_ends_with($route,'/booking/eshop.php')||str_ends_with($route,'/booking/rychly_nakup.php'))
-        && str_contains($html,'<ppl-access-point-widget');
-    $packetaWidget=(str_ends_with($route,'/booking/eshop.php')||str_ends_with($route,'/booking/rychly_nakup.php'))&&str_contains($html,'widget.packeta.com/v6/www/js/library.js');
-    if (!headers_sent()) header('Content-Security-Policy: ' . app_csp_header_value(app_csp_approved_handler_hashes($html),$pplWidget,$packetaWidget), true);
+    $route = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    $pplWidget = (str_ends_with($route, '/booking/eshop.php') || str_ends_with($route, '/booking/rychly_nakup.php'))
+        && str_contains($html, '<ppl-access-point-widget');
+    $packetaWidget = (str_ends_with($route, '/booking/eshop.php') || str_ends_with($route, '/booking/rychly_nakup.php')) && str_contains($html, 'widget.packeta.com/v6/www/js/library.js');
+    if (!headers_sent()) {
+        header('Content-Security-Policy: ' . app_csp_header_value(app_csp_approved_handler_hashes($html), $pplWidget, $packetaWidget), true);
+    }
     return $html;
 }
 
 /** @param array<string,mixed> $server */
-function app_session_is_private_booking_route(array $server):bool
+function app_session_is_private_booking_route(array $server): bool
 {
-    $script=str_replace('\\','/',(string)($server['SCRIPT_NAME']??''));
-    if(preg_match('~(?:^|/)booking/([a-z0-9_]+)\.php$~iD',$script,$match)!==1)return false;
-    return !in_array(strtolower($match[1]),[
+    $script = str_replace('\\', '/', (string)($server['SCRIPT_NAME'] ?? ''));
+    if (preg_match('~(?:^|/)booking/([a-z0-9_]+)\.php$~iD', $script, $match) !== 1) {
+        return false;
+    }
+    return !in_array(strtolower($match[1]), [
         'cyklisticke_krouzky','eshop','produkt','klubovy_kalendar',
         'krouzky','treninky','kalendar','velodrom',
-    ],true);
+    ], true);
 }
 
 function app_session_send_security_headers(): void

@@ -10,6 +10,10 @@
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Zadání přenosu hotového článku z vlákna. Vlastník upřednostňuje mobilní aplikaci ChatGPT.
 
+## 19. 12. 2026 · SEC03
+
+Zahájena [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) na 1be4bef1 v oddělené pracovní kopii. Původní WIP zachováno. SEC03-1 před opravou 2 FAIL, po opravě 23 cílených testů PASS. V [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) je aae9b12d, navazuje oprava dvou testovacích serverů pro Windows (16 testů PASS), výsledky za 21 oblastí a samostatná kontrola v CI. [Výsledky](verification/security-20261219/RESULTS.md).
+
 ## 18. 12. 2026 · KIS-KNIHOVNA-01
 
 [KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Nový proces potvrdil zapnutí, jediné pověření a obě měření vypnutá. Dočasný vstup odstraněn. Přihlášené testy NOT RUN.

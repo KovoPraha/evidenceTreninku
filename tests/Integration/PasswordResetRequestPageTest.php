@@ -77,6 +77,24 @@ final class PasswordResetRequestPageTest extends TestCase
         self::assertSame(['queued', 'rejected'], $this->pdo->query('SELECT outcome FROM password_reset_request_audit ORDER BY outcome')->fetchAll(PDO::FETCH_COLUMN));
     }
 
+    public function testOnlyLocalDevelopmentCanDisplayTheResetLink(): void
+    {
+        $_SERVER['HTTP_HOST'] = 'localhost';
+        $_SERVER['SERVER_ADDR'] = '127.0.0.1';
+        $html = $this->render(['identifier' => 'parent@example.test']);
+        self::assertStringContainsString('Pokud lze žádost zpracovat', $html);
+        self::assertStringNotContainsString('nove_heslo.php#token=', $html);
+        self::assertSame(1, (int)$this->pdo->query('SELECT COUNT(*) FROM auth_mail_outbox')->fetchColumn());
+    }
+
+    public function testLoopbackResetPreviewRemainsWindowsOnly(): void
+    {
+        $_SERVER['HTTP_HOST'] = 'localhost';
+        $_SERVER['REMOTE_ADDR'] = $_SERVER['SERVER_ADDR'] = '127.0.0.1';
+        $html = $this->render(['identifier' => 'parent@example.test']);
+        self::assertSame(PHP_OS_FAMILY === 'Windows', str_contains($html, 'nove_heslo.php#token='));
+    }
+
     private function render(array $post): string
     {
         $_GET = [];
