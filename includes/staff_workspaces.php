@@ -1014,6 +1014,53 @@ function staffSwitchPosition(PDO $pdo, int $trainerId, string $target, string $r
     $_SESSION['staff_active_position'] = $target;
 }
 
+function staffLibraryAvailable(): bool
+{
+    return kbEnabled() && in_array('coach', staffAssignedPositions(), true);
+}
+
+/** @return list<string> */
+function staffContinuationPositions(string $route): array
+{
+    if ($route === 'coach_library.php' && !staffLibraryAvailable()) {
+        return [];
+    }
+    if (in_array($route, ['nastaveni_opravneni.php', 'bar/permissions.php'], true) && !staffIsSuperadmin()) {
+        return [];
+    }
+    return array_values(array_intersect(staffRouteAllowedPositions($route), staffAvailablePositions()));
+}
+
+// Keep the original GET on the server. Separate, bounded entries allow multiple tabs.
+function staffRememberContinuation(string $route): ?string
+{
+    $query = (string)($_SERVER['QUERY_STRING'] ?? '');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || strlen($query) > 8192
+        || preg_match('/[\x00-\x20\x7f#]/', $query)) {
+        return null;
+    }
+    $key = bin2hex(random_bytes(16));
+    $entries = array_slice($_SESSION['staff_returns'] ?? [], -15, null, true);
+    $entries[$key] = [
+        'trainer' => (int)$_SESSION['trener_id'], 'expires' => time() + 1800,
+        'route' => $route, 'query' => $query,
+    ];
+    $_SESSION['staff_returns'] = $entries;
+    return $key;
+}
+
+function staffConsumeContinuation(string $key, string $position): string
+{
+    $entry = $_SESSION['staff_returns'][$key] ?? null;
+    unset($_SESSION['staff_returns'][$key]);
+    if (!$entry || $entry['trainer'] !== (int)$_SESSION['trener_id'] || $entry['expires'] <= time()
+        || !isset(staffRouteOwners()[$entry['route']])
+        || !in_array($position, staffContinuationPositions($entry['route']), true)) {
+        throw new InvalidArgumentException('Pokračování už není dostupné. Otevřete původní odkaz znovu.');
+    }
+    return $entry['route'] . ($entry['query'] !== '' ? '?' . $entry['query'] : '');
+}
+
 function staffEnforceCurrentRoute(string $appRoot): void
 {
     if (PHP_SAPI === 'cli' || !isset($_SESSION['trener_id'])) {
@@ -1038,13 +1085,44 @@ function staffEnforceCurrentRoute(string $appRoot): void
         exit;
     }
     header('Content-Type: text/html; charset=utf-8');
-    $label = htmlspecialchars((string)$definition['label'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $backUrl = htmlspecialchars(appUiUrl('pracovni_pozice.php'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    echo '<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        . '<title>Přístup odepřen</title><body style="font-family:system-ui;max-width:760px;margin:4rem auto;padding:1rem">'
-        . '<h1>Tato stránka patří do jiné pracovní pozice</h1><p>Vlastník agendy: <strong>' . $label .
-
-     '</strong>.</p>'
-        . '<p><a href="' . $backUrl . '">Zpět na aktivní rozcestník</a></p></body></html>';
+    require_once __DIR__ . '/ui_shell.php';
+    $positions = staffContinuationPositions($route);
+    $key = $positions ? staffRememberContinuation($route) : null;
+    $base = publicShellH(appUiUrl(''));
+    $definitions = staffPositionDefinitions();
+    ?>
+    <!doctype html>
+    <html lang="cs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Pracovní pozice · KIS</title>
+        <?php appUiAssets(); ?>
+    </head>
+    <body class="bg-body-tertiary">
+    <main class="container py-4 py-md-5">
+        <div class="row justify-content-center"><section class="col-md-9 col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+                <h1 class="h4">Tato stránka patří do jiné pracovní pozice</h1>
+                <p>Vlastník agendy: <strong><?= htmlspecialchars($definition['label'], ENT_QUOTES, 'UTF-8') ?></strong></p>
+                <?php if ($key !== null): ?>
+                    <form method="post" action="<?= $base ?>prepnout_pracovni_pozici.php" class="d-grid gap-2 mb-3">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="continuation" value="<?= $key ?>">
+                        <?php foreach ($positions as $code): ?>
+                            <button type="submit" class="btn btn-primary" name="position" value="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>">
+                                Přepnout na pozici <?= htmlspecialchars($definitions[$code]['label'], ENT_QUOTES, 'UTF-8') ?> a pokračovat
+                            </button>
+                        <?php endforeach; ?>
+                    </form>
+                <?php elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'): ?>
+                    <p>Změny se neuložily. Otevřete formulář ve správné pozici a odešlete ho znovu.</p>
+                <?php endif; ?>
+                <a href="<?= $base ?>pracovni_pozice.php">Zpět na aktivní rozcestník</a>
+            </div>
+        </section></div>
+    </main>
+    </body></html>
+    <?php
     exit;
 }

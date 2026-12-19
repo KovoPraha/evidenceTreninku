@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 19. 12. 2026 · KIS-POZICE-01
+
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Vlastník schválil implementaci a nasazení společného přepnutí. Na rozcestníku je z oblasti vidět jen první cíl. Lokální průchod v Chrome i cílené testy PASS, předáno ke kontrole.
+
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Mobilní formulář a řízené zapnutí bez změny rolí připraveny ke kontrole.

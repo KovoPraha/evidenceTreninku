@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-POZICE-01
+
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS. Marek / vývoj KIS, codex/kis-pozice-navrat, ep-nav-1219. Následují testy a chráněné vydání.
+
 ## SEC03
 
 [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize. Další krok je ověření úplné sady v Linux CI na `codex/kis-security-review-20261219`.

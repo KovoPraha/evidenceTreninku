@@ -201,3 +201,28 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 [Ověření aplikace, seznam skutečných záložek a scénáře pro vlastníka](verification/kis-admin-ux-20261213/aplikace.md). [Oblasti](../includes/workspace_areas.php) řídí rozcestník i nabídku. [Přepínání](../assets/workspace-tabs.js) pracuje s již vykreslenými prvky. Samostatné cíle se otevírají výslovným odkazem z panelu. Zápisy zůstávají na původních serverových akcích. [Omezená historie](../includes/workspace_mail.php) spojuje vlastní přístup sportovce a platnou schválenou vazbu na sebe. Žádosti bez vazby, včetně rodiče, vyžadují celou referenci. Ochrana platí i při ručním vyvolání adresy.
 
 U členů je filtr kontrol prohlídek podle data další kontroly oddělený od skutečného konce platnosti. Výběr k výdeji pracuje s načtenými výsledky. Změny popisků a předání v některých starších šablonách používají JavaScript. Při vypnutém skriptování se tam zachovává původní znění. Původní adresy a validační pravidla zůstávají. Stav vydání eviduje [CURRENT](CURRENT_STATE.md).
+
+## KIS-POZICE-01
+
+**Pokračovat po přepnutí pozice**
+
+19. 12. 2026 · Marek a vývoj KIS · K OVĚŘENÍ · [Registr](WORK_PLAN_CURRENT.md#kis-pozice-01)
+Vlastník schválil realizaci napříč KIS a nasazení. Větev codex/kis-pozice-navrat, worktree ep-nav-1219 z 16473e6c.
+Navazuje na pracovní oblasti a [knihovnu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md).
+
+Přímý odkaz skončil u obecné chyby 403. Rozcestník ukazoval jen první položku oblasti Tréninky.
+Nabídnout povolené pozice na stránce odmítnutého odkazu a na rozcestníku skutečných trenérů otevřít katalog i bez článků.
+Pozici přepíná uživatel výslovně. Bez změny oprávnění, konfigurace, měření nebo databázového schématu.
+
+### Akceptace přepnutí
+
+- Přepnutí z HTML odkazu zachová stránku i hledání, záložku nebo ID. Ověřit i delegaci, podadresář a více oken.
+- Nedostupná pozice, odebrané oprávnění a neplatné potvrzení nedají přístup. AJAX zůstane JSON. Původní zápis se neopakuje.
+- Na rozcestníku trenéra je knihovna dostupná přímo. Z jiné pozice ji otevře potvrzení přepnutí. Prázdný katalog umožní založit koncept.
+- Ověřit lokálně, předat PR, zkontrolovat CI a shodu změny, nasadit chráněným postupem a oddělit provozní a osobní přejímku.
+
+### Výsledky přepnutí
+
+Lokální PASS na PHP 8.2 pro 57 testů a 3316 asercí, Composer validate, styl 8 souborů, kontrolu dokumentace a diff. První běh odhalil chybějící společný vzhled, nyní ověřen po připojení appUiAssets.
+Chrome 390 × 844 na syntetické MariaDB PASS. Ze správce na přímém odkazu jedním potvrzením do soukromé záložky trenéra. Z rozcestníku do prázdného katalogu s odkazy na psaní a koncepty.
+Původní cíl je vázaný na účet a relaci, nejvýše 16 odkazů na 30 minut, jen GET. Stav CI a chráněného vydání viz [CURRENT](CURRENT_STATE.md). Osobní přejímka NOT RUN.

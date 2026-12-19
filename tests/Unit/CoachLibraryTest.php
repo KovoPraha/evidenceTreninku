@@ -73,6 +73,28 @@ final class CoachLibraryTest extends TestCase
         $_SESSION = [];
     }
 
+    public function testDashboardAndEmptyCatalogRespectTheAssignedCoachPosition(): void
+    {
+        require_once dirname(__DIR__, 2).'/includes/library/views.php';
+        self::assertTrue(staffLibraryAvailable());
+        self::assertSame(['coach'], staffContinuationPositions('coach_library.php'));
+        ob_start();
+        kbIndex([], kbActor($this->db), []);
+        $html = (string)ob_get_clean();
+        self::assertStringContainsString('žádné vydané články', $html);
+        self::assertStringContainsString('?edit=new', $html);
+        self::assertStringContainsString('Moje koncepty', $html);
+        self::assertStringNotContainsString('import', $html);
+        $this->user(4, 'system_admin');
+        self::assertFalse(staffLibraryAvailable());
+        self::assertSame([], staffContinuationPositions('coach_library.php'));
+        $_SESSION['staff_positions'][] = 'coach';
+        self::assertTrue(staffLibraryAvailable());
+        putenv('KIS_LIBRARY=0');
+        self::assertFalse(staffLibraryAvailable());
+        self::assertSame([], staffContinuationPositions('coach_library.php'));
+    }
+
     public function testNamedAccessOnlyAndLiveRevocation(): void
     {
         $db = $this->db;

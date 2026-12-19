@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 19. 12. 2026 · KIS-POZICE-01
+
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Vědomé přepnutí zachová oddělení pozic. Server uchová cíl původního čtení, uživatel potvrdí změnu přes stávající auditovaný formulář. Samostatný vstup do knihovny neprozradí soukromé nástroje.
+
 ## 19. 12. 2026 · KIS-KNIHOVNA-02
 
 [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Pokyn pro převod textu a ovládání schránky jsou součástí výhradně soukromé stránky. Sdílené skripty a styly neměníme.

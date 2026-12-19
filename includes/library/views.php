@@ -64,6 +64,13 @@ function kbCopyForm(array $v, string $label): void
 
 function kbIndex(array $catalog, array $actor, array $filters): void
 {
+    if ($catalog === []) {
+        echo '<section class="kb-box"><h2>Zatím tu nejsou žádné vydané články</h2>'
+            . '<p>Po vydání se články objeví v tomto katalogu. Rozepsané texty najdete v záložce '
+            . '<a href="?tab=drafts">'.($actor['chief'] ? 'Koncepty' : 'Moje koncepty').'</a>.</p>'
+            . '<a href="?edit=new">Začít psát článek</a></section>';
+        return;
+    }
     $tags = [];
     foreach ($catalog as $v) {
         foreach ($v['tags'] ?? [] as $tag) {
