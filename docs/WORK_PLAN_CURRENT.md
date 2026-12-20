@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-08
 
-[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek / vývoj, codex/kis-knihovna-obrazky-08 v ep-nav-1219. Další krok je revize a po souhlasu chráněné vydání KIS a soukromé verze doplňku.
+[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · KLUBOVÉ TESTOVÁNÍ · Pět původních diagramů a editor ověřeny v Chrome. Kontrola přes soukromý doplněk PASS. Telefon otevřený. Marek / vývoj, codex/kis-knihovna-obrazky-08 v ep-nav-1219. Doklad v codex/kis-knihovna-657-release. Zbývá přejímka na telefonu.
 
 ## KIS-KNIHOVNA-07
 
