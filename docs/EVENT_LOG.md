@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
-[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci.
+[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci. [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) otevřen, po první kontrole délky řádku rozdělen pokyn k obrázkům. Bez nasazení.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-07
 

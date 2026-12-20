@@ -188,7 +188,9 @@ FORMÁTOVÁNÍ
 - Důležité pojmy můžeš zvýraznit pomocí **tučného textu**.
 - Pro kurzívu používej *text*.
 - Odkazy zapisuj jako [název odkazu](https://adresa.cz).
-- Každý skutečný obrázek, graf či fotografii ve zdroji zachovej na původním místě pomocí značky [OBRÁZEK 1] na samostatném řádku. Čísluj od 1 v pořadí obrázků v dokumentu. Popisek napiš na řádek před značkou. Zachovej i existující značky, nezdvojuj je, nevymýšlej nové obrázky. Soubory se doplní zvlášť v editoru.
+- Každý skutečný obrázek, graf či fotografii ve zdroji zachovej na původním místě pomocí značky [OBRÁZEK 1] na samostatném řádku.
+- Čísluj od 1 v pořadí obrázků v dokumentu. Popisek napiš na řádek před značkou.
+- Zachovej i existující značky, nezdvojuj je, nevymýšlej nové obrázky. Soubory se doplní zvlášť v editoru.
 - Nepoužívej HTML, obrázkové odkazy, markdownové tabulky ani emoji.
 - Název článku již neopakuj v samotném těle článku.
 - Nepřidávej autora, datum, přístupová oprávnění, publikum ani stav publikace.

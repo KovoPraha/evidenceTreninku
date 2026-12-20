@@ -433,7 +433,7 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-08
 
-20. 12. 2026 · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek a vývoj KIS, codex/kis-knihovna-obrazky-08 v ep-nav-1219 nad 5910ff33. Zadána oprava konkrétního konceptu bez vydání a obecného postupu pro obrázky. Produkční vydání samostatně.
+20. 12. 2026 · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek a vývoj KIS, codex/kis-knihovna-obrazky-08 v ep-nav-1219 nad 5910ff33. Zadána oprava konkrétního konceptu bez vydání a obecného postupu pro obrázky. Produkční vydání samostatně.
 
 Textový import i soukromý doplněk přenášejí jen text. Původní editor ignoruje obrázky ze schránky. U konkrétního konceptu ověřit shodu zdrojového DOCX, vložit pět původních diagramů, ověřit pořadí a zachování obsahu po uložení. Obecně umožnit doplnění z Wordu a schránky, zachovat oprávnění, sanitaci, soukromé soubory, limit velikosti a verzování. Otestovat výpadek nahrávání, neplatný obsah a duplicity. Bez publikace článku.
 
