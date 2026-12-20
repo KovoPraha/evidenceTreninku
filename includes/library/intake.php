@@ -29,7 +29,13 @@ function kbImportDraft(PDO $db, #[SensitiveParameter] string $source, string $re
     kbCheck(preg_match('/^[a-zA-Z0-9_-]{16,80}$/D', $request) === 1);
     $payload = kbInputPayload($source);
     $digest = hash('sha256', trim(str_replace(["\r\n","\r"], "\n", $source)));
-    return staffAccessTransaction($db, static function () use ($db, $key, $payload, $digest, $request): int {
+    return kbSaveImport($db, $payload, $digest, $request, $key)[0];
+}
+
+/** @return array{int,bool} Version ID and whether this request created it. */
+function kbSaveImport(PDO $db, array $payload, string $digest, string $request, #[SensitiveParameter] ?string $key): array
+{
+    return staffAccessTransaction($db, static function () use ($db, $key, $payload, $digest, $request): array {
         $owner = (int)kbIntakeSetting('KIS_LIBRARY_IMPORT_OWNER');
         kbCheck($owner > 0);
         if ($key === null) {
@@ -56,12 +62,18 @@ function kbImportDraft(PDO $db, #[SensitiveParameter] string $source, string $re
         if ($duplicate !== null) {
             $draft = kbVersion($db, $duplicate);
             kbCheck(!$draft['published'] && !$draft['archived'] && $draft['owner'] === $owner, 'Koncept již není k úpravám.');
-            return $duplicate;
+            return [$duplicate,false];
         }
         kbCheck($recent < 30, 'Limit 30 vložení za hodinu byl vyčerpán. Zkuste to později.');
         $id = kbStartArticle($db, $owner);
+        if ($payload['images']) {
+            // Rebuild private file links with the final version ID, assigned under the lock.
+            $clean = kbClean($payload['body'], $payload['files'], $id);
+            kbCheck($clean['images'] === $payload['images']);
+            $payload = $clean + $payload;
+        }
         kbQuery($db, 'UPDATE kb_versions SET payload=? WHERE id=?', [kbJson($payload),$id]);
         kbAudit($db, $owner, 'draft_import', $id, ['ref' => $ref,'digest' => $digest]);
-        return $id;
+        return [$id,true];
     });
 }
