@@ -1,5 +1,13 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
+
+## KIS-CESTY-01
+
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Vývoj KIS, větev `codex/kis-cesty-20261221`, vlastní pracovní strom kis-cesty-1221 z 72edb146. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Další krok je rozhodnutí vlastníka o opravách, přihlášený test a měření se zkušebními rolemi.
+
 ## DOC-BRANCH-CLOSE-02
 
 Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Kontroly nad společným main, archivace po převzetí. [Stav vydání](CURRENT_STATE.md).

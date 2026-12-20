@@ -1,5 +1,13 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 21. 12. 2026 · UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj doporučuje nejprve ověřit úplnost finančních úkolů a cestu platby za lekci. [Důvody a meze](verification/ux-cesty-20261221/RESULTS.md). Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.
+
+## 21. 12. 2026 · KIS-CESTY-01
+
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Vlastník žádá návrhy. Vývoj upřednostnil riziko přehlédnuté vratky před přestavbou navigace na základě testu 201 objednávek. Počet stránek ani HTTP 200 neprokazují použitelnost. Rozhodnutí o implementaci zůstává otevřené.
+
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Staré přehledy by obnovily již překonané stavy. Zachovat tematické doklady a revize, odložit P15 do S0 a měření #384 do nového požadavku. #581 a #640 nahradily novější změny. Archivace bez mazání větví až po ověření nástupce.
