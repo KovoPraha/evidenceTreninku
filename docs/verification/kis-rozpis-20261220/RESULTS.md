@@ -48,3 +48,9 @@ Původní implementace bez migrace, změny dat, nových přepínačů a provozn�
 [Inventura pouze pro čtení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) PASS. Aktivní soupisky před změnou zahrnují 7 závodních, 34 kroužků, 5 ostatních a 3 nezařazené. Vlastník následně potvrdil změnu všech tří v rozsahu schváleném v plánu. Žádné skutečné mapy ID, údaje osob ani přihlašovací údaje nejsou součástí výstupu.
 
 Před integrací ověřeno 43 cílených testů / 361 tvrzení včetně obou profilů, správnosti výpisu a odmítnutí jiných soupisek. Test kolize třetí soupisky na SQLite ověřil vrácení předchozích změn i auditních událostí. Úspěšná změna vytvořila právě tři záznamy, opakování nezměnilo nic. Po nasazení zkontrolovat také počty napojených tréninků v aktuálním a příštím měsíci.
+
+## Ověření po sloučení 21. 12. 2026
+
+[PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) PASS 13/13, hlavní sada 2 700 testů a 64 612 tvrzení. Strom 0bb3c89c je shodný s testovanou verzí 83588314. Anonymní vstup, závodní tým i přímý tisk HTTP 303 na přihlášení s návratem a no-store, přihlašovací stránka HTTP 200. CSS a JS shodné podle SHA-256.
+
+[První čtecí běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50697542454) FAIL před vstupem do PHP. Hosting zakázal parametry interpretu, bez zásahu do dat. Oprava používá soukromé soubory v adresáři pro vydání, jejich úklid a kontrolu nasazeného SHA. Do běhu se vkládá výhradně shodný kód nebo jeho přímý rodič bez rozdílů mimo tento workflow a dokumentaci.

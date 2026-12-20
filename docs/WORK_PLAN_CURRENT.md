@@ -14,7 +14,7 @@
 
 ## KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · VYDÁNÍ SCHVÁLENO · Marek / vývoj, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) · Plán A/B a tisk. [Inventura](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) 7 závodních a 34 kroužků. Po CI začlenit a nasadit, zařadit tři schválené soupisky a ověřit obě skupiny.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · OVĚŘENÍ OTEVŘENO · Marek / vývoj, codex/kis-month-hosting-20261221, worktree kis-athlete-month-20261220. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Opravit spuštění bez parametrů PHP, po čtecí zkoušce doplnit tři zaměření a ověřit obě skupiny.
 
 ## KIS-KNIHOVNA-06
 

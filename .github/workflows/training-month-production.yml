@@ -9,6 +9,10 @@ on:
         required: true
         default: probe
         description: Ověření nebo schválené zařazení tří závodních soupisek
+      deployed_sha:
+        description: Ověřená nasazená revize KIS (40 znaků)
+        type: string
+        required: true
       potvrzeni:
         type: string
         required: true
@@ -22,6 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  DEPLOYED_SHA: ${{ inputs.deployed_sha }}
   APP_HOST: ${{ vars.KIS_APP_HOST }}
   REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
 
@@ -46,6 +51,16 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
+
+      - name: Ověřit shodu aplikace s nasazeným commitem
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOYED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [ "$DEPLOYED_SHA" != "$GITHUB_SHA" ]; then
+            test "$(git rev-parse HEAD^)" = "$DEPLOYED_SHA"
+            git diff --exit-code "$DEPLOYED_SHA" "$GITHUB_SHA" -- . ':(exclude)docs/' ':(exclude).github/workflows/training-month-production.yml'
+          fi
 
       - name: Připravit ověřené SSH spojení
         env:
@@ -75,14 +90,41 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
+          umask 077
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
-          run_check() {
-            "${SSH[@]}" "APP_ROOT='$REMOTE_DIR' MONTH_RUN='$GITHUB_RUN_ID' MONTH_SHA='$GITHUB_SHA' MONTH_MODE='$MODE' php -d display_errors=0 -d log_errors=0" < .github/scripts/training-month-release.php
-          }
+          # Hosting accepts a PHP file in the private deploy directory, without interpreter options.
+          cat > /tmp/plan.php <<EOF
+          <?php
+          declare(strict_types=1);
+          ini_set('display_errors', '0');
+          putenv('APP_HOST=$APP_HOST');
+          putenv('APP_ROOT=$REMOTE_DIR');
+          putenv('MONTH_SHA=$DEPLOYED_SHA');
+          putenv('MONTH_RUN=$GITHUB_RUN_ID');
+          putenv('MONTH_MODE=$MODE');
+          EOF
+          echo "require __DIR__ . '/check-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php';" >> /tmp/plan.php
+          php -l /tmp/plan.php
+          path="data/.kis-deploy/plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php"
+          script="data/.kis-deploy/check-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php"
+          production_retry "${SCP[@]}" .github/scripts/training-month-release.php "$SSH_USER@$SSH_HOST:$script"
+          production_retry "${SCP[@]}" /tmp/plan.php "$SSH_USER@$SSH_HOST:$path"
+          production_retry "${SSH[@]}" "chmod 600 '$path' '$script'"
           if [ "$MODE" = probe ]; then
-            production_retry run_check
+            production_retry "${SSH[@]}" "php '$path'"
           else
-            run_check
+            "${SSH[@]}" "php '$path'"
           fi | tee /tmp/calendar-result.json
-          jq -e --arg sha "$GITHUB_SHA" '.ok == true and .sha == $sha and .competitive_check.denied == 1 and .circle_check.denied == 3' /tmp/calendar-result.json >/dev/null
+          test -s /tmp/calendar-result.json
+          jq -e --arg sha "$DEPLOYED_SHA" '.ok == true and .sha == $sha and .competitive_check.denied == 1 and .circle_check.denied == 3' /tmp/calendar-result.json >/dev/null
+
+      - name: Uklidit soukromý skript
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -n "${SSH_HOST:-}" ]; then
+            source .github/scripts/production-ssh-retry.sh
+            production_ssh_init
+            production_retry "${SSH[@]}" "rm -f -- 'data/.kis-deploy/plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php' 'data/.kis-deploy/check-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.php'"
+          fi
