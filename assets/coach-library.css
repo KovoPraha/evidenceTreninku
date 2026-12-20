@@ -110,3 +110,23 @@
 #kb .kb-section a:is(:hover,:focus-visible) { text-decoration:underline; background:#f4f8fc; }
 #kb .kb-section i, #kb .kb-key i { color:var(--muted); }
 #kb .kb-section .bi-book-fill, #kb .kb-key .bi-book-fill { color:#117256; }
+
+#kb .kb-section a.kb-order-link {
+  justify-content:center; border-top:1px solid var(--edge);
+  border-radius:0 0 11px 11px; font-size:.9rem; font-weight:650;
+}
+#kb .kb-sort { max-width:790px; margin-inline:auto; }
+#kb .kb-sort ol { padding:0; list-style:none; counter-reset:position; }
+#kb .kb-sort li {
+  display:flex; align-items:center; gap:.45rem; border-top:1px solid var(--edge);
+  padding:.55rem 0; counter-increment:position;
+}
+#kb .kb-sort li::before {
+  content:counter(position) "."; min-width:1.55rem; font-weight:700;
+  font-variant-numeric:tabular-nums; color:var(--muted);
+}
+#kb .kb-sort li span { flex:1; font-weight:550; }
+#kb .kb-sort li button { flex:none; width:44px; height:44px; font-size:1.1rem; }
+#kb .kb-sort li button:disabled { opacity:.38; cursor:default; background:#f6f8fa; }
+#kb .kb-sort li:focus-within { background:#f4f8fc; }
+#kb .kb-sort .btn-link { white-space:normal; }

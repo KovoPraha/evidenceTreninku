@@ -70,7 +70,13 @@ try {
             http_response_code(204);
             exit;
         }
-        if ($action === 'groups') {
+        if ($action === 'order') {
+            $group = (string)($_POST['group'] ?? '');
+            $mode = (string)($_POST['mode'] ?? '');
+            kbSaveGroupOrder($pdo, $group, (string)($_POST['snapshot'] ?? ''), $mode, (string)($_POST['sequence'] ?? ''));
+            $dest = 'tab=index#kb-group-'.$group;
+            $_SESSION['kb_message'] = $mode === 'latest' ? 'Články jsou opět od nejnovějšího vydání.' : 'Pořadí článků bylo uloženo.';
+        } elseif ($action === 'groups') {
             kbAssign($pdo, (int)($_POST['trainer'] ?? 0), (int)($_POST['revision'] ?? -1), null, (array)($_POST['groups'] ?? []));
             $dest = 'tab=coaches';
             $_SESSION['kb_message'] = 'Skupiny byly aktualizovány.';
@@ -134,7 +140,12 @@ try {
             echo '</article>';
         }
     } else {
-        kbIndex($kbCatalog, $kbUser, $_GET);
+        $orders = kbGroupOrders($pdo);
+        if (isset($_GET['order'])) {
+            kbOrderEditor($kbCatalog, $kbUser, $orders, (string)$_GET['order']);
+        } else {
+            kbIndex($kbCatalog, $kbUser, $_GET, $orders);
+        }
     }
     $kbHtml = ob_get_clean();
 } catch (Throwable $e) {
@@ -164,8 +175,8 @@ try {
 <title>Trenérská knihovna · KIS</title>
 <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
-<link rel="stylesheet" href="assets/coach-library.css?v=20261220">
-<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js"></script>
+<link rel="stylesheet" href="assets/coach-library.css?v=20261220-2">
+<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js?v=20261220-2"></script>
 </head>
 <body class="bg-light">
 <?php require __DIR__.'/hlavicka.php'; ?>

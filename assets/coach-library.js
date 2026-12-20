@@ -45,6 +45,51 @@
         }
     }
 
+    const sort = find('sort');
+    if (sort) {
+        const list = sort.querySelector('ol');
+        const reverse = find('reverse');
+        const position = sort.querySelector('[role=status]');
+        const state = find('order-state');
+        const savedLabel = state.textContent;
+        const initial = [...list.children].map(row => row.dataset.article).join(',');
+        function updateOrder() {
+            const rows = [...list.children];
+            const ids = rows.map(row => Number(row.dataset.article));
+            sort.elements.sequence.value = JSON.stringify(ids);
+            state.textContent = ids.join(',') === initial ? savedLabel : 'Neuložené změny';
+            rows.forEach((row, i) => {
+                row.querySelector('[data-move=up]').disabled = i === 0;
+                row.querySelector('[data-move=down]').disabled = i === rows.length - 1;
+            });
+            reverse.disabled = rows.length < 2;
+            sort.querySelector('[value=manual]').disabled = false;
+        }
+        updateOrder();
+        list.addEventListener('click', event => {
+            const button = event.target.closest('button[data-move]');
+            if (!button || button.disabled) return;
+            const row = button.closest('li');
+            if (button.dataset.move === 'up') {
+                list.insertBefore(row, row.previousElementSibling);
+            } else {
+                list.insertBefore(row.nextElementSibling, row);
+            }
+            updateOrder();
+            const next = button.disabled ? row.querySelector('button:enabled') : button;
+            next.focus({preventScroll:true});
+            row.scrollIntoView({block:'nearest'});
+            const index = [...list.children].indexOf(row) + 1;
+            position.textContent = row.querySelector('span').textContent + ' – pozice ' + index + ' z ' + list.children.length;
+        });
+        reverse.addEventListener('click', () => {
+            list.append(...[...list.children].reverse());
+            updateOrder();
+            position.textContent = 'Pořadí je obrácené. Pro potvrzení změny uložte pořadí.';
+        });
+        return;
+    }
+
     const form = find('editor');
     if (!form) return;
     const text = find('text'), status = find('status'), target = find('target'), input = find('tag');

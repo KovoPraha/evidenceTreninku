@@ -4,6 +4,10 @@
 
 [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · K REVIZI · Marek / vývoj KIS, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. Analýza měsíce, viditelnosti soupisek a tisku navazuje na KIS-ROSTER-CALENDAR-01. Výsledky předány přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Schváleny [obě varianty](verification/kis-rozpis-20261220/Navrhy-KIS.pdf), tisk a čtení závodních soupisek. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Následuje CI, revize a přihlášená přejímka po samostatném vydání.
 
+## KIS-KNIHOVNA-06
+
+[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek / vývoj KIS, codex/kis-knihovna-poradi-06, ep-nav-1219. Po úspěšném CI ověřit přesnou verzi, nasadit a v přihlášeném katalogu zkontrolovat změnu po obnovení.
+
 ## KIS-KNIHOVNA-05
 
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
