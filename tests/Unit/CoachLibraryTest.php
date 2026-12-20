@@ -95,6 +95,47 @@ final class CoachLibraryTest extends TestCase
         self::assertSame([], staffContinuationPositions('coach_library.php'));
     }
 
+    public function testCatalogGroupsFilteredTitlesWithoutShowingPreviewsOrPrivateMetadata(): void
+    {
+        require_once dirname(__DIR__, 2).'/includes/library/views.php';
+        $catalog = [];
+        for ($id = 1; $id <= 13; $id++) {
+            $catalog[$id] = ['article' => $id,'title' => 'Slalom '.$id,'groups' => ['club'],'method' => 0,
+                'outline' => [['h2','První kapitola']],'author' => 1,'jmeno' => 'Skrytý autor','tags' => [],
+                'intro' => 'Skrytý úvod','body' => 'Tělo článku','sports' => ['mtb'],'ages' => ['young'],'form' => 'game'];
+        }
+        $catalog[13]['groups'][] = 'young';
+        $catalog[13]['method'] = 1;
+        $catalog[13]['title'] = 'Zatáčky & <slalom>';
+        $catalog[14] = ['article' => 14,'locked' => true,'title' => 'Dráha','method' => 1,'outline' => [['h2','Nácvik']]];
+        $render = static function (array $filters) use ($catalog): string {
+            ob_start();
+            kbIndex($catalog, ['id' => 1], $filters);
+            return (string)ob_get_clean();
+        };
+        $html = $render([]);
+        self::assertStringContainsString('Vydané články · 14', $html);
+        self::assertSame(3, substr_count($html, '<details class="kb-section" open>'));
+        self::assertStringContainsString('13 článků', $html);
+        self::assertSame(2, substr_count($html, '1 článek'));
+        self::assertSame(2, substr_count($html, 'href="?article=13"'));
+        self::assertStringContainsString('Zatáčky &amp; &lt;slalom&gt;', $html);
+        self::assertStringContainsString('Pouze osnova', $html);
+        self::assertStringContainsString('href="?article=14"', $html);
+        foreach (['První kapitola','Nácvik','Skrytý úvod','Tělo článku','Skrytý autor','page=','High Level Performance'] as $hidden) {
+            self::assertStringNotContainsString($hidden, $html);
+        }
+        $filtered = $render(['full' => '1','type' => '1']);
+        self::assertStringNotContainsString('Pouze osnova', $filtered);
+        self::assertStringContainsString('Dostupné v plném znění · 1', $filtered);
+        self::assertSame(2, substr_count($filtered, 'href="?article=13"'));
+        self::assertStringNotContainsString('href="?article=1"', $filtered);
+        $locked = $render(['q' => 'nacvik']);
+        self::assertStringContainsString('href="?article=14"', $locked);
+        self::assertStringNotContainsString('Kroužek', $locked);
+        self::assertStringContainsString('žádné odpovídající články', $render(['ages' => ['adult']]));
+    }
+
     public function testNamedAccessOnlyAndLiveRevocation(): void
     {
         $db = $this->db;
