@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Obě statické makety používají totožný ukázkový rozpis, aby se dalo porovnat hledání podle disciplín a podle času. Rozsah čtení závodního týmu i výběr zobrazení čekají na rozhodnutí vlastníka.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Obě statické makety používají totožný ukázkový rozpis, aby se dalo porovnat hledání podle disciplín a podle času. Vlastník zvolil obě varianty, výchozí A na počítači, B na mobilu a výběr při tisku. Rozšíření čtení určuje přímé závodní členství podle explicitního zaměření v [evidenci členů](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md). Kroužek zůstává u vlastních termínů.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 

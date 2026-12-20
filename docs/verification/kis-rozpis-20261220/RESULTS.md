@@ -1,0 +1,39 @@
+# Měsíční plán tréninků · KIS-ROSTER-CALENDAR-02
+
+20. 12. 2026 · [Zadání a makety](../../TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02).
+Větev `codex/kis-athlete-month-20261220` v [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653).
+
+## Použití
+
+- Sportovec otevře **Můj sport → Měsíční plán tréninků**. Rodina otevře plán z **Můj přehled**
+  a zvolí profil. Ve veřejném rozvrhu je pro přihlášené také odkaz na právě zobrazený měsíc.
+- Na adrese `booking/mesicni_plan.php` se otevře aktuální měsíc. Šipky posouvají měsíc,
+  Dnes vrací současný měsíc. Základní pohled **Moje tréninky** zahrnuje vlastní soupisky
+  včetně společných termínů jejich skupin. Výběr jedné soupisky je dostupný i pro prázdný měsíc.
+- **Celý závodní tým** je k dispozici při platném přímém členství v aktivní závodní soupisce
+  dnes i v příslušných dnech. Rozhoduje `club_teams.activity_kind = competitive` na soupisce.
+  Název, nadřazená skupina ani zakoupený tarif samy právo nedávají. U nezařazených soupisek
+  před přejímkou ověřit zaměření s registrářem. Nic nebylo automaticky překlasifikováno.
+- Vlastní plán zachovává i uplynulé dny podle členství v den termínu. Sdílený termín je
+  pouze náhled. Odkaz **Účast** vede na stávající formulář u vlastního budoucího plánu.
+  Změna dítěte vždy vrátí rozsah na vlastní tréninky nového profilu. Veřejný rozvrh bez změny
+  rozsahu. Žádné rozšíření oprávnění pro zápisy, soukromé kanály ani docházku.
+- A seskupuje podle druhu a názvu, při více než deseti kombinacích podle kategorií s názvy
+  uvnitř buněk. Na mobilu se po výběru řádku otevře detail. B řadí termíny po dnech a časech.
+  Výchozí B pod 768 px, jinak A. Ruční výběr se zachová při navigaci, tisku i výběru profilu.
+- **Tisk A4** dává před tiskem nezávislou volbu A nebo B a znovu kontroluje přístup na serveru.
+  Pro tisk zvolit A4 na šířku, vypnout záhlaví a zápatí prohlížeče. Dlouhé názvy a hustší
+  program se mohou zalomit na další stranu. Místo pochází ze sportoviště v plánu.
+
+## Ověření
+
+| Kontrola | Výsledek |
+| --- | --- |
+| Windows, PHP 8.2.12, PHPUnit 11.5.56, SQLite | PASS 41 testů / 349 tvrzení. TrainingMonthTest, AthleteRosterCalendarSeparationTest, TrainingRsvpTest, FamilyCalendarReadOptimizationTest, AthleteTimelineReadOptimizationTest, CalendarUiTest, FamilyCalendarWiringTest, PublicCalendarWiringTest, BookingReturnTest. |
+| Oprávnění | PASS výběr profilu, odvolaná vazba, kroužek pod závodní skupinou, jiná a nezařazená soupiska, smíšené členství, začátek a poslední den, zrušení, společný termín, dva trenéři a více položek v jedné buňce. |
+| Anonymní vstupy | PASS `php tests/Support/AnonymousSweep.php`, 279 chráněných, 38 veřejných, 2 CLI, 0 chyb. |
+| Lokální Playwright / Chromium | PASS na syntetickém rodinném účtu, stránka renderovaná PHP CLI proti SQLite s lokálně dodanou identitou a zachovanou kontrolou verze účtu. Počítač 1440 px, telefony 320 a 390 px, výchozí A/B, přepnutí, posun měsíce, detail dne, změna dítěte, zamítnutí cizího týmového tisku. |
+| Tisk do PDF | První A přesáhl stránku. Po přesunu názvů do záhlaví A i B PASS pro vzorek 31 dní a 43 položek. Oba výstupy mají jednu stránku 841,92 × 594,96 bodu. |
+| Produkce a přejímka | NOT RUN. Samostatně vyzkoušet skutečný závodní a kroužkový profil, pro oba ještě rodiče, aktuální klasifikaci soupisek, fyzický telefon a papírovou A4. |
+
+Bez migrace, změny dat, nových přepínačů a provozního vydání.

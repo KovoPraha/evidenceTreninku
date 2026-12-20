@@ -1,5 +1,5 @@
 # Aktuální session handoff
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · KONCEPT · Měsíční plán sportovce a tisk. Makety A a B pro počítač, mobil a A4 připraveny k výběru.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · K REVIZI · Měsíční plán A/B, tisk a čtení závodních soupisek. Testy rozhraní PASS, přejímka otevřená.
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají.
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. · [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS.
 [KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS.

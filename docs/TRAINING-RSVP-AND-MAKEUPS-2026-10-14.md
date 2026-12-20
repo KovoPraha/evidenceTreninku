@@ -2,8 +2,14 @@
 
 ## KIS-ROSTER-CALENDAR-02
 
-20. 12. 2026 · KONCEPT · [Registr](WORK_PLAN_CURRENT.md#kis-roster-calendar-02).
-Vlastník Marek / vývoj KIS. Pouze analýza a dokumentace, bez zásahu do aplikace, dat a publikace.
+20. 12. 2026 · K REVIZI · [Registr](WORK_PLAN_CURRENT.md#kis-roster-calendar-02).
+Vlastník Marek / vývoj KIS schválil implementaci obou variant, výběr tisku a sdílení závodních
+soupisek. Výchozí A na počítači, B na telefonu. Kroužky pouze vlastní. Bez změny dat a nasazení.
+Přímé závodní členství ověřit dnes i v den tréninku, v rodině po jednotlivých osobách.
+Zachovat existující oprávnění k odpovědím. Ověřit izolovaně role, souběhy, tisk a mobil.
+Implementace v [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653), dosud mimo main.
+[Použití, výsledky a otevřená přejímka](verification/kis-rozpis-20261220/RESULTS.md).
+Následuje CI a revize. Níže je původní analýza a historie návrhu.
 Větev `codex/kis-athlete-month-20261220`, worktree `kis-athlete-month-20261220`, základ `6dc292e9`.
 
 Cílem je rychlý vstup po přihlášení, měsíční rozpis vlastní soupisky, výběr povolených dalších
