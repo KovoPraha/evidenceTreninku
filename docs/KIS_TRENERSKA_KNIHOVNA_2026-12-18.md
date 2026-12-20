@@ -433,9 +433,11 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-06
 
-20. 12. 2026 · K REVIZI · Ruční pořadí článků pro šéfredaktora, lokální testy PASS. Marek a vývoj KIS, codex/kis-knihovna-poradi-06 v ep-nav-1219 nad 6dc292e9. Zadána implementace. Nasazení, migrace na produkci a zásahy do skutečného pořadí nejsou součástí tohoto kroku.
+20. 12. 2026 · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek a vývoj KIS, codex/kis-knihovna-poradi-06 v ep-nav-1219 nad 6dc292e9. Vlastník následně výslovně schválil produkční nasazení s migrací a seřazení pěti dílů Cyklokroužku od prvního do pátého pouze v Kroužku. Zkontrolovat názvy před uložením a pořadí po novém načtení.
 
 Šéfredaktor otevře ze sloupce úplný seznam vydaných článků ve skupině. Šipkami nebo obrácením seznamu připraví změnu a uloží ji pro všechny čtenáře dané skupiny. Musí jít obnovit řazení od nejnovějšího. Filtry pouze omezí zobrazené položky. Pořadí nesmí prozradit skupiny zamčených článků. Uložit samostatně v nové migraci včetně zálohovacího kontraktu. Ověřit více skupin, nové vydání, archiv, úplnost, ztrátu oprávnění, konflikt souběžných změn, desktop i mobilní šířku.
+
+**Příprava vydání.** [První CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50644358717/job/156271469257) FAIL. Kontrola příslušnosti tabulek migrací k záloze čte jednotlivé položky na samostatných řádcích. Lokálně zopakováno selhání pro kb_group_order. Upraven zápis šesti tabulek knihovny v EVIDENCE_TABLES bez změny jejich množiny, pořadí, testu nebo migrace. Lokální opakování včetně DeployWorkflowContractTest PASS, celkem 36 testů / 1030 asercí.
 
 **Výsledek.** Pod články ve sloupci zvolit Upravit pořadí. Při řazení 5 až 1 použít Obrátit pořadí, zkontrolovat seznam a Uložit pořadí. Šipky přesouvají jednotlivé položky. Zrušit vrátí katalog bez zápisu. Volba Obnovit řazení od nejnovějšího odstraní ruční nastavení dané skupiny. Prázdné skupiny ani Pouze osnova nemají editor. Volba z filtrovaného katalogu vždy otevře celou skupinu.
 
