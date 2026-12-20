@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
+
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Rozsah čtení závodního týmu i podoba tisku čekají na rozhodnutí vlastníka.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Řadit podle existujícího publika. Více skupin znamená více odkazů na stejný článek, celkem jej počítat jednou. Zamčený článek uvést zvlášť pod Pouze osnova, protože se jeho skupiny nepředávají čtenáři.

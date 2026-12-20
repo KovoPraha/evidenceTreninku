@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
+
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Na žádost vlastníka zahájena změna katalogu na sloupce se seznamy názvů a počty bez náhledů. Implementace a lokální testy hotové, předání k revizi.

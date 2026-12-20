@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-ROSTER-CALENDAR-02
+
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · KONCEPT · Marek / vývoj KIS, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. Analýza měsíce, viditelnosti soupisek a tisku navazuje na KIS-ROSTER-CALENDAR-01. Výsledky připraveny k revizi. Vymezit náhled závodních soupisek a formát tisku. Bez implementace.
+
 ## KIS-KNIHOVNA-05
 
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
