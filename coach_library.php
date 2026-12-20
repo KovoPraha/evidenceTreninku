@@ -81,7 +81,7 @@ try {
             $dest = 'tab=coaches';
             $_SESSION['kb_message'] = 'Skupiny byly aktualizovány.';
         } else {
-            $dest = kbWrite($pdo, $_POST, $_FILES['uploads'] ?? []);
+            $dest = kbWrite($pdo, $_POST, $_FILES['uploads'] ?? [], $_FILES['pictures'] ?? []);
             $_SESSION['kb_message'] = match ($action) {
                 'publish' => 'Článek byl vydán.',
                 'promote' => 'Vydání získalo označení Klubová metodika.',
@@ -175,8 +175,8 @@ try {
 <title>Trenérská knihovna · KIS</title>
 <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
-<link rel="stylesheet" href="assets/coach-library.css?v=20261220-2">
-<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js?v=20261220-2"></script>
+<link rel="stylesheet" href="assets/coach-library.css?v=20261220-3">
+<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js?v=20261220-3"></script>
 </head>
 <body class="bg-light">
 <?php require __DIR__.'/hlavicka.php'; ?>

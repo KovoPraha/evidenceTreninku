@@ -34,6 +34,17 @@ function kbEditor(array $actor, ?array $v, array $catalog): void
     <div class="kb-row kb-between"><h2>Text článku</h2>
     <select id="kb-template" aria-label="Vložit osnovu"><option value="">Přidat šablonu</option><option value="game">Hra pro děti</option>
     <option value="lesson">Tréninková jednotka</option><option value="drill">Cvičení</option></select></div>
+    <section class="kb-notice" id="kb-pictures">
+        <strong>Obrázky do textu</strong>
+        <p id="kb-picture-info" aria-live="polite"></p>
+        <label class="kb-label">Vybrat obrázky nebo dokument Word
+            <input id="kb-picture-input" type="file" multiple accept=".docx,.png,.jpg,.jpeg,.webp">
+        </label>
+        <p class="kb-muted">Z DOCX se při uložení převezmou jen vložené obrázky podle pořadí v dokumentu. Soubor Word se k článku nepřiloží.
+        Na jednotlivá místa použijte samostatné odstavce [OBRÁZEK 1], [OBRÁZEK 2] a další. Nejvýše 12 příloh, 10 MiB na soubor, celkem 30 MiB.</p>
+        <div id="kb-picture-list"></div>
+        <button id="kb-picture-clear" type="button" class="btn btn-outline-primary" hidden>Zrušit výběr obrázků</button>
+    </section>
     <div id="kb-toolbar" role="toolbar" aria-label="Formátovat text">
     <?php foreach (['p' => 'Odstavec','h2' => 'Kapitola H2','h3' => 'Podnadpis H3','bold' => 'Tučně','italic' => 'Kurzíva',
         'insertUnorderedList' => '• Seznam','insertOrderedList' => '1. Seznam','link' => 'Odkaz','unlink' => 'Zrušit odkaz',
@@ -54,7 +65,7 @@ function kbEditor(array $actor, ?array $v, array $catalog): void
     <h2>Obrázky a přílohy</h2>
     <p>JPG, PNG, WebP, PDF, DOC, DOCX, XLS a XLSX bez maker. Nejvýše 12 souborů po 10 MiB a 30 MiB dohromady.</p>
     <input type="file" name="uploads[]" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx" aria-label="Nahrát soubory">
-    <p class="kb-muted">Po uložení konceptu můžete obrázek vložit do textu na místo kurzoru.</p>
+    <p class="kb-muted">Zde přiložíte samotné soubory. Pro obrázky na místo značek použijte výběr nad textem článku.</p>
     <?php $order = 0;
     foreach ($v['files'] as $key => $file): $fileUrl = kbH(kbFileUrl($v['id'], $key)); ?>
         <div class="kb-file kb-box">

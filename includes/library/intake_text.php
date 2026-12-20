@@ -61,7 +61,7 @@ function kbInputInline(string $line): string
 function kbInputBody(string $body): string
 {
     kbCheck(trim($body) !== '', 'Doplňte text článku za oddělovač ---.');
-    kbCheck(!preg_match('~</?[a-zA-Z][^>]*>|!\[~', $body), 'Odstraňte HTML a obrázky. Fotografie můžete přidat v editoru.');
+    kbCheck(!preg_match('~</?[a-zA-Z][^>]*>|!\[~', $body), 'Použijte značku [OBRÁZEK 1] na vlastním řádku. Soubor doplníte v editoru. HTML není podporováno.');
     $html = $list = '';
     $next = 1;
     foreach (explode("\n", $body) as $raw) {
@@ -188,7 +188,8 @@ FORMÁTOVÁNÍ
 - Důležité pojmy můžeš zvýraznit pomocí **tučného textu**.
 - Pro kurzívu používej *text*.
 - Odkazy zapisuj jako [název odkazu](https://adresa.cz).
-- Nepoužívej HTML, obrázky, markdownové tabulky ani emoji.
+- Každý skutečný obrázek, graf či fotografii ve zdroji zachovej na původním místě pomocí značky [OBRÁZEK 1] na samostatném řádku. Čísluj od 1 v pořadí obrázků v dokumentu. Popisek napiš na řádek před značkou. Zachovej i existující značky, nezdvojuj je, nevymýšlej nové obrázky. Soubory se doplní zvlášť v editoru.
+- Nepoužívej HTML, obrázkové odkazy, markdownové tabulky ani emoji.
 - Název článku již neopakuj v samotném těle článku.
 - Nepřidávej autora, datum, přístupová oprávnění, publikum ani stav publikace.
 
