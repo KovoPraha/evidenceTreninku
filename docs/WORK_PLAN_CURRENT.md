@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · K PŘEJÍMCE · Soukromý příjem a opakování PASS. Ověřit volání create_library_draft z existujícího mobilního chatu. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Doklad vydání codex/kis-knihovna-doklad-649 v ep-nav-1219. Mobilní přejímka s vlastníkem je otevřená.
 
 ## KIS-KNIHOVNA-03
 
