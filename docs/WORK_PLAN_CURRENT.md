@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-09
 
-[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · KONCEPT · Článek s obrázky přes MCP. Místní simulace PASS. Předání z mobilu a produkční integrace NOT RUN. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · CI · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · Přímý přenos obrázků přes MCP lokálně PASS. Vydání obou částí schváleno po kontrolách, společná přejímka na mobilu otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
 
 ## KIS-KNIHOVNA-08
 
