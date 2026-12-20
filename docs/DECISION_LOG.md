@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 20. 12. 2026 · KIS-KNIHOVNA-04
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · KONCEPT. Starší větev obsahuje odlišný formulář a krátký pokyn. Při dalším vývoji vycházet z aktuálního main. O volbě hostování má rozhodnout zkouška v cílovém klientu. Připojení k produkci zůstává samostatným rozhodnutím.
+
 ## 19. 12. 2026 · KIS-KNIHOVNA-03
 
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Podle žádosti vlastníka zachovat schválené znění v soukromém formuláři. Kopie i ruční výběr čtou stejný text. Hodnoty zařazení vycházejí ze stejných seznamů jako kontrola importu.

@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-KNIHOVNA-04
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Obnovena diskuse o osobním propojení. Porovnána starší varianta s aktuálním importem a klientskými možnostmi. Bez aktivace.
+
 ## 19. 12. 2026 · KIS-KNIHOVNA-03
 
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Vlastník schválil náhradu krátkého pokynu rozšířeným zněním a nasazení. Přesná shoda a test záložního výběru PASS.
