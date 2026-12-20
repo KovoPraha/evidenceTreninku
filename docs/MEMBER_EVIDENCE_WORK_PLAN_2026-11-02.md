@@ -30,7 +30,7 @@ Po 11/11 úspěšných kontrolách `49013c2a` se souběžně sloučila mobilní 
 
 ### Návaznost na ruční založení
 
-V lokálním předání #610 je žádost o dva profily. Výsledek nebyl při úklidu ověřen. Před případným pokračováním porovnat existující karty v oprávněné relaci. Nezakládat znovu podle starého zadání.
+V lokálním předání #610 je žádost o dva profily. Původní vlákno skončilo u nutnosti přihlásit registráře. Uložení ani následná kontrola nejsou doloženy. Před případným pokračováním porovnat existující karty v oprávněné relaci. Nezakládat znovu podle starého zadání.
 
 ## NEW-MEMBER-IMPORT-01 — příprava čtyř profilů z tabulky (1. 12. 2026)
 

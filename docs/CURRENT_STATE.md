@@ -1,6 +1,6 @@
 # Aktuální stav projektu
-[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 v CI.
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit hotov · 11 pozic, návrhy KONCEPT.
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · místní Chrome a Node PASS, společné CI otevřené.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov · 11 pozic, návrhy KONCEPT.
 [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Fronta plateb může skrýt otevřený úkol. Bez změny provozu.
 ## Doložená vydání a otevřené zkoušky
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · [Nasazení 9b98e959](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50695047493) PASS · soukromá verze 7 aktivní pouze pro vlastníka, beze změny přepínačů. K MOBILNÍ PŘEJÍMCE · Přímé uložení s obrázky. Lokální přenos PASS, dostupnost příkazu a souborů z mobilního vlákna ověřit s vlastníkem.

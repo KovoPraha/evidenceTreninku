@@ -1,7 +1,7 @@
 # Aktuální session handoff
-[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 v CI.
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit hotov · Přednost mají platby a rezervace.
-[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · K REVIZI · Nejprve řešit úplnost plateb, cenu a návrat na termín. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660).
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · místní Chrome a Node PASS, společné CI otevřené.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov · Přednost mají platby a rezervace.
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · KONCEPT · Priority pro rozhodnutí klubu zahrnují úplnost plateb, cenu a návrat na termín. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660).
 Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE](CURRENT_STATE.md).
 ## Nejbližší přejímky
 [Knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · vyzkoušet přenos a editaci na telefonu, zachovat soukromé koncepty a omezený přístup.

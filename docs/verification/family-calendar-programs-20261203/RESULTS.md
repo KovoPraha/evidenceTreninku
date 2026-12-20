@@ -36,3 +36,11 @@ Místní izolovaný B1 na Windows, PHP 8.2.12, MariaDB 10.4.32, skutečný Chrom
 - Statická analýza PHPStan, kontrola stylu, porovnání zdroje stránky a anonymní průchod trasami prošly. Historický kapacitní profil při prvním běhu CI hlásil změnu rodičovské projekce jako změnu administrace. Jeho kontrola nyní rozlišuje čtyři vyjmenované čtecí funkce, porovnává kompletní aktivační cestu a správu s původním zdrojem.
 - Historická databáze bez vazby plánu na sportoviště v prvním MariaDB průchodu nedokázala sestavit agendu ani týdenní náhled. Regrese teď ověřuje obě varianty, chybějící sloupec i chybějící tabulku. Host a sourozenec si ponechají datum, čas a vlastní UID, místo zůstane prázdné. Při měření stylů rodinné stránky používá porovnání tutéž účast a šablonu na obou stranách. Jediným rozdílem je původní duplicitní CSS.
 - **Otevřená přejímka.** Merge, vydání, vlastní zařízení s automaticky obnovovaným odběrem a porozumění skutečného rodiče při samostatném průchodu jsou samostatné kroky. Při telefonním testu zaznamenat použitý klient a čas obnovení. Klub může použít slovní úlohy v [plánu](../../RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md).
+
+## Převzetí 21. 12. 2026
+
+[PR #661](https://github.com/KovoPraha/evidenceTreninku/pull/661), verze 8cd9144e. Spojeny úpravy #569 s novějšími popisky mobilních karet a první návštěvou. Vstup i data jen v izolované B1 na Windows. Chrome 159.0.8154.107, PHP 8.2, MariaDB na loopbacku. Odesílání zakázáno.
+
+- PASS FamilyCalendarBrowser.cjs, 390 × 844 a 1280 × 800. Tři přihlášené účty. Nárok bez rezervace, rezervace a storno, sourozenci, cizí rodina, odvolaná vazba v otevřené relaci i ICS, druhý zástupce, souběh se soupiskou a stabilní UID. Rodinná agenda, týden a nové stažení ICS shodné.
+- PASS FamilyProgramsBrowser.cjs, 390 × 844. Čtyři přihlášení a 16 načtení. Doložené skupiny, soukromí finančních podkladů, kód jen pro kupujícího, ochrana před dvojí aktivací a odkaz do programu. Potvrzení i jeho odvolání. Čtení nezměnilo otisky údajů o platbách a členství.
+- PASS zastavení obou vlastních služeb po testu. Osobní a finanční data klubu nebyla použita. Lidská přejímka na skutečném zařízení NOT RUN.

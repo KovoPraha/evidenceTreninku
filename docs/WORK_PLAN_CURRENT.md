@@ -2,7 +2,7 @@
 
 ## UX-CESTY-01
 
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
 
 ## KIS-CESTY-01
 
@@ -15,7 +15,7 @@ KIS-ACT-KOLIZE · #581 pokrývá #590, zachována [diagnostika](IMPORTOVANE_UCTY
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly
 
-[Propojení modulů](KIS_PROPOJENI_MODULU_2026-12-02.md) a [rodinný program](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md). Vývoj KIS přebírá #569 na větvi úklidu. Ověřit náhrady, storna, sourozence, přístup a externí účasti. Produkční přejímka rodinou otevřená.
+[Propojení modulů](KIS_PROPOJENI_MODULU_2026-12-02.md) a [rodinný program](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md). Vývoj KIS přebírá #569 na větvi úklidu. Chrome PASS pro náhrady, storna, sourozence, oprávnění a externí účasti. [Důkaz](verification/family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026). Produkční přejímka rodinou otevřená.
 
 ## UIUX-SEC-01 — bezpečnost UI a UX (1. 12. 2026)
 

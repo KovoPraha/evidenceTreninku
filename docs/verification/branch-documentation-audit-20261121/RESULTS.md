@@ -118,3 +118,7 @@ Windows, PHP 8.2.12. PASS Composer validate strict, 37 cílených testů / 345 t
 ### Souběžné audity
 
 K původním 41 PR přibyly [#660](https://github.com/KovoPraha/evidenceTreninku/pull/660) a [#663](https://github.com/KovoPraha/evidenceTreninku/pull/663). První zachycuje veřejné cesty a úplnost fronty, druhý i izolované přihlášené průchody rodin a 11 pozic. Obě části v [auditu](../../UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) zůstávají podkladem pro výběr priorit. Převzetí dokumentace neznamená implementaci doporučení.
+
+### Místní archiv a přejímka
+
+Následná kontrola dočasné kopie f2626b86 potvrdila chybějících 1 564 / 1 564 souborů, bez nových či připravených souborů. Obnova chybějících souborů z vlastního indexu bez přepisování, čistý stav PASS. Dvě historické sady místních změn (UIUX-SEC-01 a navazující záměr u #610) mají soukromé archivy včetně binárního rozdílu, úplných změněných souborů a identifikace revize. Porovnání každé uložené položky s originálem PASS. [Opakované kontroly rodinných účtů](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026) PASS. Doplňující revize auditů #660 beb8ecd5 a #663 91ae5931 a doklad #662 dfde0d5b převzaty do řezu.

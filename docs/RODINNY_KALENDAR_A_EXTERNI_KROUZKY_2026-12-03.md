@@ -86,3 +86,7 @@ Na testovacím účtu s ověřenou vazbou připraví klub dvě děti a budoucí 
 | Přihlášená zkouška z pohledu rodiče · **PASS** | V Chromu prošly rezervace, storno a opětovná rezervace, sourozenci, odebrání oprávnění, aktuální soukromý ICS a týdenní náhled. Ve druhé etapě prošly pohledy plátce, dalšího zástupce a cizího účtu i odvolání externího potvrzení. [Očekávání a skutečnost](verification/family-calendar-programs-20261203/RESULTS.md) |
 | Převzetí skutečnou rodinou a odběr na telefonu · **NOT RUN** | Po vydání rodič na vlastním zařízení provede úlohy obou etap výše. Klub zaznamená klienta, čas poslední synchronizace, rozpoznání dítěte a termínu i pochopení textu po odvolání platby. |
 | Předání k revizi | [PR #569](https://github.com/KovoPraha/evidenceTreninku/pull/569) obsahuje kód, testy a dokumentaci. Vydání a produkční přejímka jsou otevřené. Každou čtecí změnu lze vrátit samostatně. |
+
+## Převzetí pro společné vydání
+
+21. 12. 2026 · Marek a vývoj KIS. [PR #661](https://github.com/KovoPraha/evidenceTreninku/pull/661) přebírá #569, řeší překryv s mobilními kartami a zachovává novější funkce. [Opakovaný test v Chromu](verification/family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026) PASS. Stav vydání v [aktuálním přehledu](CURRENT_STATE.md).
