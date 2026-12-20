@@ -27,7 +27,7 @@ final class CoachLibraryTest extends TestCase
             $this->env[$name] = getenv($name);
             putenv($name.'=1');
         }
-        foreach (['KIS_LIBRARY_IMPORT_OWNER','KIS_LIBRARY_DRAFT_AUTH'] as $name) {
+        foreach (['KIS_LIBRARY_IMPORT_OWNER','KIS_LIBRARY_DRAFT_AUTH','KIS_LIBRARY_EDIT_AUTH'] as $name) {
             $this->env[$name] = getenv($name);
             putenv($name);
         }
@@ -392,6 +392,123 @@ final class CoachLibraryTest extends TestCase
         $db->exec('UPDATE kb_access SET chief=1 WHERE trainer_id=3');
         $db->exec('DELETE FROM staff_user_positions WHERE trainer_id=3');
         $this->denied(fn () => kbImportDraft($db, $block.'!', str_repeat('b', 32)));
+    }
+
+    public function testEditorUsesOnlyOwnDraftsAndCurrentArticlesWithStableLinks(): void
+    {
+        require_once dirname(__DIR__, 2).'/.github/scripts/library-pilot.php';
+        $db = $this->db;
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        $config = libraryDraftConfig("<?php\n", $auth);
+        $edit = libraryDraftConfig($config, $auth, true);
+        self::assertSame($edit, libraryDraftConfig($edit, $auth, true));
+        self::assertStringContainsString("KIS_LIBRARY_DRAFT_AUTH', '$auth", libraryDraftConfig($edit, '', true));
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        $server = ['REQUEST_METHOD' => 'POST','HTTP_X_KIS_DRAFT_KEY' => $key];
+        $query = ['intake' => 'editor'];
+        $request = fn (array $in) => kbEditorRequest($db, $key, $in);
+        $search = ['operation' => 'search','query' => '','scope' => 'all','offset' => 0];
+        $read = ['operation' => 'read','kind' => 'article','id' => 1,'offset' => 0];
+        self::assertFalse(kbBridgeAllowed($server, $query, []));
+        $this->denied(fn () => $request($search));
+        putenv('KIS_LIBRARY_EDIT_AUTH='.$auth);
+        self::assertTrue(kbBridgeAllowed($server, $query, []));
+        self::assertFalse(kbBridgeAllowed($server, $query, ['session' => 'x']));
+        $this->denied(fn () => kbEditorRequest($db, str_repeat('0', 64), $search));
+        $this->denied(fn () => $request($search + ['owner' => 1]));
+        $this->denied(fn () => $request(['operation' => 'publish']));
+        kbWrite($db, ['body' => '<h2>Plán</h2><p><strong>Část 1</strong> a cíl.</p>'] + self::SAVE);
+        kbWrite($db, self::PUBLISH);
+        kbWrite($db, self::SAVE);
+        kbWrite($db, ['version' => 2] + self::PUBLISH);
+        kbWrite($db, ['title' => 'Cizí koncept'] + self::SAVE);
+        $this->denied(fn () => $request(['kind' => 'draft','id' => 3] + $read));
+        self::assertCount(2, $request($search)['items']);
+        self::assertCount(1, $request(['query' => 'plan'] + $search)['items']);
+        $data = $request($read);
+        self::assertSame('Část 1', $data['parts'][1]['text']);
+        self::assertArrayNotHasKey('files', $data);
+        self::assertArrayNotHasKey('owner', $data);
+        $part = ['index' => $data['parts'][1]['index'],'before' => 'Část 1','after' => 'První díl','link_article' => 2];
+        $save = ['operation' => 'edit','kind' => 'article','id' => 1,'token' => $data['token'],'changes' => [$part],'append' => '## Další krok'];
+        $this->denied(fn () => $request(['changes' => [['link_article' => 3] + $part]] + $save));
+        $this->denied(fn () => $request(['token' => 'old'] + $save));
+        $this->denied(fn () => $request($save + ['publish' => true]));
+        $this->denied(fn () => $request(['append' => '[Koncept](https://kis.kovopraha.cz/coach_library.php?edit=3)'] + $save));
+        self::assertSame(['draft_id' => 4,'article_id' => 1,'published' => false], $request($save));
+        self::assertSame($data, $request($read));
+        $this->denied(fn () => $request($save));
+        $v = kbVersion($db, 4);
+        self::assertSame([2], $v['links']);
+        self::assertSame(['all'], $v['groups']);
+        self::assertStringContainsString('<strong><a href="coach_library.php?article=2">První díl</a></strong>', $v['body']);
+        self::assertCount(2, $v['outline']);
+        $draft = $request(['kind' => 'draft','id' => 4] + $read);
+        self::assertSame('coach_library.php?article=2', $draft['parts'][1]['url']);
+        $change = ['kind' => 'draft','id' => 4,'token' => $draft['token'],'changes' => [['index' => -1,'before' => 'Zatáčky','after' => 'Rozcestník','link_article' => 0]],
+            'append' => '[Díl](https://kis.kovopraha.cz/coach_library.php?article=2)'] + $save;
+        self::assertSame(4, $request($change)['draft_id']);
+        $this->denied(fn () => $request($change));
+        self::assertSame('Rozcestník', kbVersion($db, 4)['title']);
+        self::assertSame([2,2], kbVersion($db, 4)['links']);
+        self::assertCount(1, $request(['scope' => 'draft'] + $search)['items']);
+        $this->user(3);
+        kbWrite($db, ['version' => 4,'label' => 1,'article_revision' => 2] + self::PUBLISH);
+        self::assertSame('Rozcestník', $request($read)['title']);
+        $this->denied(fn () => $request($save));
+        $this->denied(fn () => $request(['kind' => 'draft','id' => 4] + $read));
+        $db->exec('UPDATE kb_articles SET archived=1 WHERE id=1');
+        $this->denied(fn () => $request($read));
+        self::assertCount(1, $request($search)['items']);
+        $db->exec('UPDATE kb_access SET chief=0 WHERE trainer_id=3');
+        $this->denied(fn () => $request($search));
+    }
+
+    public function testEditingOnePartPreservesPrivateFilesAndDetectsBrowserWrites(): void
+    {
+        $db = $this->db;
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        putenv('KIS_LIBRARY_EDIT_AUTH='.$auth);
+        $id = kbImportDraft($db, KB_INPUT_EXAMPLE, str_repeat('r', 32), $key);
+        $files = ['privatekey' => ['alt' => 'Private label','ext' => 'jpg']];
+        $body = '<h2>Plán</h2><p>A &amp; B</p><img data-file="privatekey"><table><tr><td>12</td></tr></table>';
+        $p = kbPayload(['body' => $body] + self::SAVE, $files, $id);
+        kbQuery($db, 'UPDATE kb_versions SET payload=? WHERE id=?', [kbJson($p),$id]);
+        $read = ['operation' => 'read','kind' => 'draft','id' => $id,'offset' => 0];
+        $data = kbEditorRequest($db, $key, $read);
+        self::assertStringNotContainsString('privatekey', kbJson($data));
+        self::assertStringNotContainsString('Private label', kbJson($data));
+        $change = ['index' => $data['parts'][1]['index'],'before' => 'A & B','after' => 'A & C','link_article' => 0];
+        $save = ['operation' => 'edit','kind' => 'draft','id' => $id,'token' => $data['token'],'changes' => [$change],'append' => ''];
+        kbEditorRequest($db, $key, $save);
+        $after = kbVersion($db, $id);
+        self::assertSame(str_replace('A &amp; B', 'A &amp; C', $p['body']), $after['body']);
+        self::assertSame($files, $after['files']);
+        $next = kbEditorRequest($db, $key, $read);
+        kbQuery($db, 'UPDATE kb_versions SET revision=revision+1 WHERE id=?', [$id]);
+        $this->denied(fn () => kbEditorRequest($db, $key, ['token' => $next['token'],'changes' => [],'append' => 'Další'] + $save));
+        self::assertSame($after['body'], kbVersion($db, $id)['body']);
+    }
+
+    public function testEditorPreservesLongCzechTextWithoutSendingFileData(): void
+    {
+        $text = str_repeat('ř', 16001);
+        [, $parts] = kbEditorParts('<p>'.$text.'</p><img data-file="secret" src="private"><p>konec</p>');
+        $v = ['published' => 1,'article' => 1,'title' => 'Test','intro' => '','tags' => []];
+        $body = '';
+        $offset = 0;
+        do {
+            $page = kbEditorRead($v, $parts, 't', $offset);
+            $body .= implode('', array_column($page['parts'], 'text'));
+            self::assertStringNotContainsString('secret', kbJson($page));
+            $offset = $page['next_offset'];
+        } while ($offset !== null);
+        self::assertSame($text.'konec', $body);
     }
 
     public function testPrivateBridgeRejectsBrowserAuthorityAndCanBeRevoked(): void

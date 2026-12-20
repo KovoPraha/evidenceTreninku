@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__.'/intake.php';
+require_once __DIR__.'/editor_bridge.php';
 
 function kbBridgeInput(#[SensitiveParameter] string $raw): string
 {
@@ -13,7 +13,7 @@ function kbBridgeInput(#[SensitiveParameter] string $raw): string
 
 function kbBridgeAllowed(#[SensitiveParameter] array $server, array $query, #[SensitiveParameter] array $cookies): bool
 {
-    return $query === ['intake' => 'mcp'] && ($server['REQUEST_METHOD'] ?? '') === 'POST'
+    return ($query === ['intake' => 'mcp'] || ($query === ['intake' => 'editor'] && kbEditorCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? ''))) && ($server['REQUEST_METHOD'] ?? '') === 'POST'
         && !isset($server['HTTP_ORIGIN']) && !$cookies && !isset($server['HTTP_COOKIE'])
         && kbIntakeCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? '');
 }
@@ -35,7 +35,9 @@ function kbBridgeHttp(): never
             kbCheck((int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= $limit);
             $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
             kbCheck(is_string($raw) && strlen($raw) <= $limit);
-            $block = kbBridgeInput($raw);
+            $editor = $_GET['intake'] === 'editor';
+            $input = $editor ? json_decode($raw, true, 6, JSON_THROW_ON_ERROR) : kbBridgeInput($raw);
+            kbCheck(!$editor || is_array($input));
             $status = 503;
             $db = new PDO(
                 'mysql:host='.constant('DB_HOST').';dbname='.constant('DB_NAME').';charset=utf8mb4',
@@ -44,8 +46,11 @@ function kbBridgeHttp(): never
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
             );
             $status = 422;
-            $id = kbImportDraft($db, $block, hash('sha256', $block), $key);
-            $result = ['draft_id' => $id];
+            if ($editor) {
+                $result = kbEditorRequest($db, $key, $input);
+            } else {
+                $result = ['draft_id' => kbImportDraft($db, $input, hash('sha256', $input), $key)];
+            }
             $status = 200;
         }
     } catch (DomainException $e) {

@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-KNIHOVNA-07
+
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Vlastník schválil implementaci, vydání a aktivaci pro vydané články a pouze vlastní koncepty. Vydání článků zůstává ruční. Lokální testy přenosu a práce s články prošly, následuje CI.
+
 ## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
 
 [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN. Dokumentace odeslána přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Vlastník následně požádal o dvě statické varianty včetně mobilu a tisku. Makety předány ve stejném návrhu, digitální kontrola A4 PASS. Následně schválena implementace obou zobrazení, tisku a viditelnosti soupisek. Implementováno pro revizi, [lokální zkoušky](verification/kis-rozpis-20261220/RESULTS.md) včetně kontroly A4 po úpravě záhlaví. Sjednocen odkaz v referenční šabloně rodiny po hlášení obou MariaDB kontrol. Fyzický tisk NOT RUN.

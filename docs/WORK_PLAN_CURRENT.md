@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-07
+
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek / vývoj, codex/kis-knihovna-mcp-07 v ep-kb-07. Ověřit rozsah, souběh, propojení a oddělenou aktivaci.
+
 ## KIS-ROSTER-CALENDAR-02
 
 [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · K REVIZI · Marek / vývoj KIS, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. Analýza měsíce, viditelnosti soupisek a tisku navazuje na KIS-ROSTER-CALENDAR-01. Výsledky předány přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Schváleny [obě varianty](verification/kis-rozpis-20261220/Navrhy-KIS.pdf), tisk a čtení závodních soupisek. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Následuje CI, revize a přihlášená přejímka po samostatném vydání.
