@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
-[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Řadit podle existujícího publika. Více skupin znamená více odkazů na stejný článek, celkem jej počítat jednou. Zamčený článek uvést zvlášť pod Pouze osnova, protože se jeho skupiny nepředávají čtenáři.
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Řadit podle existujícího publika. Více skupin znamená více odkazů na stejný článek, celkem jej počítat jednou. Zamčený článek uvést zvlášť pod Pouze osnova, protože se jeho skupiny nepředávají čtenáři. Prázdné skupiny vynechat, aby byl katalog použitelný i při jediném naplněném sloupci. Více skupin ověřit na syntetických datech bez vytváření obsahu v produkci.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 

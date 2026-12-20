@@ -433,13 +433,17 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-05
 
-20. 12. 2026 · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek a vývoj KIS, větev codex/kis-knihovna-grid-05 v ep-nav-1219 z 9846882a. Vlastník zadal úpravu výchozího katalogu, bez změny práv, editoru, importu, databáze nebo nasazení. Nahrazuje dřívější zadání karet s náhledy.
+20. 12. 2026 · HOTOVO · [PR #651](https://github.com/KovoPraha/evidenceTreninku/pull/651) sloučen po 13 úspěšných kontrolách. Marek a vývoj KIS, větev codex/kis-knihovna-grid-05 v ep-nav-1219 z 9846882a. Vlastník zadal úpravu výchozího katalogu, bez změny práv, editoru, importu nebo databáze. Následně schválil produkční vydání. Doklad codex/kis-knihovna-651-release v ep-nav-1219. Stav a doklad chráněného vydání jsou v [aktuálním přehledu](CURRENT_STATE.md). Nahrazuje dřívější zadání karet s náhledy.
 
 Seskupit výsledek stávajícího vyhledávání podle publika KB_GROUPS. Zobrazit názvy skupin, součty po filtraci a odkazy na články s označením typu. Zachovat nejnovější vydání nahoře. Zrušit stránkování po dvanácti, které by rozdělovalo obsah skupin. Zamčené položky držet oddělené bez nové informace o publiku. Ověřit několik skupin u jednoho článku, úplnost, filtry, zámky, ovládání klávesnicí, mobilní i široký displej.
 
 **Výsledky před předáním.** PHP 8.2, CoachLibraryTest PASS 11 testů / 178 asercí. Ověřen článek ve dvou skupinách, součty, více než 12 výsledků, skrytá metadata, zamčená osnova, filtry a prázdný výsledek. Kontrola stylu tří PHP souborů PASS.
 
-Chrome a Playwright na místním syntetickém vzorku katalogu s 15 články PASS. Tři sloupce při 1280 px, dva při 768 px a jeden při 390 i 320 px. Bez vodorovného přesahu. Kliknutí sbalilo Kroužek, Enter jej znovu otevřel. Dotaz slalom vrátil jediný článek v Kroužku. Mobilní zařízení, produkční přihlášení a vydání NOT RUN.
+Chrome a Playwright na místním syntetickém vzorku katalogu s 15 články PASS. Tři sloupce při 1280 px, dva při 768 px a jeden při 390 i 320 px. Bez vodorovného přesahu. Kliknutí sbalilo Kroužek, Enter jej znovu otevřel. Dotaz slalom vrátil jediný článek v Kroužku. Fyzické mobilní zařízení NOT RUN.
+
+**Ověření vydání 20. 12. 2026.** [Testy PHP a MariaDB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50634867219) a ostatní kontroly PR PASS. Otestovaný commit 395070cd a sloučený commit 6dc292e9 mají shodný strom 9d0d31f1. Verze stylů coach-library.css?v=20261220 vrací HTTP 200 a je po bajtech shodná s vydáním. Nepřihlášený přístup HTTP 302 na login.php bez obsahu katalogu.
+
+Přihlášený Chrome v pracovní pozici Trenér s oprávněním šéfredaktora PASS. Katalog ukázal jedinou neprázdnou skupinu Kroužek s pěti odkazy bez náhledů. Kliknutí seznam skrylo, počítadlo zůstalo viditelné a Enter vrátil všech pět odkazů. Při šířce 1536 px bez vodorovného přesahu. Více souběžných sloupců ověřeno na syntetických datech. Bez zásahu do článků, oprávnění nebo importu.
 
 ## KIS-KNIHOVNA-04
 

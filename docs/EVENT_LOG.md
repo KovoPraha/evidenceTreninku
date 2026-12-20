@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
-[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Na žádost vlastníka zahájena změna katalogu na sloupce se seznamy názvů a počty bez náhledů. Implementace a lokální testy hotové, předání k revizi.
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Na žádost vlastníka zahájena změna katalogu na sloupce se seznamy názvů a počty bez náhledů. Po úspěšném CI vlastník schválil nasazení. [PR #651](https://github.com/KovoPraha/evidenceTreninku/pull/651) sloučen. [Vydání](CURRENT_STATE.md) a přihlášený katalog ověřeny, sbalení a opětovné otevření pěti položek PASS.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 

@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-05
 
-[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · HOTOVO · Sbalovací katalog a kontrola v přihlášeném Chromu PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Vlastník schválil produkční vydání. Doklad codex/kis-knihovna-651-release v ep-nav-1219. Výsledek a meze ověření jsou v tematickém plánu.
 
 ## KIS-KNIHOVNA-04
 
