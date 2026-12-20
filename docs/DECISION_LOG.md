@@ -6,7 +6,7 @@
 
 ## 21. 12. 2026 · UX-CESTY-01
 
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj na základě zadání vlastníka ověří dokončení úkolů napříč moduly. Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj doporučuje nejprve ověřit úplnost finančních úkolů a cestu platby za lekci. [Důvody a meze](verification/ux-cesty-20261221/RESULTS.md). Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 

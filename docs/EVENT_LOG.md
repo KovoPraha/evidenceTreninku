@@ -10,7 +10,7 @@
 
 ## 21. 12. 2026 · UX-CESTY-01
 
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Zahájen průřezový audit pěti rolí a obsluhy na pokyn vlastníka z 20. 12.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Na pokyn vlastníka proveden audit pěti rolí a obsluhy. [Výsledky a pořadí návrhů](verification/ux-cesty-20261221/RESULTS.md), [matice 11 pozic](verification/ux-cesty-20261221/POZICE.md). Jen dokumentace.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
