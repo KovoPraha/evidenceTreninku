@@ -11,6 +11,30 @@ soupisek a tisk. Navazuje na KIS-ROSTER-CALENDAR-01 a TRAINING-PLAN-COACHES-01.
 Porovnat osobní a veřejné cesty s lednovým vzorem, zjistit rozsah dat, oddělit čtení od účasti.
 Analýza hotová, větev odeslána na GitHub, [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) k revizi. Mimo main.
 
+### Vizuální návrhy
+
+20. 12. 2026 · KONCEPT · Vlastník požaduje srovnání variant A (sloupce podle aktivit)
+a B (denní rozpis) na počítači, mobilu a při tisku A4. Zachovat stejnou zátěž lednového
+rozpisu, připravit statické výstupy a ověřit čitelnost, počty a rozměry. Bez implementace.
+
+[Oba návrhy v PDF](verification/kis-rozpis-20261220/Navrhy-KIS.pdf) · [Dvě stránky pro tisk](verification/kis-rozpis-20261220/Tisk-A4.pdf).
+V obou je ilustrační program závodního týmu podle hustoty lednové předlohy. Změněné časy,
+místa a modelová jména trenérů nejsou platným rozvrhem. Vybraný den je úterý 5. ledna.
+Tlačítka výběru a tisku znázorňují zamýšlené ovládání. Aplikace se nemění.
+
+| Náhled | A · Podle aktivit | B · Podle dnů |
+| --- | --- | --- |
+| [Počítač](verification/kis-rozpis-20261220/web-duo.png) | Deset pevných sloupců usnadňuje hledání všech tréninků jedné disciplíny. | Každý řádek začíná nejbližším časem daného dne, vedle něj další možnosti. |
+| [Mobil](verification/kis-rozpis-20261220/mobil.png) | V mřížce jsou zkratky a začátky, po výběru dne má následovat detail. | U každého termínu je vidět čas, místo a případný trenér ihned. |
+| [A4 na šířku](verification/kis-rozpis-20261220/print-duo.png) | Jedna tabulka, menší text u míst a trenérů. | Dva sloupce pro 1.–15. a 16.–31. ledna umožní větší písmo. |
+
+Ověření na Windows 20. 12. 2026 · PASS. Vykreslení a vizuální kontrola statických maket
+počítače 1440 px, mobilu 390 × 844 px a tisku přes Poppler. Kontrola pypdf pro obě tiskové
+stránky v obou souborech potvrdila formát 297 × 210 mm, 31 dní a shodných 43 časových
+položek včetně jednoho neupřesněného času. Kontrola dokumentace a změn PASS.
+Fyzický tisk, skutečná zařízení, interakce a přihlášená přejímka NOT RUN.
+Další krok vlastníka je vybrat zobrazení zvlášť pro jednotlivé formáty a upřesnit sdílení.
+
 ### Co sportovec najde dnes
 
 | Vstup | Chování ve verzi 6dc292e9 |
@@ -99,7 +123,7 @@ Příklad uspořádání se smyšlenými údaji pro společný pohled závodníh
   prázdný měsíc, uplynulý i zrušený termín, konec členství a rodiče dvou dětí. Ověřit i zamítnutí
   cizího detailu, tisku a odpovědi, zachování veřejného rozvrhu, mobil 360 px a čitelný tisk 31 dní.
 - Další rozhodnutí vlastníka je rozsah „všechny tréninky“ a výběr mezi denními řádky
-  s aktivitami a pevnými sloupci disciplín. Implementace, nasazení, aktivace a tisk NOT RUN.
+  s aktivitami a pevnými sloupci disciplín. Implementace, nasazení, aktivace a fyzický tisk NOT RUN.
 
 ## TRAINING-PLAN-COACHES-01
 
