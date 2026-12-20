@@ -53,6 +53,10 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 [Knihovna, krok 7](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Implementace a ověření dokončeny. Vývoj KIS a klub ověří editor, pořadí a vlastní koncepty na telefonu. [Doklady](CURRENT_STATE.md).
 
+## KIS-ROSTER-CALENDAR-02
+
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · VYDÁNÍ SCHVÁLENO · Marek / vývoj, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) · Plán A/B a tisk. [Inventura](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) 7 závodních a 34 kroužků. Po CI začlenit a nasadit, zařadit tři schválené soupisky a ověřit obě skupiny.
+
 ## KIS-KNIHOVNA-06
 
 [Knihovna, krok 6](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Implementace a ověření dokončeny. Vývoj KIS a klub ověří editor, pořadí a vlastní koncepty na telefonu. [Doklady](CURRENT_STATE.md).

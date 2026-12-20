@@ -1,5 +1,136 @@
 # Účast na tréninku a návrh náhradních lekcí
 
+## KIS-ROSTER-CALENDAR-02
+
+21. 12. 2026 · VYDÁNÍ SCHVÁLENO · [Registr](WORK_PLAN_CURRENT.md#kis-roster-calendar-02).
+Vlastník Marek / vývoj KIS schválil implementaci obou variant, výběr tisku a sdílení závodních
+soupisek. Výchozí A na počítači, B na telefonu. Kroužky pouze vlastní. Bez změny dat.
+Přímé závodní členství ověřit dnes i v den tréninku, v rodině po jednotlivých osobách.
+Zachovat existující oprávnění k odpovědím. Ověřit izolovaně role, souběhy, tisk a mobil.
+Implementace v [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653), dosud mimo main.
+[Použití, výsledky a otevřená přejímka](verification/kis-rozpis-20261220/RESULTS.md).
+Marek schválil ověření ostrého označení soupisek, merge, chráněné vydání a ověření závodníků a kroužků v produkci. Po inventuře výslovně schváleno zařazení MTB, Silnice a Dráhy jako závodních. Bez změny skupiny, členů, tarifů či účasti. Po ověřené záloze a vydání použít chráněný běh training-month-production.yml. Režim classify kontroluje nasazenou revizi i přesnou trojici kódů a jmen. Změní pouze nezařazené soupisky v jedné transakci včetně tří záznamů o změně pod neaktivní technickou identitou převodu evidence s číslem běhu. Režim probe je čtecí. Ověřit volby a zamítnutí cizích soupisek, rozhraní A/B a tisk bez změn účtů či účasti. Níže je původní analýza a historie návrhu.
+Větev `codex/kis-athlete-month-20261220`, worktree `kis-athlete-month-20261220`, základ `6dc292e9`.
+
+Cílem je rychlý vstup po přihlášení, měsíční rozpis vlastní soupisky, výběr povolených dalších
+soupisek a tisk. Navazuje na KIS-ROSTER-CALENDAR-01 a TRAINING-PLAN-COACHES-01.
+Porovnat osobní a veřejné cesty s lednovým vzorem, zjistit rozsah dat, oddělit čtení od účasti.
+Analýza hotová, větev odeslána na GitHub, [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) k revizi. Mimo main.
+
+### Vizuální návrhy
+
+20. 12. 2026 · KONCEPT · Vlastník požaduje srovnání variant A (sloupce podle aktivit)
+a B (denní rozpis) na počítači, mobilu a při tisku A4. Zachovat stejnou zátěž lednového
+rozpisu, připravit statické výstupy a ověřit čitelnost, počty a rozměry. Bez implementace.
+
+[Oba návrhy v PDF](verification/kis-rozpis-20261220/Navrhy-KIS.pdf) · [Dvě stránky pro tisk](verification/kis-rozpis-20261220/Tisk-A4.pdf).
+V obou je ilustrační program závodního týmu podle hustoty lednové předlohy. Změněné časy,
+místa a modelová jména trenérů nejsou platným rozvrhem. Vybraný den je úterý 5. ledna.
+Tlačítka výběru a tisku znázorňují zamýšlené ovládání. Aplikace se nemění.
+
+| Náhled | A · Podle aktivit | B · Podle dnů |
+| --- | --- | --- |
+| [Počítač](verification/kis-rozpis-20261220/web-duo.png) | Deset pevných sloupců usnadňuje hledání všech tréninků jedné disciplíny. | Každý řádek začíná nejbližším časem daného dne, vedle něj další možnosti. |
+| [Mobil](verification/kis-rozpis-20261220/mobil.png) | V mřížce jsou zkratky a začátky, po výběru dne má následovat detail. | U každého termínu je vidět čas, místo a případný trenér ihned. |
+| [A4 na šířku](verification/kis-rozpis-20261220/print-duo.png) | Jedna tabulka, menší text u míst a trenérů. | Dva sloupce pro 1.–15. a 16.–31. ledna umožní větší písmo. |
+
+Ověření na Windows 20. 12. 2026 · PASS. Vykreslení a vizuální kontrola statických maket
+počítače 1440 px, mobilu 390 × 844 px a tisku přes Poppler. Kontrola pypdf pro obě tiskové
+stránky v obou souborech potvrdila formát 297 × 210 mm, 31 dní a shodných 43 časových
+položek včetně jednoho neupřesněného času. Kontrola dokumentace a změn PASS.
+Fyzický tisk, skutečná zařízení, interakce a přihlášená přejímka NOT RUN.
+Další krok vlastníka je vybrat zobrazení zvlášť pro jednotlivé formáty a upřesnit sdílení.
+
+### Co sportovec najde dnes
+
+| Vstup | Chování ve verzi 6dc292e9 |
+| --- | --- |
+| [Můj sport → Kalendář tréninků a účast](https://kis.kovopraha.cz/booking/muj_sport.php#potvrzeni-treninku) · [leden 2027](https://kis.kovopraha.cz/booking/muj_sport.php?mesic=2027-01#potvrzeni-treninku) | Samostatný účet sportovce. V osobní stránce pod dalšími kartami je společný měsíc platných soupisek. Kliknutí na čas a název vede k odpovědi a zprávě pro trenéra. |
+| [Můj přehled → Potvrzení účasti](https://kis.kovopraha.cz/booking/sportovni_prehled.php#potvrzeni-treninku) | Rodinné přihlášení, termíny schválených profilů. Bez propojení se místo nich nabízí žádost o propojení. |
+| [Tréninky ze soupisek](https://kis.kovopraha.cz/booking/soupiskove_treninky.php) | Roční seznam plánovaných i zaznamenaných termínů včetně historie. Skutečná účast je samostatný údaj. |
+| [Tréninky v hlavním menu](https://kis.kovopraha.cz/booking/treninky.php) · [lednový seznam](https://kis.kovopraha.cz/booking/treninky.php?mesic=2027-01&zobrazeni=list) | Veřejný měsíc, seznam a ICS. Pouze zveřejněné plánované tréninky napříč klubem, i po přihlášení. „Akce a kalendář“ vede ke klubovým akcím. |
+
+V [osobním přehledu](../booking/muj_sport.php) je mřížka Po–Ne, na úzkém displeji se podle
+[stylů](../assets/app-ui.css) skládá po dnech a prázdné dny kromě dneška mizí.
+[Nabídka účasti](../includes/training_rsvp.php) dovolí aktuální měsíc až +12 měsíců.
+Začíná nejdříve dnes a vynechá už zahájené tréninky. Prázdné políčko v minulosti tedy
+neznamená volno. V těchto pohledech chybí filtr jedné vlastní soupisky, výběr jiných
+oprávněných kalendářů i tisk samotného měsíce. Běžný tisk osobní stránky zahrne další agendu.
+
+### Rozdíl proti lednovému vzoru
+
+Čtecí porovnání 20. 12. 2026. List Leden, oblast A1:L70, má 31 dní v řádcích, 10 sloupců
+aktivit, řádek trenérů a vedle tabulky přehled srazů. Ve 43 vyplněných polích jsou i alternativy.
+Ve 14 dnech jsou obsazena aspoň dvě pole, nejvýše tři. Veřejný lednový seznam měl 24 termínů
+včetně kroužků. Z rozdílu nelze odvodit počet chybějících tréninků. Liší se publikum,
+jednotka i zdroj a nebylo kontrolováno zadání jednotlivých tréninků do KIS.
+
+[Plánovač](../planovany_trenink_form.php) zná čas, název, kategorii, sportoviště, cíle
+a [více trenérů](../includes/training_plan_coaches.php). Kategorie nerozliší automaticky
+například dvě varianty posilovny ani všechny srazy. Sportoviště nemusí být místem srazu.
+Závod a soustředění mohou být v [klubových akcích](../booking/klubovy_kalendar.php).
+Před přesnou kopií sloupců by bylo potřeba určit jejich mapování. Pro začátek použít údaje
+vypsané v KIS, bez importu, rozpoznávání názvů nebo přebírání interního popisu.
+
+### Návrh k rozhodnutí
+
+1. **Měsíční plán** jedním kliknutím v Můj sport a u propojeného sportovce v Můj přehled.
+   Odkaz po přihlášení zachová měsíc a výběr po novém ověření práv. Jedna soupiska se otevře
+   rovnou. U více nabídnout společné **Moje tréninky** a výběr konkrétní soupisky.
+   Šipky, **Dnes** a **Vytisknout měsíc**. Žádné povinné nastavování.
+2. **Jeden řádek na den**, víkendy odlišit, více aktivit vedle sebe podle času.
+   Na telefonu aktivity pod sebou. Zobrazit začátek a konec, název, potvrzené místo srazu
+   nebo výslovně označené sportoviště a určené trenéry. Uplynulé plány zůstanou v měsíci
+   bez možnosti odpovědi. Zrušení označit textem, změny promítnout do téhož termínu.
+   Nezaměnit plán se skutečnou docházkou. Volba účasti jen u vlastního oprávněného termínu.
+3. **Tisk A4 na šířku** se záhlavím měsíce, výběrem soupisek a časem vytvoření.
+   Cílit na jednu stranu i s více aktivitami. Při přeplnění opakovat záhlaví, neřezat dny,
+   nezmenšovat text do nečitelnosti. Bez osobních údajů členů, zpráv, ovládání a formulářů.
+
+Příklad uspořádání se smyšlenými údaji pro společný pohled závodního týmu
+
+| Leden 2027 | První trénink | Další trénink |
+| --- | --- | --- |
+| Po 4. 1. | 16.30–18.00 · Dráha · Velodrom | |
+| Út 5. 1. | 15.30–16.30 · Posilovna · Hala | 17.00–18.00 · Běh · Park · pouze náhled |
+| St 6. 1. | Bez vypsaného tréninku | |
+
+### Kdo vidí které termíny
+
+- **Vlastní plán** vychází z `planovane_treninky`, `training_roster_links` a časově platného
+  členství v `club_roster_members`. [Hierarchie](../includes/roster_hierarchy.php) už zahrnuje
+  členy podřízených soupisek do tréninku celé skupiny. Opačný směr ani sourozenecké
+  soupisky tím automaticky přístupné nejsou. Společný termín zobrazit jednou podle ID.
+  Dnešní výběr odpovědí používá jediný název přes `min($entry['names'])` ze všech cílů.
+  Pro filtr i štítky použít skutečné povolené vazby podle ID.
+- **Závodní tým** může navíc přepnout na **Celý závodní tým** nebo jednu povolenou
+  soupisku. Navržený rozsah zahrnuje sdílené tréninky závodních soupisek bez kroužků.
+  Mapu čtení schválí klub. Rozšíření jen po dobu platného oprávnění a pro příslušné
+  dny. Bez výslovného sdílení interní termín jiné soupisky nezobrazit.
+- **Kroužek** má pouze vlastní plán včetně společných termínů, které mu byly určeny.
+  U člena obou oddílů zachovat vlastní termíny obou, rozšířený výběr odvodit pouze od
+  závodního členství. U rodiče posuzovat každé dítě zvlášť. Veřejně zveřejněné termíny
+  zůstávají dostupné každému podle [pravidel veřejného rozvrhu](../includes/public_training_schedule.php).
+- **Náhled je pouze čtení**. Neměnit cíle tréninku ani členství kvůli viditelnosti.
+  Samostatně sestavit měsíc od prvního do posledního dne, zachovat dosavadní pravidla pro
+  odpovědi, docházku, náhrady, oznámení, widgety a soukromé ICS. Stejná kontrola na serveru
+  pro výběr, přímý odkaz, detail a tisk. Bez seznamu členů, odpovědí i neveřejných poznámek.
+
+### Ověření a navazující přejímka
+
+- PASS · Chrome na produkci, veřejný prosinec → leden → seznam. Odkaz na leden v Můj sport
+  vedl na sportovcovské přihlášení s návratem na leden. Dostupný rodinný účet bez propojení.
+  Přihlášený pohled s tréninky doložen čtením kódu a izolovanými testy, živá přejímka NOT RUN.
+- PASS · Windows, PHP 8.2.12, PHPUnit 11.5.56, 31 testů a 236 tvrzení stávajících funkcí.
+  `AthleteRosterCalendarSeparationTest`, `TrainingRsvpTest`, `FamilyCalendarReadOptimizationTest`,
+  `AthleteTimelineReadOptimizationTest`, `CalendarUiTest`, `FamilyCalendarWiringTest`,
+  `PublicCalendarWiringTest`. Kontroly `php tools/check-current-docs.php` a `git diff --check` PASS.
+- Po schválení ověřit jeden a dva týmy, souběh tří aktivit, společný termín bez duplikace,
+  prázdný měsíc, uplynulý i zrušený termín, konec členství a rodiče dvou dětí. Ověřit i zamítnutí
+  cizího detailu, tisku a odpovědi, zachování veřejného rozvrhu, mobil 360 px a čitelný tisk 31 dní.
+- Další rozhodnutí vlastníka je rozsah „všechny tréninky“ a výběr mezi denními řádky
+  s aktivitami a pevnými sloupci disciplín. Implementace, nasazení, aktivace a fyzický tisk NOT RUN.
+
 ## MAKEUP-AGE-01
 
 8. 12. 2026 · Veřejná inventura a analýza kódu hotové, pravidlo potvrzeno vlastníkem. Před implementací probíhá interní inventura včetně Kunratic. Vlastník rozhodnutí Marek / klub, analýza vývoj KIS. Větev `codex/makeup-age-groups-20261208`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/makeup-age-groups-20261208/evidencePavel`, výchozí `origin/main` `45d071f2`.

@@ -346,6 +346,11 @@ try {
 
     ?>
 <main class="container py-4" style="max-width:1100px">
+<?php if ($loadError === '' && $overview !== []): ?>
+<a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
+    <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
+</a>
+<?php endif; ?>
 <?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
     announcementBoardDashboard($pdo, 'public', (int)$_SESSION['verejny_uzivatel_id']); ?>
     <h1 class="h4 mb-1"><i class="bi bi-person-vcard me-2 text-primary"></i>Sportovní přehled</h1>

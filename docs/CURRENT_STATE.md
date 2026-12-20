@@ -2,6 +2,7 @@
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · místní Chrome a Node PASS, společné CI otevřené.
 
+- [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · [#653](https://github.com/KovoPraha/evidenceTreninku/pull/653) v main, 13/13 kontrol PASS. Vydání ověřuje vlákno měsíčního plánu. [Scénáře](verification/kis-rozpis-20261220/RESULTS.md).
 - [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov · 11 pozic, návrhy KONCEPT.
 - [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Fronta plateb může skrýt otevřený úkol. Bez změny provozu.
 

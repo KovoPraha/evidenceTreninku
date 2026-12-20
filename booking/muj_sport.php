@@ -216,6 +216,9 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+<a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
+    <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
+</a>
 <?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php';
 announcementBoardDashboard($pdo, 'child', (int)$_SESSION['sportovec_pristup_id']); ?>
     <?php

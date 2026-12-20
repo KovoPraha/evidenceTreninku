@@ -122,3 +122,5 @@ K původním 41 PR přibyly [#660](https://github.com/KovoPraha/evidenceTreninku
 ### Místní archiv a přejímka
 
 Následná kontrola dočasné kopie f2626b86 potvrdila chybějících 1 564 / 1 564 souborů, bez nových či připravených souborů. Obnova chybějících souborů z vlastního indexu bez přepisování, čistý stav PASS. Dvě historické sady místních změn (UIUX-SEC-01 a navazující záměr u #610) mají soukromé archivy včetně binárního rozdílu, úplných změněných souborů a identifikace revize. Porovnání každé uložené položky s originálem PASS. [Opakované kontroly rodinných účtů](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026) PASS. Doplňující revize auditů #660 beb8ecd5 a #663 91ae5931 a doklad #662 dfde0d5b převzaty do řezu.
+
+Po kontrole 13/13 a merge #653 převzat 0bb3c89c. Shoda jeho stromu s 83588314 PASS. Překryvy v CURRENT, předání a plánu vyřešeny se zachováním samostatných částí pro věk náhrad i měsíční plán. [Samostatné ověření hlavičky](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50696145111) nad opravenou přípravou prošlo na MariaDB 10.3. Rozhodující bude nové CI společného řezu.

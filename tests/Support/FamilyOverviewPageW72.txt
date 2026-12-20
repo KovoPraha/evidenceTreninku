@@ -280,6 +280,11 @@ foreach ($trainingRsvps as $training) {
 
     ?>
 <main class="container py-4" style="max-width:1100px">
+<?php if ($loadError === '' && $overview !== []): ?>
+<a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
+    <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
+</a>
+<?php endif; ?>
     <h1 class="h4 mb-1"><i class="bi bi-person-vcard me-2 text-primary"></i>Sportovní přehled</h1>
     <p class="text-muted">Nejdůležitější úkoly rodiny, společný program a detail každého schváleného profilu.</p>
     <?php

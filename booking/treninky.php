@@ -55,6 +55,9 @@ appUiAssets(); ?></head>
     <?php if (isset($_SESSION['sportovec_pristup_id'])): ?>
       <a class="btn btn-primary btn-sm mt-2" href="muj_sport.php#potvrzeni-treninku">Moje tréninky ze soupisek</a>
     <?php endif; ?>
+    <?php if (isset($_SESSION['sportovec_pristup_id']) || isset($_SESSION['verejny_uzivatel_id'])): ?>
+      <a class="btn btn-outline-primary btn-sm mt-2" href="mesicni_plan.php?mesic=<?= $start->format('Y-m') ?>">Měsíční plán tréninků</a>
+    <?php endif; ?>
   </div>
   <a class="btn btn-outline-primary btn-sm" href="verejny_kalendar.php">
     <i class="bi bi-calendar-plus me-1"></i>Stáhnout kalendář (.ics)

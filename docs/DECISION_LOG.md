@@ -24,6 +24,10 @@
 
 [KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Úpravu vydaného článku navázat na stabilní ID. Měnit jen vybraná místa s kontrolou verze. Soukromé rozhraní nepředává cizí koncepty, přílohy ani přístupové údaje do chatu.
 
+## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
+
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Obě statické makety používají totožný ukázkový rozpis, aby se dalo porovnat hledání podle disciplín a podle času. Vlastník zvolil obě varianty, výchozí A na počítači, B na mobilu a výběr při tisku. Rozšíření čtení určuje přímé závodní členství podle explicitního zaměření v [evidenci členů](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md). Kroužek zůstává u vlastních termínů. Dne 21. 12. po inventuře Marek schválil přímou změnu zaměření samostatných soupisek MTB, Silnice a Dráha pod Závodním týmem. Kód skupiny ani názvy samy o sobě přístup neudělují.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-06
 
 [KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Pořadí navázat na stabilní ID článku a skupinu, odděleně od verzí textu. Po ručním seřazení přidat nezařazené články na konec. Ponechat volbu návratu k nejnovějším vydáním. Změny uložit až výslovným potvrzením celé skupiny.
