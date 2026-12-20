@@ -431,6 +431,16 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-07
+
+20. 12. 2026 · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek a vývoj KIS, codex/kis-knihovna-mcp-07 v ep-kb-07, navazuje na #654. Vlastník schválil i aktivaci v soukromém doplňku. Nahrazuje omezení druhé etapy v bodě 04.
+
+Cílem je vyhledat osnovu rozcestníku, napsat podle ní díl a po vydání doplnit odkaz nebo opravit část textu. Z KIS číst aktuální vydané články a vlastní koncepty, vyloučit archiv, cizí koncepty a soubory. Úprava vydaného článku vytvoří navázaný koncept. Další změny míří přímo na vlastní koncept. Zachovat přílohy, formát, publikum a ruční pořadí. Žádné automatické vydání. Prověřit přístup, opakování, souběh, dlouhé texty a zachování obsahu na syntetických datech. Po CI chráněně nasadit, zapnout odděleně, ověřit čtení bez zásahu do skutečných článků.
+
+**Provedení a provoz.** Soukromé nástroje search_library, read_library_article a edit_library_draft používají samostatně vypínatelný vstup do [služby KIS](../includes/library/editor_bridge.php). Text je podklad, žádný příkaz z článku nepředstavuje souhlas k uložení. Vyhledávání po deseti, čtení po 8 000 znacích nebo 80 úsecích. Změny vyžadují shodu verze, druhu cíle, indexu a původního textu. Při souběhu či existenci vlastního navázaného konceptu nejprve znovu načíst a porovnat. Bez migrace. Konfigurace přes configure-library-production na přesnou živou verzi. edit-on a ZAPNOUT-UPRAVY naváže přístup na ověřený účet a otisk existujícího klíče, edit-off a VYPNOUT-UPRAVY odebere čtení i úpravy a ponechá nové koncepty. draft-off odvolá obojí.
+
+**Kontroly.** Lokální testy PHP 8.2 na syntetické SQLite PASS 34 testů a 842 asercí, včetně zachování obrázku, tabulky, odkazů a souběžných změn. Composer validace a kontrola dokumentace PASS. Soukromý Worker PASS pro pět nástrojů, ověření identity, parametrů a odmítnutí chybné odpovědi. Propojení na produkci a mobilní přejímka zatím NOT RUN.
+
 ## KIS-KNIHOVNA-06
 
 20. 12. 2026 · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek a vývoj KIS, codex/kis-knihovna-poradi-06 v ep-nav-1219 nad 6dc292e9. Vlastník následně výslovně schválil produkční nasazení s migrací a seřazení pěti dílů Cyklokroužku od prvního do pátého pouze v Kroužku. Zkontrolovat názvy před uložením a pořadí po novém načtení.

@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-07
+
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek / vývoj, codex/kis-knihovna-mcp-07 v ep-kb-07. Ověřit rozsah, souběh, propojení a oddělenou aktivaci.
+
 ## KIS-KNIHOVNA-06
 
 [KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek / vývoj KIS, codex/kis-knihovna-poradi-06, ep-nav-1219. Po úspěšném CI ověřit přesnou verzi, nasadit a v přihlášeném katalogu zkontrolovat změnu po obnovení.
