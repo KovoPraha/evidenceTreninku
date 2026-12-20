@@ -2,11 +2,11 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-07
 
-[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Vlastník schválil implementaci, vydání a aktivaci pro vydané články a pouze vlastní koncepty. Vydání článků zůstává ruční. Lokální testy přenosu a práce s články prošly, následuje CI.
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Vlastník schválil implementaci, vydání a aktivaci pro vydané články a pouze vlastní koncepty. Vydání článků zůstává ruční. Lokální testy, CI a nasazení #655 PASS. První aktivace skončila před zápisem kvůli chybějícím dočasným vstupům. Po rotaci klíče opakování i kontrola čtení PASS. Dočasné vstupy odebrány. Ověření nových nástrojů přímo z mobilního vlákna zbývá.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-06
 
-[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Vlastník požaduje ruční seřazení série v Kroužku a nezávislé pořadí pro další skupiny. Připraven editor, migrace a kontrola záloh. Lokální testy i Chrome PASS. Vlastník schválil vydání a seřazení Kroužku. První kontrola úplnosti záloh v CI selhala na rozložení řádků, opraven formát seznamu. V profilech následně započten rozdíl jedné tabulky a jedné migrace proti historickým verzím.
+[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Vlastník požaduje ruční seřazení série v Kroužku a nezávislé pořadí pro další skupiny. Připraven editor, migrace a kontrola záloh. Lokální testy i Chrome PASS. Vlastník schválil vydání a seřazení Kroužku. První kontrola úplnosti záloh v CI selhala na rozložení řádků, opraven formát seznamu. V profilech následně započten rozdíl jedné tabulky a jedné migrace proti historickým verzím. CI, vydání #654 a kontrola uloženého pořadí 1/5 až 5/5 v přihlášeném katalogu PASS.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 

@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-07
 
-[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Úpravu vydaného článku navázat na stabilní ID. Měnit jen vybraná místa s kontrolou verze. Soukromé rozhraní nepředává cizí koncepty, přílohy ani přístupové údaje do chatu.
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Úpravu vydaného článku navázat na stabilní ID. Měnit jen vybraná místa s kontrolou verze. Soukromé rozhraní nepředává cizí koncepty, přílohy ani přístupové údaje do chatu. Čtení i úpravy lze vypnout společně bez zásahu do vkládání nových konceptů. Vydání a volba publika patří jen do KIS.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-06
 

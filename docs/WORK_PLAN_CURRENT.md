@@ -2,19 +2,19 @@
 
 ## KIS-KNIHOVNA-07
 
-[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek / vývoj, codex/kis-knihovna-mcp-07 v ep-kb-07. Ověřit rozsah, souběh, propojení a oddělenou aktivaci.
+[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · K PŘEJÍMCE · Čtení produkčních článků a vlastních konceptů PASS. Úprava z mobilního vlákna NOT RUN. Marek / vývoj, codex/kis-knihovna-mcp-07 v ep-kb-07. PR #655 v main, důkazy codex/kis-knihovna-655-release v ep-nav-1219. Ověřit volání nástrojů a zápis z mobilu.
 
 ## KIS-KNIHOVNA-06
 
-[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek / vývoj KIS, codex/kis-knihovna-poradi-06, ep-nav-1219. Po úspěšném CI ověřit přesnou verzi, nasadit a v přihlášeném katalogu zkontrolovat změnu po obnovení.
+[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · OVĚŘENO · Kroužek 1/5 až 5/5 i po obnovení katalogu, mobilní přejímka otevřená. Marek / vývoj KIS, codex/kis-knihovna-poradi-06, ep-nav-1219. Doklad vydání v tematickém plánu. Zbývá uživatelská přejímka na telefonu.
 
 ## KIS-KNIHOVNA-05
 
-[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Sbalovací katalog · [ověření #652](https://github.com/KovoPraha/evidenceTreninku/pull/652). Navazuje bod 06. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Další přejímka společně s bodem 06.
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Příjem soukromých konceptů · [ověření #650](https://github.com/KovoPraha/evidenceTreninku/pull/650). Navazuje bod 07. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Další přejímka společně s bodem 07.
 
 ## KIS-KNIHOVNA-03
 
