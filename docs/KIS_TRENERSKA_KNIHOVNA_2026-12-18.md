@@ -433,6 +433,16 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-04
 
+### Druhá etapa · Přímé uložení konceptu
+
+20. 12. 2026 · CI · Vlastník potvrdil viditelnost doplňku v mobilní aplikaci a schválil implementaci, nasazení i osobní aktivaci. Marek a vývoj KIS. Větev codex/kis-knihovna-propojeni-plan v ep-nav-1219, [PR #649](https://github.com/KovoPraha/evidenceTreninku/pull/649) nad 0e554e9f. Aktuální rozhodnutí nahrazuje omezení prvního pilotu níže.
+
+Pouze výslovný pokyn k uložení hotového článku. Jediná nová operace create_library_draft. Soukromý server ověří vlastníka a odešle na pevný cíl pouze KIS 1. KIS ověří jednosměrný otisk samostatného klíče, shodu s účtem osobního importu a aktivní roli šéfredaktora a trenéra. Žádné čtení jiných článků, publikování, soubory ani úprava konceptu. Vrátit číslo konceptu a odkaz až po úspěšném zápisu. Ověřit shodné opakování, nesprávnou identitu, odvolání práv, neplatná metadata, soukromí i zachování ručního vložení. Po CI chráněné vydání, oddělená aktivace, zkouška přenosu, následně mobilní přejímka.
+
+**Kontroly před vydáním.** PASS lokální PHP 8.2, CoachLibraryTest 10 testů / 155 asercí. Příjem vyžaduje POST bez cookies a původu z prohlížeče, pouze block. Identifikátor pro opakování určí server z normalizovaného obsahu. Nevrací text. Ověřit i zápis ze soukromého doplňku po nasazení, zůstat bez přístupu ke čtení knihovny.
+
+**Provoz.** Chráněná akce configure-library-production na přesnou živou verzi. draft-on používá existující jedinečný účet importu ověřený přes KIS_LIBRARY_PILOT_LOGIN a KIS_LIBRARY_DRAFT_HASH (pouze otisk samostatného náhodného klíče). Kontrola oprávnění při každém požadavku. Pro odvolání samostatně draft-off s potvrzením VYPNOUT-KONCEPTY, bez změny ručního vkládání. Při rotaci vyměnit tajemství soukromého serveru i otisk a opakovat aktivaci. Při změně vlastníka importu nejprve odvolat strojové oprávnění.
+
 ### První etapa · Soukromá zkouška přenosu
 
 20. 12. 2026 · K OVĚŘENÍ · Marek a vývoj KIS. [PR #649](https://github.com/KovoPraha/evidenceTreninku/pull/649), codex/kis-knihovna-propojeni-plan v ep-nav-1219. Vlastník schválil vytvoření soukromého doplňku pouze pro náhled. Samostatný zdroj u poskytovatele, mimo veřejný Git KIS. Jediná akce preview_library_article přijme výslovně vybraný text a vrátí název, kapitoly, kontrolní kód a informaci, že nevznikl koncept. Bez přístupu ke KIS, databáze nebo archivace v doplňku. Ověřit soukromí, funkci na umělém vzoru a odmítnutí zápisu. Osobní zkouška na telefonu následuje společně s vlastníkem.
@@ -465,7 +475,7 @@ Větev codex/kis-knihovna-propojeni-plan v ep-nav-1219 z 0e554e9f. Vlastník zno
 **Podmínky případného zápisu.** Po úspěchu pilotu a samostatném souhlasu pouze create_library_draft. Ověřit konkrétní identitu doplňku i skutečná oprávnění vlastníka v KIS při každém požadavku. Přijmout jen hotový blok a identifikátor pro opakování. Server určí autora, žádné čtení knihovny, přepisování, publikování ani přenos diskuse. Technické přihlášení oddělit od relace v prohlížeči a umožnit jeho odvolání bez dopadu na ruční vložení. Bez identifikace způsobu přípravy u článků. Nepřidávat obsah ani tajemství do logů.
 
 **Akceptace.** Opakování shodného bloku po výpadku vrátí stejný koncept. Zamítnout cizí identitu, odebrané pověření, vypnuté propojení, přidané publikum i pokyn k vydání. Úspěch hlásit až po potvrzení KIS. Při pochybnosti o výsledku nejprve ověřit koncepty. Zkontrolovat zachování názvu, čísel, kapitol, odkazů a soukromí v editoru.
-Stav posouzení HOTOVO. Soukromá zkouška schválena a připravena výše. Zápis do KIS zůstává konceptem.
+Stav posouzení HOTOVO. Soukromá zkouška schválena a připravena výše. Původní návrh zápisu byl následně schválen v druhé etapě výše.
 
 ## KIS-KNIHOVNA-03
 

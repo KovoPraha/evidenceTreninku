@@ -2,6 +2,8 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Použít stávající soukromý doplněk a parser KIS 1. Strojový přístup svázat s konkrétním vlastníkem, nezávisle odvolat a znovu ověřit oprávnění v každé transakci. Shodný blok vrátí původní koncept. Bez čtení obsahu, přepisu, výběru publika a publikování.
+
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · První etapa je schválená. Použít dočasný náhled s kontrolním kódem a ověřit viditelné použití nástroje v chatu. Samotný kód může napodobit i běžná odpověď. Přístup jen vlastníkovi, bez klíčů KIS. Po chybě ručního výběru v mobilu nejdřív ověřit použití přímou žádostí ve stejném vlákně. Volání z Codexu funguje, příčina v mobilním klientovi zůstává otevřená.
 
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · KONCEPT. Starší větev obsahuje odlišný formulář a krátký pokyn. Při dalším vývoji vycházet z aktuálního main. O volbě hostování má rozhodnout zkouška v cílovém klientu. Připojení k produkci zůstává samostatným rozhodnutím.

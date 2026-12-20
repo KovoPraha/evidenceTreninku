@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · PILOT · Náhled z Codexu PASS. Mobil ve stávajícím vlákně doplněk nenabídl. Bez zápisu do KIS. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Vlastník schválil pouze první etapu. Následuje zkouška přímou žádostí ve stejném vlákně.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.
 
 ## KIS-KNIHOVNA-03
 
