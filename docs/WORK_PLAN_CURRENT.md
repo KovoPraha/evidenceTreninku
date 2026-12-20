@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-05
+
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
+
 ## KIS-KNIHOVNA-04
 
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.

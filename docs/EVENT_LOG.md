@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-KNIHOVNA-05
+
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Na žádost vlastníka zahájena změna katalogu na sloupce se seznamy názvů a počty bez náhledů. Implementace a lokální testy hotové, předání k revizi.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Vlastník doplněk v mobilní aplikaci již vidí. Zahájena druhá etapa včetně vydání a aktivace pouze pro dosavadního vlastníka importu. Lokální testy příjmu PASS, mobilní zápis NOT RUN.

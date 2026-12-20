@@ -62,6 +62,12 @@ function kbCopyForm(array $v, string $label): void
     echo '<form method="post">'.kbVersionFields($v, 'copy').'<button class="btn btn-outline-primary">'.kbH($label).'</button></form>';
 }
 
+function kbCatalogIcon(int $type): string
+{
+    $icon = $type === 1 ? 'book-fill' : 'person-fill';
+    return '<i class="bi bi-'.$icon.'" title="'.kbH(KB_TYPES[$type]).'" aria-hidden="true"></i>';
+}
+
 function kbIndex(array $catalog, array $actor, array $filters): void
 {
     if ($catalog === []) {
@@ -79,7 +85,13 @@ function kbIndex(array $catalog, array $actor, array $filters): void
     }
     natcasesort($tags);
     $matches = array_filter($catalog, static fn ($v) => kbMatches($v, $filters) && (empty($filters['mine']) || ($v['author'] ?? null) === (int)$actor['id']));
-    $page = max(1, min((int)ceil(count($matches) / 12), (int)($filters['page'] ?? 1)));
+    $sections = [];
+    foreach ($matches as $id => $item) {
+        $groups = !empty($item['locked']) ? ['locked'] : $item['groups'];
+        foreach ($groups as $group) {
+            $sections[$group][$id] = $item;
+        }
+    }
     $narrow = !empty($filters['sports']) || !empty($filters['ages']) || !empty($filters['tag']) || !empty($filters['form']) || !empty($filters['full']) || !empty($filters['mine']);
     ?>
     <form class="kb-box kb-search" method="get">
@@ -96,23 +108,44 @@ function kbIndex(array $catalog, array $actor, array $filters): void
             <button class="btn btn-outline-primary">Použít filtry</button></div>
         </details>
     </form>
-    <div class="kb-row kb-between"><h2><?= $narrow ? 'Dostupné v plném znění' : 'Vydané články' ?> · <?= count($matches) ?></h2><a href="?">Celý katalog</a></div>
-    <?php if (!$matches): ?><p class="kb-box">Zatím tu nejsou žádné odpovídající články. Zkuste jiný filtr nebo začněte vlastní koncept.</p><?php endif; ?>
-    <div class="kb-grid">
-    <?php foreach (array_slice($matches, ($page - 1) * 12, 12, true) as $id => $item): ?>
-        <article class="kb-box"><?= kbBadge($item['method']) ?>
-        <h3><a href="?article=<?= $id ?>"><?= kbH($item['title']) ?></a></h3>
-        <?php if (!empty($item['locked'])): ?>
-            <strong>🔒 Pouze osnova</strong><?php kbOutline($item); ?>
-        <?php else: ?>
-            <p class="kb-muted"><?= kbMeta($item) ?></p><p><?= kbH($item['intro']) ?></p>
-            <small><?= kbH($item['jmeno']) ?> · <?= date('j. n. Y', $item['modified']) ?></small>
-            <details><summary>Osnova</summary><?php kbOutline($item); ?></details>
-        <?php endif; ?></article>
-    <?php endforeach; ?></div>
-    <nav class="kb-row"><?php for ($i = 1;$i <= ceil(count($matches) / 12);$i++): ?>
-        <a class="btn <?= $page === $i ? 'btn-primary' : 'btn-outline-secondary' ?>" href="?<?= kbH(http_build_query(['page' => $i] + $filters)) ?>"><?= $i ?></a>
-    <?php endfor; ?></nav>
+    <div class="kb-row kb-between kb-catalog-heading">
+        <h2><?= $narrow ? 'Dostupné v plném znění' : 'Vydané články' ?> · <?= count($matches) ?></h2>
+        <?php if ($narrow || ($filters['q'] ?? '') !== '' || ($filters['type'] ?? '') !== ''): ?>
+            <a href="?tab=index">Celý katalog</a>
+        <?php endif; ?>
+    </div>
+    <?php if (!$matches): ?>
+        <p class="kb-box">Zatím tu nejsou žádné odpovídající články. Zkuste jiný filtr nebo začněte vlastní koncept.</p>
+    <?php else: ?>
+        <div class="kb-row kb-key">
+            <?php foreach (KB_TYPES as $type => $label): ?>
+                <span><?= kbCatalogIcon($type) ?> <?= kbH($label) ?></span>
+            <?php endforeach; ?>
+        </div>
+        <div class="kb-catalog">
+        <?php foreach (KB_GROUPS + ['locked' => 'Pouze osnova'] as $group => $label):
+            $items = $sections[$group] ?? [];
+            if (!$items) {
+                continue;
+            }
+            $count = count($items);
+            ?>
+            <details class="kb-section" open>
+                <summary>
+                    <span><?php if ($group === 'locked'): ?><i class="bi bi-lock" aria-hidden="true"></i> <?php endif; ?><?= kbH($label) ?></span>
+                    <span class="kb-count"><?= $count ?> <?= $count === 1 ? 'článek' : ($count < 5 ? 'články' : 'článků') ?></span>
+                </summary>
+                <ul>
+                    <?php foreach ($items as $id => $item): ?>
+                        <li><a href="?article=<?= (int)$id ?>"><?= kbCatalogIcon($item['method']) ?><span><?= kbH($item['title']) ?></span>
+                            <span class="visually-hidden"> (<?= KB_TYPES[$item['method']] ?><?= $group === 'locked' ? ', pouze osnova' : '' ?>)</span>
+                        </a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </details>
+        <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
     <?php
 }
 

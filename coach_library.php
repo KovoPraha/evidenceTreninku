@@ -164,7 +164,7 @@ try {
 <title>Trenérská knihovna · KIS</title>
 <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
-<link rel="stylesheet" href="assets/coach-library.css">
+<link rel="stylesheet" href="assets/coach-library.css?v=20261220">
 <script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js"></script>
 </head>
 <body class="bg-light">

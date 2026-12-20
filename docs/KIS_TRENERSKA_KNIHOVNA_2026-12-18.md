@@ -431,6 +431,16 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-05
+
+20. 12. 2026 · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek a vývoj KIS, větev codex/kis-knihovna-grid-05 v ep-nav-1219 z 9846882a. Vlastník zadal úpravu výchozího katalogu, bez změny práv, editoru, importu, databáze nebo nasazení. Nahrazuje dřívější zadání karet s náhledy.
+
+Seskupit výsledek stávajícího vyhledávání podle publika KB_GROUPS. Zobrazit názvy skupin, součty po filtraci a odkazy na články s označením typu. Zachovat nejnovější vydání nahoře. Zrušit stránkování po dvanácti, které by rozdělovalo obsah skupin. Zamčené položky držet oddělené bez nové informace o publiku. Ověřit několik skupin u jednoho článku, úplnost, filtry, zámky, ovládání klávesnicí, mobilní i široký displej.
+
+**Výsledky před předáním.** PHP 8.2, CoachLibraryTest PASS 11 testů / 178 asercí. Ověřen článek ve dvou skupinách, součty, více než 12 výsledků, skrytá metadata, zamčená osnova, filtry a prázdný výsledek. Kontrola stylu tří PHP souborů PASS.
+
+Chrome a Playwright na místním syntetickém vzorku katalogu s 15 články PASS. Tři sloupce při 1280 px, dva při 768 px a jeden při 390 i 320 px. Bez vodorovného přesahu. Kliknutí sbalilo Kroužek, Enter jej znovu otevřel. Dotaz slalom vrátil jediný článek v Kroužku. Mobilní zařízení, produkční přihlášení a vydání NOT RUN.
+
 ## KIS-KNIHOVNA-04
 
 ### Druhá etapa · Přímé uložení konceptu
