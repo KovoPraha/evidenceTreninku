@@ -34,7 +34,13 @@ state = dict(runtime=str(runtime), datadir=os.environ["EVIDENCE_PERFORMANCE_DATA
 (output / "runtime.json").write_text(json.dumps(state))
 routes = ["sportovec_treninky.php", "moje_treninky.php", "sprava_treninku.php", "ajax_sportovec_treninky.php", "includes/athlete_profile_read.php", "hlavicka.php"]
 originals = {p: (root / p).read_bytes() for p in routes}
-baselines = {p: subprocess.check_output(["git", "show", base + ":" + p], cwd=root) for p in routes}
+# Compare only the script packaging. A historic page could reverse newer
+# training and widget changes in the "before" variant. Read tracked sources
+# independently of the working directory to catch any fixture drift.
+baselines = {
+    p: subprocess.check_output(["git", "show", (base if p == "hlavicka.php" else "HEAD") + ":" + p], cwd=root)
+    for p in routes
+}
 metadata=json.loads((root/"tests/Support/SharedHeaderScriptReference.json").read_text())
 assert base==metadata["baseline_sha"]
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()

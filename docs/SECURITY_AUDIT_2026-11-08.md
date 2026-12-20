@@ -136,7 +136,7 @@ provozní přejímka NOT RUN. Lokální kopie odpovídá obsahu předání.
 
 ## UIUX-SEC-01
 
-21. 12. 2026 · Marek / vývoj KIS. Na větvi úklidu převzít dva rozpracované body z `codex/uiux-security-audit-20261201`. Příjemce oznámení vložit jako text, ID ověřit. U push zobrazit úspěch až po potvrzení. Ověřit se syntetickými daty včetně zamítnutí serverem. Úplná přejímka zařízení otevřená. [Koordinace](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02).
+21. 12. 2026 · Marek / vývoj KIS. Na větvi úklidu převzít dva rozpracované body z `codex/uiux-security-audit-20261201`. Příjemce oznámení vložit jako text, ID ověřit. U push zobrazit úspěch až po potvrzení. Ověřit se syntetickými daty včetně zamítnutí serverem. Výběr příjemců a 12 testů hlavičky v Node PASS. Úplná přejímka zařízení otevřená. [Koordinace](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02).
 
 ### Odložený audit P15
 

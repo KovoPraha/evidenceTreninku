@@ -1,10 +1,10 @@
 # Aktuální session handoff
-[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · Převzetí historických dokladů. KIS-VAZBY-01 a UIUX-SEC-01 k ověření.
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 v CI.
 Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE](CURRENT_STATE.md).
 ## Nejbližší přejímky
 [Knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · vyzkoušet přenos a editaci na telefonu, zachovat soukromé koncepty a omezený přístup.
 [Správa a pozice](KIS_ADMIN_UX_2026-12-13.md) · projít oprávnění a návraty se skutečnými rolemi. [Widgety](TESTER_KIS_WIDGETY_2026-12-12.md) projít na fyzických telefonech.
-[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [#659](https://github.com/KovoPraha/evidenceTreninku/pull/659) sloučen. Převzít doklad a mobilní přejímku z vlákna knihovny.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Přímé uložení s obrázky. Lokální přenos PASS, dostupnost příkazu a souborů z mobilního vlákna ověřit s vlastníkem.
 KIS-NASTENKA-01 · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 KIS-MULTI-SUBJECT-01 · [Vydání 0ec0bd02](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) zachováno v d13bad8e. Ověřeno 7 tabulek, checksum a ochrana přístupu. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny.
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Ke kontrole jsou připravené čtecí produkční scénáře a zápisové scénáře pro izolovaná data. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).

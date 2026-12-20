@@ -110,3 +110,7 @@ U archivace zachováváme historii i zdrojové větve. Rozhoduje obsah a identif
 ### Kontroly před předáním
 
 Windows, PHP 8.2.12. PASS Composer validate strict, 37 cílených testů / 345 tvrzení pro rodinné účasti, náhrady a kolize účtů. PASS porovnání zdrojů FamilyAssetsSourceContract, kontrola integrity hlavičky v Pythonu s UTF-8 a všech 12 zkoušek SharedHeaderScriptSmoke včetně odmítnutí registrace a odhlášení. PASS kontrola dokumentace po doplnění dvou rozhodnutí, git diff --check. #659 převzat po merge. Úplná sada v Linuxu, vydání tohoto řezu a lidské UAT v této fázi NOT RUN.
+
+[PR #661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · první CI na e8fa8f43. [Měření hlavičky](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50695470267) FAIL na obou MariaDB před HTTP porovnáním. Historická stránka sportovec_treninky.php před #607 a #614 se lišila od dnešní. Oprava načítá původní hlavičku a pro obě varianty aktuální ostatní stránky, ověřené proti HEAD. Limity a kontroly shody zachovány. Místní test příjemců s duplicitním ID a doslovným názvem PASS.
+
+[Doklad #662](https://github.com/KovoPraha/evidenceTreninku/pull/662) doplněn po vydání #659. Revize 45006983 je obsažena v dokladu #656. Místní M1 4dead0a4 a M2 81c6a0aa mají shodné aplikační i testovací soubory s main. Starší e06f89a2 zachycuje [neúspěšný audit závislosti](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47392903206) u #581, změny identity převzala #590. Starší prototypy a místní diagnostické skripty nepatří do nasazení.

@@ -31,11 +31,11 @@ prefix += "\n    // Treat the DOM data block as data, with same-origin root path
 # UIUX-SEC-01 changes only the push handler. Freeze it independently and
 # compare the remaining script byte-for-byte against the historical source.
 legacy = prefix + expected + '\n})();\n'
-start = legacy.index('    navigator.serviceWorker.register(staffHeaderContext.serviceWorkerUrl')
+push_start = legacy.index('    navigator.serviceWorker.register(staffHeaderContext.serviceWorkerUrl')
 boundary = '// ── Globální vyhledávání'
-assert asset[:start] == legacy[:start]
+assert asset[:push_start] == legacy[:push_start]
 assert asset[asset.index(boundary):] == legacy[legacy.index(boundary):]
-assert hashlib.sha256(asset[start:asset.index(boundary)].encode()).hexdigest() == '53f92ddf3eb4b4af31d4f78b1ab520c857a1a7a5b67fe6be9ea39cd5f8aa9f7c'
+assert hashlib.sha256(asset[push_start:asset.index(boundary)].encode()).hexdigest() == '53f92ddf3eb4b4af31d4f78b1ab520c857a1a7a5b67fe6be9ea39cd5f8aa9f7c'
 assert hashlib.sha256(asset.encode()).hexdigest() == metadata['asset_sha256']
 region = header.split('<?= json_encode([\n',1)[1].split('\n], JSON_HEX_TAG',1)[0]
 values = dict(re.findall(r"^    '(\w+)' => (.*),$", region, re.M))
