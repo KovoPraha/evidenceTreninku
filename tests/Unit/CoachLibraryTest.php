@@ -570,6 +570,103 @@ final class CoachLibraryTest extends TestCase
         self::assertStringNotContainsString($key, implode('', $db->query('SELECT details FROM kb_audit')->fetchAll(PDO::FETCH_COLUMN)));
     }
 
+    public function testIllustratedEnvelopeHasNoBrowserAuthorityOrExtraFields(): void
+    {
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        $server = ['REQUEST_METHOD' => 'POST','HTTP_X_KIS_DRAFT_KEY' => $key];
+        $q = ['intake' => 'illustrated'];
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        self::assertFalse(kbBridgeAllowed($server, $q, []));
+        putenv('KIS_LIBRARY_EDIT_AUTH='.$auth);
+        self::assertTrue(kbBridgeAllowed($server, $q, []));
+        self::assertFalse(kbBridgeAllowed($server, $q, ['session' => 'x']));
+        self::assertFalse(kbBridgeAllowed($server + ['HTTP_ORIGIN' => 'https://example.invalid'], $q, []));
+        self::assertFalse(kbBridgeAllowed($server, $q + ['publish' => '1'], []));
+        $post = ['block' => "text\r\nline",'captions' => '["A","B"]'];
+        foreach ([[0 => 20],[1 => 10,2 => 10]] as $sizes) {
+            $files = ['pictures' => ['size' => $sizes,'error' => array_fill_keys(array_keys($sizes), 0)]];
+            self::assertSame(["text\nline",['A','B'],$files['pictures']], kbIllustratedFields($post, $files));
+            $this->denied(fn () => kbIllustratedFields($post + ['owner' => '3'], $files));
+            $this->denied(fn () => kbIllustratedFields($post, $files + ['other' => []]));
+        }
+        foreach ([[1 => 10],[1 => 1,3 => 2],[0 => 1,1 => 1],[1 => PRIVATE_STORAGE_MAX_BATCH_BYTES,2 => 1]] as $bad) {
+            $this->denied(fn () => kbIllustratedFields($post, ['pictures' => ['size' => $bad,'error' => array_fill_keys(array_keys($bad), 0)]]));
+        }
+    }
+
+    public function testIllustratedDraftIsCompletePrivateAtomicAndRetrySafe(): void
+    {
+        $db = $this->db;
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        putenv('KIS_LIBRARY_EDIT_AUTH='.$auth);
+        $root = sys_get_temp_dir().DIRECTORY_SEPARATOR.'kb09-'.bin2hex(random_bytes(8));
+        $old = getenv('APP_PRIVATE_STORAGE_ROOT');
+        putenv('APP_PRIVATE_STORAGE_ROOT='.$root);
+        $block = KB_INPUT_EXAMPLE."\nPrvní\n[OBRÁZEK 1]\nDruhý\n**[OBRÁZEK 2]**";
+        $pics = [];
+        foreach ([40,72] as $width) {
+            ob_start();
+            imagepng(imagecreatetruecolor($width, 12));
+            $pics[count($pics) + 1] = (string)ob_get_clean();
+        }
+        $labels = ['Čára A','Čára B'];
+        $save = static fn ($source, $images) => kbImportIllustrated($db, $key, $source, $labels, $images);
+        $dir = dirname(kbPath(str_repeat('b', 32)));
+        $disk = static fn () => glob($dir.DIRECTORY_SEPARATOR.'*') ?: [];
+        try {
+            $this->denied(fn () => kbImportIllustrated($db, 'bad', $block, $labels, $pics));
+            $this->denied(fn () => $save(str_replace('OBRÁZEK 1', 'OBRÁZEK 3', $block), $pics));
+            $this->denied(fn () => $save(KB_INPUT_EXAMPLE, $pics));
+            $this->denied(fn () => $save($block, [1 => $pics[1]]));
+            $this->denied(fn () => $save($block, [1 => $pics[1],2 => 'bogus']));
+            $this->denied(fn () => $save($block, $pics + [3 => $pics[1]]));
+            $this->denied(fn () => kbImportIllustrated($db, $key, $block, ['A','<img>'], $pics));
+            self::assertSame([], $disk());
+            self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM kb_versions')->fetchColumn());
+            $result = $save($block, $pics);
+            $id = $result['draft_id'];
+            self::assertTrue($result['created']);
+            self::assertFalse($result['published']);
+            self::assertSame(2, $result['image_count']);
+            self::assertSame([], $result['missing_pictures']);
+            $v = kbVersion($db, $id);
+            self::assertSame(3, $v['owner']);
+            self::assertEmpty($v['groups']);
+            self::assertEmpty($v['published']);
+            self::assertSame($labels, array_column($v['files'], 'alt'));
+            self::assertSame([40,72], array_map(static fn ($k) => getimagesize(kbPath($k))[0], $v['images']));
+            self::assertSame(2, substr_count($v['body'], '?version='.$id.'&amp;file='));
+            $original = $disk();
+            self::assertCount(2, $original);
+            self::assertSame(array_replace($result, ['created' => false]), $save($block, $pics));
+            self::assertSame($original, $disk());
+            self::assertSame($v, kbVersion($db, $id));
+            $db->exec("CREATE TRIGGER fail_kb BEFORE INSERT ON kb_audit BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+            try {
+                $save($block."\nJiný článek", $pics);
+                self::fail('Expected database failure');
+            } catch (\PDOException $e) {
+                self::assertStringContainsString('fixture', $e->getMessage());
+            }
+            self::assertSame($original, $disk());
+            self::assertSame(1, (int)$db->query('SELECT COUNT(*) FROM kb_versions')->fetchColumn());
+            $db->exec('DROP TRIGGER fail_kb');
+            self::assertNotSame($id, $save($block, [1 => $pics[2],2 => $pics[1]])['draft_id']);
+        } finally {
+            foreach ($disk() as $file) {
+                unlink($file);
+            }
+            @rmdir($dir);
+            @rmdir($root);
+            putenv($old === false ? 'APP_PRIVATE_STORAGE_ROOT' : 'APP_PRIVATE_STORAGE_ROOT='.$old);
+        }
+    }
+
     public function testPictureMarkersBlockPublishingUntilResolvedAndRejectAmbiguousInput(): void
     {
         $p = kbInputPayload(KB_INPUT_EXAMPLE."\n**[OBRÁZEK 1]**\n[obrazek 2]");

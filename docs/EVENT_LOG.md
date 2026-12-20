@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS.
+
+## 20. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Ověřen současný textový vstup, dokumentace OpenAI a možnost využít zpracování obrázků z editoru. Místní simulace čtyř variant PASS, bez nasazení nebo změny oprávnění.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci. [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) otevřen, po první kontrole délky řádku rozdělen pokyn k obrázkům. Bez nasazení.

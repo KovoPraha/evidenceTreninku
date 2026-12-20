@@ -46,3 +46,5 @@ Původní implementace bez migrace, změny dat, nových přepínačů a provozn�
 ## Ověření před vydáním 21. 12. 2026
 
 [Inventura pouze pro čtení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) PASS. Aktivní soupisky před změnou zahrnují 7 závodních, 34 kroužků, 5 ostatních a 3 nezařazené. Vlastník následně potvrdil změnu všech tří v rozsahu schváleném v plánu. Žádné skutečné mapy ID, údaje osob ani přihlašovací údaje nejsou součástí výstupu.
+
+Před integrací ověřeno 43 cílených testů / 361 tvrzení včetně obou profilů, správnosti výpisu a odmítnutí jiných soupisek. Test kolize třetí soupisky na SQLite ověřil vrácení předchozích změn i auditních událostí. Úspěšná změna vytvořila právě tři záznamy, opakování nezměnilo nic. Po nasazení zkontrolovat také počty napojených tréninků v aktuálním a příštím měsíci.

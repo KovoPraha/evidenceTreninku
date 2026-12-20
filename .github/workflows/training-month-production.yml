@@ -84,4 +84,5 @@ jobs:
             production_retry run_check
           else
             run_check
-          fi
+          fi | tee /tmp/calendar-result.json
+          jq -e --arg sha "$GITHUB_SHA" '.ok == true and .sha == $sha and .competitive_check.denied == 1 and .circle_check.denied == 3' /tmp/calendar-result.json >/dev/null

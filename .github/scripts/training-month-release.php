@@ -62,6 +62,13 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
         throw new RuntimeException('Insufficient coverage.');
     }
     $result = ['competitive' => count($race), 'circle' => count($circles)];
+    $coverage = $pdo->prepare("SELECT COUNT(DISTINCT p.id) FROM planovane_treninky p
+        JOIN training_roster_links l ON l.plan_id=p.id
+        WHERE p.datum BETWEEN ? AND ? AND p.stav IN ('planovany','evidovany','zruseny')");
+    foreach ([$month, $month->modify('+1 month')] as $period) {
+        $coverage->execute([$period->format('Y-m-d'), $period->format('Y-m-t')]);
+        $result['linked'][$period->format('Y-m')] = (int)$coverage->fetchColumn();
+    }
     // Choose a current member of just one roster for an independent, exact visibility comparison.
     $sample = $pdo->prepare("SELECT m.sportovec_id, MIN(m.team_id) AS team, MAX(a.id) AS child, MAX(r.account_id) AS family
         FROM club_roster_members m JOIN club_teams t ON t.id=m.team_id
@@ -120,6 +127,12 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
                     trainingMonthRead($pdo, $person, $month, $now, (string)$other);
                 }
             }
+            $next = $month->modify('+1 month');
+            $nextPlan = trainingMonthRead($pdo, $person, $next, $now, 'moje');
+            $nextCount = $nextPlan['count'];
+            if ($racer && isset($nextPlan['options']['tym'])) {
+                $nextCount = trainingMonthRead($pdo, $person, $next, $now, 'tym')['count'];
+            }
             $replies = 0;
             $shared = 0;
             foreach ($plan['days'] as $date => $entry) {
@@ -147,7 +160,7 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
             }
             if ($best === null || ($profiles && (!$best['profile'] || $plan['count'] > $best['events']))) {
                 $best = ['profile' => (bool)$profiles, 'child' => (bool)$child, 'family' => (bool)$family,
-                    'events' => $plan['count'], 'shared' => $shared, 'own' => $mine['count'], 'denied' => $racer ? 1 : 3];
+                    'events' => $plan['count'], 'next_month' => $nextCount, 'shared' => $shared, 'own' => $mine['count'], 'denied' => $racer ? 1 : 3];
             }
             if ($profiles && $mine['count'] && (!$racer || $shared)) {
                 break;
