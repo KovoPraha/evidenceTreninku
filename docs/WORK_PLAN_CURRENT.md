@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · PILOT · Soukromý doplněk nasazen a nainstalován. Mobilní zkouška NOT RUN, bez zápisu do KIS. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Vlastník schválil pouze první etapu. Následuje zkouška v existujícím vlákně na telefonu.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · PILOT · Náhled z Codexu PASS. Mobil ve stávajícím vlákně doplněk nenabídl. Bez zápisu do KIS. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Vlastník schválil pouze první etapu. Následuje zkouška přímou žádostí ve stejném vlákně.
 
 ## KIS-KNIHOVNA-03
 
