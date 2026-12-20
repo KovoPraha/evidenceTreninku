@@ -80,7 +80,7 @@ try {
 $ym = $month->format('Y-m');
 $label = mb_convert_case(uiFormatMonthName($month), MB_CASE_TITLE, 'UTF-8');
 $params = ['profil' => $person, 'mesic' => $ym, 'soupiska' => $scope, 'pohled' => $view];
-$url = static fn(array $changes): string => '?' . publicShellH(http_build_query($changes + $params));
+$url = static fn (array $changes): string => '?' . publicShellH(http_build_query($changes + $params));
 $rsvp = $back . '?mesic=' . $ym . '#training-rsvp-';
 ?>
 <div class="tm-screen tm-bar">

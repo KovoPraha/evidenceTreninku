@@ -125,7 +125,8 @@ function trainingMonthRead(PDO $pdo, int $person, DateTimeImmutable $month, Date
             'venue' => (string)$row['venue'], 'coaches' => (string)$row['coaches'],
             'cancelled' => $row['stav'] === 'zruseny',
             'upcoming' => $row['stav'] === 'planovany' && new DateTimeImmutable(
-                $key . ' ' . ($row['cas_od'] ?: '23:59:59'), $now->getTimezone()
+                $key . ' ' . ($row['cas_od'] ?: '23:59:59'),
+                $now->getTimezone()
             ) > $now,
         ];
         ++$count;

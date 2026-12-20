@@ -134,7 +134,6 @@
     .tm-page > nav, .tm-page > footer, .tm-screen, .tm-agenda, .tm-plan .tm-matrix,
     .tm-event small, .tm-event .tm-reply, .tm-compact { display: none !important; }
     .tm-plan[data-print="a"] .tm-matrix { display: block !important; }
-    .tm-matrix .tm-titled .tm-event:not(.tm-cancelled) .tm-name { display: none; }
     .tm-print { display: flex; align-items: flex-start; gap: 4mm; }
     .tm-heading { align-items: center; margin-bottom: 3mm; font-size: 11pt; }
     .tm-heading strong { font-size: 14pt; }

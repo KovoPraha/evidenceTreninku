@@ -19,7 +19,7 @@ function trainingMonthEvent(array $event, string $rsvp, string $suffix): void
 {
     $canReply = $event['own'] && $event['upcoming'];
     $class = 'tm-event tm-' . $event['category'] . ($event['cancelled'] ? ' tm-cancelled' : '');
-    $details = implode(' · ', array_filter([$event['venue'], $event['coaches']], 'strlen'));
+    $details = implode(' · ', array_filter([$event['venue'], $event['coaches']], static fn ($value): bool => $value !== ''));
     $title = $event['name'];
     if ($event['cancelled']) {
         $title = 'Zrušeno · ' . $title;
@@ -109,7 +109,7 @@ function trainingMonthAgenda(array $plan, DateTimeImmutable $now, string $rsvp, 
 /** Balance by printed rows, never split a date between the left and right tables. */
 function trainingMonthPaper(array $days): void
 {
-    $rows = array_map(static fn(array $day): int => max(1, count($day['events'])), $days);
+    $rows = array_map(static fn (array $day): int => max(1, count($day['events'])), $days);
     $half = array_sum($rows) / 2;
     $split = 0;
     $total = 0;

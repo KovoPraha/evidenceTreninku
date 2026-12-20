@@ -34,6 +34,7 @@ Větev `codex/kis-athlete-month-20261220` v [PR #653](https://github.com/KovoPra
 | Anonymní vstupy | PASS `php tests/Support/AnonymousSweep.php`, 279 chráněných, 38 veřejných, 2 CLI, 0 chyb. |
 | Lokální Playwright / Chromium | PASS na syntetickém rodinném účtu, stránka renderovaná PHP CLI proti SQLite s lokálně dodanou identitou a zachovanou kontrolou verze účtu. Počítač 1440 px, telefony 320 a 390 px, výchozí A/B, přepnutí, posun měsíce, detail dne, změna dítěte, zamítnutí cizího týmového tisku. |
 | Tisk do PDF | První A přesáhl stránku. Po přesunu názvů do záhlaví A i B PASS pro vzorek 31 dní a 43 položek. Oba výstupy mají jednu stránku 841,92 × 594,96 bodu. |
+| Kvalita a předání | `git diff --check` a `php tools/check-current-docs.php` PASS. První kontrola PHPStan našla návrat čísla ve filtru popisku. Nahrazeno explicitní podmínkou pro neprázdný text, upraveno formátování. Kompletní kontroly na [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). |
 | Produkce a přejímka | NOT RUN. Samostatně vyzkoušet skutečný závodní a kroužkový profil, pro oba ještě rodiče, aktuální klasifikaci soupisek, fyzický telefon a papírovou A4. |
 
 Bez migrace, změny dat, nových přepínačů a provozního vydání.
