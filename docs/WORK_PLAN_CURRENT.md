@@ -2,7 +2,7 @@
 
 ## KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · KONCEPT · Marek / vývoj KIS, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. Analýza měsíce, viditelnosti soupisek a tisku navazuje na KIS-ROSTER-CALENDAR-01. Výsledky připraveny k revizi. Vymezit náhled závodních soupisek a formát tisku. Bez implementace.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · KONCEPT · Marek / vývoj KIS, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. Analýza měsíce, viditelnosti soupisek a tisku navazuje na KIS-ROSTER-CALENDAR-01. Výsledky předány přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Vymezit náhled závodních soupisek a formát tisku. Bez implementace.
 
 ## KIS-KNIHOVNA-05
 

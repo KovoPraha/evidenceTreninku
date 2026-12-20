@@ -9,7 +9,7 @@ Větev `codex/kis-athlete-month-20261220`, worktree `kis-athlete-month-20261220`
 Cílem je rychlý vstup po přihlášení, měsíční rozpis vlastní soupisky, výběr povolených dalších
 soupisek a tisk. Navazuje na KIS-ROSTER-CALENDAR-01 a TRAINING-PLAN-COACHES-01.
 Porovnat osobní a veřejné cesty s lednovým vzorem, zjistit rozsah dat, oddělit čtení od účasti.
-Výstupem budou ověřené odkazy, varianty pro závodní tým a kroužky, návrh a podmínky přejímky.
+Analýza hotová, větev odeslána na GitHub, [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) k revizi. Mimo main.
 
 ### Co sportovec najde dnes
 

@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN. Dokumentace odeslána přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653).
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
