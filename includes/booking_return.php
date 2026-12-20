@@ -13,7 +13,7 @@ function bookingReturnDestination(mixed $value, string $fallback = ''): string
         return $fallback;
     }
     $pages = ['produkt.php', 'eshop.php', 'moje_osoby.php', 'registrace_sportovce.php',
-        'sportovni_prehled.php', 'widgety.php', 'oznameni.php', 'muj_sport.php', 'moje_programy.php', 'moje_objednavky.php', 'objednavka.php',
+        'sportovni_prehled.php', 'widgety.php', 'oznameni.php', 'mesicni_plan.php', 'muj_sport.php', 'moje_programy.php', 'moje_objednavky.php', 'objednavka.php',
         'moje_rezervace.php', 'verejny_profil.php', 'kalendar.php', 'klubovy_kalendar.php',
         'krouzky.php', 'cyklisticke_krouzky.php', 'velodrom.php', 'rezervovat.php',
         'nahrady.php', 'treninky.php', 'mesicni_clenstvi.php'];
@@ -58,5 +58,5 @@ function bookingAthleteDestination(mixed $value): string
 {
     $destination = bookingReturnDestination($value);
     $path = parse_url($destination, PHP_URL_PATH);
-    return in_array($path, ['muj_sport.php', 'widgety.php', 'oznameni.php'], true) ? $destination : 'muj_sport.php';
+    return in_array($path, ['muj_sport.php', 'widgety.php', 'oznameni.php', 'mesicni_plan.php'], true) ? $destination : 'muj_sport.php';
 }
