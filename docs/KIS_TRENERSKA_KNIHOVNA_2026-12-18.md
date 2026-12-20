@@ -433,6 +433,17 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-04
 
+### První etapa · Soukromá zkouška přenosu
+
+20. 12. 2026 · K OVĚŘENÍ · Marek a vývoj KIS. [PR #649](https://github.com/KovoPraha/evidenceTreninku/pull/649), codex/kis-knihovna-propojeni-plan v ep-nav-1219. Vlastník schválil vytvoření soukromého doplňku pouze pro náhled. Samostatný zdroj u poskytovatele, mimo veřejný Git KIS. Jediná akce preview_library_article přijme výslovně vybraný text a vrátí název, kapitoly, kontrolní kód a informaci, že nevznikl koncept. Bez přístupu ke KIS, databáze nebo archivace v doplňku. Ověřit soukromí, funkci na umělém vzoru a odmítnutí zápisu. Osobní zkouška na telefonu následuje společně s vlastníkem.
+
+**Výsledek první etapy 20. 12. 2026** · Soukromá verze 1 je uložená a nasazená v ChatGPT Sites. V KIS se mění pouze dokumentace ve větvi návrhu PR #649. Bez změny produkce KIS, oprávnění nebo mobilního importu.
+
+- PASS lokálně v soukromém zdroji pro node scripts/test.mjs, build a validaci artefaktu. Zkouška ověřila jediný nástroj, český název a dvě kapitoly, počet odkazů, nový kód při opakování, ukázku KIS 1 s podkapitolou a odmítnutí chybějící identity, chybných dat, příliš velkého vstupu, dodatečných polí a akce pro zápis.
+- PASS pro nasazení s MCP. Přístup jen pro účet vlastníka, bez skupin, dalších editorů a externích návštěvníků. Anonymní požadavek na výpis nástrojů vrací HTTP 401. Provozní záznamy potvrdily dva POST na /mcp s HTTP 200 při registraci. Správce doplňků potvrdil instalaci. To samo nedokládá volání náhledu z chatu.
+- NOT RUN pro použití z existujícího vlákna na telefonu i z webového chatu. Aktivní relace vývoje dosud nový nástroj nenabídla. Vlastník zkusí ve stávajícím vlákně vybrat soukromý doplněk a odeslat zkopírovanou ukázku z jeho úvodní stránky. Ověřit skutečnou aktivitu nástroje v chatu, kód TK- s osmi znaky, název Zatáčka na dráze a kapitoly Příprava a Průběh. Samotná textová odpověď nestačí. Při potížích porovnat stejné vlákno na webu a nové vlákno v telefonu. Zaznamenat výsledek bez obsahu konverzace, soukromých adres či identifikátorů.
+- Text zpracovává doplněk v paměti. Historie chatu se řídí pravidly ChatGPT. Přenos do KIS vyžaduje samostatné rozhodnutí po zkoušce.
+
 ### KONCEPT · Osobní propojení pro nový koncept z vlákna
 
 20. 12. 2026 · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-04) · Marek a vývoj KIS.
@@ -447,12 +458,12 @@ Větev codex/kis-knihovna-propojeni-plan v ep-nav-1219 z 0e554e9f. Vlastník zno
 - [Vlastní externí server](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) má zdokumentované připojení na webu pro Business, Enterprise a Edu. Původní návrh potřebuje oddělené HTTPS a OAuth. [Nástroje pro zápis](https://developers.openai.com/api/docs/guides/custom-mcp-server) mohou fungovat bez funkce vyhledávání a čtení.
 - [Osobní doplněk hostovaný v Sites](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites) je kandidát na jednodušší pilot bez samostatného provozu Pythonu. [Dostupnost doplňků](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) se liší podle aplikace a oprávnění. Přítomnost nástrojů Sites v prostředí neověřuje použití v konkrétní mobilní konverzaci.
 
-**Doporučená zkouška bez propojení s KIS.** Jen po odsouhlasení připravit soukromý doplněk s jedinou kontrolní akcí. Vstupem bude krátký smyšlený článek s dvěma kapitolami, diakritikou, tréninkovou dávkou a odkazem. Výstupem bude název, kapitoly a výslovná informace, že se nic neuložilo. Žádné klíče, volání KIS ani ukládání textu v doplňku. Vyzkoušet nejprve existující vlákno v telefonu, poté web a pro porovnání nové vlákno. Pokud konkrétní klient akci neumí, zachovat dosavadní ruční vložení.
+**Rozsah schválené zkoušky bez propojení s KIS.** Soukromý doplněk s jedinou kontrolní akcí. Vstupem bude krátký smyšlený článek s dvěma kapitolami, diakritikou, tréninkovou dávkou a odkazem. Výstupem bude název, kapitoly a výslovná informace, že se nic neuložilo. Žádné klíče, volání KIS ani ukládání textu v doplňku. Vyzkoušet nejprve existující vlákno v telefonu, poté web a pro porovnání nové vlákno. Pokud konkrétní klient akci neumí, zachovat dosavadní ruční vložení.
 
 **Podmínky případného zápisu.** Po úspěchu pilotu a samostatném souhlasu pouze create_library_draft. Ověřit konkrétní identitu doplňku i skutečná oprávnění vlastníka v KIS při každém požadavku. Přijmout jen hotový blok a identifikátor pro opakování. Server určí autora, žádné čtení knihovny, přepisování, publikování ani přenos diskuse. Technické přihlášení oddělit od relace v prohlížeči a umožnit jeho odvolání bez dopadu na ruční vložení. Bez identifikace způsobu přípravy u článků. Nepřidávat obsah ani tajemství do logů.
 
 **Akceptace.** Opakování shodného bloku po výpadku vrátí stejný koncept. Zamítnout cizí identitu, odebrané pověření, vypnuté propojení, přidané publikum i pokyn k vydání. Úspěch hlásit až po potvrzení KIS. Při pochybnosti o výsledku nejprve ověřit koncepty. Zkontrolovat zachování názvu, čísel, kapitol, odkazů a soukromí v editoru.
-Stav posouzení HOTOVO. Pilot na telefonu a webu, přímý zápis, vydání a aktivace NOT RUN. Následuje rozhodnutí vlastníka o soukromé zkoušce.
+Stav posouzení HOTOVO. Soukromá zkouška schválena a připravena výše. Zápis do KIS zůstává konceptem.
 
 ## KIS-KNIHOVNA-03
 
