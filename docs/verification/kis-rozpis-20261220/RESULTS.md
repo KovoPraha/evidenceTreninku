@@ -41,4 +41,8 @@ Větev `codex/kis-athlete-month-20261220` v [PR #653](https://github.com/KovoPra
 | CI před synchronizací s #655 | [7295ef9a](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50647934280) PASS, 13 kontrol v PR, hlavní sada 2 691 testů a 64 433 tvrzení. Rodinná stránka prošla na MariaDB 10.3 i 11.4. Nové výsledky po synchronizaci patří k poslední revizi PR #653. |
 | Produkce a přejímka | NOT RUN. Samostatně vyzkoušet skutečný závodní a kroužkový profil, pro oba ještě rodiče, aktuální klasifikaci soupisek, fyzický telefon a papírovou A4. |
 
-Bez migrace, změny dat, nových přepínačů a provozního vydání.
+Původní implementace bez migrace, změny dat, nových přepínačů a provozního vydání.
+
+## Ověření před vydáním 21. 12. 2026
+
+[Inventura pouze pro čtení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) PASS. Aktivní soupisky před změnou zahrnují 7 závodních, 34 kroužků, 5 ostatních a 3 nezařazené. Vlastník následně potvrdil změnu všech tří v rozsahu schváleném v plánu. Žádné skutečné mapy ID, údaje osob ani přihlašovací údaje nejsou součástí výstupu.

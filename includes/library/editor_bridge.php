@@ -112,7 +112,7 @@ function kbEditorRead(array $v, array $parts, string $token, int $offset): array
             break;
         }
     }
-    return kbEditorReference($v) + ['token' => $token,'intro' => $v['intro'],'tags' => $v['tags'],'parts' => $page,'next_offset' => $next,
+    return kbEditorReference($v) + kbPictureSummary($v) + ['token' => $token,'intro' => $v['intro'],'tags' => $v['tags'],'parts' => $page,'next_offset' => $next,
         'stale' => !$v['published'] && $v['base_revision'] !== $v['article_revision']];
 }
 
@@ -190,7 +190,7 @@ function kbEditorModify(PDO $db, int $owner, array $v, array $chunks, array $par
         kbCheck($changed->rowCount() === 1, KB_STALE);
     }
     kbAudit($db, $owner, 'draft_edit', $id, ['article' => $v['article'],'source' => $v['id'],'revision' => $v['revision']]);
-    return ['draft_id' => $id,'article_id' => $v['article'],'published' => false];
+    return ['draft_id' => $id,'article_id' => $v['article'],'published' => false] + kbPictureSummary($payload);
 }
 
 function kbEditorRequest(PDO $db, #[SensitiveParameter] string $key, #[SensitiveParameter] array $input): array

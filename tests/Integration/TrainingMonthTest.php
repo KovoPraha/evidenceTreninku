@@ -70,6 +70,51 @@ INSERT INTO account_person_roles VALUES (50,11,'guardian','approved','2020-01-01
 SQL);
     }
 
+    public function testReleaseProbeUsesBothAuthorizedProfilesWithoutChangingMembership(): void
+    {
+        require_once dirname(__DIR__, 2) . '/.github/scripts/training-month-release.php';
+        $report = \monthReleaseProbe($this->db, $this->now);
+        self::assertSame(2, $report['competitive']);
+        self::assertTrue($report['competitive_check']['child']);
+        self::assertSame(1, $report['competitive_check']['shared']);
+        self::assertTrue($report['circle_check']['family']);
+        self::assertSame(3, $report['circle_check']['denied']);
+        self::assertSame(0, $report['circle_check']['shared']);
+    }
+
+    public function testClassificationIsAtomicScopedAuditedAndIdempotent(): void
+    {
+        require_once dirname(__DIR__, 2) . '/.github/scripts/training-month-release.php';
+        $this->db->exec(<<<'SQL'
+ALTER TABLE club_teams ADD COLUMN code TEXT;
+ALTER TABLE club_teams ADD COLUMN standing_code TEXT;
+ALTER TABLE treneri ADD COLUMN aktivni INTEGER;
+INSERT INTO treneri VALUES (9,'Převod evidence členů',0);
+CREATE TABLE member_evidence_cutover_runs (actor_trainer_id INTEGER, created_at TEXT);
+INSERT INTO member_evidence_cutover_runs VALUES (9,'2026-11-02');
+CREATE TABLE club_roster_structure_events (
+    subject_type TEXT,subject_id INTEGER,actor_trainer_id INTEGER,action TEXT,reason TEXT,before_json TEXT,after_json TEXT
+);
+INSERT INTO club_teams VALUES
+(21,'MTB','roster','unclassified','active','CLEN-ZAVODNI-MTB','CLEN-ZAVODNI-MTB'),
+(22,'Silnice','roster','unclassified','active','CLEN-ZAVODNI-SILNICE','CLEN-ZAVODNI-SILNICE'),
+(23,'Dráha','roster','circle','active','CLEN-ZAVODNI-DRAHA','CLEN-ZAVODNI-DRAHA');
+SQL);
+        try {
+            \monthReleaseClassify($this->db, '42');
+            self::fail('A conflicting classification must abort the whole operation.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Unexpected roster or missing technical audit identity.', $error->getMessage());
+        }
+        self::assertSame(0, (int)$this->db->query('SELECT COUNT(*) FROM club_roster_structure_events')->fetchColumn());
+        $this->db->exec("UPDATE club_teams SET activity_kind='unclassified' WHERE id=23");
+        self::assertSame(3, \monthReleaseClassify($this->db, '43'));
+        self::assertSame(0, \monthReleaseClassify($this->db, '44'));
+        self::assertSame(3, (int)$this->db->query("SELECT COUNT(*) FROM club_roster_structure_events WHERE action='set_activity_kind'")->fetchColumn());
+        self::assertSame('unclassified', $this->db->query('SELECT activity_kind FROM club_teams WHERE id=4')->fetchColumn());
+    }
+
+
     private function read(int $person, string $scope = 'moje'): array
     {
         return \trainingMonthRead($this->db, $person, \trainingMonthDate('2027-01', $this->now), $this->now, $scope);

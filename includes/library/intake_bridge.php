@@ -49,7 +49,8 @@ function kbBridgeHttp(): never
             if ($editor) {
                 $result = kbEditorRequest($db, $key, $input);
             } else {
-                $result = ['draft_id' => kbImportDraft($db, $input, hash('sha256', $input), $key)];
+                $id = kbImportDraft($db, $input, hash('sha256', $input), $key);
+                $result = ['draft_id' => $id] + kbPictureSummary(kbVersion($db, $id));
             }
             $status = 200;
         }

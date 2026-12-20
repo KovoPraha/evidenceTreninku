@@ -90,7 +90,7 @@ function kbStartArticle(PDO $db, int $user): int
 }
 
 // Each command binds to one session principal, a specific version and, for publication changes, an article revision.
-function kbWrite(PDO $db, array $post, array $uploads = []): string
+function kbWrite(PDO $db, array $post, array $uploads = [], array $pictures = []): string
 {
     $created = [];
     $removed = [];
@@ -116,6 +116,9 @@ function kbWrite(PDO $db, array $post, array $uploads = []): string
             $files = kbFiles($v['files'] ?? [], $post, $uploads, $created);
             $removed = array_keys(array_diff_key($v['files'] ?? [], $files));
             $data = kbPayload($post, $files, $id);
+            if ($pictures || !empty($post['pictureCount'])) {
+                $data = kbPlacePictures($data, $id, kbPictureBytes($pictures), (array)($post['pictureCaption'] ?? []), (int)($post['pictureCount'] ?? 0), $created);
+            }
             kbCheck($actor['chief'] || (count($data['groups']) <= 1 && !array_diff($data['groups'], $actor['groups'])), 'Zvolte jednu z vlastních skupin.');
             kbQuery($db, 'UPDATE kb_versions SET payload=?,revision=revision+1,modified=? WHERE id=?', [kbJson($data),time(),$id]);
             $to = isset($post['preview']) ? 'version='.$id : 'edit='.$id;

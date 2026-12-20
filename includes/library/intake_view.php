@@ -22,6 +22,9 @@ function kbPasteForm(string $source, ?array $preview, string $error): void
         <?php else: ?>
             <details><summary>Osnova (<?= count($preview['outline']) ?>)</summary><?php kbOutline($preview); ?></details>
         <?php endif; ?>
+        <?php if ($missing = kbMissingPictures($preview['body'])): ?>
+            <p class="kb-notice">K doplnění v editoru zbývá <?= count($missing) ?> obrázků. Po uložení vyberte původní DOCX nebo jednotlivé soubory.</p>
+        <?php endif; ?>
         <div class="kb-text"><?= $preview['body'] ?></div>
         <hr>
         <p>Vznikne soukromý koncept bez publika. Otevře se v editoru.</p>

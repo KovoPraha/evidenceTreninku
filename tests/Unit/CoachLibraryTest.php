@@ -437,7 +437,7 @@ final class CoachLibraryTest extends TestCase
         $this->denied(fn () => $request(['token' => 'old'] + $save));
         $this->denied(fn () => $request($save + ['publish' => true]));
         $this->denied(fn () => $request(['append' => '[Koncept](https://kis.kovopraha.cz/coach_library.php?edit=3)'] + $save));
-        self::assertSame(['draft_id' => 4,'article_id' => 1,'published' => false], $request($save));
+        self::assertSame(['draft_id' => 4,'article_id' => 1,'published' => false,'image_count' => 0,'missing_pictures' => []], $request($save));
         self::assertSame($data, $request($read));
         $this->denied(fn () => $request($save));
         $v = kbVersion($db, 4);
@@ -483,6 +483,7 @@ final class CoachLibraryTest extends TestCase
         $data = kbEditorRequest($db, $key, $read);
         self::assertStringNotContainsString('privatekey', kbJson($data));
         self::assertStringNotContainsString('Private label', kbJson($data));
+        self::assertSame(1, $data['image_count']);
         $change = ['index' => $data['parts'][1]['index'],'before' => 'A & B','after' => 'A & C','link_article' => 0];
         $save = ['operation' => 'edit','kind' => 'draft','id' => $id,'token' => $data['token'],'changes' => [$change],'append' => ''];
         kbEditorRequest($db, $key, $save);
@@ -567,6 +568,78 @@ final class CoachLibraryTest extends TestCase
         self::assertSame(1, (int)$db->query('SELECT COUNT(*) FROM kb_versions')->fetchColumn());
         self::assertSame(1, (int)$db->query("SELECT COUNT(*) FROM kb_audit WHERE event='draft_import'")->fetchColumn());
         self::assertStringNotContainsString($key, implode('', $db->query('SELECT details FROM kb_audit')->fetchAll(PDO::FETCH_COLUMN)));
+    }
+
+    public function testPictureMarkersBlockPublishingUntilResolvedAndRejectAmbiguousInput(): void
+    {
+        $p = kbInputPayload(KB_INPUT_EXAMPLE."\n**[OBRÁZEK 1]**\n[obrazek 2]");
+        self::assertSame(['image_count' => 0,'missing_pictures' => [1,2]], kbPictureSummary($p));
+        self::assertSame([1,2], array_keys(kbPictureBlocks($p['body'])));
+        self::assertStringContainsString('[OBRÁZEK 1]', kbInputPrompt());
+        $this->denied(fn () => kbPictureBlocks('<p>[OBRÁZEK 1]</p><div>[OBRÁZEK 1]</div>'));
+        $this->denied(fn () => kbPictureBlocks('<p>[OBRÁZEK 13]</p>'));
+        $this->denied(fn () => kbPictureBlocks('<p>Text [OBRÁZEK 1]</p>'));
+        $db = $this->db;
+        kbWrite($db, ['body' => $p['body']] + self::SAVE);
+        $this->denied(fn () => kbWrite($db, self::PUBLISH));
+        $this->denied(fn () => kbWrite($db, ['version' => 1,'revision' => 2,'pictureCount' => 1] + self::SAVE));
+        self::assertSame($p['body'], kbVersion($db, 1)['body']);
+        self::assertSame(2, kbVersion($db, 1)['revision']);
+    }
+
+    public function testWordPicturesFollowBodyOrderAndNeverReadExternalData(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'kb-doc-');
+        self::assertNotFalse($path);
+        $root = sys_get_temp_dir().DIRECTORY_SEPARATOR.'kb-'.bin2hex(random_bytes(6));
+        $old = getenv('APP_PRIVATE_STORAGE_ROOT');
+        putenv('APP_PRIVATE_STORAGE_ROOT='.$root);
+        $created = [];
+        $make = static function (string $rel, string $extra = '') use ($path): void {
+            $zip = new \ZipArchive();
+            self::assertTrue($zip->open($path, \ZipArchive::OVERWRITE | \ZipArchive::CREATE));
+            $zip->addFromString('[Content_Types].xml', '<Types>wordprocessingml.document.main+xml</Types>');
+            $zip->addFromString('word/document.xml', $extra.'<w:document xmlns:w="urn:w" xmlns:a="urn:a" xmlns:r="urn:r">'
+                .'<w:body><a:blip r:embed="b"/><a:blip r:embed="a"/></w:body></w:document>');
+            $zip->addFromString('word/_rels/document.xml.rels', '<Relationships><Relationship Id="a" Type="urn:/image" Target="media/a.png"/>'
+                .'<Relationship Id="b" Type="urn:/image" '.$rel.'/></Relationships>');
+            foreach (['a' => 10,'b' => 20] as $name => $width) {
+                ob_start();
+                imagepng(imagecreatetruecolor($width, 8));
+                $zip->addFromString('word/media/'.$name.'.png', (string)ob_get_clean());
+            }
+            $zip->close();
+        };
+        try {
+            $make('Target="media/b.png"');
+            $input = kbInputPayload(KB_INPUT_EXAMPLE."\n**[OBRÁZEK 1]**\nPopisek\n[OBRÁZEK 2]");
+            $p = kbPlacePictures($input, 42, kbWordImages($path), [1 => 'A & B'], 2, $created);
+            self::assertSame(['image_count' => 2,'missing_pictures' => []], kbPictureSummary($p));
+            self::assertSame([20,10], array_map(static fn ($f) => getimagesize($f)[0], $created));
+            self::assertStringContainsString('alt="A &amp; B"', $p['body']);
+            self::assertSame(2, substr_count($p['body'], '?version=42&amp;file='));
+            self::assertSame($input['outline'], $p['outline']);
+            self::assertSame($input['tags'], $p['tags']);
+            self::assertSame(['jpg','jpg'], array_column($p['files'], 'ext'));
+            foreach (['TargetMode="External" Target="media/b.png"','Target="https://invalid.test/b.png"','Target="../b.png"'] as $bad) {
+                $make($bad);
+                $this->denied(fn () => iterator_to_array(kbWordImages($path)));
+            }
+            $make('Target="media/b.png"', '<!DOCTYPE document>');
+            $this->denied(fn () => iterator_to_array(kbWordImages($path)));
+        } finally {
+            unlink($path);
+            foreach ($created as $file) {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+            if ($created) {
+                @rmdir(dirname($created[0]));
+                @rmdir($root);
+            }
+            putenv($old === false ? 'APP_PRIVATE_STORAGE_ROOT' : 'APP_PRIVATE_STORAGE_ROOT='.$old);
+        }
     }
 
     public function testMalformedIntakeAndAuthorityFieldsAreRejected(): void

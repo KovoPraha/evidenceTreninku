@@ -431,6 +431,18 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-08
+
+20. 12. 2026 · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek a vývoj KIS, codex/kis-knihovna-obrazky-08 v ep-nav-1219 nad 5910ff33. Zadána oprava konkrétního konceptu bez vydání a obecného postupu pro obrázky. Produkční vydání samostatně.
+
+Textový import i soukromý doplněk přenášejí jen text. Původní editor ignoruje obrázky ze schránky. U konkrétního konceptu ověřit shodu zdrojového DOCX, vložit pět původních diagramů, ověřit pořadí a zachování obsahu po uložení. Obecně umožnit doplnění z Wordu a schránky, zachovat oprávnění, sanitaci, soukromé soubory, limit velikosti a verzování. Otestovat výpadek nahrávání, neplatný obsah a duplicity. Bez publikace článku.
+
+**Výsledek opravy dat** · V přihlášeném editoru původně žádný obrázek ani soubor, pouze pět samostatných tučných značek. V příslušném dokumentu pět shodných ilustrací. Doplněny původní obrázky, popisky a alternativní texty do téhož neveřejného konceptu. Po uložení a obnovení kontrola všech pěti pozic, přirozených rozměrů a shody ostatních neprázdných textových bloků PASS. Bez zveřejnění a změny publika.
+
+**Obecná úprava** · Číslované značky [OBRÁZEK 1] až [OBRÁZEK 12] samostatně na řádku, včetně původních tučných variant. Pole Obrázky do textu přiřadí vybrané obrázky podle čísla značky. U DOCX se vyžaduje souvislá řada od jedničky a přesná shoda počtu. Načítá se pořadí odkazů v těle dokumentu. Původní Word se nepřipojuje. Pro vložení samotného obrázku použít kurzor v editoru nebo výběr souboru. Titulek lze zadat jako text před značku a alternativní text upravit v poli. Uložit, zkontrolovat náhled a až pak vydat. Přílohy fungují nadále zvlášť. Žádné automatické stahování ze sítě. Privátní přenos KIS 1 zůstává textový a vrací počet obrázků a čísla nevyplněných míst bez obsahu příloh.
+
+**Testy** · PHP 8.2, 36 testů / 874 asercí PASS. Syntetická SQLite, ochrana vydání, chybějící přenos, kontrola Word XML, formátů a externích cílů. PHPStan, styl, syntaxe JS, dokumentace a diff PASS. V původním DOCX lokálně rozpoznáno 5/5 obrázků ve správném pořadí. Přihlášený scénář s oddělenou testovací databází v Chrome PASS. Jeden obrázek pro dvě místa odmítnut, žádný soubor navíc. Dva obrázky v obráceném pořadí názvů souborů správně vloženy. Třetí obrázek přes samostatný soubor a zachování prvních dvou po obnovení PASS. Soukromý doplněk, verze 6 d684165d uložená bez nasazení, test výstupu a sestavení PASS. Fyzický telefon, produkční vydání obecné změny a ostrá přejímka nového rozhraní NOT RUN.
+
 ## KIS-KNIHOVNA-07
 
 20. 12. 2026 · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek a vývoj KIS, codex/kis-knihovna-mcp-07 v ep-kb-07, navazuje na #654. Vlastník schválil i aktivaci v soukromém doplňku. Nahrazuje omezení druhé etapy v bodě 04.
