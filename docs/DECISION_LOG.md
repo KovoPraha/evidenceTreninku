@@ -4,6 +4,10 @@
 
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · 21. 12. schváleno. Oddělit uložení s obrázky od čistě textového. Přenášet jen vybrané soubory přes privátní doplněk a omezit cíle stažení. Uložit výhradně při shodě všech značek a obrázků. Žádné automatické vydání, veřejné odkazy ani přístup k celému vláknu.
 
+## 21. 12. 2026 · UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj na základě zadání vlastníka ověří dokončení úkolů napříč moduly. Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Přenášet obrázky přes ověřené soubory v editoru. Nepřipojovat externí zdroje, obsah dokumentu neukládat jako veřejný odkaz. Zachovat soukromí konceptů.

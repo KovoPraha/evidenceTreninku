@@ -2,6 +2,12 @@
 
 Stav: NASAZENO / PŘIHLÁŠENÉ A LIDSKÉ UAT OTEVŘENÉ. Vlastník: vývoj KIS; zadání vlastníka 1. 12. 2026 povolilo kontrolu, přímé opravy a následně výslovně merge a deploy. Větev `codex/uiux-audit-20261201`, [PR #565](https://github.com/KovoPraha/evidenceTreninku/pull/565) sloučený do `main` jako `94536963`; worktree `C:\Users\Marek\Documents\Codex\evidence-uiux-audit-20261201`, původní základ `a90c1cc9`. Registr: [UI-UX-AUDIT-01](WORK_PLAN_CURRENT.md#ui-ux-audit-01--hloubková-kontrola-rozhraní-1-12-2026).
 
+## UX-CESTY-01
+
+21. 12. 2026 · ROZPRACOVÁNO · [Registr](WORK_PLAN_CURRENT.md#ux-cesty-01). Marek / vývoj KIS, větev `codex/ux-cesty-20261221`, worktree `evidencePavel-ux-20261221`, základ `72edb146`. Samostatné zadání k auditu a návrhům. Bez implementace, změn v provozu a vydání.
+
+Cíl je najít překážky od první volby po potvrzení a následnou obsluhu. Ověřit rodiče kupujícího kroužek, rodinu závodníka, jeho vlastní účet, posilovnu i dráhu a běžný e-shop. Na místní MariaDB s ukázkovými daty projít mobil a desktop, rozlišit odezvu a pracnost, projít pracovní pozice a návazné výjimky. Přijmout po doložení nálezů, priorit, ověřitelných cílů a mezí. První [výsledky](verification/ux-cesty-20261221/RESULTS.md) zahrnují nákup, účast a rezervace. Zbývá vyhodnotit obsluhu. Navazuje na [správu](KIS_ADMIN_UX_2026-12-13.md) a [mobilní audit](KIS_MOBILNI_AUDIT_2026-12-08.md).
+
 ## Rozsah a postup
 
 - Prověřit veřejné vstupní cesty, navigaci, e-shop, kalendáře, přihlášení a formuláře na desktopu i mobilu; podle dostupnosti oddělené syntetické databáze také role rodiče, sportovce, trenéra a správce.

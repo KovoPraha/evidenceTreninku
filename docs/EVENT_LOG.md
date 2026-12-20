@@ -8,6 +8,10 @@
 
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Ověřen současný textový vstup, dokumentace OpenAI a možnost využít zpracování obrázků z editoru. Místní simulace čtyř variant PASS, bez nasazení nebo změny oprávnění.
 
+## 21. 12. 2026 · UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Zahájen průřezový audit pěti rolí a obsluhy na pokyn vlastníka z 20. 12.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci. [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) otevřen, po první kontrole délky řádku rozdělen pokyn k obrázkům. Bez nasazení.
