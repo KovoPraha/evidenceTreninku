@@ -4,10 +4,10 @@
 
 ## KIS-WIDGET-03
 
-15. 12. 2026 · IMPLEMENTOVÁNO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
+15. 12. 2026 · NASAZENO / FYZICKÁ PŘEJÍMKA OTEVŘENÁ · zadavatel Marek, vývoj KIS.
 Větev `codex/kis-ios-widget-headers-20261215`, base `cf6348b9`; izolovaný export
 v dočasném adresáři, protože metadata původního Gitu jsou jen pro čtení.
-Předáno přes samostatnou větev GitHubu, [draft PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625), commit `39b514ec`, bez změny cizího WIP. CI, merge a nasazení otevřené.
+[PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) po CI 13/13 PASS sloučen jako `536aa3d1`. Vlastník 15. 12. schválil produkční vydání. Tester má přístup pouze k produkci a provede fyzické W01/W02 po nasazení. Doklad vydání: `codex/kis-ios-widget-release-proof-20261215`, base `536aa3d1`; bez importu kroužků a bez potvrzení dokončeného UAT.
 
 Fyzický iPhone hlásí při volbě Profil 1 HTTP 415 na POST pair. PHP odmítne
 chybějící nebo odlišný CONTENT_TYPE ještě před dekódováním a párováním.
@@ -22,8 +22,8 @@ slovník hlaviček lokálně a přiřadit jednou po nastavení metody a JSON tě
 Nezměkčovat PHP parser, neposílat tajemství v URL, neměnit Keychain klíče.
 Akceptace: pair odešle JSON, status a dashboard použijí Bearer, RSVP obojí;
 PHP stále odmítá ne-JSON, žádná změna Androidu; aktualizace na místě zachová
-parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit vlastník.
-Další krok: předání opraveného skriptu k reálnému testu na telefonu a potvrzení W01/W02. Nasazení samostatně.
+parametry a uložené profily. Fyzický průchod W01/W02 musí potvrdit tester na produkci.
+Další krok: tester stáhne aktualizovaný skript přímo z produkce a potvrdí W01/W02. Neprovádět skutečný RSVP zápis bez domluveného tréninku a výsledného stavu.
 
 ### Výsledek dosavadního ověření
 
@@ -36,15 +36,17 @@ Další krok: předání opraveného skriptu k reálnému testu na telefonu a po
   JSON (application/json a text/plain) se nepřipojily na port 443 (curl 7).
   Hlášení vlastníka 415 je důkaz odmítnutí media typu v PHP, nikoli záznam
   přesné přijaté hlavičky. Nevydávat simulaci za skutečný Scriptable runtime.
-- NOT RUN · skutečný iPhone po opravě, autorizované čtení, RSVP. Vlastník
+- NOT RUN · skutečný iPhone po opravě, autorizované čtení, RSVP. Tester
   má provést kroky [aktualizace](TESTER_KIS_WIDGETY_2026-12-12.md#aktualizace-skriptu-iphone-kis-widget-03).
 - PHP API a Android se nemění. Server stále vyžaduje application/json a
   kontroluje typ platformy, velikost těla, rate limit, Bearer a schválení profilu.
-- Oprava klienta je připravena k přejímce; vydání, merge ani nasazení nebyly provedeny.
+- CI 13/13 PASS; [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) sloučen jako `536aa3d1`. [Chráněné produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318) SUCCESS. Aktivace, záloha, migrace, zachování variabilních symbolů a HTTP smoke test PASS; import kroužků přeskočen. [Job](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49563163318/job/152608154027) zapsal `>f.st...... assets/widgets/ios/KIS-Widget.js` při aktivaci 15:32 SEČ; index.php HTTP 200 v 15:32:43 SEČ. Přímý GET souboru z prohlížeče nebyl povolen, proto se neprohlašuje klientský download za ověřený. Dokumentace po vydání: `php tools/check-current-docs.php` PASS (75 řádků CURRENT, 6 729 lokálních odkazů, 108 archivních bloků, 0 chyb), `git diff --no-index --check` a Node regresní test PASS. Tester používá [produkční skript s verzovacím parametrem](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215) nebo [Widgety KIS](https://kis.kovopraha.cz/booking/widgety.php#instalace).
+
+- Po zopakování nasazení vlastníkem: [běh 49564363718](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49564363718) SUCCESS na stejném `536aa3d1`, [job](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49564363718/job/152612407320) dokládá `>f..t...... assets/widgets/ios/KIS-Widget.js` při aktivaci 15:37:42 SEČ a HTTP 200 indexu 15:38:07 SEČ. Záloha, testy, migrace, ochrany a aktivace PASS; import přeskočen. Aktuální schválení release pro UAT viz [CURRENT_STATE](CURRENT_STATE.md). Fyzická přejímka testerem zůstává NOT RUN.
 
 ## KIS-WIDGET-02
 
-13. 12. 2026 · OVĚŘENO V IZOLACI · Marek a vývoj KIS. Větev
+13. 12. 2026 · NASAZENO · PŘEJÍMKA NA TELEFONU OTEVŘENÁ · Marek a vývoj KIS. Větev
 `codex/kis-widget-login-20261213`, worktree `kis-widget-login-20261213/evidencePavel`
 z `d5ef90ad`. Vlastník schválil sloučení a produkční vydání po testech a CI.
 
@@ -68,7 +70,12 @@ při souběhu účtů lze adresovat jménem sportovce.
   se shodnou adresou. E-mail → kód v přihlášeném okně i jméno → původní
   odkaz z aplikace dokončily připojení včetně ověření stavu přes API.
   Starší odkaz zachoval cílové párování. Testovací účty jsou syntetické.
-- Další krok je CI, chráněné vydání webu a přejímka na telefonu.
+- PASS · Další izolované testy se dvěma aktivními účty na jedné adrese.
+  Běžné i dočasné heslo každého účtu vedlo na odpovídající profil. Přihlášený
+  sportovec se vrátil přímo na Widgety. Chybný identifikátor i vypršení kódu
+  před potvrzením zastavily připojení. Ověřen i limit pokusů o zadání kódu.
+- PASS · Emulátor Android API 35 přijal aktualizaci přes původní aplikaci
+  a spustil obrazovku pro připojení (versionCode 2).
   Android 0.1.0 automaticky otevírá prohlížeč. V této verzi lze okno zavřít
   a kód zadat v přihlášeném KIS. Aktualizace 0.1.1 otevře prohlížeč pouze
   na vyžádání. Sestavení a lint PASS, podpis odpovídá verzi 0.1.0.
@@ -77,7 +84,28 @@ při souběhu účtů lze adresovat jménem sportovce.
   [audit v CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49136045879/job/151149925642)
   zastavil vydání na `masterminds/html5` 2.11.0. Cílená aktualizace na
   2.13.0 prošla místním `composer audit --locked` a `composer validate --strict`.
-  Následuje opakované CI, nasazení webu a distribuce podepsané aktualizace.
+- PASS · Všech 14 kontrol PR včetně [testů na Linuxu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49136310195)
+  (PHPUnit 2 654 testů a 62 446 tvrzení), MariaDB 10.3 i 11.4 a
+  [kontroly přihlašovací stránky v Chrome](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49136310222).
+  Sloučeno 13. 12. 2026 jako [c8675f58](https://github.com/KovoPraha/evidenceTreninku/commit/c8675f5850dac3f0505bb9e8b7e313642149a2b1).
+  Strom souborů odpovídá otestovanému `82deaee6`.
+- FAIL · Místní `composer test` na Windows po navýšení limitu z 300 s
+  dokončil běh se třemi chybami testů TrainingBot (POSIX režim souboru,
+  symlinky a `/dev/null`). Po vyloučení těchto tří případů 2 651 testů,
+  62 332 tvrzení, osm přeskočeno, bez dalších chyb. [Linux na hlavní větvi](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49137817153/job/151155546735)
+  prošel se všemi 2 654 testy bez výjimek.
+- Doklady pokračují ve stejném worktree na větvi `codex/kis-widget-login-proof-20261213`.
+- PASS · [Testy hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49137817153),
+  [nasazení webu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49139079997)
+  bez potvrzení UAT a importu kroužků a [distribuce Androidu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49139582344)
+  s ověřením podpisu, hashe, verze a čtení migrací. [Stav produkce](CURRENT_STATE.md).
+- PASS · Živé HTTPS bez přihlášení. Původní přihlášení sportovce,
+  Widgety, odkaz pro stažení i odkaz s ukázkovým identifikátorem párování
+  vedou přes 303 na společný formulář (200). Návrat k párování zůstal
+  zachovaný. Úvodní stránka 200, API přehledu bez oprávnění 401.
+- NOT RUN · Přihlášení konkrétního sportovce, spárování fyzického telefonu
+  a změna účasti na skutečném tréninku. Další krok pro vlastníka je
+  [přejímka na zařízení](TESTER_KIS_WIDGETY_2026-12-12.md).
 
 **PRODUKČNÍ PILOT AKTIVNÍ, 12. 12. 2026.** Vlastník produktu zadavatel KIS, technický vlastník vývoj KIS. Vlastník schválil implementaci a produkční vydání obou klientů s Android distribucí mimo Google Play. Přihlášená přejímka na telefonech zůstává otevřená. [Registr](WORK_PLAN_CURRENT.md#kis-widget-01--widgety-pro-android-a-ios), [produkční výsledek](#produkční-výsledek).
 

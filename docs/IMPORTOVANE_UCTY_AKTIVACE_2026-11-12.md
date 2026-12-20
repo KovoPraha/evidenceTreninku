@@ -1,8 +1,34 @@
 # KIS: aktivace importovaných účtů rodičů
 
+## KIS-ACT-AUDIT
+
+Vlastník Marek, 4. 12. 2026. Schválena diagnostika dalších případů. Větev `codex/identity-diagnosis-20261204`, samostatný worktree `kis-identity-diagnosis-20261204`. Čtecí přehled importovaných účtů a chráněný stav trenérských obnov, následně kontrola pravidel v nasazené aplikaci. Akceptace zahrnuje počet unikátních účtů, vysvětlení rozdílů mezi cestami a odlišení očekávaných blokací od závad. Provozní data zůstanou v KIS, do Gitu patří pouze souhrny.
+
+### Výsledek produkčního čtení 4. 12. 2026
+
+Registrářský přehled bez filtru měl 10 stran, 1 878 řádků kontaktů a vazeb a 1 083 různých veřejných účtů. Počítáno jednou podle ID účtu. Každý účet je zařazen podle první překážky, kterou aplikace zobrazila.
+
+| Další krok podle produkčního přehledu | Účty |
+| --- | ---: |
+| Kontrola importovaných vazeb | 1 061 |
+| Nejednoznačná adresa | 13 |
+| Existující přístup s možností obnovy | 7 |
+| Lze nabídnout aktivaci | 1 |
+| Nevhodná kontaktní adresa nebo už propojený účet | 1 |
+
+Všech 13 účtů s kolizí bylo neaktivních s ověřeným e-mailem. Ve výběru všech 1 146 veřejných účtů se každá z těchto adres vyskytovala právě jednou. V pracovním seznamu měla každá jednu aktivní shodu. U jednoho případu měla stejnou adresu také čtveřice deaktivovaných pracovních účtů. U dvou veřejných účtů byla zobrazena schválená vazba na sebe, u jedenácti pouze čekající vazby. Shoda adres nedokládá totožnost držitelů.
+
+[Chráněný produkční stav trenérských obnov](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47426451608) použil databázovou transakci pouze pro čtení. Z 31 aktivních pracovních účtů bylo 30 způsobilých pro obnovu, z toho 12 už má veřejnou vazbu. Agregovaný výstup konkrétní důvod u jediného blokovaného účtu neuvádí. Tyto počty měří jiné pravidlo než 13 blokovaných pozvánek.
+
+### Příčina a navržená oprava
+
+V nasazené verzi `2657c855` kontroluje `importedAccountInviteEligibility` shodu veřejné adresy se všemi pracovními účty ještě před stavem importovaných vazeb. Veřejná obnova používá vlastní pravidla pro aktivitu a důvěryhodnost importu. Úspěšné pracovní přihlášení může prostřednictvím `unifiedAccountEnsureTrainerCustomer` automaticky připojit dosud nepropojený veřejný účet podle stejné adresy. V tomto místě chybí potvrzení totožnosti pro kolidující importované účty. Kontrola skutečného přihlášení by mohla změnit data, proto se ověřovala pravidla v kódu a na syntetických datech. Diagnostika nedoložila žádné chybné skutečné propojení. Šest lokálních integračních sad na syntetických datech prošlo (31 testů, 230 kontrol). Produkční změna, odeslání a přihlášení za vlastníka nebyly součástí tohoto auditu.
+
+Doporučení pro registráře je přednostně ověřit vlastníka u zbývající schválené vazby na sebe, u čekajících vazeb ověřit i vztah k osobě a případ s více historickými účty posoudit samostatně. Pro aplikaci navrhujeme sjednotit posouzení kolize při aktivaci, prvním hesle i propojení při přihlášení. U sporného importu může pracovník pokračovat v oprávněné pracovní části a propojení veřejné části má vyžadovat doložené rozhodnutí. [Otevřený PR #581](https://github.com/KovoPraha/evidenceTreninku/pull/581) řeší diagnostiku a první heslo. Kontrola připojení při pracovním přihlášení vyžaduje samostatnou úpravu.
+
 ## KIS-MANUAL-ACCESS-01
 
-**7. 12. 2026 · IMPLEMENTOVÁNO, předáno v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a test funkce, provozní vydání a zásah do konkrétního účtu čekají na samostatné rozhodnutí. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
+**7. 12. 2026 · IMPLEMENTOVÁNO a sloučeno v [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599).** Vlastník zadání schválil analýzu, implementaci a syntetický test funkce. Provozní vydání povolil po úspěšném CI. Vývoj KIS, větev `codex/kis-manual-account-access-20261207`, izolovaná pracovní kopie `~/.codex/worktrees/kis-manual-account-access/evidencePavel` z `009e122b` s převzatou opravou závislosti z `d79244fd` a d27693b5. [Registr](WORK_PLAN_CURRENT.md#kis-manual-access-01--ruční-aktivace-účtu-7-12-2026).
 
 ### Analýza a postup
 
@@ -19,6 +45,12 @@
 3. Na odpovídajícím přihlášení vybrat **Mám dočasné heslo od správce**. Zadat dočasné heslo a dvakrát vlastní nové heslo. KIS uloží vlastní heslo a přihlásí uživatele. Po uplynutí 72 hodin lze požádat správce o nové dočasné heslo nebo použít běžnou obnovu.
 4. Výdej i výměnu eviduje audit bez hesla. Účelový hash neslouží k běžnému přihlášení. Obvyklý reset může dokončit uživatel standardním odkazem a nahradí i případné dočasné heslo. U sportovce platí dosavadní pravidla doručení resetu na ověřenou kontaktní adresu nebo přes oprávněného zástupce.
 
+### Vydání a klubová přejímka
+
+Vlastník 7. 12. 2026 schválil sloučení [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) po kontrolách a produkční vydání. Provozní evidence se připravuje ve větvi `codex/kis-manual-account-release-20261207` v pracovním stromu ruční aktivace. Podmínka vydání je zelené CI na potvrzeném headu a shoda produkčního workflow s výsledným commitem v main. Vydání použije běžné chráněné workflow s `uat_schvaleno=false` a `importovat_krouzky=false`. Klub ověří konkrétní účet po vydání ve správě systému.
+
+Akceptace vydání zahrnuje úspěšnou zálohu, migrace a HTTP smoke, dostupnost obou formulářů výměny dočasného hesla a odmítnutí anonymního přístupu ke správě. Výsledek přihlášené klubové přejímky se eviduje odděleně. Osobní údaje nepatří do této evidence.
+
 ### Ověření
 
 - Vlastník 7. 12. upravil platnost nově vydaného dočasného hesla na 72 hodin. Expirace je uložená při vydání jako absolutní čas a výměnou hesla se dočasný přístup spotřebuje. Cílené PHPUnit PASS, 18 testů a 139 kontrol včetně uložení přesné lhůty 72 hodin.
@@ -29,13 +61,16 @@
 - Kontrola přístupu bez přihlášení PASS, 271 chráněných tras včetně nové stránky. Validace Composer, cílený PHPStan, styl PHP, dokumentace a `git diff --check` PASS. Test duplicitního Bootstrap CSS porovnává aktuální přihlašovací formuláře se stejnou variantou doplněnou o jediný historický CSS odkaz. Zahrnuje výměnu dočasného hesla a odmítnutí chybného CSRF v obou režimech.
 - CI na d793957c: 13/13 PASS včetně [plné sady PHPUnit a integračních běhů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367784), [PHPStan a stylu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367713) a [HTTP a Chrome pro přihlášení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47830367903). Následně převzat souběžný výběr účtů registráře z #598. Změny této ruční aktivace zůstaly při převzetí stejné; kontrolu společného stromu sleduje [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599/checks).
 - Celý lokální běh PHPUnit na Windows překročil 300sekundový Composer limit. Úplný výsledek sledovat v CI.
-- Produkční nasazení, zásah do reálného účtu a klubová přejímka NOT RUN.
+- Vydání ověřeno na `06894723`, 13/13 kontrol GitHub Actions PASS. Sloučení `62093c5a` a produkční stav jsou v [CURRENT_STATE](CURRENT_STATE.md). Produkční čtecí HTTP 6/6 PASS: `/index.php` 200, obě běžné stránky přihlášení 200 s odkazem „Mám dočasné heslo od správce“, obě varianty `?docasne=1` 200 s úplným formulářem, CSRF polem a hlavičkou `no-store`. Správa `/kis_manual_access_admin.php` anonymně 302 na pracovní přihlášení, bez administračního formuláře. Před vydáním vracela administrační cesta 404 a obě varianty přihlášení ještě neměly formulář výměny.
+- Zásah do reálného účtu a přihlášená klubová přejímka NOT RUN.
 
 ## KIS-OWNER-CHECK
 
 Vlastník Marek schválil obecnou opravu, syntetické testy a chráněné vydání. Větev `codex/kis-owner-check-20261204`, samostatný worktree `kis-owner-check-20261204`. Při kolizi zůstává pracovní přihlášení dostupné bez zákaznické identity. Spojení smí správce provést až po nezávislém ověření obou účtů a jejich vazeb v jednotlivém auditovaném kroku. Případová kontrola pouze čtecí. Akceptace zahrnuje staré odkazy, pracovní a zákaznické přihlášení, ochranu při změně údajů a zachování historie.
 
 Implementace využívá stávající administrační oprávnění, ochranu CSRF a audit aktivačních událostí. Nový čtecí detail zobrazí obě strany vazby. Samostatné potvrzení znovu kontroluje vybrané účty, ověřenou adresu, stav importu a vztahy v jedné transakci. Při propojení se zneplatní původní relace a obnovy. Kolize s více pracovními účty včetně historických vyžaduje samostatné posouzení. Existující výslovná propojení se zachovávají. Lokální cílené integrační a smluvní testy pokryly 53 scénářů a 332 kontrol, včetně selhání auditu, starého odkazu a kolize s historickým účtem.
+
+Výsledek vydání: [PR #590](https://github.com/KovoPraha/evidenceTreninku/pull/590) sloučen jako `1cae90a1`. [CI](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47434387441) PASS, 2 617 testů PHPUnit a 61 679 kontrol. Syntetické propojení a audit PASS na MariaDB 10.3 i 11.4. [Chráněné produkční vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47436811334) PASS včetně zálohy, aktivace a HTTP ověření. Přihlášený detail jednotlivého veřejného účtu prošel pouze čtením. Zobrazil stav účtu, shodného pracovníka, existující propojení na obou stranách a vazbu na sportovce. Produkční potvrzení vlastníka, propojení a odeslání se neprovádělo.
 
 ## KIS-PARENT-LINK-01 — oprávnění při propojení rodiče (21. 11. 2026)
 
@@ -120,3 +155,18 @@ Fronta rozlišuje `pending`, `processing`, `sent`, `failed` a `cancelled`. Stav 
 - Autentizované prohlížečové UAT, počty skutečných importovaných účtů, doručitelnost a schválení pilotu zůstávají samostatnou provozní kontrolou po technickém vydání. Lokální testovací MariaDB na portu 3308 nebyla při implementační kontrole spuštěná; pokus o agregované čtení skončil odmítnutím spojení. Vydání nečetlo produkční osobní údaje a neodeslalo žádnou produkční zprávu.
 
 Další krok: vedení schválí identifikační postup, text pozvánky a malou pilotní dávku; správce potom na ověřených vazbách provede pilot. Produkční pozvánky, doručení, přihlášení a správné zobrazení dětí dosud NOT RUN. [Technické vydání a přesné meze](verification/parent-activation-release-20261112/RESULTS.md).
+
+## KIS-ACT-KOLIZE
+
+4. 12. 2026 · ROZPRACOVÁNO. Vlastník případu je správce KIS. Větev a pracovní kopie jsou `codex/kis-activation-review-20261204` a `kis-activation-review-20261204`, základ `18b6349d`. Zadání opravňuje k cílenému čtení účtů a jejich vazeb a k přípravě obecného řešení. Nejprve ověřit, které identity vybírá aktivace a obnova, a proč. Správce poté rozhodne o příjemci a případném zásahu. Přijetí vyžaduje doložený výběr účtu, schválení, auditovanou pozvánku a potvrzení člena po nastavení hesla a přihlášení. Osobní údaje zůstanou mimo Git.
+
+### Diagnostika, návrh a přejímka
+
+- **Příčina hlášky v současné verzi.** Správa očekává právě jeden veřejný účet a žádný pracovní účet se stejnou adresou. Kontroluje i neaktivní pracovní účty. Vazby ověřuje až potom. Účet sportovce v `child_access_accounts` do této podmínky nevstupuje. Obnova používá jiný výběr. Při více veřejných shodách skončí a první heslo neaktivního účtu dovolí pouze původnímu vypnutému importu s odpovídajícím záznamem důvěry a bez předchozího nastavení hesla. Auditní kód `not_eligible` sám konkrétní důvod neurčuje.
+- **Čtení na produkci · NOT RUN.** Použít [diagnostický SQL](verification/imported-account-collision-20261204/lookup.sql) v nové soukromé relaci MariaDB ke živé KIS. Správce nastaví `@case_email` a `@case_account` na údaje případu ve stejné relaci. První výsledek má potvrdit shodu ID s adresou. Další tři vrátí veřejné účty s vazbami a importním původem, pracovní účty včetně explicitně napojených veřejných účtů a samostatné sportovní přístupy. Rozlišit ověření veřejného e-mailu a původ důvěry. Pracovní registr používá správcem udržovaný e-mail. Osobní výsledek předat v soukromém případu. Pro společnou evidenci stačí anonymizovaná klasifikace a stav.
+- **Rozhodnutí podle výpisu.** U více lidí užívajících stejnou schránku ověřit s klubem a držiteli, komu patří přihlašovací adresa, které vazby jsou platné a jakou ověřenou adresu lze použít pro další účet. U historického záznamu ověřit jeho původ, důvod vyřazení a explicitní propojení. U dvou rolí téže osoby doložit totožnost i pracovní oprávnění a předložit správci konkrétní postup pro zachování obou historií. U samostatného sportovního účtu ověřit určení přístupu. Shoda názvu či časová posloupnost nestačí k přiřazení. Pokud dotaz najde jediný veřejný účet a žádný pracovní, porovnat přesný stav při pokusu, nasazenou revizi a platnost vazeb, než správce rozhodne o další akci.
+- **Obecná oprava k revizi.** Správce vidí typy a interní čísla kolidujících účtů. Pozvánka i samoobslužné první heslo původního importu ověřují normalizovanou adresu v obou registrech při rozhodnutí i při následném použití odkazu. Veřejná odpověď na obnovu zůstává obecná. Návrh neobsahuje výjimku pro konkrétní účet ani datovou migraci.
+- **Ověření.** Lokální cílený PHPUnit PASS, 21 testů / 162 tvrzení v `ImportedAccountActivationTest`, `ExistingEmailTrustTest`, `AthleteEmailTrustTest` a `PasswordResetRequestAuditTest`. Pokrývá odmítnutí kolize, novou kolizi po vydání odkazu, předání frontě a přihlášení syntetického účtu po platné pozvánce. Čtecí SQL PASS na izolované MariaDB se syntetickými daty, ověřeny všechny čtyři sady výsledků včetně stavu historického pracovního účtu a samostatného sportovního přístupu.
+- **Produkce a praktická přejímka · NOT RUN.** Další krok je soukromý čtecí výpis a rozhodnutí vlastníka. Po jeho schválení znovu zkontrolovat stejné účty a vazby, zapsat důvod, provést jen konkrétně schválený krok a vydat jednotlivou pozvánku přes správu aktivace. Zvlášť doložit stav fronty, potvrzení příjemce o doručení, audit nastavení vlastního hesla a potvrzení přihlášení ke správnému profilu. Heslo ani odkaz se do evidence nevkládá.
+- **Předání.** Větev byla odeslána do [návrhu PR #581](https://github.com/KovoPraha/evidenceTreninku/pull/581). Produkční správa během čtecí kontroly vyžádala administrátorské oprávnění. Přístup k jednotlivým záznamům a schválení zásahu jsou otevřené. PHPStan nad změněnými službami a kontrola stylu PASS.
+- **CI revize `93365af9`.** [Běh testů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47392903206) dokončen. Čtyři úlohy MariaDB 10.3/11.4 PASS. Úloha PHPUnit FAIL v kroku `composer audit --locked` před spuštěním testů kvůli třem hlášením u stávající závislosti `web-token/jwt-library`. PR soubory Composeru nemění. Kontroly dokumentace, PHPStan/styl a CodeQL prošly. Starší místní úplný běh zahájený před dokončením změn byl ukončen bez souhrnu. Pro konečný kód je místně doložen cílený PHPUnit výše.

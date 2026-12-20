@@ -1,5 +1,10 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Staré přehledy by obnovily již překonané stavy. Zachovat tematické doklady a revize, odložit P15 do S0 a měření #384 do nového požadavku. #581 a #640 nahradily novější změny. Archivace bez mazání větví až po ověření nástupce.
+
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Přenášet obrázky přes ověřené soubory v editoru. Nepřipojovat externí zdroje, obsah dokumentu neukládat jako veřejný odkaz. Zachovat soukromí konceptů.
@@ -1378,3 +1383,53 @@ pro oprávnění. Nová migrace není potřeba, receipt a vazba plánu už exist
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: nezdvojovat zdrojové soupisky; při neprokazatelném konfliktu primárního nevydat grantový řádek, legacy platby a členství nezastavovat. Archiv rekonstruovat jen z doložených intervalů a úplných auditních snapshotů. Viz [realizace](KIS_MULTI_SUBJECT_2026-12-15.md).
 
 - 15. 12. 2026 — KIS-MULTI-SUBJECT-01: pilot mapy je výhradně čtecí agregovaný check skutečných a doložených historických období, nikoli odhad IČO či hromadný import. Případy bez úplné mapy a primárního mimo grantový podklad; potvrzení skutečné mapy a data účinnosti náleží vlastníkovi, viz [pilot](KIS_MULTI_SUBJECT_2026-12-15.md).
+
+## D2026-11-08-SEC380
+
+- Na přímé zadání vlastníka auditovat PR #380 a předat dokumenty; žádná oprava runtime ani produkční operace.
+- Zvolen samostatný dokumentační PR z main, aby audit byl dohledatelný i před integrací S1/S4. Auditovaná revize je pevně uvedená.
+- Oddělen potvrzený LOW nález od nedoložené celé HTTP přejímky; globální registrářský rozsah není bez důkazu požadavku na ACL označen za IDOR.
+- [Výsledek, otevřená oprava a testy](verification/pr380-security-audit-20261108/RESULTS.md).
+
+## D2026-12-03-VAZ02 — totožnost lekce a zdroj účasti
+
+Rezervovaná náhrada sdílí identifikátor cílové lekce a dítěte s běžným členstvím. Díky tomu může storno odebrat jeho důvod zobrazení a zachovat lekci řádnému členovi. Rodičovský přehled bere účast z evidence kroužku, objednávku připojí jen jejímu majiteli. U účasti bez objednávkové položky se při určování skupiny uplatní skutečné fyzické soupisky a jejich datovaná platnost. Mezeru či nejednoznačné zařazení uvidí rodič jako věc k ověření klubem. [Realizační plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md), [výsledky](verification/family-calendar-programs-20261203/RESULTS.md).
+
+## D2026-12-03-VAZ01 — pořadí dvou rodinných oprav
+
+Vlastník vybral k rozpracování nejprve rezervovanou náhradu v rodinném kalendáři a poté externě hrazenou účast v přehledu kroužků. Dosavadní služby již evidují obě skutečnosti. Plán proto rozšiřuje jejich čtení, určuje hraniční případy a samostatnou rodičovskou přejímku. [Plán](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md), [původní reprodukce](KIS_PROPOJENI_MODULU_2026-12-02.md#ověření-a-doporučený-postup).
+
+## D2026-12-02-VAZ01 — doporučený první výřez propojení KIS
+
+Plánovač navrhuje začít hostem na náhradě v rodinném kalendáři. Rezervace už existuje a společný zdroj obsluhuje web i ICS. Místní syntetický příklad ukázal chybějící cílovou lekci. Alternativní první výřez zpřístupní v přehledu programů oprávněné rodině platnou účast uhrazenou mimo e-shop. Její vynechání se podařilo také reprodukovat. Vlastník si vyžádal plánování a rozšířený prompt, výběr realizace zůstává otevřený. [Koncept, důkazy a varianty](KIS_PROPOJENI_MODULU_2026-12-02.md).
+
+## D2026-12-03-SM02
+
+Vlastník 3. 12. výslovně schválil sloučení [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572) a nasazení společného `main` chráněným postupem. Vstupy `uat_schvaleno=false` a `importovat_krouzky=false` zachovávají otevřenou lidskou přejímku a vypnutý import kroužků. Skutečné doručení nové podoby e-mailu potvrdí až příjemce. [Vydání a důkazy](STAFF_NOTIFICATIONS_2026-11-06.md#vydání-3-12-2026).
+
+## D2026-12-04-KOLIZE
+
+Správce rozhodne o příjemci až po kontrole všech účtů a jejich vazeb. Na žádost vlastníka ze 4. 12. je přípustná čtecí diagnostika. Shoda adresy, schválené `self` ani neaktivní pracovní účet samy nepovolují přepsat kontakt, propojit identity nebo vydat první heslo. [Kolize při aktivaci importovaných účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-kolize).
+
+## D2026-12-04-ACTAUDIT
+
+KIS-ACT-AUDIT. Během diagnostiky zůstaly produkční kontroly pouze čtecí. Přihlášení za vlastníka by mohlo samo změnit vazbu. Rozhodnutí o jednotlivých účtech vyžaduje ověření vlastníka a vztahu ke sportovci. [Výsledky](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-audit).
+
+## TRAINING-TELEGRAM-01 — jediné ověřené párování 5. 12. 2026
+
+Vlastník potvrdil párovací zprávu. Přesná privátní identita přeložena na existující aktivní účet; žádné nové role ani automatické přidávání dalších trenérů. Aktivace v původním autorizovaném rozsahu. [Výsledek](verification/training-bot-activation-20261205/RESULTS.md).
+
+## D2026-12-08-MAKEUP-AGE
+
+Vlastník 8. 12. potvrdil rovnost obou ročníků včetně věku 4–6 a 6–10 let. Náhrada musí mířit do jiné skutečné docházkové skupiny. Důvodem přesné shody jsou překryvy devíti nastavených rozsahů. Před implementací bez ověřování úhrady se ověří neveřejné nabídky včetně Kunratic. [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
+## D2026-12-13-KIS-ASSISTANT-01
+
+Vlastník následně upřesnil, že dnes používá převážně TrainingPeaks. Intervals
+je výhledová možnost. Tím opravuje původní předpoklad individuálních plánů
+v Intervals. Návrh proto nevyžaduje API ani přepis plánu. Nadále platí společné
+tréninky v KIS, vlastní svěřenci a využití knih a článků. Prioritou diskuse
+je [trenérský zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01). Samostatný pokyn pro sportovce
+navrhujeme kvůli důvěrnosti trenérských postřehů a dohledatelnosti oprav.
+Způsob publikace, volba modelu a případný záznam rozhovoru zůstávají otevřené.
+Oprávnění zahrnuje koncept a dokumentaci.

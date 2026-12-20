@@ -2,11 +2,11 @@
 
 ## SEC03
 
-19. 12. 2026 · V REVIZI · Vývoj KIS. Vlastník zadal bezpečnostní kontrolu všech modulů a přímé opravy. Základ `origin/main` 1be4bef1, větev `codex/kis-security-review-20261219`, worktree `C:\Users\Marek\Documents\Codex\kis-security-review-20261219`.
+19. 12. 2026 · SLOUČENO · Vývoj KIS. Vlastník zadal bezpečnostní kontrolu všech modulů a přímé opravy. Základ `origin/main` 1be4bef1, větev `codex/kis-security-review-20261219`, worktree `C:\Users\Marek\Documents\Codex\kis-security-review-20261219`.
 
-Postup a akceptace. Zmapovat moduly a jejich ochranná pravidla, provést kontroly závislostí, testy se syntetickými daty a statickou analýzu. Opravit doložené vady s regresí, uvést PASS/FAIL/NOT RUN po oblastech a předat přes PR. Potřeba PHP, Composer a Linux CI. Volíme opakovatelnou kontrolu v izolaci kvůli živým účtům a platbám. Mimo rozsah jsou útoky na aplikaci, změny dat, merge, vydání a aktivace. [Výsledky po oblastech](verification/security-20261219/RESULTS.md). Předání přes [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641). Oprava aae9b12d pushnutá, navazuje přenositelnost dvou HTTP testů bota a souhrn 21 oblastí. Další krok je ověření finálního Linux CI a revize. Merge, nasazení, aktivace a přihlášená přejímka NOT RUN.
+Postup a akceptace. Zmapovat moduly a jejich ochranná pravidla, provést kontroly závislostí, testy se syntetickými daty a statickou analýzu. Opravit doložené vady s regresí, uvést PASS/FAIL/NOT RUN po oblastech a předat přes PR. Potřeba PHP, Composer a Linux CI. Volíme opakovatelnou kontrolu v izolaci kvůli živým účtům a platbám. Původně mimo rozsah byly útoky na aplikaci, změny dat, merge, vydání a aktivace. [Výsledky po oblastech](verification/security-20261219/RESULTS.md). Předání přes [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641). Vlastník následně 19. 12. výslovně schválil sloučení a nasazení. Po 12/12 CI na 60d77ac0 byl PR sloučen jako 0fdb96d9. Shoda stromů, chráněné vydání a čtecí kontrola čtyř formulářů PASS. Přihlášené UAT s testovacím účtem zůstává otevřené. Bez importu, dalších přepínačů nebo potvrzení UAT. Evidence na `codex/kis-sec03-release-20261219` ve stejném worktree.
 
-### SEC03-1 · opraveno ve větvi
+### SEC03-1 · opraveno v main
 
 Na Windows neodpovídalo rozpoznání lokálního vývoje [pravidlům session](session-security.md). Ovlivňuje ochranu cookie a zobrazení vývojového odkazu na obnovu hesla. Test na oddělené syntetické stránce potvrdil rozdíl. Doplněna kontrola přímého spojení, formátu hostitele a portu, zachována místní funkce. Dopad na linuxovou produkci ani zneužití nebyly doloženy. [Rozhodnutí](DECISION_LOG.md#d2026-12-19-sec03).
 
@@ -133,3 +133,11 @@ vlastní vzdálená větev `codex/security-audit-20261108`, implementační comm
 `b52a989106a62553778400158c5f74b62f0ee18c`. Obsah byl uložen přes GitHub
 connector, nikoli shellovým pushem. CI čeká na dokončení; merge / deploy /
 provozní přejímka NOT RUN. Lokální kopie odpovídá obsahu předání.
+
+## UIUX-SEC-01
+
+21. 12. 2026 · Marek / vývoj KIS. Na větvi úklidu převzít dva rozpracované body z `codex/uiux-security-audit-20261201`. Příjemce oznámení vložit jako text, ID ověřit. U push zobrazit úspěch až po potvrzení. Ověřit se syntetickými daty včetně zamítnutí serverem. Úplná přejímka zařízení otevřená. [Koordinace](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02).
+
+### Odložený audit P15
+
+[Audit #386](verification/pr380-security-audit-20261108/RESULTS.md) identifikoval v návrhu #380 přepsání Referrer-Policy no-referrer. Před návratem P15 sjednotit hlavičky a ověřit výslednou HTTP odpověď. Tento nález není doložen na produkci.

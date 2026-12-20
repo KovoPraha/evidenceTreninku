@@ -1,5 +1,10 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Převzaty doklady, návody, koncepty a ověření. Probíhá společné ověření #569 a místních úprav oznámení.
+
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci. [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) otevřen, po první kontrole délky řádku rozdělen pokyn k obrázkům. Bez nasazení.

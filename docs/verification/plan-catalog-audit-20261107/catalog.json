@@ -4,6 +4,50 @@
   "date": "2026-11-07",
   "entries": [
     {
+      "id": "PL-pokyny-k-produktum-navod-20261207",
+      "path": "docs/NAVOD_POKYNY_K_PRODUKTUM.md",
+      "title": "Jak zadat pokyny k členství, kroužku nebo zboží",
+      "primary": false,
+      "role": "reference",
+      "status": "SUPPORT",
+      "registry": "PRVNI-NAVSTEVA-03",
+      "disposition": "Návod pro správce katalogu e-shopu.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-rodina-20261203",
+      "path": "docs/RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md",
+      "title": "Rodinný kalendář a externě placené kroužky",
+      "primary": true,
+      "role": "plan",
+      "status": "PARTIAL",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Kód a přihlášené syntetické testy připraveny k revizi, přejímka rodinou otevřená.",
+      "evidence": ["docs/verification/family-calendar-programs-20261203/RESULTS.md"]
+    },
+    {
+      "id": "PL-kis-rodina-result-20261203",
+      "path": "docs/verification/family-calendar-programs-20261203/RESULTS.md",
+      "title": "Přihlášená zkouška rodinného kalendáře a účastí v kroužcích",
+      "primary": false,
+      "role": "verification",
+      "status": "SUPPORT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Místní rodičovský web, čerstvý ICS, hranice přístupu a další přejímka.",
+      "evidence": []
+    },
+    {
+      "id": "PL-kis-vazby-20261202",
+      "path": "docs/KIS_PROPOJENI_MODULU_2026-12-02.md",
+      "title": "Kde mohou moduly KIS lépe spolupracovat",
+      "primary": true,
+      "role": "plan",
+      "status": "CONCEPT",
+      "registry": "KIS-VAZBY-01",
+      "disposition": "Produktový průzkum. Pro první dvě vybrané příležitosti vznikl realizační plán.",
+      "evidence": []
+    },
+    {
       "id": "PL-kis-knihovna-20261218",
       "path": "docs/KIS_TRENERSKA_KNIHOVNA_2026-12-18.md",
       "title": "Trenérská knihovna",
@@ -59,11 +103,12 @@
       "role": "plan",
       "status": "IN_PROGRESS",
       "registry": "KIS-ADMIN-UX-01",
-      "disposition": "Schválena implementace a produkční vydání.",
+      "disposition": "Implementace v main, otevřená přejímka vlastníkem.",
       "evidence": [
         "docs/verification/kis-admin-ux-20261213/mapa.md",
         "docs/verification/kis-admin-ux-20261213/pozice.md",
-        "docs/verification/kis-admin-ux-20261213/zalozky.html"
+        "docs/verification/kis-admin-ux-20261213/zalozky.html",
+        "docs/verification/kis-admin-ux-20261213/aplikace.md"
       ]
     },
     {
@@ -2727,7 +2772,7 @@
       "primary": true,
       "role": "plan",
       "status": "PARTIAL",
-      "registry": "MAKEUP-AUTO-01 / TRAINING-PLAN-COACHES-01",
+      "registry": "P08 / MAKEUP-AUTO-01 / MAKEUP-AGE-01 / TRAINING-PLAN-COACHES-01",
       "disposition": "Obsahuje aktuální plán obsazení jednotlivých termínů a historické etapy RSVP a náhrad.",
       "evidence": [
         "docs/verification/makeup-audit-20261106/RESULTS.md",

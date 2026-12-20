@@ -1,6 +1,6 @@
 # Úplný index verzovaných podkladů
 
-Inventura založena 7. 11. 2026, aktualizována 2. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
+Inventura založena 7. 11. 2026, aktualizována 3. 12. 2026. [Katalog plánů](PLAN_CATALOG.md) obsahuje hlavní
 plány, koncepty a vložené ověřovací plány; tento seznam eviduje i zbytek
 textové dokumentace i binární plány/přílohy, aby žádný soubor nezmizel jen kvůli názvu, formátu nebo složce.
 Historický protokol/fixture není nové schválení ani tvrzení o dnešním provozu.
@@ -8,6 +8,10 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 
 | ID | Soubor | Role / dispozice | Registr |
 | --- | --- | --- | --- |
+| PL-pokyny-k-produktum-navod-20261207 | [Jak zadat pokyny k členství, kroužku nebo zboží](NAVOD_POKYNY_K_PRODUKTUM.md) | reference / SUPPORT | PRVNI-NAVSTEVA-03 |
+| PL-kis-rodina-20261203 | [Rodinný kalendář a externě placené kroužky](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md) | plan / PARTIAL | KIS-VAZBY-01 |
+| PL-kis-rodina-result-20261203 | [Přihlášená zkouška kalendáře a přehledu kroužků](verification/family-calendar-programs-20261203/RESULTS.md) | verification / SUPPORT | KIS-VAZBY-01 |
+| PL-kis-vazby-20261202 | [Propojení modulů KIS](KIS_PROPOJENI_MODULU_2026-12-02.md) | plan / CONCEPT | KIS-VAZBY-01 |
 | PL-kis-knihovna-20261218 | [Trenérská knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) | plan / PARTIAL | KIS-KNIHOVNA-01 |
 | PL-kis-nastenka-tester-20261216 | [Nástěnka KIS a widgety pro iOS a Android](TESTER_KIS_NASTENKA_2026-12-16.md) | reference / SUPPORT | KIS-NASTENKA-01 |
 | PL-kis-nastenka-20261215 | [KIS nástěnka a oznámení](KIS_NASTENKA_2026-12-15.md) | plan / PARTIAL | KIS-NASTENKA-01 |
@@ -237,7 +241,7 @@ ID jsou stabilní podle cesty. Odkazy zde nepřepisují obsah neměnných důkaz
 | PL-9260d0533d | [TRAINER_UAT_BROWSER_2026-11-01.md](TRAINER_UAT_BROWSER_2026-11-01.md) | plan / PARTIAL | P08 |
 | PL-40e8c41735 | [TRAINER_UAT_CHECKLIST_2026-11-01.md](TRAINER_UAT_CHECKLIST_2026-11-01.md) | plan / PARTIAL | P08 |
 | PL-435922a532 | [TRAINER_UAT_POSTUP_2026-11-01.md](TRAINER_UAT_POSTUP_2026-11-01.md) | plan / PARTIAL | P08 |
-| PL-da17b32d10 | [TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md) | plan / PARTIAL | P08 / TRAINING-PLAN-COACHES-01 |
+| PL-da17b32d10 | [TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md) | plan / PARTIAL | P08 / MAKEUP-AGE-01 / TRAINING-PLAN-COACHES-01 |
 | PL-training-plan-coaches-results-20261208 | [Ověření více trenérů k termínu](verification/training-plan-coaches-20261208/RESULTS.md) | reference / REFERENCE | TRAINING-PLAN-COACHES-01 |
 | PL-31c88bb344 | [TV-PROGRAMY.md](TV-PROGRAMY.md) | plan / PARTIAL | C04 |
 | PL-96bf3e69e1 | [UAT-OPRAVY-2026-09-21.md](UAT-OPRAVY-2026-09-21.md) | reference / REFERENCE | DOC02 |

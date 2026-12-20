@@ -1,12 +1,12 @@
 # KIS-MOBILE-01 — audit a zlepšení mobilního KIS
 
-Stav 8. 12. 2026: audit a první etapa K OVĚŘENÍ, další změny KONCEPT. Vlastník produktu je zadavatel KIS, technický vlastník vývoj KIS. [Registr](WORK_PLAN_CURRENT.md#kis-mobile-01). Větev `codex/kis-mobile-audit-20261208`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-audit-20261208/evidencePavel`, základ `45d071f2`.
+Stav 8. 12. 2026: audit a první etapa hotové, veřejné ověření PASS, přihlášená a fyzická přejímka otevřené, další změny KONCEPT. Vlastník produktu je zadavatel KIS, technický vlastník vývoj KIS. [Registr](WORK_PLAN_CURRENT.md#kis-mobile-01). Větev `codex/kis-mobile-audit-20261208`, izolovaný worktree `C:/Users/Marek/.codex/worktrees/kis-mobile-audit-20261208/evidencePavel`, základ `45d071f2`.
 
 Zadání dovoluje audit, poté implementaci a testování. Nejprve se předloží zjištění, priority a návrh podle rolí. Syntetické scénáře běží na localhostu v samostatné DB, produkční ověření je čtecí. Přihlášená přejímka na skutečných telefonech a případné vydání se evidují samostatně.
 
 Rozsah zahrnuje veřejné přihlášení, registraci, objednávky a rezervace; přihlášeného člena a rodiče (dítě, kroužky, omluvy, náhrady); trenéra (tréninky, detail, soupiska, docházka, editace); správce (plánování, soupisky, členové, přehledy). Předchozí práce: [UI-UX-AUDIT-01](UI_UX_AUDIT_2026-12-01.md), [tréninky a náhrady](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md).
 
-Akceptace auditu: ověřit 360, 390, 430 a 1440 CSS px, úlohy podle rolí, čitelnost, dotyk, skutečný posun stránky a lokální posuv tabulek. Doložit prohlížeč, měření, reprodukci, prioritu, návrh a neprovedené kontroly. Další krok je revize první etapy a přejímka na telefonech. [Ověření](verification/kis-mobile-20261208/RESULTS.md).
+Akceptace auditu: ověřit 360, 390, 430 a 1440 CSS px, úlohy podle rolí, čitelnost, dotyk, skutečný posun stránky a lokální posuv tabulek. Doložit prohlížeč, měření, reprodukci, prioritu, návrh a neprovedené kontroly. Další krok je přihlášená produkční přejímka a ověření na skutečných telefonech. [Ověření](verification/kis-mobile-20261208/RESULTS.md).
 
 ## Technické řešení
 
@@ -42,7 +42,7 @@ KIS používá společné PHP stránky, Bootstrap, `app-ui.css` a lokální styl
 
 ## Předání první etapy
 
-Změny jsou zaměřené na prezentaci do 767,98 CSS px. Obsah a akce kroužků vykresluje stejná tabulka v mobilním a desktopovém rozvržení. Docházka používá původní formulář; starší prohlížeč bez selektoru `:has()` ponechá pole důvodu viditelné. Implementace a důkazy byly odeslány v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Produkční vydání a fyzická přejímka jsou otevřené. Zbytek návrhu zahrnuje denní agendu, sjednocení práce s termíny a kartové zobrazení členů a soupisek.
+Změny jsou zaměřené na prezentaci do 767,98 CSS px. Obsah a akce kroužků vykresluje stejná tabulka v mobilním a desktopovém rozvržení. Docházka používá původní formulář; starší prohlížeč bez selektoru `:has()` ponechá pole důvodu viditelné. Implementace je sloučená v [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). Produkční stav dokládá [CURRENT_STATE](CURRENT_STATE.md), výsledek čtecího ověření protokol. Přihlášená a fyzická přejímka jsou otevřené. Zbytek návrhu zahrnuje denní agendu, sjednocení práce s termíny a kartové zobrazení členů a soupisek.
 
 [Matice testů, snímky a meze](verification/kis-mobile-20261208/RESULTS.md).
 
