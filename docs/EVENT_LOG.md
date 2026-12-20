@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Vlastník doplněk v mobilní aplikaci již vidí. Zahájena druhá etapa včetně vydání a aktivace pouze pro dosavadního vlastníka importu. Lokální testy příjmu PASS, mobilní zápis NOT RUN. Soukromý doplněk aktualizován ve stejném projektu. [PR #649](https://github.com/KovoPraha/evidenceTreninku/pull/649) po zeleném CI sloučen do 9846882a, chráněné vydání a aktivace ověřeny v [aktuálním stavu](CURRENT_STATE.md). Soukromý zkušební koncept potvrzen dvakrát se stejným číslem. Přenos z telefonu k ověření.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Vlastník doplněk v mobilní aplikaci již vidí. Zahájena druhá etapa včetně vydání a aktivace pouze pro dosavadního vlastníka importu. Lokální testy příjmu PASS, mobilní zápis NOT RUN. Soukromý doplněk aktualizován ve stejném projektu. [PR #649](https://github.com/KovoPraha/evidenceTreninku/pull/649) po zeleném CI sloučen do 9846882a, chráněné vydání a aktivace ověřeny v [aktuálním stavu](CURRENT_STATE.md). Soukromý zkušební koncept potvrzen dvakrát se stejným číslem. Po úpravě přesměrování v soukromé verzi 4 také dvě potvrzená volání ze stávající relace Codexu se stejným výsledkem. Přenos z telefonu k ověření.
 
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Zadání vlastníka pro soukromou první etapu. Registrován neveřejný projekt, příprava jediné akce bez ukládání. Následně soukromé nasazení a instalace PASS, anonymní volání HTTP 401. Později skutečný náhled z Codexu PASS. V existujícím mobilním vlákně vlastník nedohledal nástroj přes @ ani +. Zkouška přímou žádostí čeká na výsledek. KIS beze změny.
 

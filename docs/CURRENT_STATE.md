@@ -1,5 +1,5 @@
 # Aktuální stav projektu
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · AKTIVNÍ · [Vydání 9846882a](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50629625048) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50630183026) PASS. Osobní zápis povolen, statistiky a čas vypnuté. Mobilní přejímka otevřená.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · AKTIVNÍ · [Vydání 9846882a](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50629625048) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50630183026) PASS. Živý osobní zápis ověřen, statistiky a čas vypnuté. Mobilní přejímka otevřená.
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS.
 [KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS.
 [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize.

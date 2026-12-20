@@ -2,7 +2,7 @@
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · K PŘEJÍMCE · Soukromý příjem a opakování PASS. Ověřit volání create_library_draft z existujícího mobilního chatu. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Doklad vydání codex/kis-knihovna-doklad-649 v ep-nav-1219. Mobilní přejímka s vlastníkem je otevřená.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · K PŘEJÍMCE · Živé volání create_library_draft z Codexu i opakování PASS. Ověřit mobilní chat a editor. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Doklad vydání codex/kis-knihovna-doklad-649 v ep-nav-1219. Mobilní přejímka s vlastníkem je otevřená.
 
 ## KIS-KNIHOVNA-03
 

@@ -2,7 +2,7 @@
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Použít stávající soukromý doplněk a parser KIS 1. Strojový přístup svázat s konkrétním vlastníkem, nezávisle odvolat a znovu ověřit oprávnění v každé transakci. Shodný blok vrátí původní koncept. Opakování určuje server z normalizovaného bloku, aby model nemusel znovu vytvořit shodný identifikátor. Bez čtení obsahu, přepisu, výběru publika a publikování.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Použít stávající soukromý doplněk a parser KIS 1. Strojový přístup svázat s konkrétním vlastníkem, nezávisle odvolat a znovu ověřit oprávnění v každé transakci. Shodný blok vrátí původní koncept. Opakování určuje server z normalizovaného bloku, aby model nemusel znovu vytvořit shodný identifikátor. Bez čtení obsahu, přepisu, výběru publika a publikování. V hostovaném prostředí použít ruční režim přesměrování, žádný další cíl nenavštěvovat a uznat jen HTTP 200 s platným číslem konceptu.
 
 [KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · První etapa je schválená. Použít dočasný náhled s kontrolním kódem a ověřit viditelné použití nástroje v chatu. Samotný kód může napodobit i běžná odpověď. Přístup jen vlastníkovi, bez klíčů KIS. Po chybě ručního výběru v mobilu nejdřív ověřit použití přímou žádostí ve stejném vlákně. Volání z Codexu funguje, příčina v mobilním klientovi zůstává otevřená.
 
