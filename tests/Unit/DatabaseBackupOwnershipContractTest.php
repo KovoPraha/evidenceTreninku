@@ -20,6 +20,7 @@ final class DatabaseBackupOwnershipContractTest extends TestCase
         // R7: životní cyklus verzí podmínek a neměnný důkaz souhlasu.
         self::assertSame(['status', 'archived_at', 'archived_by_trainer_id', 'title_plain', 'custom_required', 'custom_visible'], $contract['club_event_term_versions']);
         self::assertSame(['title_plain', 'custom_consent_id', 'custom_required', 'custom_visible'], $contract['athlete_registration_text_drafts']);
+        self::assertContains('kb_group_order', EVIDENCE_TABLES);
         self::assertContains('club_registration_consents', EVIDENCE_TABLES);
         self::assertContains('trainer_password_reset_tokens', EVIDENCE_TABLES);
         self::assertContains('training_bot_submissions', EVIDENCE_TABLES);

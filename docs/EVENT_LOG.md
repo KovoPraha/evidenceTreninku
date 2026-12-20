@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-KNIHOVNA-06
+
+[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Vlastník požaduje ruční seřazení série v Kroužku a nezávislé pořadí pro další skupiny. Připraven editor, migrace a kontrola záloh. Lokální testy i Chrome PASS. Vlastník schválil vydání a seřazení Kroužku. První kontrola úplnosti záloh v CI selhala na rozložení řádků, opraven formát seznamu. V profilech následně započten rozdíl jedné tabulky a jedné migrace proti historickým verzím.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-05
 
 [KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · Na žádost vlastníka zahájena změna katalogu na sloupce se seznamy názvů a počty bez náhledů. Implementace a lokální testy hotové, předání k revizi.
