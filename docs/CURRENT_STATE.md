@@ -1,4 +1,5 @@
 # Aktuální stav projektu
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají.
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS.
 [KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS.
 [SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize.
@@ -9,7 +10,6 @@ KIS-ADMIN-UX-01 · CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #62
 [KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.
 [KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
 KIS-WIDGET-01 · PRODUKČNÍ PILOT AKTIVNÍ. [Aktivace widgetů](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48983689097) a [vydání návodu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) PASS. [Návod v KIS po přihlášení](https://kis.kovopraha.cz/booking/widgety.php#instalace), [scénáře pro testery](TESTER_KIS_WIDGETY_2026-12-12.md) a [důkazy](KIS_MOBILNI_WIDGETY_2026-12-12.md#návod-přímo-v-kis). Přihlášená přejímka otevřená.
-
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. [Deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48968470828) na `180ea053`, [navazující deploy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48986912866) na `ef0c8e90` PASS. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).
 
 TRAINING-PLAN-COACHES-01 · OPRAVY CI v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), vydání otevřené. [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01).

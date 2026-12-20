@@ -1,5 +1,13 @@
 # Deník událostí projektu
 
+## 20. 12. 2026 · KIS-KNIHOVNA-04
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Vlastník doplněk v mobilní aplikaci již vidí. Zahájena druhá etapa včetně vydání a aktivace pouze pro dosavadního vlastníka importu. Lokální testy příjmu PASS, mobilní zápis NOT RUN.
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Zadání vlastníka pro soukromou první etapu. Registrován neveřejný projekt, příprava jediné akce bez ukládání. Následně soukromé nasazení a instalace PASS, anonymní volání HTTP 401. Později skutečný náhled z Codexu PASS. V existujícím mobilním vlákně vlastník nedohledal nástroj přes @ ani +. Zkouška přímou žádostí čeká na výsledek. KIS beze změny.
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · Obnovena diskuse o osobním propojení. Porovnána starší varianta s aktuálním importem a klientskými možnostmi. Bez aktivace.
+
 ## 19. 12. 2026 · KIS-KNIHOVNA-03
 
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Vlastník schválil náhradu krátkého pokynu rozšířeným zněním a nasazení. Přesná shoda a test záložního výběru PASS.

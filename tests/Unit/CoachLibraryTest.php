@@ -9,7 +9,7 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2).'/includes/library/stats.php';
-require_once dirname(__DIR__, 2).'/includes/library/intake.php';
+require_once dirname(__DIR__, 2).'/includes/library/intake_bridge.php';
 require_once dirname(__DIR__, 2).'/includes/workspace_navigation.php';
 
 final class CoachLibraryTest extends TestCase
@@ -27,7 +27,7 @@ final class CoachLibraryTest extends TestCase
             $this->env[$name] = getenv($name);
             putenv($name.'=1');
         }
-        foreach (['KIS_LIBRARY_IMPORT_OWNER'] as $name) {
+        foreach (['KIS_LIBRARY_IMPORT_OWNER','KIS_LIBRARY_DRAFT_AUTH'] as $name) {
             $this->env[$name] = getenv($name);
             putenv($name);
         }
@@ -292,6 +292,64 @@ final class CoachLibraryTest extends TestCase
         $db->exec('UPDATE kb_access SET chief=1 WHERE trainer_id=3');
         $db->exec('DELETE FROM staff_user_positions WHERE trainer_id=3');
         $this->denied(fn () => kbImportDraft($db, $block.'!', str_repeat('b', 32)));
+    }
+
+    public function testPrivateBridgeRejectsBrowserAuthorityAndCanBeRevoked(): void
+    {
+        require_once dirname(__DIR__, 2).'/.github/scripts/library-pilot.php';
+        $db = $this->db;
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        $config = "<?php\ndeclare(strict_types=1);\n";
+        $enabled = libraryDraftConfig($config, $auth);
+        self::assertSame($enabled, libraryDraftConfig($enabled, $auth));
+        self::assertStringNotContainsString($auth, libraryDraftConfig($enabled, ''));
+        $this->denied(fn () => libraryDraftConfig($enabled, 'invalid'));
+        $server = ['REQUEST_METHOD' => 'POST','HTTP_X_KIS_DRAFT_KEY' => $key];
+        $query = ['intake' => 'mcp'];
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        self::assertFalse(kbBridgeAllowed($server, $query, []));
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        self::assertTrue(kbBridgeAllowed($server, $query, []));
+        self::assertFalse(kbBridgeAllowed($server, $query, ['session' => 'a']));
+        self::assertFalse(kbBridgeAllowed($server + ['HTTP_ORIGIN' => 'https://example.org'], $query, []));
+        self::assertFalse(kbBridgeAllowed($server, $query + ['user' => '3'], []));
+        self::assertFalse(kbBridgeAllowed(['REQUEST_METHOD' => 'GET'] + $server, $query, []));
+        self::assertFalse(kbBridgeAllowed(['HTTP_X_KIS_DRAFT_KEY' => str_repeat('0', 64)] + $server, $query, []));
+        foreach (['publish','owner','groups','url','request_id','version'] as $name) {
+            $this->denied(fn () => kbBridgeInput(kbJson(['block' => KB_INPUT_EXAMPLE,$name => 1])));
+        }
+        $block = kbBridgeInput(kbJson(['block' => str_replace("\n", "\r\n", KB_INPUT_EXAMPLE)."\r\n"]));
+        self::assertSame(KB_INPUT_EXAMPLE, $block);
+        $request = hash('sha256', $block);
+        $_SESSION = [];
+        $this->denied(fn () => kbImportDraft($db, $block, $request, ''));
+        $id = kbImportDraft($db, $block, $request, $key);
+        self::assertSame($id, kbImportDraft($db, $block, $request, $key));
+        self::assertSame($id, kbImportDraft($db, $block, str_repeat('a', 32), $key));
+        $this->denied(fn () => kbImportDraft($db, $block.'!', $request, $key));
+        $saved = kbVersion($db, $id);
+        self::assertSame(3, $saved['owner']);
+        self::assertSame(0, $saved['published']);
+        self::assertSame([], $saved['groups']);
+        self::assertSame(['kids','mtb'], $saved['sports']);
+        self::assertSame(['start','young'], $saved['ages']);
+        self::assertSame(['reakce','rovnováha'], $saved['tags']);
+        $this->user(1);
+        $this->denied(fn () => kbAccessibleVersion($db, kbActor($db), $id));
+        putenv('KIS_LIBRARY_IMPORT_OWNER=1');
+        self::assertFalse(kbBridgeAllowed($server, $query, []));
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        foreach (['UPDATE treneri SET aktivni=0 WHERE id=3','UPDATE kb_access SET chief=0 WHERE trainer_id=3',
+            'DELETE FROM staff_user_positions WHERE trainer_id=3'] as $sql) {
+            $db->exec($sql);
+            $this->denied(fn () => kbImportDraft($db, $block, $request, $key));
+            $db->exec('UPDATE treneri SET aktivni=1 WHERE id=3');
+            $db->exec('UPDATE kb_access SET chief=1 WHERE trainer_id=3');
+        }
+        self::assertSame(1, (int)$db->query('SELECT COUNT(*) FROM kb_versions')->fetchColumn());
+        self::assertSame(1, (int)$db->query("SELECT COUNT(*) FROM kb_audit WHERE event='draft_import'")->fetchColumn());
+        self::assertStringNotContainsString($key, implode('', $db->query('SELECT details FROM kb_audit')->fetchAll(PDO::FETCH_COLUMN)));
     }
 
     public function testMalformedIntakeAndAuthorityFieldsAreRejected(): void

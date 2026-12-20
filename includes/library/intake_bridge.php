@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__.'/intake.php';
+
+function kbBridgeInput(#[SensitiveParameter] string $raw): string
+{
+    $input = json_decode($raw, true, 4, JSON_THROW_ON_ERROR);
+    kbCheck(is_array($input) && count($input) === 1 && is_string($input['block'] ?? null));
+    return trim(str_replace(["\r\n","\r"], "\n", $input['block']));
+}
+
+function kbBridgeAllowed(#[SensitiveParameter] array $server, array $query, #[SensitiveParameter] array $cookies): bool
+{
+    return $query === ['intake' => 'mcp'] && ($server['REQUEST_METHOD'] ?? '') === 'POST'
+        && !isset($server['HTTP_ORIGIN']) && !$cookies && !isset($server['HTTP_COOKIE'])
+        && kbIntakeCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? '');
+}
+
+// Machine endpoint. Never accept browser sessions, arbitrary actions or user-selected destinations.
+function kbBridgeHttp(): never
+{
+    header('Cache-Control: no-store, private');
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    $status = 404;
+    $result = ['error' => 'unavailable'];
+    try {
+        $key = $_SERVER['HTTP_X_KIS_DRAFT_KEY'] ?? '';
+        if (kbBridgeAllowed($_SERVER, $_GET, $_COOKIE)) {
+            $status = 400;
+            kbCheck(strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) === 'application/json');
+            $limit = 2 * KB_INPUT_LIMIT + 512;
+            kbCheck((int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= $limit);
+            $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
+            kbCheck(is_string($raw) && strlen($raw) <= $limit);
+            $block = kbBridgeInput($raw);
+            $status = 503;
+            $db = new PDO(
+                'mysql:host='.constant('DB_HOST').';dbname='.constant('DB_NAME').';charset=utf8mb4',
+                (string)constant('DB_USER'),
+                (string)constant('DB_PASS'),
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
+            );
+            $status = 422;
+            $id = kbImportDraft($db, $block, hash('sha256', $block), $key);
+            $result = ['draft_id' => $id];
+            $status = 200;
+        }
+    } catch (DomainException $e) {
+        $result = ['error' => 'rejected'];
+        if ($status === 422) {
+            $result['reason'] = $e->getMessage();
+        }
+    } catch (JsonException) {
+        $result = ['error' => 'invalid_json'];
+    } catch (Throwable) {
+        $result = ['error' => 'unconfirmed'];
+        $status = 503;
+    }
+    http_response_code($status);
+    echo kbJson($result);
+    exit;
+}

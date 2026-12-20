@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-04
+
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.
+
 ## KIS-KNIHOVNA-03
 
 [KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS. Marek / vývoj KIS, codex/kis-pokyn-knihovna, ep-nav-1219. Následuje CI a vydání.

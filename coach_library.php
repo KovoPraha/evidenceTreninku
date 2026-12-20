@@ -2,6 +2,14 @@
 
 declare(strict_types=1);
 
+if (isset($_GET['intake'])) {
+    if (is_file(__DIR__.'/config.php')) {
+        require_once __DIR__.'/config.php';
+    }
+    require_once __DIR__.'/includes/library/intake_bridge.php';
+    kbBridgeHttp();
+}
+
 require_once __DIR__.'/includes/init.php';
 require_once __DIR__.'/csrf_helper.php';
 require_once __DIR__.'/includes/library/editor.php';
