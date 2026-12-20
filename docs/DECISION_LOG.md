@@ -4,6 +4,10 @@
 
 [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Vlastník žádá návrhy. Vývoj upřednostnil riziko přehlédnuté vratky před přestavbou navigace na základě testu 201 objednávek. Počet stránek ani HTTP 200 neprokazují použitelnost. Rozhodnutí o implementaci zůstává otevřené.
 
+## 20. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · 21. 12. schváleno. Oddělit uložení s obrázky od čistě textového. Přenášet jen vybrané soubory přes privátní doplněk a omezit cíle stažení. Uložit výhradně při shodě všech značek a obrázků. Žádné automatické vydání, veřejné odkazy ani přístup k celému vláknu.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Přenášet obrázky přes ověřené soubory v editoru. Nepřipojovat externí zdroje, obsah dokumentu neukládat jako veřejný odkaz. Zachovat soukromí konceptů.

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/editor_bridge.php';
+require_once __DIR__.'/intake_illustrated.php';
 
 function kbBridgeInput(#[SensitiveParameter] string $raw): string
 {
@@ -13,7 +14,8 @@ function kbBridgeInput(#[SensitiveParameter] string $raw): string
 
 function kbBridgeAllowed(#[SensitiveParameter] array $server, array $query, #[SensitiveParameter] array $cookies): bool
 {
-    return ($query === ['intake' => 'mcp'] || ($query === ['intake' => 'editor'] && kbEditorCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? ''))) && ($server['REQUEST_METHOD'] ?? '') === 'POST'
+    return ($query === ['intake' => 'mcp'] || (in_array($query, [['intake' => 'editor'],['intake' => 'illustrated']], true)
+            && kbEditorCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? ''))) && ($server['REQUEST_METHOD'] ?? '') === 'POST'
         && !isset($server['HTTP_ORIGIN']) && !$cookies && !isset($server['HTTP_COOKIE'])
         && kbIntakeCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? '');
 }
@@ -30,14 +32,21 @@ function kbBridgeHttp(): never
         $key = $_SERVER['HTTP_X_KIS_DRAFT_KEY'] ?? '';
         if (kbBridgeAllowed($_SERVER, $_GET, $_COOKIE)) {
             $status = 400;
-            kbCheck(strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) === 'application/json');
-            $limit = 2 * KB_INPUT_LIMIT + 512;
-            kbCheck((int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= $limit);
-            $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
-            kbCheck(is_string($raw) && strlen($raw) <= $limit);
+            $illustrated = $_GET['intake'] === 'illustrated';
             $editor = $_GET['intake'] === 'editor';
-            $input = $editor ? json_decode($raw, true, 6, JSON_THROW_ON_ERROR) : kbBridgeInput($raw);
-            kbCheck(!$editor || is_array($input));
+            $type = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
+            if ($illustrated) {
+                kbCheck($type === 'multipart/form-data' && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= PRIVATE_STORAGE_MAX_BATCH_BYTES + 262144);
+                [$input,$captions,$uploads] = kbIllustratedFields($_POST, $_FILES);
+            } else {
+                kbCheck($type === 'application/json');
+                $limit = 2 * KB_INPUT_LIMIT + 512;
+                kbCheck((int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= $limit);
+                $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
+                kbCheck(is_string($raw) && strlen($raw) <= $limit);
+                $input = $editor ? json_decode($raw, true, 6, JSON_THROW_ON_ERROR) : kbBridgeInput($raw);
+                kbCheck(!$editor || is_array($input));
+            }
             $status = 503;
             $db = new PDO(
                 'mysql:host='.constant('DB_HOST').';dbname='.constant('DB_NAME').';charset=utf8mb4',
@@ -46,7 +55,9 @@ function kbBridgeHttp(): never
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
             );
             $status = 422;
-            if ($editor) {
+            if ($illustrated) {
+                $result = kbImportIllustrated($db, $key, $input, $captions, kbPictureBytes($uploads));
+            } elseif ($editor) {
                 $result = kbEditorRequest($db, $key, $input);
             } else {
                 $id = kbImportDraft($db, $input, hash('sha256', $input), $key);

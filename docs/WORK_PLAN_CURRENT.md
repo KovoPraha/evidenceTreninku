@@ -2,7 +2,11 @@
 
 ## KIS-CESTY-01
 
-[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Vývoj KIS, větev `codex/kis-cesty-20261221`, vlastní pracovní strom kis-cesty-1221 z 72edb146. Větev na GitHubu, předání PR následuje. Další krok je rozhodnutí vlastníka o opravách, přihlášený test a měření se zkušebními rolemi.
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Vývoj KIS, větev `codex/kis-cesty-20261221`, vlastní pracovní strom kis-cesty-1221 z 72edb146. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Další krok je rozhodnutí vlastníka o opravách, přihlášený test a měření se zkušebními rolemi.
+
+## KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · CI · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · Přímý přenos obrázků přes MCP lokálně PASS. Vydání obou částí schváleno po kontrolách, společná přejímka na mobilu otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
 
 ## KIS-KNIHOVNA-08
 

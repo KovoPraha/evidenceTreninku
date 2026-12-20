@@ -2,7 +2,15 @@
 
 ## 21. 12. 2026 · KIS-CESTY-01
 
-Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podle úkolů rodičů, závodníků, návštěvníků a správců. Veřejný web a lokální reprodukce odhalily mj. neúplnou frontu financí. Větev na GitHubu, předání PR následuje. Bez změn aplikace a provozu.
+Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podle úkolů rodičů, závodníků, návštěvníků a správců. Veřejný web a lokální reprodukce odhalily mj. neúplnou frontu financí. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Bez změn aplikace a provozu.
+
+## 21. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS.
+
+## 20. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Ověřen současný textový vstup, dokumentace OpenAI a možnost využít zpracování obrázků z editoru. Místní simulace čtyř variant PASS, bez nasazení nebo změny oprávnění.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
