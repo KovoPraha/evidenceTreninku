@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/stats.php';
+require_once __DIR__.'/order.php';
 
 function kbHidden(string $key, mixed $value): string
 {
@@ -68,7 +69,49 @@ function kbCatalogIcon(int $type): string
     return '<i class="bi bi-'.$icon.'" title="'.kbH(KB_TYPES[$type]).'" aria-hidden="true"></i>';
 }
 
-function kbIndex(array $catalog, array $actor, array $filters): void
+function kbOrderEditor(array $catalog, array $actor, array $orders, string $group): void
+{
+    kbCheck($actor['chief'] && isset(KB_GROUPS[$group]));
+    $items = kbSections($catalog, $orders)[$group] ?? [];
+    kbCheck((bool)$items);
+    $manual = isset($orders[$group]);
+    ?>
+    <form class="kb-box kb-sort" id="kb-sort" method="post" action="coach_library.php">
+        <?= csrf_field().kbHidden('action', 'order').kbHidden('group', $group) ?>
+        <?= kbHidden('snapshot', kbOrderSnapshot($group, $items, $manual)).kbHidden('sequence', '') ?>
+        <div class="kb-eyebrow">Pořadí článků</div>
+        <h2><?= kbH(KB_GROUPS[$group]) ?></h2>
+        <p>Pořadí se změní všem čtenářům této skupiny. Nové články se při ručním řazení přidají na konec.</p>
+        <noscript>Pro přesouvání článků zapněte JavaScript.</noscript>
+        <div class="kb-row kb-between">
+            <span id="kb-order-state" class="kb-muted"><?= $manual ? 'Ruční pořadí' : 'Od nejnovějšího vydání' ?></span>
+            <button type="button" class="btn btn-outline-primary" id="kb-reverse" disabled>Obrátit pořadí</button>
+        </div>
+        <ol>
+            <?php foreach ($items as $id => $item): ?>
+                <li data-article="<?= (int)$id ?>">
+                    <span><?= kbH($item['title']) ?></span>
+                    <?php foreach (['up' => 'nahoru','down' => 'dolů'] as $dir => $label): ?>
+                        <button type="button" data-move="<?= $dir ?>" disabled aria-label="Posunout <?= $label ?> – <?= kbH($item['title']) ?>">
+                            <i class="bi bi-arrow-<?= $dir ?>" aria-hidden="true"></i>
+                        </button>
+                    <?php endforeach; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <div class="visually-hidden" role="status"></div>
+        <div class="kb-row">
+            <button class="btn btn-primary" type="submit" name="mode" value="manual" disabled>Uložit pořadí</button>
+            <a class="btn btn-outline-secondary" href="?tab=index#kb-group-<?= $group ?>">Zrušit</a>
+            <?php if ($manual): ?>
+                <button class="btn btn-link" type="submit" name="mode" value="latest">Obnovit řazení od nejnovějšího</button>
+            <?php endif; ?>
+        </div>
+    </form>
+    <?php
+}
+
+function kbIndex(array $catalog, array $actor, array $filters, array $orders = []): void
 {
     if ($catalog === []) {
         echo '<section class="kb-box"><h2>Zatím tu nejsou žádné vydané články</h2>'
@@ -85,13 +128,7 @@ function kbIndex(array $catalog, array $actor, array $filters): void
     }
     natcasesort($tags);
     $matches = array_filter($catalog, static fn ($v) => kbMatches($v, $filters) && (empty($filters['mine']) || ($v['author'] ?? null) === (int)$actor['id']));
-    $sections = [];
-    foreach ($matches as $id => $item) {
-        $groups = !empty($item['locked']) ? ['locked'] : $item['groups'];
-        foreach ($groups as $group) {
-            $sections[$group][$id] = $item;
-        }
-    }
+    $sections = kbSections($matches, $orders);
     $narrow = !empty($filters['sports']) || !empty($filters['ages']) || !empty($filters['tag']) || !empty($filters['form']) || !empty($filters['full']) || !empty($filters['mine']);
     ?>
     <form class="kb-box kb-search" method="get">
@@ -131,7 +168,7 @@ function kbIndex(array $catalog, array $actor, array $filters): void
             $count = count($items);
             ?>
             <details class="kb-section" open>
-                <summary>
+                <summary id="kb-group-<?= $group ?>">
                     <span><?php if ($group === 'locked'): ?><i class="bi bi-lock" aria-hidden="true"></i> <?php endif; ?><?= kbH($label) ?></span>
                     <span class="kb-count"><?= $count ?> <?= $count === 1 ? 'článek' : ($count < 5 ? 'články' : 'článků') ?></span>
                 </summary>
@@ -142,6 +179,11 @@ function kbIndex(array $catalog, array $actor, array $filters): void
                         </a></li>
                     <?php endforeach; ?>
                 </ul>
+                <?php if (!empty($actor['chief']) && isset(KB_GROUPS[$group])): ?>
+                    <a class="kb-order-link" href="?order=<?= $group ?>" aria-label="Upravit pořadí – <?= kbH($label) ?>">
+                        <i class="bi bi-arrow-down-up" aria-hidden="true"></i> Upravit pořadí
+                    </a>
+                <?php endif; ?>
             </details>
         <?php endforeach; ?>
         </div>

@@ -431,6 +431,18 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-06
+
+20. 12. 2026 · K REVIZI · Ruční pořadí článků pro šéfredaktora, lokální testy PASS. Marek a vývoj KIS, codex/kis-knihovna-poradi-06 v ep-nav-1219 nad 6dc292e9. Zadána implementace. Nasazení, migrace na produkci a zásahy do skutečného pořadí nejsou součástí tohoto kroku.
+
+Šéfredaktor otevře ze sloupce úplný seznam vydaných článků ve skupině. Šipkami nebo obrácením seznamu připraví změnu a uloží ji pro všechny čtenáře dané skupiny. Musí jít obnovit řazení od nejnovějšího. Filtry pouze omezí zobrazené položky. Pořadí nesmí prozradit skupiny zamčených článků. Uložit samostatně v nové migraci včetně zálohovacího kontraktu. Ověřit více skupin, nové vydání, archiv, úplnost, ztrátu oprávnění, konflikt souběžných změn, desktop i mobilní šířku.
+
+**Výsledek.** Pod články ve sloupci zvolit Upravit pořadí. Při řazení 5 až 1 použít Obrátit pořadí, zkontrolovat seznam a Uložit pořadí. Šipky přesouvají jednotlivé položky. Zrušit vrátí katalog bez zápisu. Volba Obnovit řazení od nejnovějšího odstraní ruční nastavení dané skupiny. Prázdné skupiny ani Pouze osnova nemají editor. Volba z filtrovaného katalogu vždy otevře celou skupinu.
+
+Nová [migrace](../migrations/20261220163000_coach_library_order.php) přidává kb_group_order do vlastněných tabulek. Ruční pořadí obsahuje stabilní ID článků, nezařazené jsou na konci ve vzestupném pořadí ID. Čtení uplatní pořadí jen na viditelný průnik. Uložení kontroluje CSRF, aktéra a aktuální pověření v transakci, snímek verze, členství a úplnou permutaci. Záznam změny neobsahuje text článku. [Služba](../includes/library/order.php) · [Testy](../tests/Unit/CoachLibraryTest.php).
+
+Lokálně PASS pro PHP 8.2, 21 testů a 494 asercí včetně knihovny, oprávnění, odmítnutí zastaralého pořadí a opakované migrace SQLite. PHPStan, styl osmi PHP souborů a syntaxe JavaScriptu PASS. Chrome na izolovaných syntetických datech 1280, 390 a 320 px PASS. Kroužek po obrácení a uložení 1 až 5, Závodní tým mladší stále 5 až 1. Šipka, Enter, neuložené změny a návrat k řazení od nejnovějšího ověřeny. Fyzický telefon, produkční nasazení a přejímka NOT RUN.
+
 ## KIS-KNIHOVNA-05
 
 20. 12. 2026 · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek a vývoj KIS, větev codex/kis-knihovna-grid-05 v ep-nav-1219 z 9846882a. Vlastník zadal úpravu výchozího katalogu, bez změny práv, editoru, importu, databáze nebo nasazení. Nahrazuje dřívější zadání karet s náhledy.

@@ -8,7 +8,7 @@ use DomainException;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
-require_once dirname(__DIR__, 2).'/includes/library/stats.php';
+require_once dirname(__DIR__, 2).'/includes/library/views.php';
 require_once dirname(__DIR__, 2).'/includes/library/intake_bridge.php';
 require_once dirname(__DIR__, 2).'/includes/workspace_navigation.php';
 
@@ -45,6 +45,10 @@ final class CoachLibraryTest extends TestCase
         $m['up']($this->db);
         $m['up']($this->db);
         self::assertTrue($m['verify']($this->db));
+        $ordering = require dirname(__DIR__, 2).'/migrations/20261220163000_coach_library_order.php';
+        $ordering['up']($this->db);
+        $ordering['up']($this->db);
+        self::assertTrue($ordering['verify']($this->db));
         $this->user(4, 'system_admin');
         kbAssign($this->db, 3, 0, true, [], 'Test pověření');
         $this->user(1);
@@ -115,6 +119,7 @@ final class CoachLibraryTest extends TestCase
         };
         $html = $render([]);
         self::assertStringContainsString('Vydané články · 14', $html);
+        self::assertStringNotContainsString('Upravit pořadí', $html);
         self::assertSame(3, substr_count($html, '<details class="kb-section" open>'));
         self::assertStringContainsString('13 článků', $html);
         self::assertSame(2, substr_count($html, '1 článek'));
@@ -134,6 +139,60 @@ final class CoachLibraryTest extends TestCase
         self::assertStringContainsString('href="?article=14"', $locked);
         self::assertStringNotContainsString('Kroužek', $locked);
         self::assertStringContainsString('žádné odpovídající články', $render(['ages' => ['adult']]));
+    }
+
+    public function testChiefCanOrderSeriesIndependentlyAndRestoreLatest(): void
+    {
+        $db = $this->db;
+        $this->user(3);
+        kbAssign($db, 1, 0, null, ['club','young']);
+        for ($i = 1; $i <= 5; $i++) {
+            kbWrite($db, ['title' => 'Cyklokroužek '.$i.'/5','groups' => ['club','young']] + self::SAVE);
+            kbWrite($db, ['version' => $i,'label' => 1] + self::PUBLISH);
+        }
+        $sections = static fn () => kbSections(kbCatalog($db, kbActor($db)), kbGroupOrders($db));
+        $club = $sections()['club'];
+        self::assertSame([5,4,3,2,1], array_keys($club));
+        $snapshot = kbOrderSnapshot('club', $club, false);
+        foreach (['[]','[1,2,3,4,4]','[1,2,3,4,6]','[1,2,3,4,"5"]','[1,2,3,4]', 'invalid'] as $bad) {
+            $this->denied(fn () => kbSaveGroupOrder($db, 'club', $snapshot, 'manual', $bad));
+        }
+        $save = static fn () => kbSaveGroupOrder($db, 'club', $snapshot, 'manual', '[1,2,3,4,5]');
+        $this->denied(fn () => kbSaveGroupOrder($db, 'locked', $snapshot, 'manual', '[1,2,3,4,5]'));
+        $this->denied(fn () => kbSaveGroupOrder($db, 'young', $snapshot, 'manual', '[1,2,3,4,5]'));
+        $this->user(1);
+        $this->denied($save);
+        $this->denied(fn () => kbOrderEditor(kbCatalog($db, kbActor($db)), kbActor($db), [], 'club'));
+        $this->user(4, 'system_admin');
+        $this->denied($save);
+        $this->user(3);
+        self::assertSame([], kbGroupOrders($db));
+        $save();
+        $this->denied($save);
+        $this->user(1);
+        self::assertSame([1,2,3,4,5], array_keys($sections()['club']));
+        self::assertSame([5,4,3,2,1], array_keys($sections()['young']));
+        $subset = array_intersect_key(kbCatalog($db, kbActor($db)), array_flip([4,2]));
+        self::assertSame([2,4], array_keys(kbSections($subset, kbGroupOrders($db))['club']));
+        $this->user(2);
+        self::assertSame(['locked'], array_keys($sections()));
+        self::assertSame([5,4,3,2,1], array_keys($sections()['locked']));
+        $this->user(3);
+        $old = kbOrderSnapshot('club', $sections()['club'], true);
+        kbWrite($db, ['action' => 'copy','article_revision' => 2] + self::PUBLISH);
+        kbWrite($db, ['version' => 6,'label' => 1,'revision' => 1,'article_revision' => 2] + self::PUBLISH);
+        self::assertSame([1,2,3,4,5], array_keys($sections()['club']));
+        $this->denied(fn () => kbSaveGroupOrder($db, 'club', $old, 'latest', ''));
+        kbWrite($db, ['groups' => ['club']] + self::SAVE);
+        kbWrite($db, ['version' => 7,'label' => 1] + self::PUBLISH);
+        self::assertSame([1,2,3,4,5,6], array_keys($sections()['club']));
+        kbWrite($db, ['action' => 'archive','version' => 4,'article_revision' => 2] + self::PUBLISH);
+        self::assertSame([1,2,3,5,6], array_keys($sections()['club']));
+        $snapshot = kbOrderSnapshot('club', $sections()['club'], true);
+        kbSaveGroupOrder($db, 'club', $snapshot, 'latest', '');
+        self::assertSame([6,1,5,3,2], array_keys($sections()['club']));
+        self::assertSame([], kbGroupOrders($db));
+        self::assertSame(2, (int)$db->query("SELECT COUNT(*) FROM kb_audit WHERE event='group_order'")->fetchColumn());
     }
 
     public function testNamedAccessOnlyAndLiveRevocation(): void
