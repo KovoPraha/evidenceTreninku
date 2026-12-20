@@ -7,13 +7,13 @@ on:
         description: Pilot knihovny nebo osobní vložení textu
         required: true
         type: choice
-        options: [enable, disable, paste-on, paste-off, draft-on, draft-off]
+        options: [enable, disable, paste-on, paste-off, draft-on, draft-off, edit-on, edit-off]
       release:
         description: Přesné SHA aplikace na serveru
         required: true
         type: string
       potvrzeni:
-        description: ZAPNOUT-KNIHOVNU, VYPNOUT-KNIHOVNU, ZAPNOUT-VLOZENI, VYPNOUT-VLOZENI, ZAPNOUT-KONCEPTY nebo VYPNOUT-KONCEPTY
+        description: ZAPNOUT-KNIHOVNU, VYPNOUT-KNIHOVNU, ZAPNOUT-VLOZENI, VYPNOUT-VLOZENI, ZAPNOUT-KONCEPTY, VYPNOUT-KONCEPTY, ZAPNOUT-UPRAVY nebo VYPNOUT-UPRAVY
         required: true
         type: string
 
@@ -46,7 +46,8 @@ jobs:
           [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
           [[ "$ACTION:$POTVRZENI" == enable:ZAPNOUT-KNIHOVNU || "$ACTION:$POTVRZENI" == disable:VYPNOUT-KNIHOVNU ||
              "$ACTION:$POTVRZENI" == paste-on:ZAPNOUT-VLOZENI || "$ACTION:$POTVRZENI" == paste-off:VYPNOUT-VLOZENI ||
-             "$ACTION:$POTVRZENI" == draft-on:ZAPNOUT-KONCEPTY || "$ACTION:$POTVRZENI" == draft-off:VYPNOUT-KONCEPTY ]]
+             "$ACTION:$POTVRZENI" == draft-on:ZAPNOUT-KONCEPTY || "$ACTION:$POTVRZENI" == draft-off:VYPNOUT-KONCEPTY ||
+             "$ACTION:$POTVRZENI" == edit-on:ZAPNOUT-UPRAVY || "$ACTION:$POTVRZENI" == edit-off:VYPNOUT-UPRAVY ]]
           test "$APP_HOST" = 'kis.kovopraha.cz'
           [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$REMOTE_DIR" != *..* ]] && [[ "$REMOTE_DIR" != /* ]]
 
@@ -98,8 +99,8 @@ jobs:
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
           helper="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/library-pilot.php"
-          if [[ "$ACTION" == disable || "$ACTION" == paste-off || "$ACTION" == draft-off ]]; then LOGIN=''; else test -n "$LOGIN"; fi
-          if [[ "$ACTION" == draft-on ]]; then
+          if [[ "$ACTION" == disable || "$ACTION" == paste-off || "$ACTION" == draft-off || "$ACTION" == edit-off ]]; then LOGIN=''; else test -n "$LOGIN"; fi
+          if [[ "$ACTION" == draft-on || "$ACTION" == edit-on ]]; then
             [[ "$DRAFT_HASH" =~ ^[a-f0-9]{64}$ ]]
             LOGIN+=$'\n'"$DRAFT_HASH"
           fi
@@ -107,9 +108,11 @@ jobs:
             result=$(printf '%s' "$LOGIN" | "${SSH[@]}" "php '$helper' '$REMOTE_DIR' '$ACTION' '$mode' '$RELEASE'")
             jq -e --arg mode "$mode" --arg release "$RELEASE" --arg action "$ACTION" '
               .ok and .mode==$mode and .release==$release and
-              (if ($action=="draft-on" or $action=="draft-off") then
-                .grant_created==false and .draft_enabled==($action=="draft-on") and
-                ($action=="draft-off" or (.enabled_at_read==true and .stats==false and .time==false))
+              (if ($action|test("^(draft|edit)-(on|off)$")) then
+                .grant_created==false and .operation_enabled==($action|endswith("-on")) and
+                ($mode!="verify" or $action!="edit-on" or .editor_read_verified==true) and
+                .edit_access_changed==($action|startswith("edit-")) and
+                (($action|endswith("-off")) or (.enabled_at_read==true and .stats==false and .time==false))
               elif ($action=="paste-on" or $action=="paste-off") then
                 .enabled_at_read==true and .stats==false and .time==false and .grant_created==false and
                 ($mode=="apply" or .eligible_count==(if $action=="paste-on" then 1 else 0 end))
@@ -117,7 +120,7 @@ jobs:
                 ($mode=="apply" or (.enabled_at_read==($action=="enable") and .stats==false and .time==false and .unique_chief_checked==($action=="enable")))
               end)
             ' <<< "$result" >/dev/null
-            jq -c '{mode,release,backup_and_change,grant_created,draft_enabled,eligible_count,unique_chief_checked,enabled_at_read,stats,time}' <<< "$result"
+            jq -c '{mode,release,backup_and_change,grant_created,operation_enabled,edit_access_changed,editor_read_verified,eligible_count,unique_chief_checked,enabled_at_read,stats,time}' <<< "$result"
           done
 
       - name: Odstranit vlastní dočasné nástroje

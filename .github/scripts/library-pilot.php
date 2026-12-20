@@ -95,13 +95,14 @@ function libraryPasteConfig(string $source, int $id): string
     return $next;
 }
 
-function libraryDraftConfig(string $source, string $auth): string
+function libraryDraftConfig(string $source, string $auth, bool $editor = false): string
 {
     kbCheck($auth === '' || preg_match('/^[1-9][0-9]*:[a-f0-9]{64}$/D', $auth) === 1);
-    $line = "define('KIS_LIBRARY_DRAFT_AUTH', '$auth');";
-    $pattern = "~^([ \t]*)define\\('KIS_LIBRARY_DRAFT_AUTH',\\s*'(?:[1-9][0-9]*:[a-f0-9]{64})?'\\);[ \t]*\\r?$~m";
+    $name = $editor ? 'KIS_LIBRARY_EDIT_AUTH' : 'KIS_LIBRARY_DRAFT_AUTH';
+    $line = "define('$name', '$auth');";
+    $pattern = "~^([ \t]*)define\\('$name',\\s*'(?:[1-9][0-9]*:[a-f0-9]{64})?'\\);[ \t]*\\r?$~m";
     $next = preg_replace_callback($pattern, static fn (array $m): string => $m[1].$line, $source, -1, $count);
-    if ($count === 0 && !str_contains($source, 'KIS_LIBRARY_DRAFT_AUTH')) {
+    if ($count === 0 && !str_contains($source, $name)) {
         $next = preg_replace_callback(
             '~\A(<\?php(?:\s*declare\s*\(\s*strict_types\s*=\s*1\s*\)\s*;)?)\R~',
             static fn (array $m): string => $m[0].$line."\n",
@@ -110,7 +111,7 @@ function libraryDraftConfig(string $source, string $auth): string
             $count
         );
     }
-    kbCheck(is_string($next) && $count === 1 && substr_count($next, 'KIS_LIBRARY_DRAFT_AUTH') === 1 && (bool)token_get_all($next, TOKEN_PARSE));
+    kbCheck(is_string($next) && $count === 1 && substr_count($next, $name) === 1 && (bool)token_get_all($next, TOKEN_PARSE));
     return $next;
 }
 
@@ -127,7 +128,7 @@ try {
     $app = realpath($target);
     $private = realpath('data/.kis-backups/config');
     if (!$app || !$private || str_starts_with($private.'/', $app.'/')
-        || !in_array($action, ['enable', 'disable', 'paste-on', 'paste-off', 'draft-on', 'draft-off'], true) || !in_array($mode, ['apply', 'verify'], true)
+        || !in_array($action, ['enable', 'disable', 'paste-on', 'paste-off', 'draft-on', 'draft-off', 'edit-on', 'edit-off'], true) || !in_array($mode, ['apply', 'verify'], true)
         || !preg_match('/^[a-f0-9]{40}$/D', $release) || !is_file($app . '/coach_library.php')) {
         throw new RuntimeException();
     }
@@ -149,11 +150,12 @@ try {
         throw new RuntimeException();
     }
     require_once $app . '/includes/library/media.php';
-    if ($action === 'draft-on' || $action === 'draft-off') {
+    $editor = in_array($action, ['edit-on','edit-off'], true);
+    if ($editor || $action === 'draft-on' || $action === 'draft-off') {
         $step = 'draft';
         require_once $app.'/includes/library/intake_bridge.php';
         $auth = '';
-        if ($action === 'draft-on') {
+        if ($action === 'draft-on' || $action === 'edit-on') {
             kbCheck(kbEnabled() && !kbFlag('KIS_LIBRARY_STATS') && !kbFlag('KIS_LIBRARY_TIME'));
             [$login, $digest] = explode("\n", (string)stream_get_contents(STDIN), 2);
             kbCheck(preg_match('/^[a-f0-9]{64}$/D', $digest) === 1);
@@ -166,19 +168,34 @@ try {
             $id = libraryPasteOwner($db, $login);
             kbCheck((string)$id === kbIntakeSetting('KIS_LIBRARY_IMPORT_OWNER'));
             $auth = $id.':'.$digest;
+            kbCheck(!$editor || (function_exists('kbEditorCredential') && hash_equals(kbIntakeSetting('KIS_LIBRARY_DRAFT_AUTH'), $auth)));
         }
+        $readVerified = false;
         $step = 'draft_config';
-        $new = libraryDraftConfig($old, $auth);
+        $new = libraryDraftConfig($old, $auth, $editor);
+        if (!$editor && $auth === '' && str_contains($old, 'KIS_LIBRARY_EDIT_AUTH')) {
+            $new = libraryDraftConfig($new, '', true);
+        }
         $changed = $mode === 'apply' && $new !== $old;
         if ($changed) {
             boardFlagPersist($path, $old, $new, $private);
         }
         if ($mode === 'verify') {
-            kbCheck($old === $new && kbIntakeSetting('KIS_LIBRARY_DRAFT_AUTH') === $auth);
+            kbCheck($old === $new && kbIntakeSetting($editor ? 'KIS_LIBRARY_EDIT_AUTH' : 'KIS_LIBRARY_DRAFT_AUTH') === $auth);
+            if ($action === 'edit-on') {
+                $step = 'editor_read';
+                $page = kbEditorSearch($db, $id, ['operation' => 'search','query' => '','scope' => 'article','offset' => 0]);
+                if ($page['items']) {
+                    $v = kbEditorSource($db, $id, $page['items'][0]);
+                    [, $parts] = kbEditorParts($v['body']);
+                    kbCheck(kbEditorRead($v, $parts, '', 0)['id'] === $page['items'][0]['id']);
+                }
+                $readVerified = true;
+            }
         }
         ob_end_clean();
         echo json_encode(['ok' => true,'mode' => $mode,'release' => $release,'backup_and_change' => $changed,
-            'draft_enabled' => $auth !== '','enabled_at_read' => kbEnabled(),'stats' => kbFlag('KIS_LIBRARY_STATS'),
+            'editor_read_verified' => $readVerified,'edit_access_changed' => $editor,'operation_enabled' => $auth !== '','enabled_at_read' => kbEnabled(),'stats' => kbFlag('KIS_LIBRARY_STATS'),
             'time' => kbFlag('KIS_LIBRARY_TIME'),'grant_created' => false], JSON_THROW_ON_ERROR).PHP_EOL;
         exit(0);
     }
