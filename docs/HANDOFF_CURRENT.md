@@ -4,6 +4,7 @@ Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE
 ## Nejbližší přejímky
 [Knihovna](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · vyzkoušet přenos a editaci na telefonu, zachovat soukromé koncepty a omezený přístup.
 [Správa a pozice](KIS_ADMIN_UX_2026-12-13.md) · projít oprávnění a návraty se skutečnými rolemi. [Widgety](TESTER_KIS_WIDGETY_2026-12-12.md) projít na fyzických telefonech.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [#659](https://github.com/KovoPraha/evidenceTreninku/pull/659) sloučen. Převzít doklad a mobilní přejímku z vlákna knihovny.
 KIS-NASTENKA-01 · AKTIVNÍ PRO TESTOVÁNÍ · [zapnutí](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49826306585) a čtecí kontrola PASS. [Návod pro testery](TESTER_KIS_NASTENKA_2026-12-16.md) pro web, iOS a Android. Přihlášená přejímka otevřená. [Protokol](verification/kis-combined-release-20261215/RESULTS.md#aktivace-pro-testování).
 KIS-MULTI-SUBJECT-01 · [Vydání 0ec0bd02](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49596519905) zachováno v d13bad8e. Ověřeno 7 tabulek, checksum a ochrana přístupu. [Plán](KIS_MULTI_SUBJECT_2026-12-15.md). UAT a ruční mapa otevřeny.
 KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘENÁ. Ke kontrole jsou připravené čtecí produkční scénáře a zápisové scénáře pro izolovaná data. [Postup pro testery](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#postup-pro-testery). [Doklady vydání](KIS_SPRAVCE_SYSTEMU_2026-12-10.md#ověřené-nasazení-12-12-2026).

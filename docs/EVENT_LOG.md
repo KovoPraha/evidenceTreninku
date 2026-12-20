@@ -4,6 +4,13 @@
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Převzaty doklady, návody, koncepty a ověření. Probíhá společné ověření #569 a místních úprav oznámení.
 
+## 21. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS.
+
+## 20. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Ověřen současný textový vstup, dokumentace OpenAI a možnost využít zpracování obrázků z editoru. Místní simulace čtyř variant PASS, bez nasazení nebo změny oprávnění.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 

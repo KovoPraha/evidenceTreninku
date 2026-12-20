@@ -106,3 +106,7 @@ U archivace zachováváme historii i zdrojové větve. Rozhoduje obsah a identif
 | [#656](https://github.com/KovoPraha/evidenceTreninku/pull/656) · [d027b4d5](https://github.com/KovoPraha/evidenceTreninku/commit/d027b4d54f9f7e8cb8cbad22c8618c2df3059b27) | KIS · Doklad řazení Kroužku a soukromých úprav v knihovně | Převzít do dokumentace. |
 | [#658](https://github.com/KovoPraha/evidenceTreninku/pull/658) · [69a2fcc5](https://github.com/KovoPraha/evidenceTreninku/commit/69a2fcc5c8d5a87cf49a6f6674073f0b787c2ca3) | KIS · Doklad vydání obrázků v Trenérské knihovně | Převzít do dokumentace. |
 | [#659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · [6b3a8cb5](https://github.com/KovoPraha/evidenceTreninku/commit/6b3a8cb557f103b6a40407dba61d3b83e26f3fb1) | KIS · Přímý přenos obrázků z chatu do soukromého konceptu | Vlastní vydání ve vlákně knihovny před #653. |
+
+### Kontroly před předáním
+
+Windows, PHP 8.2.12. PASS Composer validate strict, 37 cílených testů / 345 tvrzení pro rodinné účasti, náhrady a kolize účtů. PASS porovnání zdrojů FamilyAssetsSourceContract, kontrola integrity hlavičky v Pythonu s UTF-8 a všech 12 zkoušek SharedHeaderScriptSmoke včetně odmítnutí registrace a odhlášení. PASS kontrola dokumentace po doplnění dvou rozhodnutí, git diff --check. #659 převzat po merge. Úplná sada v Linuxu, vydání tohoto řezu a lidské UAT v této fázi NOT RUN.

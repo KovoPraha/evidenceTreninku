@@ -33,6 +33,9 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 ## KIS-ASSISTANT-01
 [Zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) · KONCEPT #624. Vlastník posoudí pilot pro své svěřence. Plány v TrainingPeaks, bez synchronizace.
 
+## KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · CI · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · Přímý přenos obrázků přes MCP lokálně PASS. Vydání obou částí schváleno po kontrolách, společná přejímka na mobilu otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
 
 ## KIS-KNIHOVNA-08
 
