@@ -431,6 +431,18 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-09
+
+20. 12. 2026 · KONCEPT · Článek s obrázky přes MCP. Místní simulace PASS. Předání z mobilu a produkční integrace NOT RUN. Marek a vývoj KIS, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219 nad 72edb146. Dotaz na proveditelnost přenosu z existujícího vlákna bez ručního vkládání v editoru. Nasazení po samostatném souhlasu.
+
+Dosavadní MCP přijímá pouze blok KIS 1. [Dokumentace OpenAI](https://developers.openai.com/plugins/reference#file-inputs) umožňuje předat konkrétní soubor či pole souborů přes openai/fileParams. Navržený nástroj přebírá blok a jediný DOCX nebo seřazené obrázky. Převzít původní diagramy v pořadí Wordu, použít kontrolu obsahu a privátní úložiště z etapy 08. Potvrdit jen úplný zápis. Při chybě neukládat neúplný článek, zabránit duplicitě při opakování. Oddělit dočasné adresy od KIS a logů, neměnit publikum ani publikování. Otestovat počet, pořadí, limity, odmítnutí nesprávného vstupu a opakování. Dostupnost starších příloh a generovaných obrázků je třeba ověřit v konkrétním klientovi.
+
+**Výsledek prověření 20. 12.** Soukromá verze 6 nabízí pouze textový zápis. Rozhraní KIS přijímá JSON s jediným textovým polem. Pro soubory použít oddělený nástroj. Uživatel vybere hotový článek a konkrétní dokument nebo obrázky ve vlákně. Nedostupný soubor vyžádat znovu přímo v chatu. Nezaměnit obsah viditelný modelu za oprávnění k souboru. Vynechat přenos obrázků jen na výslovný pokyn. Pro práci s více zdroji vyžádat upřesnění pořadí při nejednoznačnosti.
+
+**Místní průchod** · Node 24, PHP 8.2, pouze localhost a syntetická data. Místo předání z ChatGPT simulované vstupy podle [specifikace](https://developers.openai.com/plugins/reference) a mapa krátkodobých odkazů na lokální bajty. Odeslán multipart s blokem KIS 1 se dvěma značkami a číslovanými soubory do izolovaného PHP adaptéru. Použity stávající funkce kbInputPayload, kbPictureBlocks, kbPictureBytes a kbPlacePictures. Jeden DOCX s dvojicí obrázků v obráceném pořadí názvů a dvojice samostatných PNG shodně PASS, šířky 80 a 160 v pořadí textu bez zbývajících značek. DOCX s jedním obrázkem i jediný PNG pro dvě značky odmítnuty (422). Bez databáze a bez skutečných stažení. Ukládání do databáze, opakování a chování při výpadku, skutečné soubory z ChatGPT a fyzický telefon NOT RUN.
+
+**Přejímka návrhu** · Na mobilu z existujícího vlákna předat jeden DOCX, zvlášť dva nahrané obrázky a zvlášť obrázek vytvořený v chatu. Ověřit přístup k vybraným souborům, počet a pořadí po novém načtení konceptu, shodu textu, absenci cizích příloh a zachování ručního vydání. Zdrojový Word nepřikládat k článku. Při chybném pořadí značek, cizí adrese, přesměrování, vypršení odkazu nebo nesouladu počtu zastavit zápis. Opakování téhož obsahu s novou dočasnou adresou nesmí založit druhý koncept.
+
 ## KIS-KNIHOVNA-08
 
 20. 12. 2026 · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek a vývoj KIS, codex/kis-knihovna-obrazky-08 v ep-nav-1219 nad 5910ff33. Zadána oprava konkrétního konceptu bez vydání a obecného postupu pro obrázky. Produkční vydání samostatně.

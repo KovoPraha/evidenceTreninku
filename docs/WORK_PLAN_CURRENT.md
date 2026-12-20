@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · KONCEPT · Článek s obrázky přes MCP. Místní simulace PASS. Předání z mobilu a produkční integrace NOT RUN. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
+
 ## KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek / vývoj, codex/kis-knihovna-obrazky-08 v ep-nav-1219. Další krok je revize a po souhlasu chráněné vydání KIS a soukromé verze doplňku.
