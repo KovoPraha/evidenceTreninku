@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · KIS-CESTY-01
+
+Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podle úkolů rodičů, závodníků, návštěvníků a správců. Veřejný web a lokální reprodukce odhalily mj. neúplnou frontu financí. Větev na GitHubu, předání PR následuje. Bez změn aplikace a provozu.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-08
 
 [KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Při přenosu textu nedorazily obrázky. Ověřen koncept bez příloh a nalezeny odpovídající diagramy v původním dokumentu. Doplněny na původní místa, ověřen obsah po obnovení. Obecná změna otestována v oddělené lokální instalaci. [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) otevřen, po první kontrole délky řádku rozdělen pokyn k obrázkům. Bez nasazení.
