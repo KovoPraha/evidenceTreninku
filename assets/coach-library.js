@@ -214,12 +214,134 @@
             if (url && /^https?:\/\/\S+$/i.test(url)) link(url, url);
         } else command(key);
     });
-    // Keep useful Word formatting, but never import styles, embedded resources or event attributes.
-    text.addEventListener('drop', e => e.preventDefault());
+    // Each pending image has a visible numbered position. The server verifies the
+    // positions again, decodes the files and saves them with this revision only.
+    const pictureInput = find('picture-input'), pictureList = find('picture-list');
+    const pictureInfo = find('picture-info'), clearPictures = find('picture-clear');
+    const pending = new Map(), captions = new Map();
+    let word = null;
+    const mark = /^\[\s*obr[aá]zek\s+(\d+)\s*\]$/iu;
+    function positions() {
+        const slots = new Map();
+        for (const p of text.querySelectorAll('p,div')) {
+            if (p.querySelector('p,div,img')) continue;
+            const m = p.textContent.trim().match(mark);
+            if (m) slots.set(Number(m[1]), p);
+        }
+        return slots;
+    }
+    function showPictures() {
+        const slots = positions();
+        pictureList.replaceChildren();
+        clearPictures.hidden = !word && !pending.size;
+        pictureInfo.textContent = slots.size
+            ? 'Místa pro obrázky v textu: ' + [...slots.keys()].join(', ') + '. Vyberte původní DOCX nebo obrázky v pořadí čísel.'
+            : 'Zvolte soubor nebo vložte obrázek ze schránky na místo kurzoru.';
+        if (word) pictureInfo.textContent = word.name + ' · Po uložení zkontrolujte obrázky v náhledu.';
+        if (!word && [...pending.keys()].some(n => !slots.has(n))) {
+            pictureInfo.textContent = 'Chybí místo pro vybraný obrázek. Vraťte značku nebo zrušte výběr.';
+        }
+        for (const [n, p] of slots) {
+            const row = document.createElement('label');
+            row.className = 'kb-label';
+            const name = pending.get(n)?.name || (word ? 'z dokumentu Word' : 'čeká na soubor');
+            row.append('Obrázek ' + n + ' · ' + name);
+            const field = document.createElement('input');
+            field.maxLength = 160;
+            field.placeholder = 'Popis obrázku pro čtečky';
+            const prev = p.previousElementSibling;
+            const label = prev?.tagName === 'P' ? prev.textContent.trim() : '';
+            field.value = captions.get(n) ?? (label.length <= 160 && !mark.test(label) ? label : '');
+            field.addEventListener('input', () => captions.set(n, field.value));
+            field.name = 'pictureCaption[' + n + ']';
+            row.append(field);
+            pictureList.append(row);
+        }
+    }
+    function queueImages(files, atCursor) {
+        const slots = positions(), free = [...slots.keys()].filter(n => !pending.has(n)).sort((a,b) => a-b);
+        if (!files.length) return;
+        const fail = msg => { status.textContent = msg; pictureInfo.textContent = msg; };
+        if (files.some(f => f.size > 10485760)) return fail('Jeden soubor smí mít nejvýše 10 MiB.');
+        if (files.length === 1 && /\.docx$/i.test(files[0].name)) {
+            if (!slots.size || free.some((n,i) => n !== i+1) || pending.size)
+                return fail('Pro Word vložte očíslované značky od [OBRÁZEK 1] a zrušte předchozí výběr.');
+            word = files[0];
+        } else {
+            if (word || files.some(f => !/^image\/(jpeg|png|webp)$/.test(f.type)))
+                return fail('Vyberte jeden dokument DOCX nebo obrázky JPG, PNG či WebP.');
+            const selected = atCursor && selection && selection.toString().trim().match(mark);
+            if (selected && files.length === 1 && free.includes(Number(selected[1]))) {
+                pending.set(Number(selected[1]), files[0]);
+                changed();
+                showPictures();
+                return;
+            }
+            const fill = !atCursor && free.length;
+            if (fill && files.length > free.length) return fail('Vybrali jste více obrázků než je volných značek.');
+            const indexes = Array.from({length:12},(_,i) => i+1).filter(n => !slots.has(n) && !pending.has(n));
+            if (!fill && files.length > indexes.length) return fail('V článku může být nejvýše 12 obrázků.');
+            const nodes = [];
+            for (const [i,file] of files.entries()) {
+                const n = fill ? free[i] : indexes[i];
+                pending.set(n, file);
+                if (!fill) {
+                    const p = document.createElement('p');
+                    p.textContent = '[OBRÁZEK ' + n + ']';
+                    nodes.push(p);
+                }
+            }
+            if (nodes.length) {
+                if (selection) selection.collapse(false);
+                insertNodes(...nodes);
+            }
+        }
+        changed();
+        showPictures();
+        status.textContent = 'Obrázky jsou připravené. Uložte koncept a zkontrolujte náhled.';
+    }
+    clearPictures.addEventListener('click', () => {
+        pending.clear();
+        word = null;
+        showPictures();
+        changed();
+    });
+    pictureInput.addEventListener('change', () => {
+        queueImages([...pictureInput.files], false);
+        pictureInput.value = '';
+    });
+    text.addEventListener('input', showPictures);
+    showPictures();
+    function attachPictures(data) {
+        if (word) {
+            data.append('pictures[0]', word);
+            data.set('pictureCount', String(positions().size));
+        } else if (pending.size) {
+            for (const [n,file] of pending) data.append('pictures[' + n + ']', file);
+            data.set('pictureCount', String(pending.size));
+        }
+    }
+    text.addEventListener('dragover', e => e.preventDefault());
+    text.addEventListener('drop', e => {
+        e.preventDefault();
+        if (e.dataTransfer.files.length) queueImages([...e.dataTransfer.files], false);
+    });
+    // Preserve visible positions for images from rich text without fetching foreign URLs.
     text.addEventListener('paste', e => {
         e.preventDefault();
-        const source = e.clipboardData.getData('text/html');
-        const plain = () => command('insertText', e.clipboardData.getData('text/plain'));
+        let source = e.clipboardData.getData('text/html');
+        const pics = [...e.clipboardData.files];
+        if (pics.length && (!e.clipboardData.getData('text/plain').trim() || !source)) {
+            queueImages(pics, true);
+            return;
+        }
+        let count = Math.max(0, ...positions().keys());
+        const initial = count;
+        source = source.replace(/<img\b[^>]*>/gi, () => '<p>[OBRÁZEK ' + (++count) + ']</p>');
+        const plain = () => {
+            command('insertText', e.clipboardData.getData('text/plain'));
+            if (count > initial || pics.length) status.textContent = 'Obrázky nebylo možné vložit. Doplňte je z původního souboru nad textem.';
+        };
         const clean = document.createElement('div');
         if (!source || typeof clean.setHTML !== 'function') return plain();
         try {
@@ -230,6 +352,8 @@
         } catch { return plain(); }
         if (!clean.textContent.trim()) return plain();
         insertNodes(...clean.childNodes);
+        showPictures();
+        if (count > initial || pics.length) status.textContent = 'Text je vložený. Zkontrolujte značky a vyberte původní obrázky nebo DOCX.';
     });
     find('template').addEventListener('change', e => {
         const parts = {
@@ -339,6 +463,7 @@
         applyTags();
         find('body').value = text.innerHTML;
         const data = new FormData(form);
+        attachPictures(data);
         if (e.submitter?.name === 'preview') data.set('preview','1');
         busy(true);
         status.textContent = 'Ukládám…';

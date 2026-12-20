@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 20. 12. 2026 · KIS-KNIHOVNA-08
+
+[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Přenášet obrázky přes ověřené soubory v editoru. Nepřipojovat externí zdroje, obsah dokumentu neukládat jako veřejný odkaz. Zachovat soukromí konceptů.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-07
 
 [KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Úpravu vydaného článku navázat na stabilní ID. Měnit jen vybraná místa s kontrolou verze. Soukromé rozhraní nepředává cizí koncepty, přílohy ani přístupové údaje do chatu.

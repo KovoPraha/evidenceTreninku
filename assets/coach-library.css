@@ -130,3 +130,10 @@
 #kb .kb-sort li button:disabled { opacity:.38; cursor:default; background:#f6f8fa; }
 #kb .kb-sort li:focus-within { background:#f4f8fc; }
 #kb .kb-sort .btn-link { white-space:normal; }
+
+#kb #kb-pictures { margin:.6rem 0 1rem; padding:.75rem 1rem; overflow-wrap:anywhere; }
+#kb #kb-pictures p { margin:.35rem 0; }
+#kb #kb-picture-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:.45rem; }
+#kb #kb-picture-list label { min-width:0; }
+#kb #kb-pictures input { width:100%; min-width:0; }
+#kb #kb-pictures [hidden] { display:none; }

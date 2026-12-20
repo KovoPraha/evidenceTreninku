@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/media.php';
+require_once __DIR__ . '/pictures.php';
 
 function kbH(mixed $v): string
 {
@@ -131,6 +131,7 @@ function kbValidate(array $item, array $actor, array $catalog): void
         )) !== '',
         'Vyplňte název, alespoň jednu kapitolu (H2 nebo H3) a vlastní text.'
     );
+    kbCheck(!kbMissingPictures($item['body']), 'V článku zbývají značky obrázků. Doplňte obrázky v editoru nebo nepotřebné značky odstraňte.');
     kbCheck($item['sports'] && $item['ages'] && $item['groups'], 'Vyberte disciplínu, věk a publikum.');
     kbCheck($actor['chief'] || (count($item['groups']) === 1 && !array_diff($item['groups'], $actor['groups'])), 'Ověřte publikum článku.');
     foreach (array_merge($item['links'], $item['related']) as $id) {
