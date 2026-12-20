@@ -6,7 +6,7 @@
 
 ## UX-CESTY-01
 
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
 
 ## KIS-KNIHOVNA-08
 

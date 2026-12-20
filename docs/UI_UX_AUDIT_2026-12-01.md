@@ -4,6 +4,8 @@ Stav: NASAZENO / PŘIHLÁŠENÉ A LIDSKÉ UAT OTEVŘENÉ. Vlastník: vývoj KIS;
 
 ## UX-CESTY-01
 
+[PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Push a samostatné předání v draftu. Převzat souběžný main `9b98e959`. Kontrola dokumentace a diffu PASS. CI na PR, merge a vydání NOT RUN.
+
 21. 12. 2026 · Audit HOTOVO, návrhy KONCEPT · [Registr](WORK_PLAN_CURRENT.md#ux-cesty-01). Marek / vývoj KIS, větev `codex/ux-cesty-20261221`, worktree `evidencePavel-ux-20261221`, základ `72edb146`. Samostatné zadání k auditu a návrhům. Bez implementace, změn v provozu a vydání.
 
 Cíl je najít překážky od první volby po potvrzení a následnou obsluhu. Ověřit rodiče kupujícího kroužek, rodinu závodníka, jeho vlastní účet, posilovnu i dráhu a běžný e-shop. Na místní MariaDB s ukázkovými daty projít mobil a desktop, rozlišit odezvu a pracnost, projít pracovní pozice a návazné výjimky. Přijmout po doložení nálezů, priorit, ověřitelných cílů a mezí. [Výsledky a přejímka](verification/ux-cesty-20261221/RESULTS.md) a [matice 11 pozic](verification/ux-cesty-20261221/POZICE.md) samostatně doplňují [#660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Další krok je výběr oprav vlastníkem. Navazuje na [správu](KIS_ADMIN_UX_2026-12-13.md) a [mobilní audit](KIS_MOBILNI_AUDIT_2026-12-08.md).
