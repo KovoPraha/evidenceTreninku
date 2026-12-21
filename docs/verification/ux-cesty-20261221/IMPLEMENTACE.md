@@ -1,6 +1,6 @@
 # KIS-UX-02
 
-21. 12. 2026 · Marek a vývoj KIS · IMPLEMENTOVÁNO / OVĚŘOVÁNÍ · codex/kis-ux-overeni-20261221 v evidencePavel-ux-20261221. Navazuje na [#663](RESULTS.md), [#660](../../UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) a sdílenou realizaci [#667](https://github.com/KovoPraha/evidenceTreninku/pull/667). Vlastník schválil realizaci, testování, zápis výsledků a koordinaci. Vydání základní větve řídí KIS-CESTY-02. Tento doplněk nemění přepínače ani produkční data.
+21. 12. 2026 · Marek a vývoj KIS · IMPLEMENTOVÁNO / CI KÓDU PASS / LIDSKÁ PŘEJÍMKA OTEVŘENA · codex/kis-ux-overeni-20261221 v evidencePavel-ux-20261221. Navazuje na [#663](RESULTS.md), [#660](../../UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) a sdílenou realizaci [#667](https://github.com/KovoPraha/evidenceTreninku/pull/667). Vlastník schválil realizaci, testování, zápis výsledků a koordinaci. Vydání základní větve řídí KIS-CESTY-02. Tento doplněk nemění přepínače ani produkční data.
 
 V pořadí ověřit úplnost finančních úkolů, nákup kroužků a zboží, rezervace sportovišť, odpovědi rodiče a závodníka, provozní obsluhu a měření. Zachovat oprávnění a předchozí měsíční plány. Podmínkou je izolovaná databáze, místní prohlížeč a následně samostatná lidská přejímka podle scénářů obou auditů.
 
@@ -70,3 +70,12 @@ Pro další pozice použít [scénáře všech 11 pozic](RESULTS.md#všech-jeden
 První širší běh na Windows před sjednocením s main měl 5 selhání z 2 712 testů, 8 přeskočených. Vedle opraveného rozsahu CURRENT šlo o vynucenou lokální URL, nedostupnou funkci OPcache a dva testy práv souborů. První CI #669 nad rozpracovaným #667 selhalo také na formátu, PHPStan a kontrolních součtech. Rozhodující je nová [kontrola spojeného PR](https://github.com/KovoPraha/evidenceTreninku/pull/669/checks). Sloučení a produkční vydání tohoto doplňku NOT RUN.
 
 Po přesměrování PR na main doplněna kontrola vyhledání přes #1, odmítnutí #1x a dokladu tvořeného mezerami. V místní MariaDB 10.4.32 se stejnou službou a dvěma dočasnými tabulkami PASS · první potvrzení změnilo rezervaci, druhé nic nezměnilo, jeden záznam v historii a prázdná fronta. V nové relaci původní zkušební rezervace stále neuhrazená. Lokální kontrola stylu 12 PHP souborů PASS, git diff --check PASS.
+
+### Předání #669
+
+21. 12. 2026 · [revize f1a922a1](https://github.com/KovoPraha/evidenceTreninku/commit/f1a922a1f1b4f4fdfaf1ad15bedc45418cb7945e) na větvi codex/kis-ux-overeni-20261221 nad main f8161d19. Push a [návrh PR #669](https://github.com/KovoPraha/evidenceTreninku/pull/669) PASS. Po této revizi následuje pouze zápis dokladu. Před sloučením zkontrolovat kontroly posledního commitu. Prototyp z jiné větve nepřidávat.
+
+- GitHub CI PASS 18/18. [PHPUnit a integrační testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426219) zahrnují 2 716 testů / 65 106 ověření, samostatně tři testy unixových oprávnění / 45 ověření a obě verze MariaDB 10.3 a 11.4. [PHPStan a styl](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426422) PASS.
+- Obě verze MariaDB s prohlížečem PASS pro [rodinu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426405), [kalendář](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426222) i [pracovní plochy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426283). [Dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426288) a CodeQL PASS.
+- Místní výběr 190/191 PASS, kvůli nenačtenému OPcache jeden FAIL. Opakování celého GlobalFunctionAvailabilityTest s rozšířením pro jediný proces PASS 3/3 a 13 ověření. Samostatně CustomerJourneyTest po přidání kontrol PASS 2/2 a 28 ověření. Testovací servery zastaveny. Bez změny instalace PHP.
+- Otevřené kroky pro #669 jsou revize, sloučení, řízené vydání a lidská přejímka. Stav #667 a #670 je oddělený. Bez nového importu, přepnutí rolí uživatelům, automatického párování nebo ostré transakce.
