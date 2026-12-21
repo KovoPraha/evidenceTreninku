@@ -79,3 +79,11 @@ Po přesměrování PR na main doplněna kontrola vyhledání přes #1, odmítnu
 - Obě verze MariaDB s prohlížečem PASS pro [rodinu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426405), [kalendář](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426222) i [pracovní plochy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426283). [Dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50787426288) a CodeQL PASS.
 - Místní výběr 190/191 PASS, kvůli nenačtenému OPcache jeden FAIL. Opakování celého GlobalFunctionAvailabilityTest s rozšířením pro jediný proces PASS 3/3 a 13 ověření. Samostatně CustomerJourneyTest po přidání kontrol PASS 2/2 a 28 ověření. Testovací servery zastaveny. Bez změny instalace PHP.
 - Otevřené kroky pro #669 jsou revize, sloučení, řízené vydání a lidská přejímka. Stav #667 a #670 je oddělený. Bez nového importu, přepnutí rolí uživatelům, automatického párování nebo ostré transakce.
+
+## Vydání PR #669
+
+21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-669-vydani-20261221, evidencePavel-ux-20261221. Vlastník výslovně schválil sloučení #669 do main, produkční nasazení, následnou kontrolu a předání. Vydání zahrnuje #667 a #670. Závisí na zelených kontrolách přesné revize a chráněném postupu včetně zálohy. Bez importů, změn přepínačů, živých nákupů či schválení lidské přejímky. Prověřit veřejné průchody i ochranu neveřejných stránek, dostupné přihlášené průchody oddělit od simulací. Při chybě zastavit, vyhodnotit fázi vydání a rozsah dopadu. Aktuální stav patří do [CURRENT](../../CURRENT_STATE.md).
+
+Vlastník schválil vydání #669. Po 18/18 kontrolách d9e619d5 nad f8161d19 zvoleno jediné vydání včetně #667 a #670, bez souběžného nasazení nebo změny nastavení. Další krok je sloučení a ověření main.
+
+Sloučeno jako e5dae9fc. Strom Git přesně odpovídá d9e619d5, proti poslednímu vydání c899f8e6 nepřibyla žádná migrace. Koordinace se souběžnou správou větví a v diskusi #667. Další krok je dokončit kontroly a nasadit přes chráněný workflow.
