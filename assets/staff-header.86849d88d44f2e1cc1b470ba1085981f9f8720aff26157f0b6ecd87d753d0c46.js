@@ -25,6 +25,16 @@
         return new Uint8Array([...raw].map(c => c.charCodeAt(0)));
     }
 
+    async function saveSubscription(action, subscription) {
+        const response = await fetch(staffHeaderContext.pushEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action, csrf_token: staffHeaderContext.csrfToken, subscription })
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error('Push subscription was not saved');
+    }
+
     navigator.serviceWorker.register(staffHeaderContext.serviceWorkerUrl, { scope: staffHeaderContext.appBaseUrl })
         .then(function(reg) {
             // Zkontrolovat stav subscripce
@@ -55,16 +65,22 @@
                 // Odhlásit
                 reg.pushManager.getSubscription().then(sub => {
                     if (!sub) return;
-                    sub.unsubscribe().then(() => {
-                        fetch(staffHeaderContext.pushEndpoint, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'unsubscribe', csrf_token: staffHeaderContext.csrfToken, subscription: { endpoint: sub.endpoint } })
-                        });
+                    sub.unsubscribe().then(async removed => {
+                        if (!removed) throw new Error('Browser unsubscribe failed');
                         btn.innerHTML = '<i class="bi bi-bell-slash"></i>';
                         btn.dataset.subscribed = '0';
                         btn.title = 'Zapnout push notifikace';
+                        try {
+                            await saveSubscription('unsubscribe', { endpoint: sub.endpoint });
+                        } catch (err) {
+                            console.error('Push unsubscribe sync failed:', err);
+                            if (window.showToast) showToast('V prohlížeči vypnuto, ale server změnu nepotvrdil. Obnovte stránku a ověřte stav.', 'warning');
+                            return;
+                        }
                         if (window.showToast) showToast('Push notifikace vypnuty', 'info');
+                    }).catch(err => {
+                        console.error('Push unsubscribe failed:', err);
+                        if (window.showToast) showToast('Vypnutí notifikací selhalo.', 'danger');
                     });
                 });
             } else {
@@ -77,12 +93,13 @@
                     reg.pushManager.subscribe({
                         userVisibleOnly: true,
                         applicationServerKey: urlBase64ToUint8Array(PUSH_PUBLIC_KEY)
-                    }).then(sub => {
-                        fetch(staffHeaderContext.pushEndpoint, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'subscribe', csrf_token: staffHeaderContext.csrfToken, subscription: sub.toJSON() })
-                        });
+                    }).then(async sub => {
+                        try {
+                            await saveSubscription('subscribe', sub.toJSON());
+                        } catch (err) {
+                            await sub.unsubscribe().catch(() => {});
+                            throw err;
+                        }
                         btn.innerHTML = '<i class="bi bi-bell-fill"></i>';
                         btn.dataset.subscribed = '1';
                         btn.title = 'Push notifikace aktivní — klik pro vypnutí';

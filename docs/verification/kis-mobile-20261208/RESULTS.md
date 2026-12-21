@@ -24,7 +24,7 @@ Při 360 × 800, 390 × 844, 430 × 932 a 1440 × 900 CSS px se měřila šířk
 | Fyzická zařízení a přihlášená produkční přejímka | NOT RUN | Na iPhonu se Safari a Androidu s Chrome ověřit mobilní menu a zobrazení při otevřené klávesnici, automatické vyplňování přihlášení, omluvu a náhradu, dlouhou docházku s uložením a posuv administrativních tabulek. |
 | Dokumentace, styl, zdrojové a statické kontroly | PASS | Kontrola propojení dokumentů, `git diff --check`, PHP lint, styl změněných PHP, oba zdrojové kontrakty assetů a manifest verzí. |
 | GitHub | PŘEDÁNO | Aplikační commit `81bb5882`, větev `codex/kis-mobile-audit-20261208`, [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608). |
-| Merge a produkční nasazení | NOT RUN | První etapa určená k revizi. |
+| Merge a produkční nasazení | PASS | [Produkční vydání a ověření](#produkční-vydání-a-ověření-8-12-2026). |
 
 ## Snímky
 
@@ -37,3 +37,11 @@ Při 360 × 800, 390 × 844, 430 × 932 a 1440 × 900 CSS px se měřila šířk
 - Opakovaný úplný běh PHPUnit na Windows doběhl s 2 634 testy a 62 007 assertions. Tři případy tréninkového bota používají unixová oprávnění, symlinky nebo `/dev/null` a ve Windows selhaly. Dotčené aplikační soubory a testy jsou shodné s `main`. Pro vydání je rozhodující výsledek úplné sady v Linux CI.
 - [Profil plánovače MariaDB 10.3](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48090613997/job/147562920253) zastavil historické porovnání HTML na novém mobilním CSS. Normalizace před porovnáním nově odebere právě jeden přesně zadaný blok. Obsah, ostatní HTML, oprávnění a limity počtu dotazů i řádků se nadále kontrolují.
 - `composer audit --locked` PASS. Čtecí výchozí měření produkce v Chromium zahrnulo pět veřejných tras na každé ze tří mobilních šířek, dva dotykové průchody a pět přesměrování chráněných stránek. Všechny veřejné trasy načetly původní verzi CSS a nepřetékaly.
+
+## Produkční vydání a ověření 8. 12. 2026
+
+- Revize `15078fd4a84e8c013acc05641dd6f2d35a3f0ac5` prošla 20/20 kontrolami v [CI](https://github.com/KovoPraha/evidenceTreninku/pull/608/checks). Linuxový PHPUnit provedl 2 634 testů a 62 103 assertions. Oba profily čtení MariaDB prošly po přesné normalizaci mobilního CSS; šest místních případů plánovače mělo shodná data i normalizovaný otisk HTML s historickým referenčním během na MariaDB 10.3. Rozpočet každého z nich byl splněn s 28 dotazy a nejvýše 125 řádky.
+- [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) byl sloučen do `main` jako `60c3bcf37a3655a18182e3bd236fc47669366fd6` v 16:56 SEČ. Strom výsledného commitu se přesně shodoval s ověřeným PR. Chráněný [běh 48099709756](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48099709756) na stejném SHA skončil v 17:02 SEČ jako SUCCESS. Testy a audit závislostí, záloha, ověření migrací (`pending=[]`), variabilních symbolů, aktivace a HTTP smoke 200 ověřeny z logu. `uat_schvaleno=false`, `importovat_krouzky=false`; krok importu byl přeskočen.
+- Živý `app-ui.css` vrací ve skutečně staženém souboru otisk `48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816`, shodný s vydaným souborem. Chromium s profilem Androidu a WebKit s profilem iPhonu otevřely přihlášení rodiče, sportovce a trenéra, registraci a katalog na 360, 390 a 430 px (30/30). Chromium desktop 1440 × 900 prošlo stejných pět tras (5/5). Vše HTTP 200, CSS nového vydání, nulový vodorovný posuv.
+- V obou mobilních profilech při 390 px prošlo rozbalení hlavní nabídky se zobrazením přihlášení a přepnutí požadavku data narození podle účelu registrace (4/4 interakce). Pět chráněných tras včetně kroužků, docházky a správy správně přesměrovalo na přihlášení. [Naměřené hodnoty](LIVE_2026-12-08.json).
+- Přihlášené produkční zobrazení kroužků, docházky a správy čeká na oprávněnou relaci. Připojený prohlížeč pro tyto části otevřel přihlašovací formuláře. Fyzické telefony a produkční zápisy mají stav NOT RUN.

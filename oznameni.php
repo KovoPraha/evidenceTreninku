@@ -635,18 +635,27 @@ function selectedIds() {
 }
 
 function addChip(id, label) {
+    const personId = Number(id);
+    if (!Number.isSafeInteger(personId) || personId < 1) return;
     const ids = selectedIds();
-    if (ids.has(String(id))) return;
+    if (ids.has(String(personId))) return;
 
     const span = document.createElement('span');
     span.className = 'chip';
-    span.setAttribute('data-id', id);
-
-    span.innerHTML = `
-        ${label}
-        <button type="button" class="chip-remove" title="odebrat">×</button>
-        <input type="hidden" name="target_sportovci[]" value="${id}">
-    `;
+    span.dataset.id = String(personId);
+    span.appendChild(document.createTextNode(String(label)));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'chip-remove';
+    remove.title = 'Odebrat sportovce';
+    remove.setAttribute('aria-label', 'Odebrat sportovce ' + String(label));
+    remove.textContent = '×';
+    span.appendChild(remove);
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden';
+    hidden.name = 'target_sportovci[]';
+    hidden.value = String(personId);
+    span.appendChild(hidden);
     chips.appendChild(span);
 }
 

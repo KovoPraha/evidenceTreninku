@@ -1,8 +1,20 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Na pokyn vlastníka proveden audit pěti rolí a obsluhy. [Výsledky a pořadí návrhů](verification/ux-cesty-20261221/RESULTS.md), [matice 11 pozic](verification/ux-cesty-20261221/POZICE.md). Jen dokumentace.
+
+## 21. 12. 2026 · KIS-CESTY-01
+
+Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podle úkolů rodičů, závodníků, návštěvníků a správců. Veřejný web a lokální reprodukce odhalily mj. neúplnou frontu financí. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Bez změn aplikace a provozu.
+
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Převzaty doklady, návody, koncepty a ověření. Společné ověření #569 a oznámení v [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661). Při prvním běhu odhalena historická verze nesouvisející stránky v měření hlavičky. Převzat doklad #662.
+
 ## 21. 12. 2026 · KIS-KNIHOVNA-09
 
-[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS. [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) sloučen, dokončena obě vydání. [Provozní stav](CURRENT_STATE.md). Mobilní ověření otevřené.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-09
 

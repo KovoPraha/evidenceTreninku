@@ -1212,11 +1212,11 @@ if ($is_logged_in):
 </script>
 <script nonce="<?= htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8') ?>" src="<?=
 htmlspecialchars(
-    appUiUrl('assets/staff-header.222b64217870ab726e3ac50483b00fd54e4e0d79251917dfb5162b5de275c8ee.js'),
+    appUiUrl('assets/staff-header.86849d88d44f2e1cc1b470ba1085981f9f8720aff26157f0b6ecd87d753d0c46.js'),
     ENT_QUOTES | ENT_SUBSTITUTE,
     'UTF-8'
 )
-    ?>" integrity="sha384-l6R7kkGPXehg6IQcj844whVo0+4vy/vxYBcsa5h4bdRDGk7PHltoFyg3iYLlkyfv" crossorigin="anonymous"></script>
+    ?>" integrity="sha384-0H/fh281NaCMiuBLJmKNQf1Bac673vkhK3bmsA/CTZBfNFOXZh5fgGCEL/AQ/g1W" crossorigin="anonymous"></script>
 <?php
 endif;
 ?>
