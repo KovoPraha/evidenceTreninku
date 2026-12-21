@@ -53,7 +53,7 @@ final class ShopCheckoutWiringTest extends TestCase
         $payments = (string)file_get_contents($root.'/eshop_payments_admin.php');
         self::assertStringContainsString("roleAtLeast('admin')", $source);
         self::assertStringContainsString('csrf_verify', $source);
-        self::assertStringContainsString("(\$_POST['confirm_action']??'')==='1'", $source);
+        self::assertStringContainsString("(\$_POST['confirm_action']??'')==='1'", str_replace(' ', '', $source));
         self::assertStringContainsString('shopOrderAdminCancel', $source);
         self::assertStringContainsString('shopOrderAdminMarkReady', $source);
         self::assertStringContainsString('shopOrderAdminCompletePickup', $source);

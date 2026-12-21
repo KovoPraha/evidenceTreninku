@@ -215,7 +215,7 @@ echo('    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/boot
 ?>    <?php
 appUiAssets();
 ?>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light">
 <?php
 publicShellNav();

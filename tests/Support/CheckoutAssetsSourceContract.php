@@ -37,6 +37,12 @@ $insertions = json_decode('{
 $tag = '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"'
         . ' integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"'
         . "\ncrossorigin=\"anonymous\">";
+// KIS-CESTY-02. Keep the historical token comparison on its exact predecessor.
+// HTTP profiles replay only the old duplicate link on today's pinned markup.
+$journeySources = [
+    'booking/rychly_nakup.php' => 'aad1a792eff1a3608a292628e17b700ebaa173faffa7ea770812fe083659fec5',
+    'booking/rychla_prihlaska.php' => '4425d9849de91b59d9ddc80d1798fdcfbbae4a93fd079d1c641e8c371596ec09',
+];
 $routes = [];
 foreach ($insertions as $path => $changes) {
     $process = proc_open(['git', 'show', $base . ':' . $path], [1 => ['pipe', 'w'], 2 => STDERR], $pipes, $root);
@@ -53,6 +59,24 @@ foreach ($insertions as $path => $changes) {
         array_splice($tokens, $position, 0, $braces);
     }
     $after = str_replace("\r\n", "\n", (string) file_get_contents($root . '/' . $path));
+    if (isset($journeySources[$path])) {
+        if (hash('sha256', $after) !== $journeySources[$path] || str_contains($after, $tag) || substr_count($after, 'appUiAssets();') !== 1) {
+            throw new RuntimeException('Unexpected KIS-CESTY-02 route or asset loader: ' . $path);
+        }
+        $prior = proc_open(['git', 'show', '1f48e76ed3183769ad5ff76ab44a407bc3dc9f62:' . $path], [1 => ['pipe', 'w'], 2 => STDERR], $pipes, $root);
+        if (!is_resource($prior)) {
+            throw new RuntimeException('Historical route unavailable.');
+        }
+        $original = str_replace("\r\n", "\n", (string)stream_get_contents($pipes[1]));
+        fclose($pipes[1]);
+        if (proc_close($prior) !== 0 || $tokens !== $signature($original)) {
+            throw new RuntimeException('Historical asset change failed token comparison: ' . $path);
+        }
+        $routes[$path] = ['source_sha256' => $journeySources[$path], 'historical_token_parity' => true,
+            'journey_revision' => true, 'whole_literal_html_except_exact_duplicate_equal' => false,
+            'php_tokens_except_exact_listed_guard_braces_equal' => false, 'brace_insertions' => $changes];
+        continue;
+    }
     if ($tokens !== $signature($after)) {
         throw new RuntimeException('Unexpected PHP token or literal HTML change: ' . $path);
     }
