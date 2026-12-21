@@ -20,6 +20,13 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
         }
     }
     $areas = workspaceMenu($position, $isLocal);
+    $restrictedWindow = $position === 'sports_lead' && function_exists('canAccess') && !canAccess('nastaveni_zadavani');
+    if ($restrictedWindow) {
+        foreach ($areas as $title => $items) {
+            $areas[$title] = array_values(array_filter($items, static fn (array $item): bool => $item['route'] !== 'nastaveni_zadavani.php'));
+        }
+        $areas = array_filter($areas);
+    }
     $active = workspaceParentRoute($route);
     $aliases = workspaceSearchTerms();
     $current = '';
@@ -67,7 +74,7 @@ $lookups = array_intersect_key(['sprava_sportovcu.php' => 'Sportovci','eshop_ide
 <?php if ($position === 'catalog_manager' && in_array($route, ['eshop_produkt_admin.php', 'eshop_ceny_admin.php', 'eshop_sklad_admin.php'], true)): ?>
 <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/journey-catalog.js'))?>?v=1"></script>
 <?php endif; ?>
-<?php if ($position === 'sports_lead' && function_exists('canAccess') && !canAccess('nastaveni_zadavani')): ?>
+<?php if ($restrictedWindow): ?>
 <p class="small">Okno zadávání může změnit jen pověřený správce. O změnu požádejte správce systému.</p>
 <?php endif; ?>
 <label id="work-search" class="small w-100 my-2" hidden>Najít v této pozici

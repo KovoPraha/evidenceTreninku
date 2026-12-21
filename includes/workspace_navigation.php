@@ -29,9 +29,6 @@ function workspaceMenu(string $position, bool $isLocal): array
             if (!in_array($position, staffRouteAllowedPositions($route), true)) {
                 continue;
             }
-            if ($route === 'nastaveni_zadavani.php' && isset($_SESSION['trener_id']) && function_exists('canAccess') && !canAccess('nastaveni_zadavani')) {
-                continue;
-            }
             $item = $catalog[$route] ?? null;
             if ($item === null && isset($extra[$route])) {
                 [$label, $description, $icon] = $extra[$route];

@@ -261,7 +261,7 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
 <?= personStateSummaryHtml(personStateSummary($pdo, $sportovecId)) ?>
     <?php if (staffActivePositionIs('registrar')) {
         require_once __DIR__ . '/includes/registrar_journey.php';
-        registrarJourneyPanel($pdo, $sportovecId);
+        registrarJourneyPanel($pdo ?? throw new LogicException('Chybí databáze.'), $sportovecId);
     } ?>
     <?php if ($financeBalance !== null):?>
 
