@@ -7,6 +7,10 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Oprava #670](https://github.com/KovoPraha/evidenceTreninku/pull/670) PASS na obou MariaDB. Společný [doklad s #669](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669). 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
 
+## DOC-LOCAL-03
+
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Inventura před předáním [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
+
 ## UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
