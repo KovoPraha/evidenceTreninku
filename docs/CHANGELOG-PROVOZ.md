@@ -5,6 +5,10 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 21. 12. 2026 — doklad #674 a KIS-UX-04
+
+[Doklad #674](https://github.com/KovoPraha/evidenceTreninku/pull/674) přijat jako d5e1265e. Na jeho měření navazuje [optimalizace obrázků kroužků a místní výsledky](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-04). Stav vydání vlastní [CURRENT](CURRENT_STATE.md).
+
 ## 21. 12. 2026 — KIS-UX-03
 
 [Doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a [oprava #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) sloučeny. [Plán, vydání a kontrola návratu filtrů](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-03). Stav produkce v [CURRENT](CURRENT_STATE.md).

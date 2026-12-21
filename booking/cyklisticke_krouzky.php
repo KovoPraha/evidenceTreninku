@@ -65,7 +65,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     :root { --club-blue:#111a6b; --club-red:#ee2722; --club-cream:#fff9ed; }
     body { background:linear-gradient(180deg,#fff 0,#fff 24rem,var(--club-cream) 24rem,#fff 100%); }
     .club-hero { border-radius:1.8rem; color:#fff; overflow:hidden; background:linear-gradient(125deg,var(--club-blue),#263cb4 72%,var(--club-red)); box-shadow:0 1.5rem 3.5rem rgba(17,26,107,.22); }
-    .club-hero-photo { min-height:330px; background:center/cover no-repeat; position:relative; }
+    .club-hero-photo { min-height:330px; position:relative; }
+    .club-hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .club-hero-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(17,26,107,.65),transparent 60%); }
     .club-kicker { letter-spacing:.13em; text-transform:uppercase; font-size:.76rem; font-weight:800; color:#ffd36a; }
     .club-filter { border:0; border-radius:1.1rem; box-shadow:0 .5rem 1.8rem rgba(17,26,107,.09); }
@@ -125,6 +126,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
         $search = mb_strtolower(implode(' ', [(string)$program['public_name'],(string)$program['public_summary'],(string)$program['location_name'],(string)$program['age_label']]));
         $ageRange = clubLandingAgeRange((string)$program['age_label']);
         $image = $program['images'][0]['image_url'] ?? appUiUrl($fallbackImages[$index % count($fallbackImages)]);
+        if (shopStorefrontIsLocalImageUrl($image)) {
+            $image = 'club_image.php?id='.basename($image, '.jpg');
+        }
         $firstProductId = clubLandingFirstSaleableProductId($program);
         $lowestOffer = clubLandingLowestOffer($program['offers']);
         $yearSaving = clubLandingYearSaving($program['offers']);
@@ -133,7 +137,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
       <div class="col-lg-6 club-entry" data-days="<?=clubLandingH(implode(',', $days))?>" data-search="<?=clubLandingH($search)?>"
  data-age-min="<?=$ageRange[0] ?? ''?>" data-age-max="<?=$ageRange[1] ?? ''?>">
         <article class="card club-card h-100">
-          <img src="<?=clubLandingH($image)?>" alt="<?=clubLandingH($program['images'][0]['alt_text'] ?? ('Cyklistický kroužek '.$program['public_name']))?>" loading="lazy">
+          <img src="<?=clubLandingH($image)?>" alt="<?=clubLandingH($program['images'][0]['alt_text'] ?? ('Cyklistický kroužek '.$program['public_name']))?>" loading="lazy" decoding="async">
           <div class="card-body p-4 d-flex flex-column">
             <h3 class="h4 fw-bold mb-2"><?=clubLandingH($program['public_name'])?></h3>
             <?php if ((string)$program['public_summary'] !== ''):?><p class="text-muted"><?=nl2br(clubLandingH($program['public_summary']))?></p><?php endif;?>
@@ -193,7 +197,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
         <div class="d-flex flex-wrap gap-2"><a class="btn btn-light btn-lg" href="#nabidka">Vybrat kroužek</a><a class="btn btn-outline-light btn-lg"
  href="mailto:velodromtrebesin@gmail.com?subject=Dotaz%20na%20cyklistick%C3%BD%20krou%C5%BEek">Potřebuji poradit</a></div>
       </div></div>
-      <div class="col-lg-5 club-hero-photo" style="background-image:url('<?=clubLandingH(appUiUrl('assets/clubs/children-group.webp'))?>')" role="img" aria-label="Děti na cyklistickém kroužku"></div>
+      <div class="col-lg-5 club-hero-photo">
+        <img src="<?=clubLandingH(appUiUrl('assets/clubs/children-group.webp'))?>" alt="Děti na cyklistickém kroužku" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
     </div>
   </section>
 </main>

@@ -18,6 +18,7 @@ function anonymousPublicRoutes(): array
         'public_profile_access.php' => 'Token exchange for a published profile.',
         'ajax_sportovec_poznamka.php' => 'Published profile token plus CSRF and athlete/family authorization.',
         'program_skupiny.php' => 'Published group programme, token-scoped.',
+        'booking/club_image.php' => 'Fixed-size preview of an existing public catalog JPEG by its upload ID.',
         'booking/cyklisticke_krouzky.php' => 'Public course catalogue.',
         'booking/aktivace_uctu.php' => 'Reviewed imported-account activation with a one-time token and CSRF.',
         'booking/eshop.php' => 'Public shop catalogue.',

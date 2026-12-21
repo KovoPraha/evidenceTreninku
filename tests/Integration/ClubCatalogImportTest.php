@@ -52,7 +52,7 @@ final class ClubCatalogImportTest extends TestCase
 
     public function testImportCreatesCanonicalKisProductsAndIsIdempotent(): void
     {
-        $pdo = $this->database();
+        $pdo = self::database();
         $first = \clubCatalogImport($pdo, 7, $this->root);
         $animalBefore = $pdo->query(('SELECT p.code,i.image_url FROM club_program_images i JOIN club_programs p ON p.id=i.program_id WHERE '
     .
@@ -108,7 +108,7 @@ final class ClubCatalogImportTest extends TestCase
 
     public function testTocnaciSplitKeepsTwoDayProgramAndRetiresAmbiguousProduct(): void
     {
-        $pdo = $this->database();
+        $pdo = self::database();
         \clubCatalogImport($pdo, 7, $this->root);
         $pdo->exec(('INSERT INTO shop_products(id,origin,external_product_key,name,short_description,offer_type,visibility,item_typ'
     .
@@ -162,7 +162,7 @@ final class ClubCatalogImportTest extends TestCase
 
     public function testTocnaciSplitAcceptsProductionImportSlugs(): void
     {
-        $pdo = $this->database();
+        $pdo = self::database();
         \clubCatalogImport($pdo, 7, $this->root);
         $pdo->exec(('INSERT INTO shop_products(id,origin,external_product_key,name,short_description,offer_type,visibility,item_typ'
     .
@@ -206,13 +206,14 @@ final class ClubCatalogImportTest extends TestCase
         self::assertStringNotContainsString('Koupit ve stávajícím e-shopu', $page);
         self::assertStringNotContainsString('shop.kovopraha.cz', $page);
         self::assertStringContainsString('height:148px', $page);
-        self::assertStringContainsString('object-fit:contain', $page);
-        self::assertStringNotContainsString('object-fit:cover', $page);
+        self::assertMatchesRegularExpression('/\.club-card\s+img\s*\{[^}]*object-fit:\s*contain/', $page);
+        self::assertDoesNotMatchRegularExpression('/\.club-card[^{]*\{[^}]*object-fit:\s*cover/', $page);
+        self::assertMatchesRegularExpression('/\.club-hero-photo\s+img\s*\{[^}]*object-fit:\s*cover/', $page);
     }
 
     public function testImportReplacesLegacyAnimalPhotographsAndThenStopsChangingThem(): void
     {
-        $pdo = $this->database();
+        $pdo = self::database();
         \clubCatalogImport($pdo, 7, $this->root);
         $ids = $pdo->query(('SELECT p.id program_id,o.product_id FROM club_programs p JOIN club_program_offers o ON o.program_id=p.id '
     .
@@ -249,7 +250,7 @@ final class ClubCatalogImportTest extends TestCase
 
     public function testMissingApprovedTermsFallsBackToNonApprovedDrafts(): void
     {
-        $pdo = $this->database();
+        $pdo = self::database();
         $pdo->exec('DELETE FROM club_event_term_versions');
         $templates = \clubCatalogImportTermTemplates($pdo);
         foreach ($templates as $template) {
@@ -271,7 +272,7 @@ final class ClubCatalogImportTest extends TestCase
         self::assertTrue($templatesAfter['program_consent']['dummy']);
     }
 
-    private function database(): PDO
+    public static function database(): PDO
     {
         $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE
     => PDO::FETCH_ASSOC]);
