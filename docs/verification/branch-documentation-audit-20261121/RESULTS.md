@@ -173,6 +173,7 @@ Před odstraněním porovnat jména i celé revize, obnovit samostatný archiv d
 - PASS odstraněno 581 původních větví v 11 dávkách. Z toho 516 odpovídalo revizi sloučeného PR, 55 revizi uzavřeného PR a 10 dalším archivovaným revizím. Každá dávka používala atomický zápis s přesnou očekávanou revizí každé větve. Opakovaně ověřeny chráněné větve, místní větve, otevřené PR a běžící úlohy. Kontrola GitHubu potvrdila přesnou shodu odstraněných větví se seznamem kandidátů.
 - Při kontrole před odesláním tohoto dokladu zůstalo z původní sady 14 větví. Vedle main jde o pět větví UX a knihovny, dvě větve navázané na místní kopie, dva odložené prototypy a čtyři větve odkazované z dokumentace. Nové větve po inventuře nejsou součástí tohoto počtu. Posun main a změna revize #672 byly zachovány.
 - Odkazy na podklady #191, #569 a #606 přesměrovány na celé revize, jejichž dostupnost ověřují také reference příslušných PR. U říjnového návratu bez vlastního PR uvádí původní protokol název, revizi i cestu k obnově. Čtyři odkazované větve ponechat do začlenění těchto odkazů do main a nové kontroly revizí a aktivity.
+- PASS kontrola dokumentace po #671 (7 305 místních odkazů bez chyb), CurrentDocumentationContractTest (2 testy, 14 kontrol) a `git diff --check`.
 
 ### Obnova větve
 
