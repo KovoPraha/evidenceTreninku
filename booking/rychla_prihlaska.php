@@ -161,7 +161,7 @@ quickProgramH($product['public_name'])
 <?php
 appUiAssets();
 ?>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light"><?php
 publicShellNav('shop');
 shopPublicNavigation($pdo, $product['categories'][0] ?? null);

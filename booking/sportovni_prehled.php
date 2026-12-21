@@ -347,7 +347,7 @@ try {
         appUiAssets();
 
     ?>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light">
 <?php
         publicShellNav();

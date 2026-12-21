@@ -175,7 +175,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $success = (string)($_SESSION['flash_shop'] ?? '');
 unset($_SESSION['flash_shop']);
 require_once dirname(__DIR__) . '/includes/shop_catalog_page_read.php';
-$catalogPage = shopCatalogPageRead($pdo, $isLoggedIn ? $accountId : null, $_GET);
+require_once dirname(__DIR__).'/includes/journey_catalog.php';
+if (trim((string)($_GET['velikost'] ?? '')) !== '' || ($_GET['skladem'] ?? '') === '1') {
+    $catalogPage = journeyFilteredCatalog($pdo, $isLoggedIn ? $accountId : null, $_GET);
+} else {
+    $catalogPage = shopCatalogPageRead($pdo, $isLoggedIn ? $accountId : null, $_GET);
+}
 $products = $catalogPage['products'];
 $activeCatalogCount = $catalogPage['activeCatalogCount'];
 $categoryNodes = $catalogPage['categoryNodes'];
@@ -393,7 +398,7 @@ endif;
 ?><div
  class="col-md-4">
 <label
- class="form-label" for="storefront-search">Co hledáte?</label
+ class="form-label" for="storefront-search">Hledat v názvu a popisu</label
 >
 <input
  class="form-control" id="storefront-search" name="q" value="<?=

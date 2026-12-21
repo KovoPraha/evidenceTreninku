@@ -1,6 +1,7 @@
 """Owned MariaDB + real PHP/Apache/Chrome comparison of public checkout CSS duplicates."""
 import base64, gzip, hashlib, json, os, re, shutil, signal, socket, statistics, subprocess, tempfile, time
 from pathlib import Path
+from JourneyAssetPair import historical_css_pair
 from WorkspaceAssetsApache import WorkspaceAssetsApache
 
 root=Path(__file__).resolve().parents[2]
@@ -135,7 +136,8 @@ try:
     for name in ['booking','includes']:
         shutil.copytree(root/name,baseline_root/name)
     for route in routes:
-        (baseline_root/route).write_bytes(subprocess.check_output(['git','show',base+':'+route],cwd=root))
+        historical = subprocess.check_output(['git','show',base+':'+route],cwd=root)
+        (baseline_root/route).write_bytes(historical_css_pair(historical, originals[route]))
     (baseline_root/'config.php').symlink_to(root/'config.php')
     # No application file outside the two explicitly selected routes may differ.
     # Replay the two CSS deletions on the CURRENT shared bootstrap. Every other

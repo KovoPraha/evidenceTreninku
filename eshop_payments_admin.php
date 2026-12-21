@@ -8,6 +8,9 @@ require_once __DIR__ . '/includes/shop_checkout.php';
 require_once __DIR__ . '/includes/lesson_payments.php';
 
 staffRequireActivePosition('finance_manager');
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 
 function paymentAdminH(mixed $value): string
 {

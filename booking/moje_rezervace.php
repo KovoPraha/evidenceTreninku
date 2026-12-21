@@ -6,6 +6,9 @@ if (!isset($_SESSION['verejny_uzivatel_id'])) {
     exit;
 }
 require_once __DIR__ . '/../db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once __DIR__ . '/../csrf_helper.php';
 require_once __DIR__ . '/../includes/individual_lesson_context.php';
 

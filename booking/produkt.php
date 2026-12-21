@@ -239,7 +239,7 @@ background:linear-gradient(145deg,#eef3fb,#f8faff); color:#334d79; }
       }
       @media (prefers-reduced-motion:reduce) { .shop-variant-option { transition:none; } }
     </style>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light">
 <?php publicShellNav('shop');
 shopPublicNavigation($pdo, $product['categories'][0] ?? null); ?>
@@ -384,7 +384,7 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
     $preferredVariantId ? 'hidden' : ''?>>
                                     <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
                                         <div>
-                                            <strong><?= shopProductH($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : (count($product['variants']) === 1 && empty($variant['attributes_detail']) ? 'Cena za kus' : shopProductVariantLabel($variant)))
+                                            <strong><?= shopProductH(!$offer && count($product['variants']) === 1 && empty($variant['attributes_detail']) ? 'Cena za kus' : ($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : shopProductVariantLabel($variant)))
                                 ?></strong>
                                             <?php if (!$offer && count($product['variants']) > 1): ?><div class="small text-muted">SKU <?=
 

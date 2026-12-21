@@ -35,6 +35,7 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
     }
     $nonce = publicShellH(app_csp_nonce());
     ?>
+    <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/journeys.css'))?>?v=2">
     <link rel="stylesheet" href="<?=publicShellH(appUiUrl('assets/workspace-tabs.css'))?>?v=1213e">
     <script nonce="<?=$nonce?>">document.body.classList.add('app-admin-shell');</script>
     <script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/workspace-tabs.js'))?>?v=1213e"></script>
