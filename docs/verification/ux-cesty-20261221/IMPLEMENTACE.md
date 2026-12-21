@@ -105,6 +105,8 @@ Main e5dae9fc PASS pro [testy](https://github.com/KovoPraha/evidenceTreninku/act
 
 ### Výsledek na produkci dne 21. 12. 2026
 
+Opakování přihlášených scénářů po nasazení ve 13.14 SEČ · PASS v izolovaném demu na MariaDB 10.4.32 a Chromium. Aplikační soubory v revizi 3f563f03 jsou shodné s vydáním e5dae9fc. [KisJourneys](../../../tests/Support/KisJourneys.cjs) prošel pro hosta, rodinu, košík, posilovnu, dráhu, objednávku, rodiče, prázdný měsíc, závodníka, detail trenéra a finanční kontroly. Použity pouze lokální účty a syntetická data. Po kontrole oba dočasné servery zastaveny.
+
 Údaj release na serveru nese čas 13.00.20 SEČ, krok aktivace na GitHubu doběhl ve 13.01.21 SEČ. U veřejných scénářů se kontrolovalo i vodorovné přetékání. Při šířkách 390 a 1 366 px nebyl zaznamenán přesah stránky, chyba JavaScriptu ani odpověď vlastního serveru s chybou 4xx nebo 5xx.
 
 | Scénář | Výsledek |
@@ -121,7 +123,7 @@ Otevřeno KIS-UX-03. Při změnách filtru zachovat den, věk a hledaný text je
 
 ## KIS-UX-03
 
-21. 12. 2026 · Marek a vývoj KIS · OPRAVENO V SAMOSTATNÉ VĚTVI · codex/kis-ux-669-filtry-20261221 v evidencePavel-ux-20261221. Navazuje na [doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a souhlas s realizací uživatelských cest. Rozsah je oprava přenosu filtrů do již existujících odkazů na přihlášku, prohlížečový test a dokumentace. Bez sloučení a nového vydání. Zachovat přesný výběr původních odkazů před prvním nastavením fragmentu. Není třeba měnit serverovou logiku, ukládat údaje do účtu ani rozšiřovat výběr o libovolné adresy. Ověřit neúspěch před opravou a úspěch po ní pro opakovanou změnu, návrat, správné ID varianty a reset.
+21. 12. 2026 · Marek a vývoj KIS · OPRAVENO V SAMOSTATNÉ VĚTVI · [návrh PR #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · codex/kis-ux-669-filtry-20261221 v evidencePavel-ux-20261221. Navazuje na [doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a souhlas s realizací uživatelských cest. Rozsah je oprava přenosu filtrů do již existujících odkazů na přihlášku, prohlížečový test a dokumentace. Bez sloučení a nového vydání. Zachovat přesný výběr původních odkazů před prvním nastavením fragmentu. Není třeba měnit serverovou logiku, ukládat údaje do účtu ani rozšiřovat výběr o libovolné adresy. Ověřit neúspěch před opravou a úspěch po ní pro opakovanou změnu, návrat, správné ID varianty a reset.
 
 ### Kontrola opravy
 
