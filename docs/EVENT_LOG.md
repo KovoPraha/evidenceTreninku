@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main po 19/19 kontrolách. Uzavřeno 39 z původní sady a tři souběžné PR. #653 a #659 byly vydány samostatně. [Produkční stav](CURRENT_STATE.md).
+
 ## 21. 12. 2026 · UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Na pokyn vlastníka proveden audit pěti rolí a obsluhy. [Výsledky a pořadí návrhů](verification/ux-cesty-20261221/RESULTS.md), [matice 11 pozic](verification/ux-cesty-20261221/POZICE.md). Jen dokumentace.
@@ -30,7 +34,7 @@ Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podl
 
 ## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN. Dokumentace odeslána přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Vlastník následně požádal o dvě statické varianty včetně mobilu a tisku. Makety předány ve stejném návrhu, digitální kontrola A4 PASS. Následně schválena implementace obou zobrazení, tisku a viditelnosti soupisek. Implementováno pro revizi, [lokální zkoušky](verification/kis-rozpis-20261220/RESULTS.md) včetně kontroly A4 po úpravě záhlaví. Sjednocen odkaz v referenční šabloně rodiny po hlášení obou MariaDB kontrol. Fyzický tisk NOT RUN. Dne 21. 12. zadáno ověření soupisek, merge, nasazení a provozní zkouška obou skupin. Čtecí inventura PASS. Vlastník schválil doplnění tří závodních soupisek.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Zahájena čtecí analýza měsíčního plánu podle lednového vzoru. Rozsah pouze dokumentace. Porovnání hotové, veřejný leden a 31 testů PASS. Přihlášená přejímka sportovce NOT RUN. Dokumentace odeslána přes [draft PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653). Vlastník následně požádal o dvě statické varianty včetně mobilu a tisku. Makety předány ve stejném návrhu, digitální kontrola A4 PASS. Následně schválena implementace obou zobrazení, tisku a viditelnosti soupisek. Implementováno pro revizi, [lokální zkoušky](verification/kis-rozpis-20261220/RESULTS.md) včetně kontroly A4 po úpravě záhlaví. Sjednocen odkaz v referenční šabloně rodiny po hlášení obou MariaDB kontrol. Fyzický tisk NOT RUN. Dne 21. 12. zadáno ověření soupisek, merge, nasazení a provozní zkouška obou skupin. Čtecí inventura PASS. Vlastník schválil doplnění tří závodních soupisek. Po začlenění #659 prošlo všech 13 kontrol. #653 sloučen do main. První čtecí běh skončil před spuštěním PHP, bez změny dat. Opravuje se spouštění a kontrola revize.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-06
 

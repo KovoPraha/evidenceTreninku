@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Historické revize zůstávají dohledatelné přes původní PR. U souběžných změn rozhoduje shoda obsahu a důkazy v [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661). Tím se zachovají i podklady odložených změn bez vracení dřívější konfigurace.
+
 ## 21. 12. 2026 · UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj doporučuje nejprve ověřit úplnost finančních úkolů a cestu platby za lekci. [Důvody a meze](verification/ux-cesty-20261221/RESULTS.md). Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.
@@ -26,7 +30,7 @@
 
 ## 20. 12. 2026 · KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Obě statické makety používají totožný ukázkový rozpis, aby se dalo porovnat hledání podle disciplín a podle času. Vlastník zvolil obě varianty, výchozí A na počítači, B na mobilu a výběr při tisku. Rozšíření čtení určuje přímé závodní členství podle explicitního zaměření v [evidenci členů](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md). Kroužek zůstává u vlastních termínů. Dne 21. 12. po inventuře Marek schválil přímou změnu zaměření samostatných soupisek MTB, Silnice a Dráha pod Závodním týmem. Kód skupiny ani názvy samy o sobě přístup neudělují.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Vlastník žádá nejprve analýzu. Vývoj navrhuje samostatný měsíční pohled. Kalendář odpovědí po začátku skrývá termíny a rozšíření cílových soupisek by měnilo právo potvrdit účast. Obě statické makety používají totožný ukázkový rozpis, aby se dalo porovnat hledání podle disciplín a podle času. Vlastník zvolil obě varianty, výchozí A na počítači, B na mobilu a výběr při tisku. Rozšíření čtení určuje přímé závodní členství podle explicitního zaměření v [evidenci členů](MEMBER_EVIDENCE_IMPLEMENTATION_2026-11-02.md). Kroužek zůstává u vlastních termínů. Dne 21. 12. po inventuře Marek schválil přímou změnu zaměření samostatných soupisek MTB, Silnice a Dráha pod Závodním týmem. Kód skupiny ani názvy samy o sobě přístup neudělují. Hosting vyžaduje samostatný soukromý PHP soubor. Při opravě pouze workflow a dokumentace ověřit shodu nasazeného rodiče s aktuální aplikací a ověřit jeho SHA na serveru.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-06
 

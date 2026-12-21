@@ -10,7 +10,7 @@
 
 ## DOC-BRANCH-CLOSE-02
 
-Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Kontroly nad společným main, archivace po převzetí. [Stav vydání](CURRENT_STATE.md).
+Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · HOTOVO · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main, 42 PR uzavřeno. Přijetí funkcí zůstává u KIS-VAZBY-01 a UIUX-SEC-01. [Stav vydání](CURRENT_STATE.md).
 KIS-ACT-KOLIZE · #581 pokrývá #590, zachována [diagnostika](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md). Skutečné případy jen individuálně.
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly
@@ -55,7 +55,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · VYDÁNÍ SCHVÁLENO · Marek / vývoj, codex/kis-athlete-month-20261220, worktree kis-athlete-month-20261220. [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653) · Plán A/B a tisk. [Inventura](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50693004327) 7 závodních a 34 kroužků. Po CI začlenit a nasadit, zařadit tři schválené soupisky a ověřit obě skupiny.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · OVĚŘENÍ OTEVŘENO · Marek / vývoj, codex/kis-month-hosting-20261221, worktree kis-athlete-month-20261220. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Opravit spuštění bez parametrů PHP, po čtecí zkoušce doplnit tři zaměření a ověřit obě skupiny.
 
 ## KIS-KNIHOVNA-06
 
