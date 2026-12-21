@@ -5,6 +5,10 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 21. 12. 2026 — KIS-UX-02 a KIS-CESTY-02
+
+[#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) společně s #667 a #670. [Plán a ověření po nasazení](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669) zahrnuje i otevřenou ztrátu filtrů při změně skupiny. Provozní stav sleduje [CURRENT](CURRENT_STATE.md).
+
 ## 8. 12. 2026 — první etapa mobilního KIS
 
 [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608) sloučený jako `60c3bcf3`; chráněný [běh 48099709756](https://github.com/KovoPraha/evidenceTreninku/actions/runs/48099709756) SUCCESS. Nasazený stylesheet a veřejný mobilní i desktopový průchod ověřeny. [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026).
