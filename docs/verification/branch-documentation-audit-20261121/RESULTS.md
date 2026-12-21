@@ -158,3 +158,22 @@ Výchozí inventura zahrnula 262 kopií včetně hlavního adresáře a 624 mís
 ### Předání [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668)
 
 Počty výše zachycují stav před předáním. Původní revize `ce539178` prošla 12/12 kontrolami. Po změně main je potřeba opakovat CI nad společnou verzí. Vlastník povolil sloučení po úspěšných kontrolách a následné odstranění pouze `ep-clean-1221` a vlastní větve `codex/kis-lokalni-uklid-20261221` včetně jejího vzdáleného protějšku. Před odstraněním ověřit shodu souborů v main, stav pracovní kopie a přesnou revizi větve. Dokladem sloučení a kontrol je [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Bez nasazení nebo zásahů do ostatních pracovních kopií.
+
+## DOC-REMOTE-04
+
+21. 12. 2026 · OVĚŘENO · Marek a vývoj KIS · `codex/kis-archiv-github-20261221`, `ep-remote-1221`, výchozí main `4a0ea447`.
+
+Vlastník po uzavření #668 povolil odstranit z GitHubu pouze větve bezpečně zachované v main nebo v ověřeném archivu. Zachovat práci ostatních vláken, výchozí a chráněné větve, otevřené PR včetně základů a nové nebo změněné revize. Bez nasazení a bez změn v cizích kopiích. Závislost na souběžném vydání #671 a #672.
+
+Před odstraněním porovnat jména i celé revize, obnovit samostatný archiv do prázdného repozitáře, zkontrolovat úplnost objektů, známé odkazy a využití větví. Při zápisu vyžadovat shodu očekávané revize. Po úklidu znovu načíst GitHub, porovnat výsledek s inventurou a doložit možnost obnovy.
+
+### Výsledek inventury a první kontrola po úklidu
+
+- PASS obnova 595 z 595 původních větví v odděleném repozitáři bez sdílených objektů. `git bundle verify`, `git fsck --strict --full` a shoda všech názvů a celých revizí. Druhá nezávislá kopie z GitHubu už zahrnula #671. Lišila se pouze v main.
+- PASS odstraněno 581 původních větví v 11 dávkách. Z toho 516 odpovídalo revizi sloučeného PR, 55 revizi uzavřeného PR a 10 dalším archivovaným revizím. Každá dávka používala atomický zápis s přesnou očekávanou revizí každé větve. Opakovaně ověřeny chráněné větve, místní větve, otevřené PR a běžící úlohy. Kontrola GitHubu potvrdila přesnou shodu odstraněných větví se seznamem kandidátů.
+- Při kontrole před odesláním tohoto dokladu zůstalo z původní sady 14 větví. Vedle main jde o pět větví UX a knihovny, dvě větve navázané na místní kopie, dva odložené prototypy a čtyři větve odkazované z dokumentace. Nové větve po inventuře nejsou součástí tohoto počtu. Posun main a změna revize #672 byly zachovány.
+- Odkazy na podklady #191, #569 a #606 přesměrovány na celé revize, jejichž dostupnost ověřují také reference příslušných PR. U říjnového návratu bez vlastního PR uvádí původní protokol název, revizi i cestu k obnově. Čtyři odkazované větve ponechat do začlenění těchto odkazů do main a nové kontroly revizí a aktivity.
+
+### Obnova větve
+
+Na stanici vlastníka je soukromý archiv `KIS-archiv-20261221/github`. Tabulka `vetve.csv` uvádí původní názvy, revize, odpovídající PR a výsledky. Postup je v `OBNOVA.md`. Z úplného archivu `puvodni-vetve.bundle` lze obnovit konkrétní větev do nové složky pomocí `git clone --branch <původní-název> --single-branch ./puvodni-vetve.bundle ./obnova-kis`. Před použitím porovnat HEAD s plnou revizí v tabulce. Zkouška obnovení větví `codex/kis-uzavreni-20261221` a `codex/integration-rollback-ready-20261025` do čistého repozitáře včetně kontroly objektů PASS. Úklid nemění produkční verzi ani přepínače.
