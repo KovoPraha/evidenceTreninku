@@ -5,7 +5,7 @@
 
 ## KIS-CESTY-02
 
-[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Následná kontrola](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50764265521) odhalila odlišný čas v testu členství. Před vydáním ověřit opravený test na obou MariaDB. Vydání samostatným chráněným postupem. 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Oprava #670](https://github.com/KovoPraha/evidenceTreninku/pull/670) PASS na obou MariaDB. Společný [doklad s #669](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669). 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
 
 ## UX-CESTY-01
 
