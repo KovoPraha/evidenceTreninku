@@ -113,7 +113,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
                     $pdo->rollBack();
                 } throw $exception;
             }
-            $_SESSION['flash_success'] = 'Rezervace potvrzena, oznámení zařazeno do fronty.';
+            if ($q->rowCount() === 1) {
+                $_SESSION['flash_success'] = 'Rezervace potvrzena, oznámení zařazeno do fronty.';
+            } else {
+                $_SESSION['flash_error'] = 'Stav rezervace se změnil. Zkontrolujte aktuální seznam.';
+            }
         }
     }
 
@@ -152,7 +156,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
             }
             require_once __DIR__.'/booking/waiting_list.php';
             notifyWaitingList($pdo, (int)$rez['lekce_id'], (string)($rez['slot_cas_od'] ?? ''));
-            $_SESSION['flash_success'] = 'Rezervace zamítnuta.';
+            if ($q->rowCount() === 1) {
+                $_SESSION['flash_success'] = 'Rezervace zamítnuta.';
+            } else {
+                $_SESSION['flash_error'] = 'Stav rezervace se změnil. Zkontrolujte aktuální seznam.';
+            }
         }
     }
 
@@ -167,7 +175,7 @@ $podminka .= ' AND '.$individualContext;
 if (!$allDates) {
     $podminka .= " AND il.datum BETWEEN CURRENT_DATE AND DATE_ADD(CURRENT_DATE, INTERVAL 14 DAY)";
 }
-$lessonSort = $allDates ? 'il.datum DESC, il.cas_od DESC' : '(cekajicich > 0) DESC, il.datum, il.cas_od';
+$lessonSort = $allDates ? 'il.datum DESC, il.cas_od DESC' : "MAX(CASE WHEN vr.stav='ceka' THEN 1 ELSE 0 END) DESC, il.datum, il.cas_od";
 
 // ── Lekce s rezervacemi ───────────────────────────────────────────────────────
 $lekce = $pdo->query("
@@ -244,7 +252,7 @@ $stavBadge = [
 <p><?= $allDates ? 'Všechny termíny' : 'Dnes a příštích 14 dní · přednost mají žádosti o potvrzení' ?></p>
     <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <h1 class="h4 mb-0"><i class="bi bi-person-circle me-2 text-success"></i>Individuální lekce</h1>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
             <?php if (roleAtLeast('hlavni')): ?>
                 <a href="?<?= $allDates ? 'historie=1&amp;' : '' ?><?= $zobrazitVse ? '' : 'vse' ?>" class="btn btn-outline-secondary btn-sm">
                     <i class="bi bi-people me-1"></i><?= $zobrazitVse ? 'Jen moje' : 'Všechny' ?>
@@ -296,7 +304,7 @@ $stavBadge = [
                 <strong><?= h($l['nazev']) ?></strong>
                 <span class="text-muted ms-2 small"><?= h($l['sport_nazev']) ?></span>
             </div>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2 mw-100">
                 <a href="?history_lesson_id=<?= (int)$l['id'] ?>&amp;<?= h($lessonQuery) ?>" class="btn btn-sm btn-outline-secondary">Historie lekce</a>
                 <span class="text-muted small">
                     <i class="bi bi-calendar me-1"></i><?= h($l['datum']) ?>
@@ -318,7 +326,8 @@ $stavBadge = [
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="zrusit_lekci">
                         <input type="hidden" name="lekce_id" value="<?= $l['id'] ?>">
-                        <input type="text" name="reason" maxlength="1000" required class="form-control form-control-sm d-inline-block" style="width:150px" placeholder="Důvod zrušení">
+                        <input type="text" name="reason" maxlength="1000" required class="form-control form-control-sm d-inline-block"
+                               aria-label="Důvod zrušení lekce" placeholder="Důvod zrušení">
                         <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Zrušit lekci <?= h($l['nazev']) ?>">
                             <i class="bi bi-trash"></i>
                         </button>

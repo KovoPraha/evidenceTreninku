@@ -23,6 +23,7 @@ $individualContext = individualLessonContextCondition(
     'il',
     INDIVIDUAL_LESSON_CONTEXT_LESSON
 );
+$warning = '';
 $success = $_SESSION['flash_booking_success'] ?? '';
 unset($_SESSION['flash_booking_success']);
 
@@ -44,11 +45,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify(
             $isCekaci = $rez['stav'] === 'cekaci_listina';
             $canCancel = $isCekaci // z čekací listiny lze vždy odstoupit
                 || ($rez['datum'] >= $minDatum && in_array($rez['stav'], ['ceka', 'potvrzena'], true));
-            if ($canCancel) {
-                $pdo->prepare(
-                    "UPDATE verejne_rezervace SET stav='zrusena' WHERE id=?"
-                )
-                    ->execute([$rezervId]);
+            $cancel = $pdo->prepare(
+                "UPDATE verejne_rezervace SET stav='zrusena'
+                 WHERE id=? AND uzivatel_id=? AND stav=? AND zaplaceno=0"
+            );
+            if ($canCancel && !$rez['zaplaceno']) {
+                $cancel->execute([$rezervId, $uzivatelId, $rez['stav']]);
+            }
+            if ($cancel->rowCount() === 1) {
                 // Pokud to byla aktivní rezervace, upozorníme dalšího čekajícího
                 if (!$isCekaci) {
                     require_once __DIR__ . '/waiting_list.php';
@@ -58,8 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify(
                         (string)$rez['slot_cas_od']
                     );
                 }
-                $success = $isCekaci ? 'Odhlásili jste se z čekací listiny.' : 'Rezervace zrušena.'
-                ;
+                $success = $isCekaci ? 'Odhlásili jste se z čekací listiny.' : 'Rezervace zrušena.';
+            } else {
+                $warning = 'Rezervaci nelze zrušit online. Zkontrolujte aktuální stav a obraťte se na klub.';
             }
         }
     }
@@ -135,6 +140,7 @@ publicShellNav();
 <?php if ($ridesFailed): ?><p role="alert">Hodiny velodromu či splatnosti se nepodařilo načíst. <a href="moje_rezervace.php">Zkusit znovu</a></p><?php endif; ?>
 
     <?php
+if ($warning): ?><p role="alert" class="alert alert-warning"><?= h($warning) ?></p><?php endif;
 if ($success):
     ?>
         <div class="alert alert-success"><?=
@@ -160,7 +166,7 @@ foreach ($rezervace as $r):
 <article class="card card-body mb-3">
 <strong><?= h($r['sportoviste_name'].' · '.$r['nazev'].' · '.$r['jmeno'].' '.$r['prijmeni']) ?></strong>
 <div><?= h($r['datum'].' '.substr($r['cas_od'], 0, 5).'–'.substr($r['cas_do'], 0, 5)) ?> · <?= number_format((float)$r['cena_kc'], 2, ',', ' ') ?> Kč</div>
-<div>Rezervace · <?= h(publicVelodromeStatusLabel($r['stav'])) ?></div>
+<div>Rezervace · <?= h($stavBadge[$r['stav']][1] ?? 'Neznámý stav') ?></div>
 <?php if ($r['shop_order_id'] || $r['stav'] === 'potvrzena'): ?>
 <div>Platba · <?= h(publicVelodromeReservationPaymentLabel($r)) ?>
 <?php if ($r['shop_payment_status'] === 'pending' && !empty($dueDates[$r['shop_order_id']])): ?>
@@ -204,7 +210,9 @@ if ((float)$r['cena_kc'] <= 0 && $r['stav'] === 'potvrzena'):
                         <span class="badge bg-success ms-1"><i class="bi bi-check-circle me-1"></i>Zaplaceno</span>
                     <?php elseif ($r['stav'] === 'potvrzena'):
                         ?>
-                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span> <a href="mailto:velodromtrebesin@gmail.com?subject=Platba%20lekce">Vyžádat pokyny k úhradě od klubu</a>
+                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span>
+                        <a href="mailto:velodromtrebesin@gmail.com?subject=Platba%20lekce%20%23<?= (int)$r['id'] ?>">
+                            Vyžádat pokyny k úhradě od klubu · #<?= (int)$r['id'] ?></a>
 <?php elseif ($isCekaci): ?>Místo zatím není potvrzené. Nic neplaťte.
                     <?php
 endif;
@@ -245,20 +253,24 @@ if (!empty($r['slot_cas_od']) && !empty($r['slot_cas_do'])):
     ?>
             </div>
             <?php
-if ($muzeStoornovat):
-    ?>
+if ($r['zaplaceno'] && (float)$r['cena_kc'] > 0 && in_array($r['stav'], ['potvrzena', 'zrusena'], true)): ?>
+                <a href="mailto:velodromtrebesin@gmail.com?subject=Storno%20lekce%20%23<?= (int)$r['id'] ?>">
+                    Vyřešit s klubem storno a platbu za lekci #<?= (int)$r['id'] ?>
+                </a>
+            <?php elseif ($muzeStoornovat):
+                ?>
                 <details class="mt-2">
                 <summary class="text-danger">Zrušit rezervaci</summary>
                 <p class="small mt-2">Opravdu zrušit rezervaci <?=
-     h($r['nazev'])
-    ?>? Uvolněné místo může získat další zájemce.</p>
+                 h($r['nazev'])
+                ?>? Uvolněné místo může získat další zájemce.</p>
                 <form method="post">
                     <?=
-     csrf_field()
-    ?>
+                 csrf_field()
+                ?>
                     <input type="hidden" name="rezervace_id" value="<?=
-     $r['id']
-    ?>">
+                 $r['id']
+                ?>">
                     <button type="submit" class="btn btn-sm btn-outline-danger">
                         <i class="bi bi-x-circle me-1"></i>Potvrdit zrušení rezervace
                     </button>

@@ -254,6 +254,10 @@ try {
             $trainingCalendarRange['from'],
             max($trainingCalendarRange['to'], (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->modify('+30 days')->format('Y-m-d'))
         );
+        $availableChildren = array_map(static fn (array $p): int => (int)$p['person']['sportovec_id'], $overview);
+        if (!in_array($selectedChild, $availableChildren, true)) {
+            $selectedChild = 0;
+        }
         if ($selectedChild > 0) {
             $trainingRsvps = array_values(array_filter($trainingRsvps, static fn (array $t): bool => (int)$t['sportovec_id'] === $selectedChild));
         }
