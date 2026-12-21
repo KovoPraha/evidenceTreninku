@@ -90,8 +90,9 @@ $lessons->execute(array_fill(0, 4, '%'.$query.'%'));
 <a href="?mereni=1">Načíst anonymní souhrn</a>
 <?php } ?></details>
 <div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h1 class="h4 mb-1"><i class="bi bi-cash-coin me-2 text-success"></i>Platby a vratky</h1><?php
-?><p class="text-muted mb-0">Přijaté převody, hotovost a vratky čekající na potvrzení.</p></div><details class="text-end"><summary
- class="btn btn-outline-secondary btn-sm">Pokročilé</summary><div class="card card-body position-absolute end-0 mt-2 shadow-sm" style="z-index:10"><a
+?><p class="text-muted mb-0">Přijaté převody, hotovost a vratky čekající na potvrzení.</p></div><details class="text-end">
+<summary class="btn btn-outline-secondary btn-sm">Pokročilé</summary>
+<div class="card card-body position-absolute end-0 mt-2 shadow-sm" style="z-index:10"><a
  class="btn btn-sm btn-link text-start" href="eshop_fio_admin.php">Automatické párování Fio</a><a class="btn btn-sm btn-link text-start"
  href="eshop_bank_admin.php">Nastavení bankovního účtu</a></div></details></div>
 <?php foreach ($errors as $error): ?><div class="alert alert-danger"><?= paymentAdminH($error) ?></div><?php endforeach; ?>
@@ -106,19 +107,19 @@ $lessons->execute(array_fill(0, 4, '%'.$query.'%'));
 <?php foreach ($orders as $order): ?><tr id="order-<?= (int)$order['id'] ?>"><td><code><?= paymentAdminH($order['public_code']) ?></code><div
  class="small text-muted"><?= paymentAdminH($order['created_at']) ?></div></td><td><?= paymentAdminH($order['customer_name_snapshot']) ?><div
  class="small"><?= paymentAdminH($order['customer_email_snapshot']) ?></div></td><td><?= paymentAdminMoney((int)$order['total_minor'], (string)$order['currency']) ?><?php
-?><div><code>VS <?= paymentAdminH($order['variable_symbol']) ?></code></div></td><td style="min-width:360px">
+    ?><div><code>VS <?= paymentAdminH($order['variable_symbol']) ?></code></div></td><td style="min-width:360px">
 <?php if ($order['status'] === 'placed' && $order['payment_record_status'] === 'pending'): ?>
 <form method="post" class="border rounded p-2">
 <?= csrf_field() ?><input type="hidden" name="action" value="confirm_payment"><input type="hidden" name="payment_id" value="<?= (int)$order['payment_id'] ?>">
 <label class="small fw-semibold" for="payment-method-<?= (int)$order['id'] ?>">Skutečný způsob úhrady</label>
 <select class="form-select form-select-sm my-1" name="payment_method" id="payment-method-<?= (int)$order['id'] ?>" required><option
  value="bank_transfer">Bankovním převodem</option><option value="cash"<?= (int)($_POST['payment_id'] ?? 0) === (int)$order['payment_id'] && ($_POST['payment_method'] ??
-'') === 'cash' ? ' selected' : '' ?>>Hotově – změnit z převodu a přijmout platbu</option></select>
+    '') === 'cash' ? ' selected' : '' ?>>Hotově – změnit z převodu a přijmout platbu</option></select>
 <div class="small text-muted mb-2">Zákazník místo převodu zaplatil hotově? Vyberte hotovost. Změna způsobu a příjem celé částky se uloží společně.</div>
 <label class="small" for="payment-reason-<?= (int)$order['id'] ?>">Ověření platby / převzetí hotovosti</label><input id="payment-reason-<?= (int)$order['id'] ?>"
  class="form-control form-control-sm my-1" name="reason" maxlength="1000" required placeholder="Např. hotovost převzata osobně, doklad P123">
 <label class="small d-block"><input type="checkbox" name="confirm_action" value="1" required> Potvrzuji přijetí celé částky <?=
-paymentAdminMoney((int)$order['total_minor'], (string)$order['currency']) ?> zvoleným způsobem</label><button class="btn btn-sm btn-success mt-2">Zaevidovat přijatou platbu</button>
+    paymentAdminMoney((int)$order['total_minor'], (string)$order['currency']) ?> zvoleným způsobem</label><button class="btn btn-sm btn-success mt-2">Zaevidovat přijatou platbu</button>
 </form><?php endif; ?>
 <?php if ($order['payment_record_status'] === 'refund_required'): ?><form method="post" class="border border-warning rounded p-2"><?= csrf_field() ?><input
  type="hidden" name="action" value="confirm_refund"><input type="hidden" name="order_id" value="<?= (int)$order['id'] ?>"><label
@@ -130,10 +131,10 @@ paymentAdminMoney((int)$order['total_minor'], (string)$order['currency']) ?> zvo
 <?php if ($orders === []): ?><tr><td colspan="4" class="text-center text-muted py-5">V tomto výběru nejsou objednávky k úhradě ani vratky.</td></tr><?php endif; ?>
 </tbody></table></div></div>
 <div class="card border-0 shadow-sm mt-4"><div class="card-header bg-white fw-semibold">Placené rezervace velodromu mimo objednávku</div><div class="table-responsive"><?php
-?><table class="table align-middle mb-0"><thead><tr><th>Rezervace</th><th>Účastník</th><th>Částka</th><th>Finanční úkol</th></tr></thead><tbody><?php foreach
-($velodromePayments as $r):?><tr id="velodrome-<?=(int)$r['id']?>"><td><?=paymentAdminH($r['datum'].' '.substr((string)$r['cas_od'], 0,
- 5))?></td><td><?=paymentAdminH($r['prijmeni'].' '.$r['jmeno'])?><div class="small text-muted"><?=paymentAdminH($r['email'])?></div></td><?php
-?><td><?=number_format((float)$r['cena_kc'], 2, ',', ' ')?> Kč</td><td><form method="post" class="border rounded p-2"><?=csrf_field()?><input type="hidden" name="action"
+?><table class="table align-middle mb-0"><thead><tr><th>Rezervace</th><th>Účastník</th><th>Částka</th><th>Finanční úkol</th></tr></thead><tbody>
+<?php foreach ($velodromePayments as $r):?><tr id="velodrome-<?=(int)$r['id']?>"><td><?=paymentAdminH($r['datum'].' '.substr((string)$r['cas_od'], 0,
+    5))?></td><td><?=paymentAdminH($r['prijmeni'].' '.$r['jmeno'])?><div class="small text-muted"><?=paymentAdminH($r['email'])?></div></td><?php
+    ?><td><?=number_format((float)$r['cena_kc'], 2, ',', ' ')?> Kč</td><td><form method="post" class="border rounded p-2"><?=csrf_field()?><input type="hidden" name="action"
  value="confirm_velodrome_payment"><input type="hidden" name="reservation_id" value="<?=(int)$r['id']?>"><input class="form-control form-control-sm mb-1" name="reason"
  maxlength="1000" required placeholder="Jak byla platba ověřena a její reference"><label class="small d-block"><input type="checkbox" name="confirm_action"
  value="1" required> Ověřil/a jsem platbu v bance</label><button class="btn btn-success btn-sm mt-1">Potvrdit platbu</button></form></td></tr><?php endforeach;?><?php
@@ -142,5 +143,5 @@ if ($velodromePayments === []):?><tr><td colspan="4" class="text-center text-mut
 <p>Ke kontrole s trenérem. Tento seznam nevystavuje předpis ani nepotvrzuje příjem peněz.</p>
 <?php foreach ($lessons->fetchAll(PDO::FETCH_ASSOC) as $lesson): ?>
 <div class="border-top py-2 text-break"><?= paymentAdminH($lesson['datum'].' '.substr((string)$lesson['slot_cas_od'], 0,
- 5).' · '.$lesson['nazev'].' · '.$lesson['jmeno'].' '.$lesson['prijmeni'].' · '.$lesson['email']) ?> · <?=number_format((float)$lesson['cena_kc'], 2, ',', ' ')?> Kč</div>
+    5).' · '.$lesson['nazev'].' · '.$lesson['jmeno'].' '.$lesson['prijmeni'].' · '.$lesson['email']) ?> · <?=number_format((float)$lesson['cena_kc'], 2, ',', ' ')?> Kč</div>
 <?php endforeach; ?></section></main></body></html>

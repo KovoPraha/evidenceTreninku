@@ -165,7 +165,7 @@ $reservations = publicVelodromeAdminReservations($pdo);
                 <?php foreach ($slots as $slot): ?>
                     <tr class="<?= $slot['stav'] === 'zrusena' ? 'table-secondary' : '' ?>">
                         <td><?= publicVelodromeAdminH($slot['datum'] . ' ' . substr((string)$slot['cas_od'], 0, 5) . '–' . substr((string)$slot['cas_do'], 0,
- 5)) ?><div class="small text-muted"><?= publicVelodromeAdminH($slot['stav']) ?></div></td>
+                            5)) ?><div class="small text-muted"><?= publicVelodromeAdminH($slot['stav']) ?></div></td>
                         <td><?= $slot['public_exclusive_booking'] ? 'výhradní' : 'sdílený' ?></td>
                         <td><?= (int)$slot['reserved_count'] ?> / <?= (int)($slot['public_exclusive_booking'] ? 1 : $slot['max_osob']) ?></td>
                         <td><?= number_format((float)$slot['cena_kc'], 2, ',', ' ') ?> Kč</td>

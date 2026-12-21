@@ -620,12 +620,12 @@ endif;
 <?php if ($sizeLinks):?><div class="d-flex flex-wrap gap-1 my-2" aria-label="Velikosti">
 <?php foreach ($sizeLinks as $size):?><a class="btn btn-sm <?=$size['available'] ? 'btn-outline-success' : 'btn-outline-secondary'?>"
  href="<?=shopPublicH($path.'&variant_id='.$size['id'].'&back='.rawurlencode($back).($size['available'] ? '#shop-variant-select' : '#mam-zajem'))
-?>"><?=shopPublicH($size['name'])?><?=$size['available'] ? '' : ' · hlídat'?></a><?php endforeach;?></div><?php endif;?>
+    ?>"><?=shopPublicH($size['name'])?><?=$size['available'] ? '' : ' · hlídat'?></a><?php endforeach;?></div><?php endif;?>
 <?php if ($quick):?><a class="btn btn-sm btn-success" href="rychly_nakup.php?product_id=<?=(int)$product['product_id']
-?>&amp;variant_id=<?=(int)$product['variants'][0]['variant_id']?>">Koupit za <?=shopPublicMoney((int)$product['min_amount_minor'], (string)$product['currency'])?></a><?php endif;?>
+        ?>&amp;variant_id=<?=(int)$product['variants'][0]['variant_id']?>">Koupit za <?=shopPublicMoney((int)$product['min_amount_minor'], (string)$product['currency'])?></a><?php endif;?>
 <a class="btn btn-sm <?=$quick ? 'btn-outline-primary' : 'btn-primary'?>" href="produkt.php?id=<?=(int)$product['product_id']?>&amp;back=<?=rawurlencode($back)?>"><?=
-$hasMonthlyOffer ? 'Detail členství' : ($product['interest_only_course'] ? 'Zeptat se na kurz' : ($product['is_program'] ? 'Detail kroužku' : ($variantCount > 1 ?
-'Detail a varianty' : 'Detail'))) ?></a>
+        $hasMonthlyOffer ? 'Detail členství' : ($product['interest_only_course'] ? 'Zeptat se na kurz' : ($product['is_program'] ? 'Detail kroužku' : ($variantCount > 1 ?
+        'Detail a varianty' : 'Detail'))) ?></a>
         </div
 >
     </div

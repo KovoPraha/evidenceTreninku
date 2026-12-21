@@ -58,8 +58,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cyklistické kroužky pro děti — KOVO Praha</title>
   <?php publicSeoHead('Cyklistické kroužky pro děti – KOVO Praha',
- 'Vyberte dětský cyklistický kroužek podle věku, dne a místa. Porovnejte rozvrh, volná místa i cenu přímo u KOVO Praha.', 'booking/cyklisticke_krouzky.php',
- appUrl('assets/clubs/children-group.webp')); ?>
+      'Vyberte dětský cyklistický kroužek podle věku, dne a místa. Porovnejte rozvrh, volná místa i cenu přímo u KOVO Praha.', 'booking/cyklisticke_krouzky.php',
+      appUrl('assets/clubs/children-group.webp')); ?>
   <?php appUiAssets(); ?>
   <style nonce="<?=htmlspecialchars(app_csp_nonce(), ENT_QUOTES, 'UTF-8')?>">
     :root { --club-blue:#111a6b; --club-red:#ee2722; --club-cream:#fff9ed; }
@@ -143,27 +143,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
               <?php if (count($program['schedule']) > 1 && str_contains((string)$program['public_name'], '1× týdně')):?><span
  class="small fw-semibold align-self-center">Jeden z těchto dnů; volbu potvrďte s klubem:</span><?php endif;?>
               <?php foreach ($program['schedule'] as $slot):?><span class="club-chip"><i class="bi bi-calendar3"><?php
-?></i><?=clubLandingH(clubProgramStorefrontWeekdayLabel((int)$slot['weekday']).' '.substr((string)$slot['starts_at'], 0, 5).'–'.substr((string)$slot['ends_at'], 0,
- 5))?></span><?php endforeach;?>
+                  ?></i><?=clubLandingH(clubProgramStorefrontWeekdayLabel((int)$slot['weekday']).' '.substr((string)$slot['starts_at'], 0, 5).'–'.substr((string)$slot['ends_at'], 0,
+                      5))?></span><?php endforeach;?>
               <?php if (!empty($program['schedule_label'])):?><span class="club-chip"><i class="bi bi-calendar3"></i><?=clubLandingH($program['schedule_label'])?></span><?php endif;?>
             </div>
             <?php if ($offerCount > 0):?><span class="small fw-semibold mb-2"><?=array_filter($program['offers'], static fn ($option) => !empty($option['saleable'])) ?
 'Přihlášky otevřené' : (count(array_filter($program['offers'], static fn ($o) => isset($o['available_count']) && (int)$o['available_count'] === 0)) === $offerCount ?
 'Plno' : 'Přihlášky se připravují nebo jsou uzavřené')?></span><details class="club-options mt-auto" <?=$offerCount === 1 ? 'open' : ''?>><summary><span><?php
-?><strong><?=$offerCount === 1 ? 'Cena a přihlášení' : 'Vybrat období a přihlásit'?></strong><?php if ($yearSaving > 0):?><span
+                ?><strong><?=$offerCount === 1 ? 'Cena a přihlášení' : 'Vybrat období a přihlásit'?></strong><?php if ($yearSaving > 0):?><span
  class="d-block small text-success">Celý rok ušetří <?=clubLandingMoney($yearSaving, (string)$lowestOffer['currency'])?></span><?php endif;?></span><span
  class="text-nowrap fw-bold text-primary"><?=$offerCount > 1 ? 'od ' : ''?><?=clubLandingMoney((int)$lowestOffer['amount_minor'], (string)$lowestOffer['currency'])?><?php
-?></span></summary><div class="club-options-content"><div class="vstack gap-2">
+                ?></span></summary><div class="club-options-content"><div class="vstack gap-2">
               <?php foreach ($program['offers'] as $offer):?>
                 <div class="club-offer <?=!empty($offer['is_featured']) ? 'featured' : ''?>">
                   <div class="d-flex justify-content-between align-items-start gap-2"><div><strong><?=clubLandingH($offer['purchase_label'])?><?php
-?></strong><?php if (!empty($offer['is_featured']) && $yearSaving > 0):?><span class="badge text-bg-primary ms-1">výhodnější</span><?php endif;?></div><div
+                  ?></strong><?php if (!empty($offer['is_featured']) && $yearSaving > 0):?><span class="badge text-bg-primary ms-1">výhodnější</span><?php endif;?></div><div
  class="price text-nowrap"><?=clubLandingMoney((int)$offer['amount_minor'], (string)$offer['currency'])?></div></div>
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2"><?php if (!empty($offer['saleable'])):?><span
  class="small text-success"><i class="bi bi-check-circle me-1"></i>Lze se přihlásit</span><?php else:?><span class="small"><?=clubLandingH($offer['sale_reason'] ??
-'Připravujeme')?></span><?php endif; ?>
+                  'Připravujeme')?></span><?php endif; ?>
                   <?php if (!empty($offer['saleable'])):?><a class="btn btn-primary btn-sm" href="rychla_prihlaska.php?product_id=<?=(int)$offer['product_id']
-?>&amp;variant_id=<?=(int)$offer['variant_id']?>">Přihlásit dítě</a><?php endif;?></div>
+                      ?>&amp;variant_id=<?=(int)$offer['variant_id']?>">Přihlásit dítě</a><?php endif;?></div>
                 </div>
               <?php endforeach;?>
             </div></div></details><?php else:?><div class="alert alert-info mb-0 mt-auto">Termíny a ceny právě připravujeme.</div><?php endif; ?>

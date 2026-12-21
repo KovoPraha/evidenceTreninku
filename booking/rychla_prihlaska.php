@@ -194,7 +194,7 @@ quickProgramMoney((int)$variant['amount_minor'], (string)$variant['currency'])
 </div>
 <?php foreach ($weeklySlots as $slot): ?>
 <div class="small fw-semibold"><?= quickProgramH((['','Po','Út','St','Čt','Pá','So','Ne'][(int)$slot['weekday']] ?? '').' '.substr($slot['starts_at'], 0,
- 5).'–'.substr($slot['ends_at'], 0, 5).' '.$slot['location_name']) ?></div>
+    5).'–'.substr($slot['ends_at'], 0, 5).' '.$slot['location_name']) ?></div>
 <?php endforeach; ?>
 <p class="small mb-1"><?=quickProgramH($product['public_summary'] ?? '')?></p>
 <?php if ($offer['starts_on'] < date('Y-m-d')):?><p class="small">Období už začalo. Platí uvedená cena za období. První lekci po přijetí ověřte v části Moje kroužky.</p><?php endif;?>
@@ -343,8 +343,7 @@ $value('prijmeni')
 <label class="form-label">Datum narození</label>
 <input class="form-control" id="quick-birth-date" type="date" name="narozeni" min="1900-01-01" max="<?=
 date('Y-m-d')
-?>" value="
-    <?=
+?>" value="<?=
 $value('narozeni')
 ?>" required>
 </div>

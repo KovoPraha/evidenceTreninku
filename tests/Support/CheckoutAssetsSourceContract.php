@@ -40,8 +40,8 @@ $tag = '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootst
 // KIS-CESTY-02. Keep the historical token comparison on its exact predecessor.
 // HTTP profiles replay only the old duplicate link on today's pinned markup.
 $journeySources = [
-    'booking/rychly_nakup.php' => '224c2202bce85ae61cc2b42c12c803f919fdb99fb69e98d9472482e9530fbf37',
-    'booking/rychla_prihlaska.php' => 'e912acdc265765a87fce80ce92eaf20e80cb7802b217525f3dc94e7370f67e06',
+    'booking/rychly_nakup.php' => 'fbf0189df93fc7d901d492ee6d75fa908b9fd950db0e00f0913e1eabdce4fffe',
+    'booking/rychla_prihlaska.php' => 'fb45f4f5d8fa07765d2457e21c9b32ad7693013e2e982d413b28baa7d6817ebf',
 ];
 $routes = [];
 foreach ($insertions as $path => $changes) {

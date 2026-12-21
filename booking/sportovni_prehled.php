@@ -364,7 +364,7 @@ try {
 <option value="<?= $id ?>" <?= $selectedChild === $id ? 'selected' : '' ?>><?= familyPageH($p['person']['jmeno'].' '.$p['person']['prijmeni']) ?></option>
 <?php endforeach; ?></select><button class="btn btn-outline-primary">Zobrazit</button></form>
 <?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m')
-?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
+    ?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
 <?php trainingWebNext($nextTrainings, true, $selectedChild); ?>
 <?php endif; endif; ?>
 <?php if ($loadError === '' && $overview !== []): ?>
@@ -653,9 +653,9 @@ endif;
     ?></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= familyPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= familyPageH($training['venue'] ?? '') ?>
 
 <?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id'] && (int)($_GET['osoba'] ?? 0) === (int)$training['sportovec_id']):
-?><div role="status" class="text-success"><?= familyPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
+    ?><div role="status" class="text-success"><?= familyPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
 
-         $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary' : 'text-bg-warning')
+             $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary' : 'text-bg-warning')
 
     ?> mb-2"><?=
 

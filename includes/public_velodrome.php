@@ -131,8 +131,10 @@ function publicVelodromeCreateRecurringSlots(
     sort($days);
     $name = trim($name);
     if (!$confirmed || $actorTrainerId < 1 || !$startDate || !$endDate || $startDate->format('Y-m-d') !== trim($from) || $endDate->format('Y-m-d') !== trim($to) ||
-$startDate > $endDate || $startDate->diff($endDate)->days > 366 || $days === [] || array_diff($days, [1,2,3,4,5,6,7]) !== [] || $name === '' || mb_strlen($name,
- 'UTF-8') > 255 || preg_match('/[<>]/u', $name) === 1 || trim($reason) === '' || mb_strlen(trim($reason), 'UTF-8') > 1000) {
+$startDate > $endDate || $startDate->diff($endDate)->days > 366 || $days === [] || array_diff($days, [1,2,3,4,5,6,7]) !== [] || $name === '' || mb_strlen(
+    $name,
+    'UTF-8'
+) > 255 || preg_match('/[<>]/u', $name) === 1 || trim($reason) === '' || mb_strlen(trim($reason), 'UTF-8') > 1000) {
         throw new InvalidArgumentException('Série vyžaduje platný název, období do jednoho roku, dny, důvod a potvrzení.');
     }
     $slots = [];
@@ -211,8 +213,11 @@ function publicVelodromeUpdateSlot(
         if ($reserved > $effectiveCapacity) {
             throw new PublicVelodromeException('Kapacitu nelze snížit pod počet aktivních rezervací.');
         }
-        $scheduleChanged = (string)$slot['datum'] !== $start->format('Y-m-d') || substr((string)$slot['cas_od'], 0,
- 5) !== $start->format('H:i') || substr((string)$slot['cas_do'], 0, 5) !== $end->format('H:i');
+        $scheduleChanged = (string)$slot['datum'] !== $start->format('Y-m-d') || substr(
+            (string)$slot['cas_od'],
+            0,
+            5
+        ) !== $start->format('H:i') || substr((string)$slot['cas_do'], 0, 5) !== $end->format('H:i');
         $commercialChanged = (int)$slot['public_exclusive_booking'] !== ($exclusive ? 1 : 0) || (int)round((float)$slot['cena_kc'] * 100) !== $priceMinor;
         if ($reserved > 0 && ($scheduleChanged || $commercialChanged)) {
             throw new PublicVelodromeException('Termín s aktivní rezervací nelze přesunout ani změnit jeho cenu nebo režim. Nejprve vyřešte rezervace.');

@@ -97,8 +97,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
                 $q->execute([$rezervId]);
                 if ($q->rowCount() === 1) {
                     bookingNotificationEnqueue($pdo, $rezervId, 'confirmed');
-                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_confirmed', 'Ruční potvrzení čekající rezervace.',
- ['reservation_id' => $rezervId,'before' => 'ceka','after' => 'potvrzena']);
+                    venueOperationAudit(
+                        $pdo,
+                        'lesson',
+                        (int)$rez['lekce_id'],
+                        $trenerId,
+                        'reservation_confirmed',
+                        'Ruční potvrzení čekající rezervace.',
+                        ['reservation_id' => $rezervId,'before' => 'ceka','after' => 'potvrzena']
+                    );
                 }
                 $pdo->commit();
             } catch (Throwable $exception) {
@@ -127,8 +134,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
                 $q->execute([$rezervId]);
                 if ($q->rowCount() === 1) {
                     bookingNotificationEnqueue($pdo, $rezervId, 'rejected');
-                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_rejected', 'Ruční zamítnutí rezervace.',
- ['reservation_id' => $rezervId,'before' => $rez['stav'],'after' => 'zamitnuta']);
+                    venueOperationAudit(
+                        $pdo,
+                        'lesson',
+                        (int)$rez['lekce_id'],
+                        $trenerId,
+                        'reservation_rejected',
+                        'Ruční zamítnutí rezervace.',
+                        ['reservation_id' => $rezervId,'before' => $rez['stav'],'after' => 'zamitnuta']
+                    );
                 }
                 $pdo->commit();
             } catch (Throwable $exception) {
@@ -254,8 +268,8 @@ $stavBadge = [
             <thead><tr><th>Kdy</th><th>Kdo</th><th>Co</th><th>Důvod</th></tr></thead><tbody>
             <?php foreach ($historyEvents as $event): ?>
             <tr><td><?= h($event['created_at']) ?></td><td><?= h($event['actor_name'] ?? 'Neznámý aktér') ?> (#<?= (int)$event['actor_trainer_id'] ?>)</td><?php
-?><td><?= h(['reservation_confirmed' => 'Potvrzení rezervace','reservation_rejected' => 'Zamítnutí rezervace','cancel' => 'Zrušení lekce',
-'update' => 'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
+                ?><td><?= h(['reservation_confirmed' => 'Potvrzení rezervace','reservation_rejected' => 'Zamítnutí rezervace','cancel' => 'Zrušení lekce',
+                'update' => 'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
             <?php endforeach; ?>
             <?php if (!$historyEvents): ?><tr><td colspan="4">Dosud žádné auditní události.</td></tr><?php endif; ?>
             </tbody></table></div>
