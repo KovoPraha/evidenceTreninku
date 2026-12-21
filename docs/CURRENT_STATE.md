@@ -1,7 +1,7 @@
 # Aktuální stav projektu
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · IMPLEMENTACE · ověřování před vydáním. Merge a vydání NOT RUN.
 
-[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · Ověření a doplnění #667 v codex/kis-ux-overeni-20261221. Pokračuje E5.
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · Ověření a doplnění #667 v codex/kis-ux-overeni-20261221. Pokračuje E6.
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · main `c899f8e6`, CI 19/19, [nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a živé HTTP PASS. Bez importu kroužků a změn přepínačů. Lidská přejímka NOT RUN.
 

@@ -23,3 +23,7 @@ FAIL → PASS · společné rezervace vracely 500, protože popis stavu byl funk
 ## E4
 
 PASS · rodič s filtrem dítěte i závodník přešli na vlastní existující odpověď s revizí. V prázdném měsíci zůstává další měsíc. Původně odkaz na vypnutou nástěnku vedl na 503, nyní zmizí u obou rolí. Neznámé dítě nepředstírá prázdný program. PHPUnit 41 / 509 včetně změny odpovědi v souběhu. Bez zásahu do měsíčního plánování nebo skutečné docházky.
+
+## E5
+
+Místní průchod 11 pozic, 59 otevření ve dvou šířkách. Čtyři přímé pokusy o vypnutou nástěnku skončily 403 podle nastavení. FAIL → PASS · trenérovi selhalo řazení přes alias agregace (MariaDB 1247), nyní přímý výraz. Štítek přepínání pozic přesahoval na 488 px a akce lekce na 450 px při šířce 390 px, po zalomení zůstávají uvnitř okna. Chromium PASS pro detail lekce i dohledání ve financích, povinný doklad a potvrzení. Formulář úhrady patří na záložku plateb vedle objednávek. Přijetí či zamítnutí rezervace nehlásí úspěch při nulovém počtu změn.

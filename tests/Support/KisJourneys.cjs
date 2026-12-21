@@ -102,6 +102,23 @@ async function run() {
     await login('child');
     await checkTraining('muj_sport.php');
     console.log('PASS parent, empty month, athlete');
+    await login('admin');
+    await role('coach');
+    await go('individualni_lekce_sprava.php');
+    await p.getByText('Detail rezervací', {exact:true}).first().click();
+    await p.waitForLoadState();
+    assert.match(await body(), /Nezaplaceno/);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await role('finance_manager');
+    await go('eshop_payments_admin.php?q=%231');
+    await p.locator('a[href="#lekce"]').first().click();
+    assert.ok(await p.locator('#lekce').isVisible());
+    const row = p.locator('#lekce details');
+    assert.equal(await row.count(), 1);
+    await row.locator('summary').click();
+    assert.equal(await row.locator('form').evaluate(f => f.checkValidity()), false);
+    assert.match(await row.innerText(), /250,00/);
+    console.log('PASS coach detail and finance controls');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

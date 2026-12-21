@@ -210,7 +210,9 @@ if ((float)$r['cena_kc'] <= 0 && $r['stav'] === 'potvrzena'):
                         <span class="badge bg-success ms-1"><i class="bi bi-check-circle me-1"></i>Zaplaceno</span>
                     <?php elseif ($r['stav'] === 'potvrzena'):
                         ?>
-                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span> <a href="mailto:velodromtrebesin@gmail.com?subject=Platba%20lekce%20%23<?= (int)$r['id'] ?>">Vyžádat pokyny k úhradě od klubu · #<?= (int)$r['id'] ?></a>
+                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span>
+                        <a href="mailto:velodromtrebesin@gmail.com?subject=Platba%20lekce%20%23<?= (int)$r['id'] ?>">
+                            Vyžádat pokyny k úhradě od klubu · #<?= (int)$r['id'] ?></a>
 <?php elseif ($isCekaci): ?>Místo zatím není potvrzené. Nic neplaťte.
                     <?php
 endif;
