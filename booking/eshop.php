@@ -401,7 +401,7 @@ endif;
  class="form-label" for="storefront-search">Hledat v názvu a popisu</label
 >
 <input
- class="form-control" id="storefront-search" name="q" value="<?=
+ class="form-control" id="storefront-search" placeholder="Co hledáte?" name="q" value="<?=
 shopPublicH($catalogSearch)
 ?>">
 </div

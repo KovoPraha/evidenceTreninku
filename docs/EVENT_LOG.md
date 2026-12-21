@@ -3,6 +3,8 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · IMPLEMENTACE · ověřování před vydáním. Merge a vydání NOT RUN. Vlastník schválil realizaci auditu, testy a produkční vydání.
 
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E2 · Chromium PASS na místním demu v 390 px. Katalog skladem → host, dvě položky za 498 Kč, nula odmítnuta. Přihláška vrací stejnou variantu, tři kroky a návrat zachovají adresu. Sourozenci A a B v košíku za 498 Kč. Nový test tests/Support/KisJourneys.cjs neodesílá objednávku. V PHP regresi 1 ze 105 selhal na textu vyhledávání, po doplnění zástupného textu UxJourneyWiringTest PASS 2 / 20. Celá regrese bude zopakována.
+
 [KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E1 · PASS · společná fronta #667, SQLite 2 testy a 25 kontrol včetně 199/200/201/2 000, stránkování, čekací listiny, vázané objednávky, opakování a ztráty role. Doplněna evidence celé přijaté platby samostatné individuální lekce s referencí, kontrolou částky pod zámkem a auditem, bez vystavení nového předpisu. V místní MariaDB opraven konflikt porovnání jmen. Chromium 390 px otevřelo hospodáři přes číslo rezervace právě jeden formulář. Produkční úhrada NOT RUN.
 
 [KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E0 · Základ d6d4f0f9 přebíráme přímo z #667, abychom nezdvojili dvě implementace. Původní codex/kis-ux-etapy-20261221 nezahrnovat do vydání. V prototypu prošla E1 (112 testů, 4 312 kontrol) i nákup dvou dětí v Chromium. Statická kontrola odkazu v E2 selhala v 1 ze 70 testů. Výsledky dále patří společné verzi. Další krok je ověření a doplnění finanční fronty pro placené lekce bez objednávky.
