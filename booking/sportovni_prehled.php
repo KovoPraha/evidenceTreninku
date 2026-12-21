@@ -311,7 +311,7 @@ try {
     $priorities = familyPaymentActions($overview, $accountId, $selectedChild);
     $raceUnavailable = false;
     try {
-        $raceNow = new DateTimeImmutable('now', new DateTimeZone('Europe/Prague'));
+        $raceNow = (new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')))->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
         $priorities = array_merge($priorities, familyRaceActions($pdo, $overview, $accountId, $selectedChild, $raceNow));
     } catch (Throwable $exception) {
         error_log('Family race deadlines unavailable: ' . get_class($exception));

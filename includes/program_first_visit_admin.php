@@ -6,12 +6,16 @@ require_once __DIR__ . '/program_first_visit.php';
 require_once __DIR__ . '/club_program_admission.php';
 
 /** Keyset pagination keeps each enrollment visible once as staff work through exceptions. */
-function firstVisitRegistrarPage(PDO $pdo, int $offerId, int $before, bool $tasksOnly): array
+function firstVisitRegistrarPage(PDO $pdo, int $offerId, int $before, bool $tasksOnly, int $personId = 0): array
 {
     $result = [];
     do {
         $where = $offerId > 0 ? ' AND o.id=?' : '';
         $params = $offerId > 0 ? [$offerId] : [];
+        if ($personId > 0) {
+            $where .= ' AND e.sportovec_id=?';
+            $params[] = $personId;
+        }
         if ($before > 0) {
             $where .= ' AND e.id<?';
             $params[] = $before;

@@ -259,6 +259,10 @@ $history = sportovecHistoryFetch($pdo, $sportovecId, 80);
     <div class="tab-content">
         <div class="tab-pane fade <?= $activeTab === 'prehled' ? 'show active' : '' ?>" id="prehled">
 <?= personStateSummaryHtml(personStateSummary($pdo, $sportovecId)) ?>
+    <?php if (staffActivePositionIs('registrar')) {
+        require_once __DIR__ . '/includes/registrar_journey.php';
+        registrarJourneyPanel($pdo, $sportovecId);
+    } ?>
     <?php if ($financeBalance !== null):?>
 
     <div class="alert <?=$paymentStatus['code'] === 'overdue' ? 'alert-warning' : 'alert-light'?>
