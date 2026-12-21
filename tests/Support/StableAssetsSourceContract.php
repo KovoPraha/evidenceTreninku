@@ -103,7 +103,7 @@ HTML;
     }
     if ($path === 'booking/eshop.php') {
         // KIS-CESTY-02 filters, quick actions and pagination are separate UI changes, not part of this historical asset-only comparison.
-        $approvedHash = '4d6ca1eb3c717b0caf90624a42b86ab2d52bba83d6dba08495c0e696478c1694';
+        $approvedHash = '660cea1c53026567bac0add05a15fe95c36ce0d0925862581660e36d7ef8ddb1';
         if (hash('sha256', $after) !== $approvedHash) {
             throw new RuntimeException('Reviewed catalog pagination changed.');
         }

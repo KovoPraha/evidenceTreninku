@@ -9,7 +9,11 @@ def historical_css_pair(historical, current):
         raise ValueError('Exactly one historical Bootstrap duplicate required')
     if current.count(b'</head>') != 1 or current.count(b'appUiAssets();') != 1:
         raise ValueError('Expected one head and one local asset loader')
-    pair = current.replace(b'</head>', tags[0] + b'</head>', 1)
+    anchors = list(re.finditer(rb'<\?php\s+appUiAssets\(\);', current))
+    if len(anchors) != 1:
+        raise ValueError('Missing canonical asset insertion point')
+    position = anchors[0].start()
+    pair = current[:position] + tags[0] + current[position:]
     if pair.count(tags[0]) != 1 or pair.replace(tags[0], b'', 1) != current:
         raise ValueError('Only the original Bootstrap link may differ')
     return pair

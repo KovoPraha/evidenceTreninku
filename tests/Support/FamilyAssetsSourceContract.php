@@ -107,7 +107,7 @@ foreach ($insertions as $path => $changes) {
     if ($path === 'booking/moje_programy.php') {
         // KIS-CESTY-02 adds contact guidance. KIS-VAZBY-01 also displays dated external enrollments on the schedule preview route.
         // Keep the complete reviewed source pinned; the other routes retain token parity.
-        $approvedHash = '8e5ea7ee3593977b0bd5939681d2798873068ff646e75799eacdeefd83820588';
+        $approvedHash = 'd6d365124175164887283bb3288a092eeb269d4eba3a9f672c5008f49be44605';
         if (hash('sha256', $after) !== $approvedHash) {
             throw new RuntimeException('Program route differs from the verified family enrollment source.');
         }

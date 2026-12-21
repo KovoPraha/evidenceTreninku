@@ -309,7 +309,8 @@ if ($pplCanShip) {
 }
 ?>
 <input type="hidden" name="expected_unit_minor" value="<?=(int)$variant['amount_minor']?>">
-<div class="border-top mt-3 pt-3"><output id="guest-total" class="fw-semibold" aria-live="polite">Cena za kus <?=guestCheckoutMoney((int)$variant['amount_minor'], (string)$variant['currency'])?></output></div>
+<div class="border-top mt-3 pt-3"><output id="guest-total" class="fw-semibold" aria-live="polite">Cena za kus <?=guestCheckoutMoney((int)$variant['amount_minor'],
+ (string)$variant['currency'])?></output></div>
 <div class="form-check mt-4">
 <input id="guest-confirm" class="form-check-input" type="checkbox" name="confirmed" value="1" required>
 <label class="form-check-label small" for="guest-confirm">Potvrzuji správnost údajů a objednávám zboží se zvoleným způsobem předání a<?php

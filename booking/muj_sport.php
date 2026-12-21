@@ -422,7 +422,8 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
 
     ?></div></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= childPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= childPageH($training['venue'] ?? '') ?>
 <div class="small"><?= childPageH($training['popis'] ?? '') ?></div>
-<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id']): ?><div role="status" class="text-success"><?= childPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
+<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id']): ?><div role="status"
+ class="text-success"><?= childPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
      $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary'
                     : 'text-bg-warning')
     ?> mb-2"><?=

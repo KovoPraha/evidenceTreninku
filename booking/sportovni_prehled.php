@@ -119,7 +119,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 header('Location: sportovni_prehled.php?mesic=' . $trainingCalendarMonth->format('Y-m') .
 
 
-     ($selectedChild ? '&dite=' . $selectedChild : '') . '&ulozeno=' . (int)$_POST['plan_id'] . '&osoba=' . (int)$_POST['profile_id'] . '#training-rsvp-' . (int)$_POST['plan_id'] . '-' . (int)$_POST['profile_id'], true, 303);
+     ($selectedChild ? '&dite=' . $selectedChild : '') . '&ulozeno=' . (int)$_POST['plan_id'] . '&osoba=' . (int)$_POST['profile_id'] . '#training-rsvp-' .
+(int)$_POST['plan_id'] . '-' . (int)$_POST['profile_id'], true, 303);
                 exit;
             }
             if ($action === 'family_calendar_issue') {
@@ -362,7 +363,8 @@ try {
 <?php foreach ($overview as $p): $id = (int)$p['person']['sportovec_id']; ?>
 <option value="<?= $id ?>" <?= $selectedChild === $id ? 'selected' : '' ?>><?= familyPageH($p['person']['jmeno'].' '.$p['person']['prijmeni']) ?></option>
 <?php endforeach; ?></select><button class="btn btn-outline-primary">Zobrazit</button></form>
-<?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
+<?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m')
+?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
 <?php trainingWebNext($nextTrainings, true, $selectedChild); ?>
 <?php endif; endif; ?>
 <?php if ($loadError === '' && $overview !== []): ?>
@@ -650,7 +652,8 @@ endif;
 
     ?></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= familyPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= familyPageH($training['venue'] ?? '') ?>
 
-<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id'] && (int)($_GET['osoba'] ?? 0) === (int)$training['sportovec_id']): ?><div role="status" class="text-success"><?= familyPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
+<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id'] && (int)($_GET['osoba'] ?? 0) === (int)$training['sportovec_id']):
+?><div role="status" class="text-success"><?= familyPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
 
          $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary' : 'text-bg-warning')
 

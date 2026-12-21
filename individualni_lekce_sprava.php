@@ -97,7 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
                 $q->execute([$rezervId]);
                 if ($q->rowCount() === 1) {
                     bookingNotificationEnqueue($pdo, $rezervId, 'confirmed');
-                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_confirmed', 'Ruční potvrzení čekající rezervace.', ['reservation_id' => $rezervId,'before' => 'ceka','after' => 'potvrzena']);
+                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_confirmed', 'Ruční potvrzení čekající rezervace.',
+ ['reservation_id' => $rezervId,'before' => 'ceka','after' => 'potvrzena']);
                 }
                 $pdo->commit();
             } catch (Throwable $exception) {
@@ -126,7 +127,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
                 $q->execute([$rezervId]);
                 if ($q->rowCount() === 1) {
                     bookingNotificationEnqueue($pdo, $rezervId, 'rejected');
-                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_rejected', 'Ruční zamítnutí rezervace.', ['reservation_id' => $rezervId,'before' => $rez['stav'],'after' => 'zamitnuta']);
+                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_rejected', 'Ruční zamítnutí rezervace.',
+ ['reservation_id' => $rezervId,'before' => $rez['stav'],'after' => 'zamitnuta']);
                 }
                 $pdo->commit();
             } catch (Throwable $exception) {
@@ -217,12 +219,14 @@ $stavBadge = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Individuální lekce</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+ integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body class="bg-light">
 <?php include 'hlavicka.php'; ?>
 <div class="container mt-4">
-<a class="btn btn-outline-primary mb-2" href="?<?= h(http_build_query(array_filter(['historie' => $allDates ? 0 : 1,'vse' => $zobrazitVse ? 1 : 0]))) ?>"><?= $allDates ? 'Dnes a příštích 14 dní' : 'Všechny termíny včetně historie' ?></a>
+<a class="btn btn-outline-primary mb-2" href="?<?= h(http_build_query(array_filter(['historie' => $allDates ? 0 : 1,'vse' => $zobrazitVse ? 1 : 0]))) ?>"><?= $allDates
+? 'Dnes a příštích 14 dní' : 'Všechny termíny včetně historie' ?></a>
 <p><?= $allDates ? 'Všechny termíny' : 'Dnes a příštích 14 dní · přednost mají žádosti o potvrzení' ?></p>
     <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <h1 class="h4 mb-0"><i class="bi bi-person-circle me-2 text-success"></i>Individuální lekce</h1>
@@ -249,7 +253,9 @@ $stavBadge = [
         <div class="table-responsive"><table class="table table-sm">
             <thead><tr><th>Kdy</th><th>Kdo</th><th>Co</th><th>Důvod</th></tr></thead><tbody>
             <?php foreach ($historyEvents as $event): ?>
-            <tr><td><?= h($event['created_at']) ?></td><td><?= h($event['actor_name'] ?? 'Neznámý aktér') ?> (#<?= (int)$event['actor_trainer_id'] ?>)</td><td><?= h(['reservation_confirmed' => 'Potvrzení rezervace','reservation_rejected' => 'Zamítnutí rezervace','cancel' => 'Zrušení lekce','update' => 'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
+            <tr><td><?= h($event['created_at']) ?></td><td><?= h($event['actor_name'] ?? 'Neznámý aktér') ?> (#<?= (int)$event['actor_trainer_id'] ?>)</td><?php
+?><td><?= h(['reservation_confirmed' => 'Potvrzení rezervace','reservation_rejected' => 'Zamítnutí rezervace','cancel' => 'Zrušení lekce',
+'update' => 'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
             <?php endforeach; ?>
             <?php if (!$historyEvents): ?><tr><td colspan="4">Dosud žádné auditní události.</td></tr><?php endif; ?>
             </tbody></table></div>
@@ -290,7 +296,8 @@ $stavBadge = [
                    class="btn btn-sm btn-outline-secondary" title="Duplikovat (+7 dní)">
                     <i class="bi bi-copy"></i>
                 </a>
-                <?php if ($l['stav'] === 'aktivni' && $l['trener_id'] == $trenerId):?><a href="individualni_lekce_form.php?edit_id=<?=(int)$l['id']?>" class="btn btn-sm btn-outline-primary" title="Upravit lekci"><i class="bi bi-pencil"></i></a><?php endif;?>
+                <?php if ($l['stav'] === 'aktivni' && $l['trener_id'] == $trenerId):?><a href="individualni_lekce_form.php?edit_id=<?=(int)$l['id']?>"
+ class="btn btn-sm btn-outline-primary" title="Upravit lekci"><i class="bi bi-pencil"></i></a><?php endif;?>
                 <?php if ($l['stav'] === 'aktivni' && !$jeMinulost): ?>
                     <form method="post" class="d-inline"
                           data-confirm="Zrušit lekci a všechny rezervace?">
