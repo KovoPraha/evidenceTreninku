@@ -27,7 +27,7 @@ class Element {
 async function exercise(source,options={}) {
   const cfg={...initial,...options.config};const log=[];const documentListeners={};const windowListeners={};const timers=new Map();
   const button=new Element('pushToggleBtn'),input=new Element('globalSearchInput'),dropdown=new Element('globalSearchDropdown');
-  const subscription={endpoint:'https://push.example.test/synthetic',unsubscribe:async()=>{log.push(['unsubscribe']);},toJSON:()=>({endpoint:'https://push.example.test/synthetic',keys:{auth:'synthetic'}})};
+  const subscription={endpoint:'https://push.example.test/synthetic',unsubscribe:async()=>{log.push(['unsubscribe']);return options.removed!==false;},toJSON:()=>({endpoint:'https://push.example.test/synthetic',keys:{auth:'synthetic'}})};
   const registration={pushManager:{getSubscription:async()=>options.subscribed?subscription:null,subscribe:async value=>{log.push(['subscribe',value.userVisibleOnly,Array.from(value.applicationServerKey)]);return subscription;}}};
   const serviceWorker={register:(url,opts)=>{log.push(['register',url,opts.scope]);return Promise.resolve(registration);},ready:Promise.resolve(registration)};
   const elements={appStaffHeaderConfig:{textContent:JSON.stringify(cfg)},pushToggleBtn:button};
@@ -36,7 +36,7 @@ async function exercise(source,options={}) {
   const context={document,navigator:options.noWorker?{}:{serviceWorker},location:{origin:'https://example.test'},HTMLFormElement:class{},URL,AbortController,Uint8Array,Promise,
     setTimeout:(f,ms)=>{const id=timers.size+1;timers.set(id,{f,ms});return id;},clearTimeout:id=>timers.delete(id),
     addEventListener:(k,f)=>(windowListeners[k]??=[]).push(f),atob:x=>Buffer.from(x,'base64').toString('binary'),confirm:()=>options.confirm!==false,
-    fetch:async(url,opts)=>{log.push(['fetch',url,opts?.method??'GET',opts?.body?JSON.parse(opts.body):null]);return {json:async()=>({sportovci:[{url:'/club/person?id=1',icon:'bi-person',label:'<Synthetic>'}]})};},
+    fetch:async(url,opts)=>{log.push(['fetch',url,opts?.method??'GET',opts?.body?JSON.parse(opts.body):null]);return {ok:!options.httpError,json:async()=>({ok:!options.rejected,sportovci:[{url:'/club/person?id=1',icon:'bi-person',label:'<Synthetic>'}]})};},
     Notification:{requestPermission:async()=>options.permission??'granted'},console:{warn:(...x)=>log.push(['warn',String(x[0])]),error:(...x)=>log.push(['error',String(x[0])])},
     showToast:(...x)=>log.push(['toast',...x])};
   if(!options.noPush)context.PushManager=class{};context.window=context;vm.createContext(context);vm.runInContext(source(cfg),context);
@@ -70,4 +70,24 @@ test('DOM context rejects external paths, malformed tokens and wrong types befor
   }
   await assert.rejects(()=>exercise(()=>bundle,{config:{csrfToken:'invalid'}}),/Invalid staff header context/);
   await assert.rejects(()=>exercise(()=>bundle,{config:{pushPublicKey:42}}),/Invalid staff header context/);
+});
+
+for (const options of [{rejected:true},{httpError:true}]) {
+  test('failed push registration rolls back ' + JSON.stringify(options), async () => {
+    const {log,button}=await exercise(()=>bundle,{clickPush:true,...options});
+    assert.equal(button.subscribed,'0');
+    assert.equal(log.filter(x=>x[0]==='unsubscribe').length,1);
+    assert.deepEqual(log.filter(x=>x[0]==='toast').map(x=>x[2]),['danger']);
+  });
+}
+test('local unsubscribe and failed server sync are distinguished', async () => {
+  const {log,button}=await exercise(()=>bundle,{clickPush:true,subscribed:true,rejected:true});
+  assert.equal(button.subscribed,'0');
+  assert.deepEqual(log.filter(x=>x[0]==='toast').map(x=>x[2]),['warning']);
+});
+test('failed local unsubscribe preserves state', async () => {
+  const {log,button}=await exercise(()=>bundle,{clickPush:true,subscribed:true,removed:false});
+  assert.equal(button.subscribed,'1');
+  assert.equal(log.filter(x=>x[0]==='fetch').length,0);
+  assert.deepEqual(log.filter(x=>x[0]==='toast').map(x=>x[2]),['danger']);
 });

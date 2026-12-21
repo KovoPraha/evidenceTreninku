@@ -100,12 +100,14 @@ foreach ($insertions as $path => $changes) {
         continue;
     }
     if ($path === 'booking/moje_programy.php') {
-        // Review pin for the schedule preview, first visit and mobile card layout.
-        $approvedHash = '3e5ed39d6cb726550d15cddec166e32604bbfda8c72aea0eccbe9b2f33a86a0f';
+        // KIS-VAZBY-01 also displays dated external enrollments on the schedule preview route.
+        // Keep the complete reviewed source pinned; the other routes retain token parity.
+        $approvedHash = '433ac6208c21d85f0ba283027dda1116ae3e5964162c5ea04a2f9c1bcf5c371e';
         if (hash('sha256', $after) !== $approvedHash) {
-            throw new RuntimeException('Program route differs from the reviewed family UI source.');
+            throw new RuntimeException('Program route differs from the verified family enrollment source.');
         }
         $routes[$path] = ['source_sha256' => $approvedHash, 'approved_schedule_preview_revision' => true, 'first_visit_revision' => true,
+            'family_enrollment_projection' => true,
             'whole_literal_html_except_exact_duplicate_equal' => false,
             'php_tokens_except_exact_listed_guard_braces_equal' => false,
             'brace_insertions' => []];

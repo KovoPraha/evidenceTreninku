@@ -1,12 +1,12 @@
 # Jak zjednodušit administraci KIS
 
-KIS-ADMIN-UX-01 · 13. 12. 2026 · SCHVÁLENO · Implementace rozpracovaná.
+KIS-ADMIN-UX-01 · 13. 12. 2026 · IMPLEMENTOVÁNO · Přihlášená přejímka vlastníkem otevřená.
 Vlastník návrhu je vývoj KIS, o prioritách rozhoduje vlastník klubu.
 [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md) · [Deník](EVENT_LOG.md).
 
 Vlastník schválil realizaci všech částí i nasazení pro svůj test. Původní návrh a jeho ověření níže jsou podkladem. Aktuální výsledky evidujeme na konci dokumentu.
 Větev `codex/kis-admin-ux-20261213`, worktree `kis-admin-ux-1213/evidencePavel`,
-základ `origin/main` na `d5ef90ad`. Větev pushnuta, [draft PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) otevřený bez merge.
+základ `origin/main` na `d5ef90ad`. Větev pushnuta, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) sloučený do main na `cf6348b9`.
 
 **První změna má odstranit rozhodnutí, která dnes zbytečně dělá pracovník.** Při telefonátu o hesle otevře člena. KIS ukáže, co se stalo s poslední žádostí. Správce nemusí vybírat mezi „Ověření a obnova“, „Fronta e-mailů“, „Stav komunikace“ a „Ruční přístup do KIS“. Vystavení dočasného hesla se nabídne zvlášť až po ověření totožnosti a oprávnění.
 
@@ -183,11 +183,11 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 - **PASS, samostatná ukázka záložek 13. 12.** Playwright CLI v Chrome při 1 280 × 800 a 360 × 730 px. Na obou šířkách otevřeno všech 26 záložek osmi stránek dvou pozic, vždy jeden aktivní panel a žádný přesah stránky doprava. Přepnutí myší a návrat šipkou v evidenci členů zachovaly stejný vstupní prvek, rozepsané jméno a filtr. V testu před přepnutím, po něm i po návratu byl posun dokumentu na počítači 38 px a horní okraj záložek 135,5 px, na mobilní šířce 375 px a 19,5 px. Rozdíl 0 px. Po úvodním načtení 0 síťových požadavků. Technický test ukázky nedokládá chování nasazeného KIS.
 - **NOT RUN.** Přihlášená produkční kontrola, přejímka s lidmi, fyzický telefon, odeslání, změny dat, implementace v aplikaci, nasazení a aktivace. Pokrytí inventury nelze vykládat jako vyzkoušení každého formuláře nebo potvrzení doručitelnosti.
 
-**Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Dalším krokem je rozhodnutí vlastníka o první etapě.
+**Předání.** PASS pro porovnání 153 řádků s nabídkou příslušné pozice a 39 navržených vstupů s mapou. Místní odkazy, `php tools/check-current-docs.php` a `git diff --check` PASS. Stav CI je u PR. Po tomto původním předání vlastník schválil celý návrh.
 
 ## Realizace a vydání
 
-13. 12. 2026 · ROZPRACOVÁNO · Vývoj KIS. Vlastník schválil návrh, implementaci a následné vydání. Platí uvedená větev a PR. Postup zahrnuje sdílenou nabídku, záložky a orientaci na pracovních stránkách, zpřesnění úkonů, omezenou kontrolu pošty a návaznosti pozic. Ověřit obsah mapy, zachování práv, návraty a rozepsané údaje na izolovaných příkladech. Po testech a zeleném CI sloučit, vydat z main chráněným postupem bez importu a bez označení UAT za schválené, ověřit vydání. Přejímku provádí vlastník.
+13. 12. 2026 · Zadání realizace · Vývoj KIS. Vlastník schválil návrh, implementaci a následné vydání. Platí uvedená větev a PR. Postup zahrnuje sdílenou nabídku, záložky a orientaci na pracovních stránkách, zpřesnění úkonů, omezenou kontrolu pošty a návaznosti pozic. Ověřit obsah mapy, zachování práv, návraty a rozepsané údaje na izolovaných příkladech. Po testech a zeleném CI sloučit, vydat z main chráněným postupem bez importu a bez označení UAT za schválené, ověřit vydání. Přejímku provádí vlastník.
 
 ### Průběžná kontrola aplikace
 
@@ -202,11 +202,17 @@ Navazuje na [starší koncept C02](navrh-informacni-architektury.md), [přístup
 
 U členů je filtr kontrol prohlídek podle data další kontroly oddělený od skutečného konce platnosti. Výběr k výdeji pracuje s načtenými výsledky. Změny popisků a předání v některých starších šablonách používají JavaScript. Při vypnutém skriptování se tam zachovává původní znění. Původní adresy a validační pravidla zůstávají. Stav vydání eviduje [CURRENT](CURRENT_STATE.md).
 
+### Předání po sloučení
+
+13. 12. 2026 · Vývoj KIS · evidence ve větvi `codex/kis-admin-ux-release-20261213` ze sloučeného `cf6348b9`, stejný worktree. Vlastníkem schválené vydání spuštěno po ověření shodného stromu s hlavou PR `189ac30d`. Všech 15 kontrol PASS. Odkaz na vydání a stav přejímky u [položky KIS-ADMIN-UX-01 v CURRENT](CURRENT_STATE.md).
+
+Ověření vydání dokončeno. [Výsledky včetně mezí kontroly](verification/kis-admin-ux-20261213/aplikace.md#ověření-vydání). K přejímce zůstávají zejména srozumitelnost popisků, práce na skutečném telefonu a postup na konkrétních případech. Záložka mění viditelnost. Odkaz na další agendu nebo filtr historie otevírá nový výsledek na serveru.
+
 ## KIS-POZICE-01
 
 **Pokračovat po přepnutí pozice**
 
-19. 12. 2026 · Marek a vývoj KIS · K OVĚŘENÍ · [Registr](WORK_PLAN_CURRENT.md#kis-pozice-01)
+19. 12. 2026 · Marek a vývoj KIS · IMPLEMENTACE HOTOVÁ, OSOBNÍ PŘEJÍMKA OTEVŘENÁ · [Registr](WORK_PLAN_CURRENT.md#kis-pozice-01)
 Vlastník schválil realizaci napříč KIS a nasazení. Větev codex/kis-pozice-navrat, worktree ep-nav-1219 z 16473e6c.
 Navazuje na pracovní oblasti a [knihovnu](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md).
 
@@ -226,3 +232,16 @@ Pozici přepíná uživatel výslovně. Bez změny oprávnění, konfigurace, m�
 Lokální PASS na PHP 8.2 pro 57 testů a 3316 asercí, Composer validate, styl 8 souborů, kontrolu dokumentace a diff. První běh odhalil chybějící společný vzhled, nyní ověřen po připojení appUiAssets.
 Chrome 390 × 844 na syntetické MariaDB PASS. Ze správce na přímém odkazu jedním potvrzením do soukromé záložky trenéra. Z rozcestníku do prázdného katalogu s odkazy na psaní a koncepty.
 Původní cíl je vázaný na účet a relaci, nejvýše 16 odkazů na 30 minut, jen GET. Stav CI a chráněného vydání viz [CURRENT](CURRENT_STATE.md). Osobní přejímka NOT RUN.
+
+- [PR #645](https://github.com/KovoPraha/evidenceTreninku/pull/645) · 14/14 PASS na 73cb6528, shodný strom main 2a71e3ba. Doklad na codex/kis-pozice-navrat-doklad ve stejném worktree.
+- [Linux PHP 8.2](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50535551964/job/155931537753) PASS 2681 testů, 64064 asercí a zvlášť 3/45 unixových kontrol. MariaDB 10.3 i 11.4 včetně testů pracovního rozhraní PASS.
+- Windows plná sada 2681 testů, 8 přeskočeno, 2 chyby prostředí. Kontrola funkcí s načteným OPcache opakovaně PASS 3/13. POSIX 0600 ověřeno v Linuxu.
+- Syntetická HTTP relace PASS pro dvě otevřená okna, hledání s diakritikou v jednotkovém testu, přesné parametry, neplatné CSRF, opakované potvrzení, odmítnutý POST a AJAX. Tři skutečná přepnutí v lokálním auditu.
+- Z jiné pozice trenéra jedním potvrzením do katalogu PASS. Správce bez přidělení Trenéra nevidí kartu ani přechod do knihovny. Běžný trenér vidí katalog bez osobního nástroje.
+
+### Přihlášená kontrola v Chrome po vydání
+
+- PASS na živém rozcestníku v pozici Trenér. Karta Trenérská knihovna → Otevřít články → prázdný katalog s volbou Začít psát článek. Návrat na rozcestník ověřen.
+- PASS po obnovení původní karty s chybou. Osobní formulář se zobrazil uživateli v aktivní pozici Trenér.
+- PASS pro nabídku Přepnout na pozici Správce systému a pokračovat na jiné agendě. Žádné přepnutí, tvorba konceptu nebo publikace v produkční relaci.
+- NOT RUN pro osobní přejímku vlastníkem a skutečný přepínací POST v jeho relaci. Při další změně pozice otevřít odkaz do jiné oprávněné agendy a po potvrzení ověřit zachování záložky.

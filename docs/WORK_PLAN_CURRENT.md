@@ -1,16 +1,57 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## UX-CESTY-01
+
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
+
+## KIS-CESTY-01
+
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Vývoj KIS, větev `codex/kis-cesty-20261221`, vlastní pracovní strom kis-cesty-1221 z 72edb146. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Další krok je rozhodnutí vlastníka o opravách, přihlášený test a měření se zkušebními rolemi.
+
+## DOC-BRANCH-CLOSE-02
+
+Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Kontroly nad společným main, archivace po převzetí. [Stav vydání](CURRENT_STATE.md).
+KIS-ACT-KOLIZE · #581 pokrývá #590, zachována [diagnostika](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md). Skutečné případy jen individuálně.
+
+## KIS-VAZBY-01 — produktový průzkum napříč moduly
+
+[Propojení modulů](KIS_PROPOJENI_MODULU_2026-12-02.md) a [rodinný program](RODINNY_KALENDAR_A_EXTERNI_KROUZKY_2026-12-03.md). Vývoj KIS přebírá #569 na větvi úklidu. Chrome PASS pro náhrady, storna, sourozence, oprávnění a externí účasti. [Důkaz](verification/family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026). Produkční přejímka rodinou otevřená.
+
+## UIUX-SEC-01 — bezpečnost UI a UX (1. 12. 2026)
+
+Vývoj KIS · převzetí místních úprav na větvi úklidu, cílené ověření [oznámení a notifikací](SECURITY_AUDIT_2026-11-08.md#uiux-sec-01). Bez skutečných rozesílek.
+
+## Další předání
+
+WA-CAMP-UAT-01 · [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
+
+KIS-ACT-AUDIT · Čtecí diagnostika dokončena. U 13 importovaných účtů blokuje pozvánku shodná pracovní adresa. Čeká rozhodnutí o ruční kontrole vlastníků a úpravě propojení. [Diagnostika dalších účtů](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-act-audit).
+
+KLUB-ROZVOJ-01 · 5. 12. 2026 · KONCEPT. Vývoj dokončil analýzu ve větvi `codex/klub-analyza-20261205`. Vedení ověří přínos navrženého pilotu s pořadatelem. [Rozbor klubových agend](AUDIT-PRILEZITOSTI-A-NAPADY.md#klub-rozvoj-01).
+
+SPORT-DIALOG-01 · KONCEPT, vlastník zadavatel, větev codex/athlete-dialog-concept. Další krok vyžaduje vzorové pokyny a otázky trenéra. [Konzultace sportovce v KIS](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#konzultace-sportovce-v-kis).
+
+## MAKEUP-AGE-01
+
+Pravidlo schválené vlastníkem. Čeká na interní inventuru včetně Kunratic, poté implementace vývojem KIS ve větvi `codex/makeup-age-groups-20261208`. [PR #605](https://github.com/KovoPraha/evidenceTreninku/pull/605). [Plán a výsledky](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#makeup-age-01).
+
+Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a příčina](identity-email-queue.md#auth-mail-06--nedoručená-obnova-a-dohledání-pošty-13-12-2026).
+
+
+## KIS-ASSISTANT-01
+[Zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) · KONCEPT #624. Vlastník posoudí pilot pro své svěřence. Plány v TrainingPeaks, bez synchronizace.
+
 ## KIS-KNIHOVNA-09
 
-[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · CI · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · Přímý přenos obrázků přes MCP lokálně PASS. Vydání obou částí schváleno po kontrolách, společná přejímka na mobilu otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Přímé uložení s obrázky. Lokální přenos PASS, dostupnost příkazu a souborů z mobilního vlákna ověřit s vlastníkem. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219, doklad codex/kis-knihovna-659-release.
 
 ## KIS-KNIHOVNA-08
 
-[KIS-KNIHOVNA-08](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · [PR #657](https://github.com/KovoPraha/evidenceTreninku/pull/657) · K REVIZI · Pět diagramů v původním konceptu ověřeno. Obecný import a kontrola značek lokálně PASS, vydání čeká na souhlas. Marek / vývoj, codex/kis-knihovna-obrazky-08 v ep-nav-1219. Další krok je revize a po souhlasu chráněné vydání KIS a soukromé verze doplňku.
+[Knihovna, krok 8](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-08) · Implementace a ověření dokončeny. Vývoj KIS a klub ověří editor, pořadí a vlastní koncepty na telefonu. [Doklady](CURRENT_STATE.md).
 
 ## KIS-KNIHOVNA-07
 
-[KIS-KNIHOVNA-07](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · CI · Čtení a úpravy vlastních konceptů. Lokální testy PASS, nasazení a aktivace po kontrolách schváleny. Marek / vývoj, codex/kis-knihovna-mcp-07 v ep-kb-07. Ověřit rozsah, souběh, propojení a oddělenou aktivaci.
+[Knihovna, krok 7](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-07) · Implementace a ověření dokončeny. Vývoj KIS a klub ověří editor, pořadí a vlastní koncepty na telefonu. [Doklady](CURRENT_STATE.md).
 
 ## KIS-ROSTER-CALENDAR-02
 
@@ -18,31 +59,31 @@
 
 ## KIS-KNIHOVNA-06
 
-[KIS-KNIHOVNA-06](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · CI · [PR #654](https://github.com/KovoPraha/evidenceTreninku/pull/654) · Oprava registru záloh, schváleno vydání a pořadí 1 až 5 v Kroužku. Marek / vývoj KIS, codex/kis-knihovna-poradi-06, ep-nav-1219. Po úspěšném CI ověřit přesnou verzi, nasadit a v přihlášeném katalogu zkontrolovat změnu po obnovení.
+[Knihovna, krok 6](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-06) · Implementace a ověření dokončeny. Vývoj KIS a klub ověří editor, pořadí a vlastní koncepty na telefonu. [Doklady](CURRENT_STATE.md).
 
 ## KIS-KNIHOVNA-05
 
-[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · K REVIZI · Sbalovací přehled vydaných článků podle skupin, lokální testy PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Následuje CI a revize. Nasazení nezadáno.
+[KIS-KNIHOVNA-05](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-05) · HOTOVO · Sbalovací katalog a kontrola v přihlášeném Chromu PASS. Marek / vývoj KIS, codex/kis-knihovna-grid-05, ep-nav-1219. Vlastník schválil produkční vydání. Doklad codex/kis-knihovna-651-release v ep-nav-1219. Výsledek a meze ověření jsou v tematickém plánu.
 
 ## KIS-KNIHOVNA-04
 
-[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · CI · Příjem soukromých konceptů lokálně PASS. Vydání, aktivace a přejímka zbývají. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Po implementaci ověřit CI, vydání, osobní aktivaci a skutečný přenos.
+[KIS-KNIHOVNA-04](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-04) · K PŘEJÍMCE · Živé volání create_library_draft z Codexu i opakování PASS. Ověřit mobilní chat a editor. Marek / vývoj KIS, codex/kis-knihovna-propojeni-plan, ep-nav-1219. Doklad vydání codex/kis-knihovna-doklad-649 v ep-nav-1219. Mobilní přejímka s vlastníkem je otevřená.
 
 ## KIS-KNIHOVNA-03
 
-[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · K OVĚŘENÍ · Rozšířený pokyn pro vložení textu, místní kopie a ruční výběr PASS. Marek / vývoj KIS, codex/kis-pokyn-knihovna, ep-nav-1219. Následuje CI a vydání.
+[KIS-KNIHOVNA-03](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-03) · Rozšířený pokyn pro vložení textu · [PR #647](https://github.com/KovoPraha/evidenceTreninku/pull/647) sloučen po 12/12 kontrolách. Přihlášená kontrola PASS. Fyzický telefon NOT RUN. Marek / vývoj KIS, codex/kis-pokyn-knihovna-doklad, ep-nav-1219. Výsledky viz tematický plán.
 
 ## KIS-POZICE-01
 
-[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · K OVĚŘENÍ · Návrat po přepnutí pozice a vstup do Trenérské knihovny. Lokální testy PASS. Marek / vývoj KIS, codex/kis-pozice-navrat, ep-nav-1219. Následují testy a chráněné vydání.
+[KIS-POZICE-01](KIS_ADMIN_UX_2026-12-13.md#kis-pozice-01) · Přepnutí pozice a vstup do knihovny · [PR #645](https://github.com/KovoPraha/evidenceTreninku/pull/645) sloučen po 14/14 kontrolách. Přihlášené čtení PASS. Zbývá osobní přejímka přepnutí. Marek / vývoj KIS, codex/kis-pozice-navrat-doklad, ep-nav-1219. Výsledky viz tematický plán.
 
 ## SEC03
 
-[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Otevřené CI a revize. Další krok je ověření úplné sady v Linux CI na `codex/kis-security-review-20261219`.
+[SEC03](SECURITY_AUDIT_2026-11-08.md#sec03) · Vývoj KIS · [PR #641](https://github.com/KovoPraha/evidenceTreninku/pull/641) · Oprava místního režimu a [kontrola 21 oblastí](verification/security-20261219/RESULTS.md). Sloučeno 0fdb96d9. Technické ověření PASS, lidská přejímka přihlášení a obnovy hesla otevřená. Další krok je řízená přejímka s testovacím účtem. Evidence na `codex/kis-sec03-release-20261219`.
 
 ## KIS-KNIHOVNA-01 — trenérská knihovna
 
-[KIS-KNIHOVNA-01](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · AKTIVNÍ PRO TESTOVÁNÍ · [Vydání fd74ac25](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50392208827) a [aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50395481609) PASS. Jediný šéfredaktor ověřen. KIS_LIBRARY=true, KIS_LIBRARY_STATS=false, KIS_LIBRARY_TIME=false. Přihlášená přejímka otevřená. · Marek a vývoj KIS, codex/kis-knihovna-pilot-doklad-20261218 / ep-kb-20261218. · [KIS-KNIHOVNA-02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-02) · Vložit text · připraveno pro CI, aktivace po vydání. Marek a vývoj KIS, codex/kis-vlozit-text-20261219 / ep-kb-20261218.
+[KIS-KNIHOVNA-01 a 02](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md) · Pilot a soukromé vložení textu. Přihlášená přejímka na telefonu otevřená. [Ověření](CURRENT_STATE.md).
 
 ## KIS-NASTENKA-01 — centrální nástěnka a hromadná oznámení (15. 12. 2026)
 
@@ -54,10 +95,10 @@ E1/E2 KÓD HOTOV, OVĚŘENÍ OTEVŘENO · Čtecí audit a návrh dokončeny podl
 
 ## KIS-ADMIN-UX-01 — přehlednost administrace
 
-CI · 39 vstupů a 111 záložek ověřeno v izolaci, [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620). [Návrh správy KIS](KIS_ADMIN_UX_2026-12-13.md). Vývoj KIS, `codex/kis-admin-ux-20261213`, samostatný worktree z `d5ef90ad`. Vlastník schválil realizaci i nasazení. Následuje CI a vydání. Přihlášená přejímka vlastníkem otevřená.
+NASAZENO · PŘIHLÁŠENÁ PŘEJÍMKA OTEVŘENÁ · [PR #620](https://github.com/KovoPraha/evidenceTreninku/pull/620) v main na `cf6348b9`. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49143079841) · [Plán](KIS_ADMIN_UX_2026-12-13.md) · [Postup pro test](verification/kis-admin-ux-20261213/aplikace.md). Vývoj KIS, `codex/kis-admin-ux-release-20261213`, worktree `kis-admin-ux-1213/evidencePavel`. Další krok je přejímka vlastníkem.
 
-[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · K OVĚŘENÍ: iPhone HTTP 415; opravena konstrukce hlaviček, simulace PASS. [PR #625](https://github.com/KovoPraha/evidenceTreninku/pull/625) v main 536aa3d1; fyzický test otevřený.
-[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · Společné přihlášení a párování kódem ověřeny v izolaci. Vydání schváleno po CI [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621).
+[KIS-WIDGET-03](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-03) · NASAZENO `536aa3d1`, CI 13/13 PASS, [opětovné nasazení 49564363718](https://github.com/KovoPraha/evidenceTreninku/actions/runs/49564363718) SUCCESS; stejný commit, synchronizace doložena. [Aktualizace](https://kis.kovopraha.cz/assets/widgets/ios/KIS-Widget.js?v=20261215); fyzická přejímka testerem v produkci otevřená.
+[KIS-WIDGET-02](KIS_MOBILNI_WIDGETY_2026-12-12.md#kis-widget-02) · [PR #621](https://github.com/KovoPraha/evidenceTreninku/pull/621) sloučen. E-mail i jméno sportovce a kód v přihlášeném okně ověřeny v izolaci. Zbývá [přejímka na telefonu](TESTER_KIS_WIDGETY_2026-12-12.md). [Vydání](CURRENT_STATE.md).
 
 ## KIS-WIDGET-01 — widgety pro Android a iOS
 
@@ -69,43 +110,37 @@ KIS-SYSTEM-ADMIN-01 · NASAZENO / PŘIHLÁŠENÁ PRODUKČNÍ PŘEJÍMKA OTEVŘEN
 
 ## TRAINING-PLAN-COACHES-01
 
-K OVĚŘENÍ · vývoj KIS · `codex/kis-training-coaches-20261208` · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01). [Místní výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Opravy CI a schválené vydání po zelených kontrolách v [PR #607](https://github.com/KovoPraha/evidenceTreninku/pull/607), přihlášená přejímka otevřená.
+K OVĚŘENÍ · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-coaches-01), [výsledky](verification/training-plan-coaches-20261208/RESULTS.md). Ověřit společný termín a docházku se dvěma klubovými trenéry. [Provozní stav](CURRENT_STATE.md).
 
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
-IMPLEMENTACE A SYNTETICKÉ OVĚŘENÍ HOTOVÉ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Další krok je kontrola [draft PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606); vydání a klubová přejímka otevřené.
+NASAZENO, KLUBOVÁ PŘEJÍMKA OTEVŘENÁ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Společné CI 11/11 a merge [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) PASS. Stav vydání a čtecí postcheck v [CURRENT_STATE](CURRENT_STATE.md); další krok je první ruční založení registrářem.
 
 ## KIS-MOBILE-01
 
-Audit a první etapa K OVĚŘENÍ v [draft PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), navazující návrh KONCEPT. Vlastník vývoj KIS, větev `codex/kis-mobile-audit-20261208`. První etapa zahrnuje přehled, menu, kroužky, docházku, plánovač a popisky posuvu. Vlastník 8. 12. povolil po zeleném CI sloučení, vydání a čtecí ověření živého webu. Fyzická přejímka a širší mobilní úpravy zůstávají otevřené. [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
+Audit a první etapa hotové, veřejný postcheck PASS. Vlastník vývoj KIS; [PR #608](https://github.com/KovoPraha/evidenceTreninku/pull/608), doplnění důkazů na větvi `codex/kis-mobile-release-20261208`. Další krok je přihlášená čtecí přejímka s oprávněnou relací a fyzická přejímka. Širší přepracování zůstává KONCEPT. [Ověření](verification/kis-mobile-20261208/RESULTS.md#produkční-vydání-a-ověření-8-12-2026). [Plán a akceptace](KIS_MOBILNI_AUDIT_2026-12-08.md).
 
-PRVNI-NAVSTEVA-03 · Vývoj a místní ověření dokončeny. Vlastníkem obsahu je správce katalogu, další krok je revize a přejímka na skutečné nabídce. [Plán](club-programs.md#prvni-navsteva-03).
+PRVNI-NAVSTEVA-03 · Správce katalogu vybere produkt a doplní schválené klubové znění. Při prvním skutečném nákupu klub ověří pokyny v účtu a e-mailu. [Plán a ověření](club-programs.md#prvni-navsteva-03).
 
-PRVNI-NAVSTEVA-02 · K ověření. Rodina dostane uvítání při aktivaci a znovu otevře průvodce přes Můj účet. Další krok je kontrola změny před vydáním. [Plán a ověření](club-programs.md#prvni-navsteva-02).
+PRVNI-NAVSTEVA-02 · Na produkci. Otevřený krok pro klub je ověření odkazu v doručeném uvítání. [Plán a ověření](club-programs.md#prvni-navsteva-02).
 
 ## KIS-MANUAL-ACCESS-01 — ruční aktivace účtu (7. 12. 2026)
 
-KIS-MANUAL-ACCESS-01 · IMPLEMENTACE OVĚŘENA v [draft PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599). Správce systému může připravit ruční přístup bez e-mailu s dočasným heslem na 72 hodin. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Další krok ověření návrhu v PR, potom případné schválení nasazení a klubová přejímka.
+KIS-MANUAL-ACCESS-01 · IMPLEMENTACE A VYDÁNÍ HOTOVÉ K KLUBOVÉ PŘEJÍMCE. [PR #599](https://github.com/KovoPraha/evidenceTreninku/pull/599) → `62093c5a`, [deploy 47837664979](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47837664979) SUCCESS, produkční čtecí kontroly PASS. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-manual-access-01). Vlastník vývoj KIS, větev `codex/kis-manual-account-access-20261207`. Vydání eviduje větev `codex/kis-manual-account-release-20261207`. Další krok klubová přejímka konkrétního účtu po ověření totožnosti držitele.
 
-KIS-ACCOUNT-PICKER-01 K OVĚŘENÍ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01). Vlastník zadavatel KIS, větev `codex/kis-public-account-picker-20261207`, [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). Lokální ověření PASS, další krok CI, vydání a přihlášená přejímka.
+KIS-ACCOUNT-PICKER-01 NASAZENO / PŘEJÍMKA OTEVŘENÁ · [Plán a výsledky](shop-account-person-roles.md#kis-account-picker-01), [PR #598](https://github.com/KovoPraha/evidenceTreninku/pull/598). Vlastník zadavatel KIS. Další krok je přihlášená kontrola registráře. Důkaz vydání vede [CURRENT](CURRENT_STATE.md).
 
-7. 12. 2026 · PRVNI-NAVSTEVA-01 · Vývoj ověří opravu závislosti v CI a provede chráněné vydání. [Postup](club-programs.md#prvni-navsteva-01).
+7. 12. 2026 · PRVNI-NAVSTEVA-01 · Nasazeno na `d79244fd`. Otevřený zůstává klubový pilot dvou nabídek s registrářem a rodinou. [První návštěva](club-programs.md#prvni-navsteva-01).
 
-KIS-OWNER-CHECK · Schválena individuální kontrola vlastníka před propojením účtů při shodě adres. [Rozsah a ověření](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
+KIS-OWNER-CHECK · NASAZENO. [PR #590](https://github.com/KovoPraha/evidenceTreninku/pull/590), [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47436811334). Čtecí detail ověřen v produkci. [Výsledek](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md#kis-owner-check).
 
-AUTH-TRAINER-72H · Schváleny vývoj, testy, chráněné vydání a následná kontrola odeslání. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
+AUTH-TRAINER-72H · NASAZENO. Nové trenérské odkazy platí 72 hodin. [chráněné nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47418485051) prošlo. Transport přijal zprávu, přihlášení čeká na příjemce. [Plán a ověření](identity-email-queue.md#auth-trainer-72h).
 
 TRAINING-TELEGRAM-01 v7: autorizované napojení pro jediného vlastníka, integrace a konfigurace ROZPRACOVÁNO. [Aktuální postup](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#aktivace-pro-jediného-trenéra-4-12-2026). Vlastník zadavatel, větev codex/telegram-training-api-20261201; další krok zelené CI po opravě JWT auditu a chráněná konfigurace. Provoz NOT RUN.
 
 ## TRAINING-TELEGRAM-01 — Telegram MVP a čtení Rickyho z KIS (1. 12. 2026)
 
-Stav IMPLEMENTACE: vlastník povolil rovnou platné zápisy, pouze původ přes bota.
-[Plán, rozsah, oprávnění a akceptace](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md).
-Vlastník KIS; větev codex/telegram-training-api-20261201, izolované worktree.
-Revize v5: API plans/plan/submit/read, vlastní plán, skutečná docházka a hlasový průvodce.
-Závislosti: vlastní Telegram token, vazby účtů na trenéry, KIS tokeny a oddělený Whisper.
-V5 lokálně PASS: 2586 PHP testů, MariaDB, 15 Node a český Whisper; předání PR #563;
-produkční nasazení, aktivace a pilot NOT RUN.
+[Plán](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md) a [ověření](verification/training-bot-activation-20261205/RESULTS.md). Rozsah jednoho trenéra, první skutečný hlasový zápis a Ricky otevřené. Stav jen v [CURRENT_STATE](CURRENT_STATE.md).
 
 ## TV-SCHEDULE-01 — termíny a správa vysílání
 
@@ -115,7 +150,7 @@ Vlastník klub / vývoj KIS. Větev `codex/tv-scheduling-editor-20261203`. Produ
 
 ## WA-ROSTER-01
 
-WA-CAMP-FIX-01 · [Oprava detailu a výsledky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění). Obě role, obě soustředění, odkaz a dekódovaný QR v detailu 4/4 PASS. Vydání schváleno.
+WA-CAMP-FIX-01 · [Oprava detailu a výsledky](WHATSAPP_SKUPINY_2026-12-03.md#oprava-detailu-soustředění). Obě role a obě testovací soustředění 4/4 PASS. [PR #589](https://github.com/KovoPraha/evidenceTreninku/pull/589) sloučen, [produkční nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47434142677) `4f619b8b` dokončeno. Produkční kalendář 200, anonymní odkaz a QR 4× 403.
 
 WA-CAMP-UAT-01 · Před opravou [přejímka skupiny soustředění](WHATSAPP_SKUPINY_2026-12-03.md#přejímka-skupiny-soustředění) ČÁSTEČNĚ. Veřejný detail obě role PASS, detail pro soupisku u sportovce a QR v detailu FAIL. QR na kartě 4/4 PASS.
 
@@ -125,7 +160,7 @@ WA-ROSTER-01/02 · NASAZENO. [opravné vydání 47148111499](https://github.com/
 
 ## STAFF-CLAIM-MAIL-01
 
-K OVĚŘENÍ od 3. 12. 2026. Vlastník správce KIS / vývoj, větev `codex/staff-request-mail-20261203`. Nově zařazené pracovní zprávy určují žádost, rodinný účet i pracovní účet příjemce a jeho důvod doručení. První úprava `19476c8e` je v otevřeném [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572). Po upřesnění vlastníka doplní worker jména žadatele i sportovce při přímém odeslání. Cílené testy 13/122 a nativní MariaDB 10.4.32 PASS. Následuje dokončení Linux CI a provozní přejímka. [Rozsah práce, závislosti a výsledky](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01).
+NASAZENO 3. 12. 2026. Vlastník správce KIS / vývoj. K žádostem o registraci či propojení doplňuje worker při přímém doručení jméno žadatele a sportovce, pracovní účet i důvod přidělení. Cílené testy 13/122 a MariaDB 10.4.32 PASS. Vlastník schválil merge [PR #572](https://github.com/KovoPraha/evidenceTreninku/pull/572) a nasazení. 11/11 kontrol na `df927e5a` PASS, merge `b22bdf35`. Chráněný [deploy 47114470191](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47114470191) SUCCESS, následné anonymní HTTP 200/302 PASS. Následný [čtecí status workeru 47115511518](https://github.com/KovoPraha/evidenceTreninku/actions/runs/47115511518) potvrdil skutečný běh po vydání. Čeká se na potvrzení příjemce příštího přirozeného upozornění. Větev předání `codex/staff-claim-mail-release-20261203`. [Rozsah práce](STAFF_NOTIFICATIONS_2026-11-06.md#staff-claim-mail-01), [vydání](STAFF_NOTIFICATIONS_2026-11-06.md#vydání-3-12-2026).
 
 ## MODULAR-REFACTOR-M2 — čtení vratek v seznamu objednávek (2. 12. 2026)
 
@@ -188,7 +223,7 @@ Inventurní a dokumentační řez [PR #514](https://github.com/KovoPraha/evidenc
 
 ## DOC-BRANCH-CLOSE-01 — rozhodnutí o pěti draftech (21. 11. 2026)
 
-**KONCEPT, nikoli schválené zavření PR.** Vlastník produktové volby Marek/klub; příprava vývoj KIS. Větev `codex/pr-closeout-concept-20261121`, worktree `evidencePavel-doc-audit-20261121` z `origin/main` `d94203a4`. [Varianty, dispozice každého PR, akceptace a závislosti](verification/branch-documentation-audit-20261121/RESULTS.md#koncept-doc-branch-close-01--rozhodnutí-o-pěti-draftech-21-11-2026). P15 #376/#380/#382/#386 závisí na S0 inventuře a volbě pokračovat/odložit; #384 je doplňkové měření již vydané optimalizace. Další krok: určit prioritu P15 a měření #384, potom věcně zachovat unikátní výsledky a uzavřít či obnovit jednotlivé PR. Bez merge, deploye, aktivace a mazání větví.
+Původní [varianty](verification/branch-documentation-audit-20261121/RESULTS.md#koncept-doc-branch-close-01--rozhodnutí-o-pěti-draftech-21-11-2026) vyhodnoceny v [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02). P15 odloženo do inventury stanice. #384 archiv měření, velké párové sady nedoložené.
 
 ## KIS-PARENT-LINK-01 — propojení rodičovského účtu (21. 11. 2026)
 
@@ -223,7 +258,7 @@ Z konfliktních #399, #401, #402, #417 a #371 byly věcné výsledky, přejímac
 
 ## P15 — čtecí ČSC / Sportsoft a oddělená stanice
 
-S0 DOKUMENTACE PŘEVZATA, cílová inventura BLOKOVÁNA vstupem z druhého Windows počítače. [Plán](CSC_SPORTSOFT_READ_SYNC_PLAN_2026-11-07.md), [kontrakt](CSC_SPORTSOFT_S0_CONTRACT_V1.md), [stanice a ochrana soukromých dat](CSC_SPORTSOFT_S0_STATION.md), [výsledek S0](verification/csc-sportsoft-s0-20261107/RESULTS.md). Původní [#371](https://github.com/KovoPraha/evidenceTreninku/pull/371) měl konflikty ve společných dokumentech; návrhy runtime v #376/#380/#382 a audit #386 zůstávají drafty. Neproběhla inventura cílové stanice, instalace workeru, ingest ani produkční aktivace. Další krok: místní Codex na cílovém počítači provede pouze [čtecí inventuru podle promptu](verification/csc-sportsoft-s0-20261107/STATION_PROMPT.md), doplní Sportsoft scope a negativní platební mapu; teprve potom lze posoudit navazující drafty.
+ODLOŽENO · Marek a vývoj KIS. [ČSC/Sportsoft](CSC_SPORTSOFT_READ_SYNC_PLAN_2026-11-07.md) · před obnovením ověřit S0 na oddělené stanici a schválit pilot. #376/380/382 uchovány jako podklady. Zohlednit [audit #386](verification/pr380-security-audit-20261108/RESULTS.md), potom nové CI a přihlášená přejímka.
 
 ## E4-06 — docházka trenéra z rozvrhu (13. 11. 2026)
 
@@ -370,7 +405,7 @@ nepřidal migraci, pozdější společné vydání #385 obsahovalo index zdravot
 | Q2 — opravy podle výsledků | Opravit nejvýše několik reprodukovaných vad z Q1 a lidského UAT P08/P12; přednost mají ztráta dat, chybné oprávnění, nejasný stav platby/dokladu, nedokončitelný formulář a mobilní blokátor. | Každá oprava má scénář před/po, cílený test, kontrolu ostatních rolí a samostatný release důkaz. Skutečné P05/P07 a P06 zůstávají odložené do dodání podkladů. |
 | Q3 — měřitelný úklid | Z kandidátů C04/K0.2 vybrat jeden konkrétní problém: duplicitní čtení nebo nedosažitelný fallback po povinné migraci, případně test křehký na textové wiring. Nejprve potvrdit současné použití a změřit dopad; pak malý izolovaný řez. | Stejný výsledek dat, oprávnění a HTTP před/po; MariaDB 10.3/11.4 a dotčené testy PASS. Nemaže se plošně introspekce, historická dokumentace, větve ani worktrees. [C04](DOZOR_UKLID_2026-10-25.md), [inventura](verification/autonomous-priorities-20261107/RESULTS.md). |
 | Q4 — provozní připravenost | Pro BAR P02/P04 připravit přejímací scénář fyzické zásoby → kasa → prodej → uzávěrka a účetní mapu bez ostrých zápisů. Pro členství/doklady P05/P07 připravit jediný důkazový scénář od objednávky po úhradu, PDF a doručení; pro P06 rozdílový náhled až s novým exportem. | Skutečné hodnoty, účetní pravidla a reálný sportovec/platba jsou vstupem vlastníka. Technický scénář nezakládá zásobu, pokladní hotovost ani platbu. [BAR](SESSION_HANDOFF_BAR_2026-11-06.md), [doklady](SHOP_DOCUMENT_AUTOMATION_2026-11-07.md). |
-| Q5 — příprava funkcí | Ze záměrů P13/C01–C03 vybrat jednu funkci podle potřeby konkrétní role; sepsat uživatelský scénář, vlastníka dat, oprávnění, retenci, chybové stavy, migraci a měřitelné přijetí. ČSC/Sportsoft P15 hodnotit zvlášť podle otevřených PR #371/#376/#380/#382/#386 a jejich závislostí. | Teprve odsouhlasený kontrakt a bezpečnostní review dávají podklad k implementaci. Žádná automatická aktivace importu, zápisů do osob, walletu, Stripe ani nového upozornění. |
+| Q5 — příprava funkcí | Ze záměrů P13/C01–C03 vybrat jednu funkci podle potřeby konkrétní role; sepsat uživatelský scénář, vlastníka dat, oprávnění, retenci, chybové stavy, migraci a měřitelné přijetí. ČSC/Sportsoft P15 hodnotit zvlášť podle archivních PR #371/#376/#380/#382/#386 a jejich závislostí. | Teprve odsouhlasený kontrakt a bezpečnostní review dávají podklad k implementaci. Žádná automatická aktivace importu, zápisů do osob, walletu, Stripe ani nového upozornění. |
 
 Q4 přejímací pořadí a Q5 návrh soukromého progresu C01/V5 jsou rozepsané v
 [navazujícím podkladu](QUALITY_NEXT_SLICES_2026-11-08.md). Jsou připravené

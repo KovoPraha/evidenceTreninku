@@ -1,0 +1,494 @@
+{
+  "release_sha": "60c3bcf37a3655a18182e3bd236fc47669366fd6",
+  "ci_head": "15078fd4a84e8c013acc05641dd6f2d35a3f0ac5",
+  "deployment_run": 48099709756,
+  "application": "https://kis.kovopraha.cz",
+  "stylesheet_sha256": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+  "scope": "Anonymous production read-only smoke using Playwright 0.1.25. Protected screen rendering not exercised.",
+  "measurements": {
+    "android": {
+      "mobile": true,
+      "engine": "chromium",
+      "views": [
+        {
+          "label": "parent",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        },
+        {
+          "label": "parent",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        },
+        {
+          "label": "parent",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        }
+      ],
+      "actions": [
+        {
+          "label": "public-menu-touch",
+          "result": {
+            "expanded": true,
+            "loginVisible": true
+          },
+          "pass": true
+        },
+        {
+          "label": "registration-purpose-touch",
+          "result": {
+            "formSubmitted": false
+          },
+          "pass": true
+        }
+      ],
+      "guards": [
+        {
+          "path": "/booking/moje_programy.php",
+          "status": 302,
+          "location": "/booking/prihlaseni.php"
+        },
+        {
+          "path": "/coach_attendance.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/planovac.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/kis_roster_hierarchy_admin.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/sprava_sportovcu.php",
+          "status": 302,
+          "location": "/login.php"
+        }
+      ]
+    },
+    "iphone": {
+      "mobile": true,
+      "engine": "webkit",
+      "views": [
+        {
+          "label": "parent",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 360,
+          "status": 200,
+          "width": 360,
+          "bodyWidth": 360,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        },
+        {
+          "label": "parent",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 390,
+          "status": 200,
+          "width": 390,
+          "bodyWidth": 390,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        },
+        {
+          "label": "parent",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "athlete",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 4
+        },
+        {
+          "label": "staff",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 14
+        },
+        {
+          "label": "shop",
+          "requested": 430,
+          "status": 200,
+          "width": 430,
+          "bodyWidth": 430,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 9
+        }
+      ],
+      "actions": [
+        {
+          "label": "public-menu-touch",
+          "result": {
+            "expanded": true,
+            "loginVisible": true
+          },
+          "pass": true
+        },
+        {
+          "label": "registration-purpose-touch",
+          "result": {
+            "formSubmitted": false
+          },
+          "pass": true
+        }
+      ],
+      "guards": [
+        {
+          "path": "/booking/moje_programy.php",
+          "status": 302,
+          "location": "/booking/prihlaseni.php"
+        },
+        {
+          "path": "/coach_attendance.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/planovac.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/kis_roster_hierarchy_admin.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/sprava_sportovcu.php",
+          "status": 302,
+          "location": "/login.php"
+        }
+      ]
+    },
+    "desktop": {
+      "mobile": false,
+      "engine": "chromium",
+      "views": [
+        {
+          "label": "parent",
+          "requested": 1440,
+          "status": 200,
+          "width": 1440,
+          "bodyWidth": 1440,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "athlete",
+          "requested": 1440,
+          "status": 200,
+          "width": 1440,
+          "bodyWidth": 1440,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "staff",
+          "requested": 1440,
+          "status": 200,
+          "width": 1440,
+          "bodyWidth": 1440,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 3
+        },
+        {
+          "label": "registration",
+          "requested": 1440,
+          "status": 200,
+          "width": 1440,
+          "bodyWidth": 1440,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 13
+        },
+        {
+          "label": "shop",
+          "requested": 1440,
+          "status": 200,
+          "width": 1440,
+          "bodyWidth": 1440,
+          "scrollX": 0,
+          "css": "48cfc444a72dedfb5f9f61635bb2cc2278fa93b754d40574c51e8f60d1d3c816",
+          "controls": 8
+        }
+      ],
+      "actions": [],
+      "guards": [
+        {
+          "path": "/booking/moje_programy.php",
+          "status": 302,
+          "location": "/booking/prihlaseni.php"
+        },
+        {
+          "path": "/coach_attendance.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/planovac.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/kis_roster_hierarchy_admin.php",
+          "status": 302,
+          "location": "/login.php"
+        },
+        {
+          "path": "/sprava_sportovcu.php",
+          "status": 302,
+          "location": "/login.php"
+        }
+      ]
+    }
+  }
+}

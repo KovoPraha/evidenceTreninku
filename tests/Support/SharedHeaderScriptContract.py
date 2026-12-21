@@ -28,7 +28,15 @@ prefix = "(function () {\n    const staffHeaderContext = JSON.parse(document.get
 # rooted at the current origin. All other legacy body bytes remain exact.
 expected = expected.replace("    link.href = base + 'manifest.json';", "    var manifestUrl = new URL(location.origin);\n    manifestUrl.pathname = base + 'manifest.json';\n    link.href = manifestUrl.href;")
 prefix += "\n    // Treat the DOM data block as data, with same-origin root paths only.\n    for (const key of ['serviceWorkerUrl', 'appBaseUrl', 'pushEndpoint', 'searchUrl']) {\n        const value = staffHeaderContext[key];\n        if (typeof value !== 'string' || !/^\\/(?![\\\\/])/.test(value) || /[\\\\\\u0000-\\u0020]/.test(value)) {\n            throw new Error('Invalid staff header path');\n        }\n    }\n    if (typeof staffHeaderContext.pushPublicKey !== 'string' || !/^[a-f0-9]{64}$/.test(staffHeaderContext.csrfToken)) {\n        throw new Error('Invalid staff header context');\n    }\n"
-assert asset == prefix + expected + '\n})();\n', 'Javascript changed beyond explicit context substitution'
+# UIUX-SEC-01 changes only the push handler. Freeze it independently and
+# compare the remaining script byte-for-byte against the historical source.
+legacy = prefix + expected + '\n})();\n'
+push_start = legacy.index('    navigator.serviceWorker.register(staffHeaderContext.serviceWorkerUrl')
+boundary = '// ── Globální vyhledávání'
+assert asset[:push_start] == legacy[:push_start]
+assert asset[asset.index(boundary):] == legacy[legacy.index(boundary):]
+assert hashlib.sha256(asset[push_start:asset.index(boundary)].encode()).hexdigest() == '53f92ddf3eb4b4af31d4f78b1ab520c857a1a7a5b67fe6be9ea39cd5f8aa9f7c'
+assert hashlib.sha256(asset.encode()).hexdigest() == metadata['asset_sha256']
 region = header.split('<?= json_encode([\n',1)[1].split('\n], JSON_HEX_TAG',1)[0]
 values = dict(re.findall(r"^    '(\w+)' => (.*),$", region, re.M))
 assert list(values) == list(dict.fromkeys(fields)), 'Context shape changed'
@@ -48,7 +56,7 @@ $r[]=[$t[0],$t[1]];}else{$r[]=$t;}}$out[]=$r;}echo json_encode($out,JSON_THROW_O
 """
 tokens=json.loads(subprocess.check_output([php,'-r',code],input=json.dumps(old_values+new_values).encode()))
 assert tokens[:9] == tokens[9:], 'Server-side value expressions changed'
-result=dict(baseline_sha=metadata['baseline_sha'],prefix_suffix_unchanged=True,js_body_except_validated_manifest_unchanged=True,
+result=dict(baseline_sha=metadata['baseline_sha'],prefix_suffix_unchanged=True,js_body_except_manifest_and_push_unchanged=True,
             php_value_expressions_unchanged=True,context_paths_validated=True,manifest_same_origin=True,interpolations=9,distinct_context_values=6,
             reference_block_bytes=len(reference.encode()),asset_bytes=len(asset.encode()),
             asset_sha256=hashlib.sha256(asset.encode()).hexdigest())
