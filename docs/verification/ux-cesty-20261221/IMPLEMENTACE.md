@@ -120,3 +120,14 @@ Opakování přihlášených scénářů po nasazení ve 13.14 SEČ · PASS v iz
 V posledním průchodu kroužky bylo načtení nabídky po událost load přibližně 5,4 a 6,6 s, z toho čekání na první bajt odpovědi 1,4 a 1,7 s. Jde o dvě orientační pozorování s blokovanými externími zdroji. Rychlost podle skutečných návštěv a čas do dokončení úkolu ještě ověřit.
 
 Otevřeno KIS-UX-03. Při změnách filtru zachovat den, věk a hledaný text jen ve fragmentu URL, po resetu je odstranit. Ověřit více změn, návrat a reset v Chromium. Vlastníkem je vývoj KIS pro Marka. Důkaz o vydání #669 se předává samostatně, bez dalšího zásahu do produkce. Přihlášená produkční přejímka, skutečné transakce, odeslání zpráv, fyzické telefony a časování s lidmi zůstávají NOT RUN.
+
+## KIS-UX-03
+
+21. 12. 2026 · Marek a vývoj KIS · OPRAVENO V SAMOSTATNÉ VĚTVI · [návrh PR #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · codex/kis-ux-669-filtry-20261221 v evidencePavel-ux-20261221. Navazuje na [doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a souhlas s realizací uživatelských cest. Rozsah je oprava přenosu filtrů do již existujících odkazů na přihlášku, prohlížečový test a dokumentace. Bez sloučení a nového vydání. Zachovat přesný výběr původních odkazů před prvním nastavením fragmentu. Není třeba měnit serverovou logiku, ukládat údaje do účtu ani rozšiřovat výběr o libovolné adresy. Ověřit neúspěch před opravou a úspěch po ní pro opakovanou změnu, návrat, správné ID varianty a reset.
+
+### Kontrola opravy
+
+- FAIL před opravou na verzi e5dae9fc. Při dalším výběru dne se po návratu očekávala hodnota 1, prohlížeč dostal prázdnou hodnotu. Na produkci se z jedné skupiny stalo 26.
+- PASS po opravě na obou šířkách 390 a 1 366 px. [Test pro Chromium](../../../tests/Support/ClubFiltersBrowser.cjs) spustit příkazem `node tests/Support/ClubFiltersBrowser.cjs` s dostupným Playwrightem. Lze použít PLAYWRIGHT_MODULE a KIS_UX_CHROMIUM pro cestu k modulu a prohlížeči. Test načítá oba skutečné skripty včetně přihlášky, stránky a odkazy dodává z paměti. Ověří změny dne, věku a názvu včetně diakritiky a znaku &, obě varianty, návrat a reset.
+- PASS i na skutečné veřejné nabídce v prohlížeči s lokálně nahrazeným skriptem. Na obou šířkách po návratu zůstala jedna vybraná skupina se správným dnem i názvem, reset opět ukázal všech 26. Změna proběhla pouze v paměti testovacího prohlížeče.
+- PASS PHP syntaxe a ShopStorefrontWiringTest, 4 testy a 49 ověření. Doklad vydání je v samostatném [návrhu #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) do main. Oprava navazuje na tuto větev, aby bylo možné přijmout dokumentaci nezávisle. Další krok je revize opravy, samostatné rozhodnutí o jejím vydání a poté zopakování návratu bez místní náhrady skriptu.
