@@ -215,7 +215,7 @@ function shopCartDetail(PDO $pdo, int $accountId): array
         )];
 }
 
-function shopCartSetQuantity(PDO $pdo, int $accountId, int $variantId, int $quantity, ?int $beneficiarySportovecId = null, ?int $cartItemId = null): void
+function shopCartSetQuantity(PDO $pdo, int $accountId, int $variantId, int $quantity, ?int $beneficiarySportovecId = null, ?int $cartItemId = null, array $additionalPeople = []): void
 {
     if ($accountId < 1 || $variantId < 1 || $quantity < 0 || $quantity > 99) {
         throw new InvalidArgumentException('Neplatná položka nebo množství košíku.');
@@ -223,102 +223,121 @@ function shopCartSetQuantity(PDO $pdo, int $accountId, int $variantId, int $quan
     $pdo->beginTransaction();
     try {
         $cart = shopCartLockActive($pdo, $accountId);
-        $line = $pdo->prepare('SELECT id,'.
-            (shopBeneficiaryColumnExists(
-                $pdo,
-                'shop_cart_items'
-            ) ? 'beneficiary_sportovec_id' : 'NULL AS beneficiary_sportovec_id').
-            ' FROM shop_cart_items WHERE cart_id=? AND variant_id=?'.
-            ($cartItemId !== null ? ' AND id=?' : ''));
-        $line->execute($cartItemId !== null ? [(int)$cart['id'],$variantId,$cartItemId] : [(int)$cart['id'],$variantId]);
-        $matches = $line->fetchAll(PDO::FETCH_ASSOC);
-        if ($cartItemId !== null && $matches === []) {
-            throw new ShopCheckoutException('Položka aktivního košíku nebyla nalezena.');
+        $people = [$beneficiarySportovecId];
+        if ($additionalPeople !== []) {
+            if (!$beneficiarySportovecId || $quantity !== 1 || $cartItemId !== null) {
+                throw new ShopCheckoutException('Výběr více osob vyžaduje konkrétní kroužek.');
+            }
+            $people = array_unique(array_merge($people, array_map('intval', $additionalPeople)));
+            sort($people);
+            $offer = clubProgramOfferForVariant($pdo, $variantId, null, true);
+            if (!$offer || min($people) < 1 || !clubProgramOfferSaleState($offer)['saleable']) {
+                throw new ShopCheckoutException('Vyberte platný termín a účastníky.');
+            }
+            $already = $pdo->prepare('SELECT beneficiary_sportovec_id FROM shop_cart_items WHERE cart_id=? AND variant_id=?');
+            $already->execute([(int)$cart['id'],$variantId]);
+            if ($offer['capacity'] !== null && count(array_unique(array_merge($people, $already->fetchAll(PDO::FETCH_COLUMN)))) > (int)$offer['available_count']) {
+                throw new ShopCheckoutException('Pro všechny vybrané děti už není místo. Výběr upravte, do košíku jsme nic nepřidali.');
+            }
         }
-        if ($quantity === 0) {
-            if ($cartItemId === null && count($matches) > 1) {
-                throw new ShopCheckoutException('Vyberte konkrétní položku dítěte k odebrání.');
+        foreach ($people as $beneficiarySportovecId) {
+            $line = $pdo->prepare('SELECT id,'.
+                (shopBeneficiaryColumnExists(
+                    $pdo,
+                    'shop_cart_items'
+                ) ? 'beneficiary_sportovec_id' : 'NULL AS beneficiary_sportovec_id').
+                ' FROM shop_cart_items WHERE cart_id=? AND variant_id=?'.
+                ($cartItemId !== null ? ' AND id=?' : ''));
+            $line->execute($cartItemId !== null ? [(int)$cart['id'],$variantId,$cartItemId] : [(int)$cart['id'],$variantId]);
+            $matches = $line->fetchAll(PDO::FETCH_ASSOC);
+            if ($cartItemId !== null && $matches === []) {
+                throw new ShopCheckoutException('Položka aktivního košíku nebyla nalezena.');
             }
-            if ($matches !== []) {
-                $pdo->prepare('DELETE FROM shop_cart_items WHERE id=? AND cart_id=?')->execute([(int)$matches[0]['id']
+            if ($quantity === 0) {
+                if ($cartItemId === null && count($matches) > 1) {
+                    throw new ShopCheckoutException('Vyberte konkrétní položku dítěte k odebrání.');
+                }
+                if ($matches !== []) {
+                    $pdo->prepare('DELETE FROM shop_cart_items WHERE id=? AND cart_id=?')->execute([(int)$matches[0]['id']
     ,(int)$cart['id']]);
-            }
-        } else {
-            $variant = shopCheckoutLockVariant($pdo, $variantId);
-            if (!$variant || !shopCheckoutVariantIsSaleable($variant, $pdo, null, true)) {
-                throw new ShopCheckoutException('Varianta není aktuálně dostupná pro nákup.');
-            }
-            if (($variant['offer_type'] ?? null) !== 'program'
-                && shopProductRequiresAthlete($pdo, (int)($variant['product_id'] ?? 0))) {
-                throw new ShopCheckoutException('Tato nabídka vyžaduje sportovce a řádně vypsaný termín.');
-            }
-            if (($variant['offer_type'] ?? null) === 'program' && $quantity !== 1) {
-                throw new ShopCheckoutException('Období kroužku lze vložit pouze jednou pro jedno dítě.');
-            }
-            if ($cart['currency'] !== null && $cart['currency'] !== $variant['currency']) {
-                throw new ShopCheckoutException('Jeden košík nesmí míchat různé měny.');
-            }
-            $hasBeneficiaryColumn = shopBeneficiaryColumnExists($pdo, 'shop_cart_items');
-            $existing = $matches[0] ?? false;
-            $familyCart = shopCheckoutColumnExists($pdo, 'shop_cart_items', 'participant_key');
-            if (($variant['offer_type'] ?? null) === 'program') {
-                if (!$hasBeneficiaryColumn) {
-                    throw new ShopCheckoutException('Databáze košíku nepodporuje bezpečný výběr dítěte.');
-                }
-                if ($beneficiarySportovecId === null && count($matches) > 1) {
-                    throw new ShopCheckoutException('Vyberte konkrétní položku dítěte.');
-                }
-                $beneficiary = $beneficiarySportovecId ?? ($existing['beneficiary_sportovec_id'] ?? null);
-                if ((int)$beneficiary < 1) {
-                    throw new ShopCheckoutException('Před vložením kroužku vyberte dítě nebo účastníka.');
-                }
-                $offer = clubProgramOfferForVariant($pdo, $variantId, null, true);
-                if (!$offer) {
-                    throw new ShopCheckoutException('Nabídka kroužku už není dostupná.');
-                }
-                shopBeneficiaryAssertAccessible($pdo, $accountId, (int)$beneficiary, true);
-                $existing = false;
-                foreach ($matches as $match) {
-                    if ((int)$match['beneficiary_sportovec_id'] === (int)$beneficiary) {
-                        $existing = $match;
-                    }
-                }
-                if ($cartItemId !== null && !$existing) {
-                    throw new ShopCheckoutException('Příjemce změňte přímo u položky v košíku.');
-                }
-                if (!$existing && $matches !== [] && !$familyCart) {
-                    throw new ShopCheckoutException('Nákup pro více dětí vyžaduje aktualizaci databáze.');
-                }
-                $beneficiarySportovecId = (int)$beneficiary;
-            }
-            if ($existing) {
-                if (($variant['offer_type'] ?? null) === 'program') {
-                    $pdo->prepare(
-                        'UPDATE shop_cart_items SET quantity=?,beneficiary_sportovec_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?'
-                    )
-                        ->execute([$quantity,$beneficiarySportovecId,(int)$existing['id']]);
-                } else {
-                    $pdo->prepare('UPDATE shop_cart_items SET quantity=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
-                        ->execute([$quantity,(int)$existing['id']]);
                 }
             } else {
+                $variant = shopCheckoutLockVariant($pdo, $variantId);
+                if (!$variant || !shopCheckoutVariantIsSaleable($variant, $pdo, null, true)) {
+                    throw new ShopCheckoutException('Varianta není aktuálně dostupná pro nákup.');
+                }
+                if (($variant['offer_type'] ?? null) !== 'program'
+                    && shopProductRequiresAthlete($pdo, (int)($variant['product_id'] ?? 0))) {
+                    throw new ShopCheckoutException('Tato nabídka vyžaduje sportovce a řádně vypsaný termín.');
+                }
+                if (($variant['offer_type'] ?? null) === 'program' && $quantity !== 1) {
+                    throw new ShopCheckoutException('Období kroužku lze vložit pouze jednou pro jedno dítě.');
+                }
+                if ($cart['currency'] !== null && $cart['currency'] !== $variant['currency']) {
+                    throw new ShopCheckoutException('Jeden košík nesmí míchat různé měny.');
+                }
+                $hasBeneficiaryColumn = shopBeneficiaryColumnExists($pdo, 'shop_cart_items');
+                $existing = $matches[0] ?? false;
+                $familyCart = shopCheckoutColumnExists($pdo, 'shop_cart_items', 'participant_key');
                 if (($variant['offer_type'] ?? null) === 'program') {
-                    $pdo->prepare('INSERT INTO shop_cart_items(cart_id,variant_id,beneficiary_sportovec_id,quantity'
+                    if (!$hasBeneficiaryColumn) {
+                        throw new ShopCheckoutException('Databáze košíku nepodporuje bezpečný výběr dítěte.');
+                    }
+                    if ($beneficiarySportovecId === null && count($matches) > 1) {
+                        throw new ShopCheckoutException('Vyberte konkrétní položku dítěte.');
+                    }
+                    $beneficiary = $beneficiarySportovecId ?? ($existing['beneficiary_sportovec_id'] ?? null);
+                    if ((int)$beneficiary < 1) {
+                        throw new ShopCheckoutException('Před vložením kroužku vyberte dítě nebo účastníka.');
+                    }
+                    $offer = clubProgramOfferForVariant($pdo, $variantId, null, true);
+                    if (!$offer) {
+                        throw new ShopCheckoutException('Nabídka kroužku už není dostupná.');
+                    }
+                    shopBeneficiaryAssertAccessible($pdo, $accountId, (int)$beneficiary, true);
+                    $existing = false;
+                    foreach ($matches as $match) {
+                        if ((int)$match['beneficiary_sportovec_id'] === (int)$beneficiary) {
+                            $existing = $match;
+                        }
+                    }
+                    if ($cartItemId !== null && !$existing) {
+                        throw new ShopCheckoutException('Příjemce změňte přímo u položky v košíku.');
+                    }
+                    if (!$existing && $matches !== [] && !$familyCart) {
+                        throw new ShopCheckoutException('Nákup pro více dětí vyžaduje aktualizaci databáze.');
+                    }
+                    $beneficiarySportovecId = (int)$beneficiary;
+                }
+                if ($existing) {
+                    if (($variant['offer_type'] ?? null) === 'program') {
+                        $pdo->prepare(
+                            'UPDATE shop_cart_items SET quantity=?,beneficiary_sportovec_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?'
+                        )
+                            ->execute([$quantity,$beneficiarySportovecId,(int)$existing['id']]);
+                    } else {
+                        $pdo->prepare('UPDATE shop_cart_items SET quantity=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
+                            ->execute([$quantity,(int)$existing['id']]);
+                    }
+                } else {
+                    if (($variant['offer_type'] ?? null) === 'program') {
+                        $pdo->prepare('INSERT INTO shop_cart_items(cart_id,variant_id,beneficiary_sportovec_id,quantity'
     .
-                        ($familyCart ? ',participant_key' : '').
-                        ') VALUES (?,?,?,?'.
-                        ($familyCart ? ',?' : '').
-                        ')')
-                        ->execute(array_merge([(int)$cart['id'],$variantId,$beneficiarySportovecId,$quantity], $familyCart
+                            ($familyCart ? ',participant_key' : '').
+                            ') VALUES (?,?,?,?'.
+                            ($familyCart ? ',?' : '').
+                            ')')
+                            ->execute(array_merge([(int)$cart['id'],$variantId,$beneficiarySportovecId,$quantity], $familyCart
      ? [$beneficiarySportovecId]
     : []));
-                } else {
-                    $pdo->prepare('INSERT INTO shop_cart_items(cart_id,variant_id,quantity) VALUES (?,?,?)')
-                        ->execute([(int)$cart['id'],$variantId,$quantity]);
+                    } else {
+                        $pdo->prepare('INSERT INTO shop_cart_items(cart_id,variant_id,quantity) VALUES (?,?,?)')
+                            ->execute([(int)$cart['id'],$variantId,$quantity]);
+                    }
                 }
+                $pdo->prepare('UPDATE shop_carts SET currency=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
+                    ->execute([(string)$variant['currency'],(int)$cart['id']]);
             }
-            $pdo->prepare('UPDATE shop_carts SET currency=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
-                ->execute([(string)$variant['currency'],(int)$cart['id']]);
         }
         $remaining = $pdo->prepare('SELECT COUNT(*) FROM shop_cart_items WHERE cart_id=?');
         $remaining->execute([(int)$cart['id']]);
@@ -1263,6 +1282,12 @@ function shopOrderPaymentMethodLabel(string $method): string
 /** @return list<array<string,mixed>> */
 function shopOrderAdminList(PDO $pdo, int $limit = 200, string $query = ''): array
 {
+    return shopOrderQueue($pdo, $query, 'all', 1, $limit)['rows'];
+}
+
+/** @return array{rows:array,total:int,page:int,pages:int,oldest:?string} */
+function shopOrderQueue(PDO $pdo, string $query, string $scope, int $page, int $limit = 30): array
+{
     $limit = max(1, min(500, $limit));
     $query = trim($query);
     $withCustomerStatus = shopCheckoutColumnExists($pdo, 'shop_orders', 'customer_status_id');
@@ -1278,18 +1303,45 @@ function shopOrderAdminList(PDO $pdo, int $limit = 200, string $query = ''): arr
             . 'shop_coupon_redemptions r ON r.order_id=o.id '
         .($withCustomerStatus ? 'LEFT JOIN shop_order_status_definitions cs ON cs.id=o.customer_status_id ' : '')
         .'LEFT JOIN shop_order_events e ON e.id=(SELECT MAX(e2.id) FROM shop_order_events e2 WHERE e2.order_id=o.id) ';
+    $where = match ($scope) {
+        'finance' => "((o.status='placed' AND p.status='pending') OR p.status='refund_required')",
+        'open' => "o.status IN ('placed','processing','ready')",
+        'all' => '1=1',
+        default => throw new InvalidArgumentException('Neznámý filtr objednávek.'),
+    };
     $parameters = [];
     if ($query !== '') {
-        $sql .= ('WHERE o.public_code LIKE ? OR o.customer_name_snapshot LIKE ? OR ' .
-    'o.customer_email_snapshot LIKE ? OR p.variable_symbol LIKE ? ')
-        ;
-        $needle = '%'.$query.'%';
-        $parameters = [$needle,$needle,$needle,$needle];
+        $where .= ' AND (o.public_code LIKE ? OR o.customer_name_snapshot LIKE ? OR o.customer_email_snapshot LIKE ? OR p.variable_symbol LIKE ?)';
+        $parameters = array_fill(0, 4, '%'.$query.'%');
     }
-    $sql .= 'ORDER BY o.created_at DESC,o.id DESC LIMIT '.$limit;
-    $statement = $pdo->prepare($sql);
+    $summary = $pdo->prepare("SELECT COUNT(*) AS total, MIN(o.created_at) AS oldest FROM shop_orders o
+        JOIN payments p ON p.payable_type='shop_order' AND p.payable_id=o.id WHERE ".$where);
+    $summary->execute($parameters);
+    $info = $summary->fetch(PDO::FETCH_ASSOC);
+    $total = (int)$info['total'];
+    $pages = max(1, (int)ceil($total / $limit));
+    $page = max(1, min($pages, $page));
+    $order = $scope === 'finance' ? 'o.created_at,o.id' : 'o.created_at DESC,o.id DESC';
+    $statement = $pdo->prepare($sql.'WHERE '.$where.' ORDER BY '.$order.' LIMIT '.$limit.' OFFSET '.(($page - 1) * $limit));
     $statement->execute($parameters);
-    return $statement->fetchAll(PDO::FETCH_ASSOC);
+    return ['rows' => $statement->fetchAll(PDO::FETCH_ASSOC),'total' => $total,'page' => $page,'pages' => $pages,'oldest' => $info['oldest']];
+}
+
+function shopQueuePager(array $queue, string $query, string $scope): string
+{
+    $label = 'Celkem '.$queue['total'];
+    if ($scope === 'finance' && $queue['oldest']) {
+        $label .= ' · nejstarší objednávka '.date('j. n. Y', (int)strtotime($queue['oldest']));
+    }
+    $html = '<nav class="d-flex align-items-center flex-wrap gap-2 my-3" aria-label="Stránky objednávek">'.$label;
+    foreach ([-1 => 'Předchozí', 1 => 'Další'] as $step => $text) {
+        $next = $queue['page'] + $step;
+        if ($next >= 1 && $next <= $queue['pages']) {
+            $href = http_build_query(['q' => $query,'scope' => $scope,'strana' => $next]);
+            $html .= ' <a class="btn btn-outline-primary btn-sm" href="?'.htmlspecialchars($href, ENT_QUOTES, 'UTF-8').'">'.$text.'</a>';
+        }
+    }
+    return $html.' · '.$queue['page'].' / '.$queue['pages'].'</nav>';
 }
 
 /**

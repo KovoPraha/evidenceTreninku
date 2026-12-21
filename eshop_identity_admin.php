@@ -363,7 +363,7 @@ $success = (string)($_SESSION['flash_success'] ?? '');
 unset($_SESSION['flash_success']);
 $accountTotal = (int)$pdo->query('SELECT COUNT(*) FROM verejni_uzivatele')->fetchColumn();
 $peopleTotal = (int)$pdo->query('SELECT COUNT(*) FROM sportovci')->fetchColumn();
-$personSearch = trim((string)($_GET['person_q'] ?? ''));
+$personSearch = trim((string)($_GET['person_q'] ?? $_GET['q'] ?? ''));
 $people = [];
 if (ctype_digit($personSearch) || mb_strlen($personSearch, 'UTF-8') >= 2) {
     try {

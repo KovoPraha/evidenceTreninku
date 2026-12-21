@@ -41,6 +41,7 @@ function appUiAssets(): void
     echo '<link href="' . $bootstrapCss . '" rel="stylesheet">';
     echo '<link href="' . $icons . '" rel="stylesheet">';
     echo '<link href="' . $css . '" rel="stylesheet">';
+    echo '<link rel="stylesheet" href="'.htmlspecialchars(appUiUrl('assets/journeys.css'), ENT_QUOTES, 'UTF-8').'?v=1">';
     echo '<script nonce="' . $nonce . '" src="' . $bootstrapJs . '"></script>';
     echo '<script nonce="' . $nonce . '" defer src="' . $js . '"></script>';
 }

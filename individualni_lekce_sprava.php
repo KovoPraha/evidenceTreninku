@@ -1,19 +1,33 @@
 <?php
 require_once __DIR__ . '/includes/session_security.php';
 app_session_start();
-if (!isset($_SESSION['trener_id'])) { header('Location: login.php'); exit; }
+if (!isset($_SESSION['trener_id'])) {
+    header('Location: login.php');
+    exit;
+}
 require_once 'includes/funkce.php';
 require_once 'db.php';
-if (!canAccess('individualni_lekce')) { header('Location: index.php'); exit; }
+if (!canAccess('individualni_lekce')) {
+    header('Location: index.php');
+    exit;
+}
 require_once 'csrf_helper.php';
 require_once __DIR__ . '/includes/venue_operations.php';
 require_once __DIR__ . '/includes/booking_notification.php';
 require_once __DIR__ . '/includes/individual_lesson_context.php';
 
-function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function h(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
+$allDates = isset($_GET['historie']);
+$lessonDetail = max(0, (int)($_GET['detail'] ?? 0));
+$lessonFilters = array_filter(['historie' => $allDates ? 1 : 0,'vse' => roleAtLeast('hlavni') && isset($_GET['vse']) ? 1 : 0]);
+$lessonQuery = http_build_query($lessonFilters);
+$lessonReturn = 'individualni_lekce_sprava.php?' . http_build_query($lessonFilters + ['detail' => $lessonDetail]) . ($lessonDetail ? '#lekce-'.$lessonDetail : '');
 $trenerId = (int)$_SESSION['trener_id'];
-$individualContext=individualLessonContextCondition($pdo,'il',INDIVIDUAL_LESSON_CONTEXT_LESSON);
+$individualContext = individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_LESSON);
 
 // ── POST akce ─────────────────────────────────────────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ?? '')) {
@@ -22,8 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
     $rezervId = (int)($_POST['rezervace_id'] ?? 0);
 
     if ($action === 'zrusit_lekci' && $lekceId) {
-        $reason=trim((string)($_POST['reason']??''));
-        if($reason===''){$_SESSION['flash_error']='Uveďte důvod zrušení lekce.';header('Location: individualni_lekce_sprava.php');exit;}
+        $reason = trim((string)($_POST['reason'] ?? ''));
+        if ($reason === '') {
+            $_SESSION['flash_error'] = 'Uveďte důvod zrušení lekce.';
+            header('Location: '.$lessonReturn);
+            exit;
+        }
         // Ověř vlastnictví lekce
         $stOwn = $pdo->prepare("SELECT il.nazev,il.datum,il.cas_od,il.cas_do FROM individualni_lekce il WHERE il.id=? AND il.trener_id=? AND ".$individualContext);
         $stOwn->execute([$lekceId, $trenerId]);
@@ -40,14 +58,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
             $dotceni = $stCust->fetchAll(PDO::FETCH_ASSOC);
 
             $pdo->beginTransaction();
-            try{
+            try {
                 $pdo->prepare("UPDATE individualni_lekce SET stav='zrusena' WHERE id=?")->execute([$lekceId]);
                 $pdo->prepare("UPDATE verejne_rezervace SET stav='zrusena' WHERE lekce_id=? AND stav IN ('ceka','potvrzena','cekaci_listina')")->execute([$lekceId]);
                 $pdo->prepare("DELETE FROM rezervace_sportovist WHERE lekce_id=?")->execute([$lekceId]);
-                foreach ($dotceni as $d) bookingNotificationEnqueue($pdo, (int)$d['id'], 'cancelled');
-                venueOperationAudit($pdo,'lesson',$lekceId,$trenerId,'cancel',$reason,['affected_reservations'=>count($dotceni)]);
+                foreach ($dotceni as $d) {
+                    bookingNotificationEnqueue($pdo, (int)$d['id'], 'cancelled');
+                }
+                venueOperationAudit($pdo, 'lesson', $lekceId, $trenerId, 'cancel', $reason, ['affected_reservations' => count($dotceni)]);
                 $pdo->commit();
-            }catch(Throwable$exception){if($pdo->inTransaction())$pdo->rollBack();throw$exception;}
+            } catch (Throwable$exception) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }throw$exception;
+            }
 
             $_SESSION['flash_success'] = 'Lekce zrušena, informováno ' . count($dotceni) . ' oznámení zařazeno do fronty.';
         }
@@ -69,14 +93,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
         if ($rez && (int)$rez['trener_id'] === $trenerId && $rez['stav'] === 'ceka') {
             $pdo->beginTransaction();
             try {
-                $q=$pdo->prepare("UPDATE verejne_rezervace SET stav='potvrzena',cas_potvrzeni=CURRENT_TIMESTAMP WHERE id=? AND stav='ceka'");
+                $q = $pdo->prepare("UPDATE verejne_rezervace SET stav='potvrzena',cas_potvrzeni=CURRENT_TIMESTAMP WHERE id=? AND stav='ceka'");
                 $q->execute([$rezervId]);
-                if ($q->rowCount()===1) {
-                    bookingNotificationEnqueue($pdo,$rezervId,'confirmed');
-                    venueOperationAudit($pdo,'lesson',(int)$rez['lekce_id'],$trenerId,'reservation_confirmed','Ruční potvrzení čekající rezervace.', ['reservation_id'=>$rezervId,'before'=>'ceka','after'=>'potvrzena']);
+                if ($q->rowCount() === 1) {
+                    bookingNotificationEnqueue($pdo, $rezervId, 'confirmed');
+                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_confirmed', 'Ruční potvrzení čekající rezervace.', ['reservation_id' => $rezervId,'before' => 'ceka','after' => 'potvrzena']);
                 }
                 $pdo->commit();
-            } catch (Throwable $exception) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $exception; }
+            } catch (Throwable $exception) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                } throw $exception;
+            }
             $_SESSION['flash_success'] = 'Rezervace potvrzena, oznámení zařazeno do fronty.';
         }
     }
@@ -94,35 +122,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['csrf_token'] ??
         if ($rez && (int)$rez['trener_id'] === $trenerId && in_array($rez['stav'], ['ceka','cekaci_listina'], true)) {
             $pdo->beginTransaction();
             try {
-                $q=$pdo->prepare("UPDATE verejne_rezervace SET stav='zamitnuta' WHERE id=? AND stav IN ('ceka','cekaci_listina')");
+                $q = $pdo->prepare("UPDATE verejne_rezervace SET stav='zamitnuta' WHERE id=? AND stav IN ('ceka','cekaci_listina')");
                 $q->execute([$rezervId]);
-                if ($q->rowCount()===1) {
-                    bookingNotificationEnqueue($pdo,$rezervId,'rejected');
-                    venueOperationAudit($pdo,'lesson',(int)$rez['lekce_id'],$trenerId,'reservation_rejected','Ruční zamítnutí rezervace.', ['reservation_id'=>$rezervId,'before'=>$rez['stav'],'after'=>'zamitnuta']);
+                if ($q->rowCount() === 1) {
+                    bookingNotificationEnqueue($pdo, $rezervId, 'rejected');
+                    venueOperationAudit($pdo, 'lesson', (int)$rez['lekce_id'], $trenerId, 'reservation_rejected', 'Ruční zamítnutí rezervace.', ['reservation_id' => $rezervId,'before' => $rez['stav'],'after' => 'zamitnuta']);
                 }
                 $pdo->commit();
-            } catch (Throwable $exception) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $exception; }
+            } catch (Throwable $exception) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                } throw $exception;
+            }
             require_once __DIR__.'/booking/waiting_list.php';
-            notifyWaitingList($pdo,(int)$rez['lekce_id'],(string)($rez['slot_cas_od']??''));
+            notifyWaitingList($pdo, (int)$rez['lekce_id'], (string)($rez['slot_cas_od'] ?? ''));
             $_SESSION['flash_success'] = 'Rezervace zamítnuta.';
         }
     }
 
-    header('Location: individualni_lekce_sprava.php');
+    header('Location: '.$lessonReturn);
     exit;
 }
 
 // ── Filtr ─────────────────────────────────────────────────────────────────────
 $zobrazitVse = roleAtLeast('hlavni') && isset($_GET['vse']);
 $podminka = $zobrazitVse ? '' : ' AND il.trener_id = ' . $trenerId;
-$podminka.=' AND '.$individualContext;
+$podminka .= ' AND '.$individualContext;
+if (!$allDates) {
+    $podminka .= " AND il.datum BETWEEN CURRENT_DATE AND DATE_ADD(CURRENT_DATE, INTERVAL 14 DAY)";
+}
+$lessonSort = $allDates ? 'il.datum DESC, il.cas_od DESC' : '(cekajicich > 0) DESC, il.datum, il.cas_od';
 
 // ── Lekce s rezervacemi ───────────────────────────────────────────────────────
 $lekce = $pdo->query("
     SELECT il.*,
            s.nazev AS sport_nazev,
            t.jmeno AS trener_jmeno,
-           COUNT(vr.id) AS pocet_rezervaci,
+           SUM(CASE WHEN vr.stav IN ('ceka','potvrzena') THEN 1 ELSE 0 END) AS pocet_rezervaci,
            SUM(vr.stav='potvrzena') AS potvrzenych,
            SUM(vr.stav='ceka') AS cekajicich,
            SUM(vr.stav='cekaci_listina') AS na_listine,
@@ -130,10 +166,10 @@ $lekce = $pdo->query("
     FROM individualni_lekce il
     JOIN sportovist s ON s.id = il.sportoviste_id
     JOIN treneri t    ON t.id = il.trener_id
-    LEFT JOIN verejne_rezervace vr ON vr.lekce_id = il.id AND vr.stav NOT IN ('zamitnuta','zrusena','cekaci_listina')
+    LEFT JOIN verejne_rezervace vr ON vr.lekce_id = il.id AND vr.stav IN ('ceka','potvrzena','cekaci_listina')
     WHERE 1=1 {$podminka}
     GROUP BY il.id
-    ORDER BY il.datum DESC, il.cas_od DESC
+    ORDER BY {$lessonSort}, il.id
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 // Rezervace pro každou lekci
@@ -142,14 +178,19 @@ $historyLesson = null;
 $historyEvents = [];
 if ($historyLessonId > 0) {
     foreach ($lekce as $visibleLesson) {
-        if ((int)$visibleLesson['id'] === $historyLessonId) $historyLesson = $visibleLesson;
+        if ((int)$visibleLesson['id'] === $historyLessonId) {
+            $historyLesson = $visibleLesson;
+        }
     }
-    if ($historyLesson === null) { http_response_code(404); exit('Lekce není dostupná.'); }
+    if ($historyLesson === null) {
+        http_response_code(404);
+        exit('Lekce není dostupná.');
+    }
     $historyEvents = venueLessonHistory($pdo, $historyLessonId);
 }
 $rezervaceByLekce = [];
-if (!empty($lekce)) {
-    $lekceIds = implode(',', array_column($lekce, 'id'));
+if (in_array($lessonDetail, array_map('intval', array_column($lekce, 'id')), true)) {
+    $lekceIds = (string)$lessonDetail;
     $rezervace = $pdo->query("
         SELECT vr.*, vu.jmeno, vu.prijmeni, vu.email, vu.telefon
         FROM verejne_rezervace vr
@@ -181,11 +222,13 @@ $stavBadge = [
 <body class="bg-light">
 <?php include 'hlavicka.php'; ?>
 <div class="container mt-4">
+<a class="btn btn-outline-primary mb-2" href="?<?= h(http_build_query(array_filter(['historie' => $allDates ? 0 : 1,'vse' => $zobrazitVse ? 1 : 0]))) ?>"><?= $allDates ? 'Dnes a příštích 14 dní' : 'Všechny termíny včetně historie' ?></a>
+<p><?= $allDates ? 'Všechny termíny' : 'Dnes a příštích 14 dní · přednost mají žádosti o potvrzení' ?></p>
     <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <h1 class="h4 mb-0"><i class="bi bi-person-circle me-2 text-success"></i>Individuální lekce</h1>
         <div class="d-flex gap-2">
             <?php if (roleAtLeast('hlavni')): ?>
-                <a href="?<?= $zobrazitVse ? '' : 'vse' ?>" class="btn btn-outline-secondary btn-sm">
+                <a href="?<?= $allDates ? 'historie=1&amp;' : '' ?><?= $zobrazitVse ? '' : 'vse' ?>" class="btn btn-outline-secondary btn-sm">
                     <i class="bi bi-people me-1"></i><?= $zobrazitVse ? 'Jen moje' : 'Všechny' ?>
                 </a>
             <?php endif; ?>
@@ -206,7 +249,7 @@ $stavBadge = [
         <div class="table-responsive"><table class="table table-sm">
             <thead><tr><th>Kdy</th><th>Kdo</th><th>Co</th><th>Důvod</th></tr></thead><tbody>
             <?php foreach ($historyEvents as $event): ?>
-            <tr><td><?= h($event['created_at']) ?></td><td><?= h($event['actor_name'] ?? 'Neznámý aktér') ?> (#<?= (int)$event['actor_trainer_id'] ?>)</td><td><?= h(['reservation_confirmed'=>'Potvrzení rezervace','reservation_rejected'=>'Zamítnutí rezervace','cancel'=>'Zrušení lekce','update'=>'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
+            <tr><td><?= h($event['created_at']) ?></td><td><?= h($event['actor_name'] ?? 'Neznámý aktér') ?> (#<?= (int)$event['actor_trainer_id'] ?>)</td><td><?= h(['reservation_confirmed' => 'Potvrzení rezervace','reservation_rejected' => 'Zamítnutí rezervace','cancel' => 'Zrušení lekce','update' => 'Úprava lekce'][$event['action']] ?? $event['action']) ?></td><td><?= h($event['reason']) ?></td></tr>
             <?php endforeach; ?>
             <?php if (!$historyEvents): ?><tr><td colspan="4">Dosud žádné auditní události.</td></tr><?php endif; ?>
             </tbody></table></div>
@@ -225,8 +268,8 @@ $stavBadge = [
         $jeMinulost = $l['datum'] < date('Y-m-d');
         $barvaTyp = $l['typ'] === 'zelena' ? 'success' : 'warning';
         $labelTyp = $l['typ'] === 'zelena' ? 'Zelená' : 'Žlutá';
-    ?>
-    <div class="card shadow-sm mb-3 <?= $l['stav'] === 'zrusena' ? 'opacity-50' : '' ?>">
+        ?>
+    <div id="lekce-<?= (int)$l['id'] ?>" class="card shadow-sm mb-3 <?= $l['stav'] === 'zrusena' ? 'opacity-50' : '' ?>">
         <div class="card-header d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
                 <span class="badge bg-<?= $barvaTyp ?> me-1"><?= $labelTyp ?></span>
@@ -234,7 +277,7 @@ $stavBadge = [
                 <span class="text-muted ms-2 small"><?= h($l['sport_nazev']) ?></span>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <a href="?history_lesson_id=<?= (int)$l['id'] ?><?= $zobrazitVse ? '&amp;vse=1' : '' ?>" class="btn btn-sm btn-outline-secondary">Historie lekce</a>
+                <a href="?history_lesson_id=<?= (int)$l['id'] ?>&amp;<?= h($lessonQuery) ?>" class="btn btn-sm btn-outline-secondary">Historie lekce</a>
                 <span class="text-muted small">
                     <i class="bi bi-calendar me-1"></i><?= h($l['datum']) ?>
                     <?= h(substr($l['cas_od'], 0, 5)) ?>–<?= h(substr($l['cas_do'], 0, 5)) ?>
@@ -247,7 +290,7 @@ $stavBadge = [
                    class="btn btn-sm btn-outline-secondary" title="Duplikovat (+7 dní)">
                     <i class="bi bi-copy"></i>
                 </a>
-                <?php if($l['stav']==='aktivni'&&$l['trener_id']==$trenerId):?><a href="individualni_lekce_form.php?edit_id=<?=(int)$l['id']?>" class="btn btn-sm btn-outline-primary" title="Upravit lekci"><i class="bi bi-pencil"></i></a><?php endif;?>
+                <?php if ($l['stav'] === 'aktivni' && $l['trener_id'] == $trenerId):?><a href="individualni_lekce_form.php?edit_id=<?=(int)$l['id']?>" class="btn btn-sm btn-outline-primary" title="Upravit lekci"><i class="bi bi-pencil"></i></a><?php endif;?>
                 <?php if ($l['stav'] === 'aktivni' && !$jeMinulost): ?>
                     <form method="post" class="d-inline"
                           data-confirm="Zrušit lekci a všechny rezervace?">
@@ -267,8 +310,10 @@ $stavBadge = [
         </div>
         <div class="card-body pb-1">
             <!-- Stats -->
-            <div class="d-flex gap-3 mb-2 small text-muted">
-                <span><i class="bi bi-people me-1"></i>Rezervací: <?= $l['pocet_rezervaci'] ?>/<?= $l['max_osob'] ?></span>
+            <div class="d-flex flex-wrap gap-3 mb-2 small text-muted">
+                <a href="?<?= h($lessonQuery) ?>&amp;detail=<?= (int)$l['id'] ?>#lekce-<?= (int)$l['id'] ?>">Detail rezervací</a>
+                <span>Pořadník · <?= (int)$l['na_listine'] ?></span>
+                <span><i class="bi bi-people me-1"></i>Rezervací celkem <?= (int)$l['pocet_rezervaci'] ?> · kapacita jednoho času <?= (int)$l['max_osob'] ?></span>
                 <span class="text-success"><i class="bi bi-check-circle me-1"></i>Potvrzeno: <?= $l['potvrzenych'] ?></span>
                 <?php if ($l['cekajicich'] > 0): ?>
                     <span class="text-warning fw-semibold"><i class="bi bi-clock me-1"></i>Čeká: <?= $l['cekajicich'] ?></span>
@@ -287,7 +332,7 @@ $stavBadge = [
 
             <!-- Rezervace -->
             <?php if (!empty($rezervace)): ?>
-            <table class="table table-sm table-hover mb-0">
+            <table class="table table-sm table-hover mb-0 journey-cards">
                 <thead class="table-light">
                     <tr>
                         <th>Zákazník</th>
@@ -302,9 +347,9 @@ $stavBadge = [
                 <?php foreach ($rezervace as $r):
                     [$bColor, $bLabel] = $stavBadge[$r['stav']] ?? ['secondary', $r['stav']];
                     $slotCas = (!empty($r['slot_cas_od']) && !empty($r['slot_cas_do']))
-                        ? substr($r['slot_cas_od'],0,5) . '–' . substr($r['slot_cas_do'],0,5)
+                        ? substr($r['slot_cas_od'], 0, 5) . '–' . substr($r['slot_cas_do'], 0, 5)
                         : '—';
-                ?>
+                    ?>
                     <tr>
                         <td><?= h($r['jmeno'] . ' ' . $r['prijmeni']) ?></td>
                         <td class="text-muted small"><?= h($slotCas) ?></td>

@@ -1,0 +1,14 @@
+[id^="training-rsvp-"], [id^="varianta-"], [id^="order-"], #editor, #prihlaska, #step-title {scroll-margin-top:6rem}
+[id^="training-rsvp-"]:target, [id^="varianta-"]:target, [id^="order-"]:target {outline:2px solid #1268bf;outline-offset:-2px;background:#eff7ff}
+#prihlaska [hidden] {display:none!important}
+#prihlaska input:required + .form-text {line-height:1.4}
+@media (max-width: 767.98px) {
+  .journey-orders table, table.journey-cards {width:100%; min-width:0!important}
+  :is(.journey-orders table, table.journey-cards) > thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.journey-orders table, table.journey-cards) > tbody {display:block}
+  :is(.journey-orders table, table.journey-cards) > tbody > tr {display:block;margin:.75rem .25rem;padding:.5rem;border:1px solid #ced8e2;border-radius:12px}
+  :is(.journey-orders table, table.journey-cards) > tbody > tr > td {display:block;min-width:0!important;width:100%!important;max-width:100%!important;white-space:normal;overflow-wrap:anywhere;border:0}
+  .journey-orders td .d-flex, .journey-cards td .d-flex {flex-wrap:wrap}
+  [id^="training-rsvp-"] button[name=response] {min-height:44px}
+  #prihlaska .form-control {font-size:16px}
+}

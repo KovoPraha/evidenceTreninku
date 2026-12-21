@@ -150,7 +150,7 @@ if ($state['can_activate']):
                 <?php elseif ($state['code'] === 'email_pending'):
                     ?><a href="znovu_overit_email.php?redirect=moje_programy.php">Získat nový ověřovací e-mail</a>
                 <?php elseif (in_array($state['code'], ['identity_pending','request_closed'], true)):
-                    ?><a href="moje_osoby.php">Stav žádosti v Moje osoby</a><?php
+                    ?><a href="moje_osoby.php">Stav žádosti v Moje osoby</a><div class="small">Vazbu ověřuje klub. Při zamítnutí nebo delším čekání <a href="mailto:velodromtrebesin@gmail.com?subject=Overeni%20prihlasky">kontaktujte klub</a>. Nevytvářejte novou objednávku.</div><?php
                 endif;
     ?>
             </td>

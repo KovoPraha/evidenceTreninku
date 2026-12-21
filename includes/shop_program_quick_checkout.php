@@ -84,6 +84,9 @@ function shopProgramQuickCheckoutPlace(
             if (!$variant || ($variant['offer_type'] ?? null) !== 'program' || !shopCheckoutVariantIsSaleable($variant, $pdo, null, true)) {
                 throw new ShopCheckoutException('Tento kroužek už není možné objednat.');
             }
+            if (isset($input['expected_unit_minor']) && (int)$input['expected_unit_minor'] !== (int)$variant['amount_minor']) {
+                throw new ShopCheckoutException('Cena se změnila. Zkontrolujte částku a znovu potvrďte přihlášku.');
+            }
             $offer = clubProgramOfferForVariant($pdo, $variantId, null, true);
             if (!$offer) {
                 throw new ShopCheckoutException('Termín kroužku není dostupný.');

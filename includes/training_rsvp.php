@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/family_portal.php';
+require_once __DIR__ . '/public_calendar_feed.php';
 require_once __DIR__ . '/child_access.php';
 require_once __DIR__ . '/club_makeup.php';
 require_once __DIR__ . '/club_finance.php';
@@ -58,10 +59,14 @@ function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from,
     if ($personIds === [] || !trainingRsvpHasTables($pdo, ['training_rsvps','training_roster_links','club_roster_members','planovane_treninky','sportovci'])) {
         return [];
     }
+    $withVenue = publicCalendarColumnExists($pdo, 'planovane_treninky', 'sportoviste_id')
+        && publicCalendarColumnExists($pdo, 'sportovist', 'nazev');
+    $venue = $withVenue ? 's.nazev' : 'NULL';
     $statement = $pdo->prepare(
-        'SELECT p.id AS plan_id,p.nazev,p.datum,p.cas_od,p.cas_do,p.popis,p.stav,'
+        "SELECT $venue AS venue," . 'p.id AS plan_id,p.nazev,p.datum,p.cas_od,p.cas_do,p.popis,p.stav,'
         . 'l.team_id,l.team_name_snapshot FROM training_roster_links l '
         . 'JOIN planovane_treninky p ON p.id=l.plan_id '
+        . ($withVenue ? 'LEFT JOIN sportovist s ON s.id=p.sportoviste_id ' : '')
         . "WHERE p.stav='planovany' AND p.datum BETWEEN ? AND ? "
         . 'ORDER BY p.datum,p.cas_od,p.id,l.team_id'
     );
@@ -110,7 +115,7 @@ function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from,
             $rsvp = $rsvps[$planId][$personId] ?? null;
             $result[] = [
                 'plan_id' => $planId,'nazev' => $plan['nazev'],'datum' => $plan['datum'],
-                'cas_od' => $plan['cas_od'],'cas_do' => $plan['cas_do'],'popis' => $plan['popis'],'stav' => $plan['stav'],
+                'venue' => $plan['venue'], 'cas_od' => $plan['cas_od'],'cas_do' => $plan['cas_do'],'popis' => $plan['popis'],'stav' => $plan['stav'],
                 'sportovec_id' => $personId,'jmeno' => $person['jmeno'],'prijmeni' => $person['prijmeni'],
                 'team_name_snapshot' => min($entry['names']),
                 'rsvp_id' => $rsvp['id'] ?? null,'response' => $rsvp['response'] ?? null,
@@ -387,4 +392,62 @@ function trainingRsvpLabel(?string $response): string
         'maybe' => 'Nevím',
         default => 'Bez odpovědi',
     };
+}
+
+/** @param array<string,mixed> $row */
+function trainingWebRevision(array $row): string
+{
+    return hash('sha256', serialize([(string)($row['response'] ?? ''), (string)($row['member_note'] ?? ''), (string)($row['responded_at'] ?? '')]));
+}
+
+function trainingWebGuard(string $revision): Closure
+{
+    return static function (array $training, ?array $before) use ($revision): void {
+        if (!hash_equals(trainingWebRevision($before ?? []), $revision)) {
+            throw new TrainingRsvpException('Mezitím se změnila odpověď nebo poznámka. Nic jsme nepřepsali. Zkontrolujte aktuální stav u termínu a odpovězte znovu.');
+        }
+    };
+}
+
+/** @param list<array<string,mixed>> $rows */
+function trainingWebNext(array $rows, bool $family, int $child = 0): void
+{
+    $escape = static fn ($value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Prague'));
+    echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong><a href="oznameni.php">Nástěnka</a></div>';
+    $first = '';
+    foreach ($rows as $i => $row) {
+        $date = (string)$row['datum'];
+        $href = '?mesic=' . substr($date, 0, 7) . ($child ? '&amp;dite=' . $child : '') . '#training-rsvp-' . (int)$row['plan_id']
+            . ($family ? '-' . (int)$row['sportovec_id'] : '');
+        $unanswered = empty($row['response']);
+        if ($first === '' && $unanswered) {
+            $first = $href;
+        }
+        if ($i > 2) {
+            continue;
+        }
+        $when = match ($date) {
+            $today->format('Y-m-d') => 'Dnes',
+            $today->modify('+1 day')->format('Y-m-d') => 'Zítra',
+            default => (new DateTimeImmutable($date))->format('j. n.'),
+        };
+        $time = implode('–', array_filter([substr((string)$row['cas_od'], 0, 5), substr((string)$row['cas_do'], 0, 5)]));
+        $label = $family ? $row['jmeno'] . ' ' . $row['prijmeni'] . ' · ' : '';
+        $key = 'schedule_' . (int)$row['plan_id'];
+        $signature = hash('sha256', $date . $time . $row['venue']);
+        $changed = isset($_SESSION[$key]) && $_SESSION[$key] !== $signature;
+        $_SESSION[$key] = $signature;
+        echo '<div class="border-top py-2"><strong>' . $escape($label . $when . ' ' . $time) . '</strong> · ' . $escape($row['nazev'] . ' ' . $row['venue'])
+            . ($changed ? ' <strong class="text-danger">Změna času nebo místa</strong>' : '')
+            . '<br><a href="' . $href . '">' . ($unanswered ? 'Potvrdit účast' : $escape(trainingRsvpLabel((string)$row['response'])) . ' · Změnit') . '</a>';
+        if (!empty($row['popis'])) {
+            echo '<details><summary>Pokyny</summary>' . nl2br($escape($row['popis'])) . '</details>';
+        }
+        echo '</div>';
+    }
+    if ($first !== '') {
+        echo '<a class="btn btn-primary" href="' . $first . '">První trénink bez odpovědi</a>';
+    }
+    echo '<a class="mt-1" href="#potvrzeni-treninku">Měsíční kalendář a odpovědi</a></section>';
 }

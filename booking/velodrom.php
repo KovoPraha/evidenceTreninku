@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ? 'Placený termín velodromu byl vložen do košíku.'
                     : 'Placený termín už v košíku je; poznámka byla aktualizována.'
                 ;
-                header('Location: eshop.php', true, 303);
+                header('Location: eshop.php#kosik', true, 303);
                 exit;
             } elseif ($action === 'cancel') {
                 $result = publicVelodromeCancel(
@@ -83,7 +83,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $profile = $isLoggedIn ? publicProfileForAccount($pdo, $accountId) : false;
-$slots = publicVelodromeSlots($pdo);
+$nowLocal = (new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')))->format('Y-m-d H:i');
+$slots = array_filter(publicVelodromeSlots($pdo), static fn (array $slot): bool => $slot['datum'].' '.substr($slot['cas_od'], 0, 5) > $nowLocal);
 $reservations = $isLoggedIn ? publicVelodromeReservationsForAccount(
     $pdo,
     $accountId
@@ -168,38 +169,41 @@ foreach ($slots as $slot): $isPaid = (float)$slot['cena_kc'] > 0.0;
 
     $isPaid ? ' · platba objednávkou/QR' : ''
     ?></p><?php
-if ($profile && $slot['remaining_capacity'] > 0):
-    ?><form method="post" class="row g-2"><?=
+if ($isPaid): ?><p class="small">Košík místo neblokuje. Dokončete objednávku a zkontrolujte termín úhrady. Storno placené hodiny řešte s klubem přes objednávku.</p><?php endif;
+    if ($profile && $slot['remaining_capacity'] > 0):
+        ?><form method="post" class="row g-2"><?=
 
-    csrf_field()
-    ?><input type="hidden" name="action" value="<?=
+        csrf_field()
+        ?><input type="hidden" name="action" value="<?=
 
-    $isPaid ? 'add_paid_to_cart' : 'reserve'
-    ?>"><input type="hidden" name="lesson_id" value="<?=
+        $isPaid ? 'add_paid_to_cart' : 'reserve'
+        ?>"><input type="hidden" name="lesson_id" value="<?=
 
-    (int)$slot['id']
-    ?>"><div class="col-8"><label class="visually-hidden" for="velodrome-note-<?=
+        (int)$slot['id']
+        ?>"><div class="col-8"><label class="visually-hidden" for="velodrome-note-<?=
 
-    (int)$slot['id']
-    ?>">Poznámka k rezervaci termínu</label><input class="form-control form-control-sm" id="velodrome-note-<?=
+        (int)$slot['id']
+        ?>">Poznámka k rezervaci termínu</label><input class="form-control form-control-sm" id="velodrome-note-<?=
 
-    (int)$slot['id']
-    ?>" name="note" maxlength="1000" placeholder="Poznámka (nepovinná)"></div><div class="col-4 d-grid"><button class="btn<?php
+        (int)$slot['id']
+        ?>" name="note" maxlength="1000" placeholder="Poznámka (nepovinná)"></div><div class="col-4 d-grid"><button class="btn<?php
 
-    ?> btn-primary btn-sm"><?=
+        ?> btn-primary btn-sm"><?=
 
-        $isPaid ? 'Do košíku' : 'Rezervovat'
-    ?></button></div></form><?php elseif (!$isLoggedIn && $slot['remaining_capacity'] > 0):
-        ?><a class="btn btn-outline-primary btn-sm" href="prihlaseni.php?redirect=<?=
+            $isPaid ? 'Do košíku' : 'Rezervovat'
+        ?></button></div></form><?php elseif ($isLoggedIn && !$profile && $slot['remaining_capacity'] > 0): ?>
+<a class="btn btn-primary" href="verejny_profil.php?slot=<?= (int)$slot['id'] ?>">Doplnit profil a vrátit se k hodině</a>
+<?php elseif (!$isLoggedIn && $slot['remaining_capacity'] > 0):
+    ?><a class="btn btn-outline-primary btn-sm" href="prihlaseni.php?redirect=<?=
 
-            rawurlencode('velodrom.php#slot-'.(int)$slot['id'])
-        ?>">Přihlásit se a rezervovat</a><?php
-    endif;
+        rawurlencode('velodrom.php#slot-'.(int)$slot['id'])
+    ?>">Přihlásit se a rezervovat</a><?php
+endif;
     ?></div></section></div><?php
 endforeach;
 ?><?php
 if ($slots === []):
-    ?><div class="col-12"><div class="alert alert-secondary">Není vypsána žádná veřejná hodina velodromu. <a<?php
+    ?><div class="col-12"><div class="alert alert-secondary">Není vypsána žádná veřejná hodina velodromu. <a href="mailto:velodromtrebesin@gmail.com?subject=Velodrom">Požádat o upozornění na nový termín</a>. <a<?php
 
     ?> href="kalendar.php">Zobrazit individuální lekce na dalších sportovištích</a>.</div></div><?php
 endif;
@@ -212,7 +216,7 @@ if ($isLoggedIn):
 
     ?> mb-0"><thead><tr><th>Termín</th><th>Účastník</th><th>Stav</th><th></th></tr></thead><tbody><?php
 foreach ($reservations as $reservation):
-    ?><tr><td><?=
+    ?><tr id="rezervace-<?= (int)$reservation['id'] ?>"><td><?=
 
         publicVelodromeH($reservation['datum'].' '.substr((string)$reservation['cas_od'], 0, 5).'–'.substr(
             (string)$reservation['cas_do'],

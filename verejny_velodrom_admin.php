@@ -34,13 +34,22 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 );
                 $message = 'Veřejný termín byl vytvořen.';
             } elseif ($action === 'create_series') {
-                $result=publicVelodromeCreateRecurringSlots(
-                    $pdo,$actor,(string)($_POST['date_from']??''),(string)($_POST['date_to']??''),
-                    is_array($_POST['weekdays']??null)?$_POST['weekdays']:[],(string)($_POST['starts_at']??''),(string)($_POST['ends_at']??''),
-                    (int)($_POST['capacity']??0),($_POST['exclusive']??'')==='1',publicVelodromeCzkToMinor((string)($_POST['price_czk']??'')),(string)($_POST['name']??''),
-                    (string)($_POST['reason']??''),($_POST['confirm_action']??'')==='1'
+                $result = publicVelodromeCreateRecurringSlots(
+                    $pdo,
+                    $actor,
+                    (string)($_POST['date_from'] ?? ''),
+                    (string)($_POST['date_to'] ?? ''),
+                    is_array($_POST['weekdays'] ?? null) ? $_POST['weekdays'] : [],
+                    (string)($_POST['starts_at'] ?? ''),
+                    (string)($_POST['ends_at'] ?? ''),
+                    (int)($_POST['capacity'] ?? 0),
+                    ($_POST['exclusive'] ?? '') === '1',
+                    publicVelodromeCzkToMinor((string)($_POST['price_czk'] ?? '')),
+                    (string)($_POST['name'] ?? ''),
+                    (string)($_POST['reason'] ?? ''),
+                    ($_POST['confirm_action'] ?? '') === '1'
                 );
-                $message='Byla vytvořena série '.$result['created'].' veřejných termínů.';
+                $message = 'Byla vytvořena série '.$result['created'].' veřejných termínů.';
             } elseif ($action === 'update_slot') {
                 publicVelodromeUpdateSlot(
                     $pdo,
@@ -99,7 +108,8 @@ $reservations = publicVelodromeAdminReservations($pdo);
     <?php foreach ($errors as $error): ?><div class="alert alert-danger"><?= publicVelodromeAdminH($error) ?></div><?php endforeach; ?>
     <?php if ($success !== ''): ?><div class="alert alert-success"><?= publicVelodromeAdminH($success) ?></div><?php endif; ?>
 
-    <section class="card border-0 shadow-sm mb-4">
+    <details class="mb-3" <?= $errors ? 'open' : '' ?>><summary class="btn btn-outline-primary">Vypsat termín nebo sérii</summary>
+<section class="card border-0 shadow-sm mb-4">
         <div class="card-header bg-white fw-semibold">Vypsat nový termín</div>
         <div class="card-body">
             <form method="post" class="row g-3">
@@ -126,7 +136,7 @@ $reservations = publicVelodromeAdminReservations($pdo);
                 <div class="col-md-2"><label class="form-label">Do</label><input class="form-control" type="time" name="ends_at" value="19:00" required></div>
                 <div class="col-md-2"><label class="form-label">Kapacita</label><input class="form-control" type="number" name="capacity" min="1" max="1000" value="20" required></div>
                 <div class="col-md-2"><label class="form-label">Cena v Kč</label><input class="form-control" type="number" name="price_czk" min="0" max="1000000" step="0.01" value="100" required></div>
-                <div class="col-12 d-flex flex-wrap gap-3"><span class="fw-semibold">Dny:</span><?php foreach([1=>'pondělí',2=>'úterý',3=>'středa',4=>'čtvrtek',5=>'pátek',6=>'sobota',7=>'neděle']as$day=>$label):?><label class="form-check"><input class="form-check-input" type="checkbox" name="weekdays[]" value="<?=$day?>" <?=in_array($day,[1,3],true)?'checked':''?>> <?=publicVelodromeAdminH($label)?></label><?php endforeach;?></div>
+                <div class="col-12 d-flex flex-wrap gap-3"><span class="fw-semibold">Dny:</span><?php foreach ([1 => 'pondělí',2 => 'úterý',3 => 'středa',4 => 'čtvrtek',5 => 'pátek',6 => 'sobota',7 => 'neděle'] as $day => $label):?><label class="form-check"><input class="form-check-input" type="checkbox" name="weekdays[]" value="<?=$day?>" <?=in_array($day, [1,3], true) ? 'checked' : ''?>> <?=publicVelodromeAdminH($label)?></label><?php endforeach;?></div>
                 <div class="col-md-6"><label class="form-label">Veřejný název</label><input class="form-control" name="name" maxlength="255" value="Jízdy pro veřejnost" required></div>
                 <div class="col-md-6"><label class="form-label">Auditovaný důvod</label><input class="form-control" name="reason" maxlength="1000" value="Vypsání pravidelných jízd pro veřejnost." required></div>
                 <div class="col-md-3 form-check align-self-end mb-2"><input class="form-check-input" type="checkbox" name="confirm_action" value="1" id="confirm-series" required><label class="form-check-label" for="confirm-series">Potvrzuji celou sérii</label></div>
@@ -136,10 +146,11 @@ $reservations = publicVelodromeAdminReservations($pdo);
         </div>
     </section>
 
-    <section class="card border-0 shadow-sm mb-4">
+    </details>
+<section class="card border-0 shadow-sm mb-4">
         <div class="card-header bg-white fw-semibold">Správa termínů</div>
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table align-middle mb-0 journey-cards">
                 <thead><tr><th>Termín</th><th>Režim</th><th>Obsazeno</th><th>Cena</th><th style="min-width:460px">Úprava</th></tr></thead>
                 <tbody>
                 <?php foreach ($slots as $slot): ?>
@@ -182,7 +193,7 @@ $reservations = publicVelodromeAdminReservations($pdo);
     <section class="card border-0 shadow-sm">
         <div class="card-header bg-white fw-semibold">Rezervace velodromu</div>
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table align-middle mb-0 journey-cards">
                 <thead><tr><th>Účastník</th><th>Termín</th><th>Stav</th><th>Objednávka</th><th>Provozní akce</th></tr></thead>
                 <tbody>
                 <?php foreach ($reservations as $reservation): ?>

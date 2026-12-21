@@ -131,6 +131,7 @@ if (clubMakeupReady($pdo)) {
     }
 }
 $trainingCalendarMonth = trainingRsvpCalendarMonth((string)($_GET['mesic'] ?? ''));
+$nextTrainings = [];
 $trainingCalendarRange = trainingRsvpCalendarRange($trainingCalendarMonth);
 $trainingRsvpMessage = (string)($_SESSION['training_rsvp_message'] ?? '');
 unset($_SESSION['training_rsvp_message']);
@@ -150,11 +151,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             (string)($_POST['response'] ?? ''),
             'athlete',
             (int)$_SESSION['sportovec_pristup_id'],
-            (string)($_POST['member_note'] ?? '')
+            (string)($_POST['member_note'] ?? ''),
+            trainingWebGuard((string)($_POST['revision'] ?? ''))
         );
         $_SESSION['training_rsvp_message'] = trainingRsvpSavedMessage($saved);
         header(
-            'Location: muj_sport.php?mesic=' . $trainingCalendarMonth->format('Y-m') . '#potvrzeni-treninku',
+            'Location: muj_sport.php?mesic=' . $trainingCalendarMonth->format('Y-m') . '&ulozeno=' . (int)$_POST['plan_id'] . '#training-rsvp-' . (int)$_POST['plan_id'],
             true,
             303
         );
@@ -172,8 +174,11 @@ try {
         $pdo,
         (int)$_SESSION['sportovec_pristup_id'],
         $trainingCalendarRange['from'],
-        $trainingCalendarRange['to']
+        max($trainingCalendarRange['to'], (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->modify('+30 days')->format('Y-m-d'))
     );
+
+    $nextTrainings = $upcomingTrainingRsvps;
+    $upcomingTrainingRsvps = array_values(array_filter($upcomingTrainingRsvps, static fn (array $t): bool => $t['datum'] <= $trainingCalendarRange['to']));
 } catch (Throwable $exception) {
     error_log('booking/muj_sport.php training RSVP list: ' . $exception->getMessage());
     if ($trainingRsvpError === '') {
@@ -216,6 +221,7 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
+<?php trainingWebNext($nextTrainings, false); ?>
 <a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
     <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
 </a>
@@ -414,7 +420,9 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?> · <?=
      childPageH($training['team_name_snapshot'])
 
-    ?></div></div><div><span class="badge <?=
+    ?></div></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= childPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= childPageH($training['venue'] ?? '') ?>
+<div class="small"><?= childPageH($training['popis'] ?? '') ?></div>
+<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id']): ?><div role="status" class="text-success"><?= childPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
      $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary'
                     : 'text-bg-warning')
     ?> mb-2"><?=
@@ -422,10 +430,10 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?></span><form method="post"><?=
      csrf_field()
 
-    ?><input type="hidden" name="action" value="training_rsvp_save"><input type="hidden" name="plan_id" value="<?=
+    ?><input type="hidden" name="action" value="training_rsvp_save"><input type="hidden" name="revision" value="<?= trainingWebRevision($training) ?>"><input type="hidden" name="plan_id" value="<?=
      (int)$training['plan_id']
 
-    ?>"><label class="form-label small" for="training-note-<?=
+    ?>"><details <?= !empty($training['member_note']) ? 'open' : '' ?>><summary>Poznámka trenérovi</summary><label class="form-label small" for="training-note-<?=
      (int)$training['plan_id']
     ?>">Zpráva pro trenéra (nepovinná)</label><textarea class="form-control form-control-sm mb-2" id="training-note-<?=
 
@@ -433,7 +441,7 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
     ?>" name="member_note" maxlength="500" rows="2" placeholder="Např. přijdu o 5 minut později"><?=
 
                     childPageH($training['member_note'] ?? '')
-    ?></textarea><div class="d-flex flex-wrap gap-2"><button class="btn btn-sm <?=
+    ?></textarea></details><div class="d-flex flex-wrap gap-2"><button class="btn btn-sm <?=
 
                     $response === 'going' ? 'btn-success' : 'btn-outline-success'
     ?>" name="response" value="going">Zúčastním se</button><button class="btn btn-sm <?=

@@ -26,6 +26,21 @@ final class TrainingRsvpTest extends TestCase
             ? 'APP_BASE_URL'
             : 'APP_BASE_URL=' . $this->widgetPreviousBaseUrl);
     }
+    public function testOlderAthleteWindowCannotOverwriteParent(): void
+    {
+        $pdo = $this->database();
+        $guard = \trainingWebGuard(\trainingWebRevision([]));
+        \trainingRsvpSave($pdo, 100, 10, 'going', 'account', 100, 'Rodič', $guard);
+        $before = $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC);
+        try {
+            \trainingRsvpSave($pdo, 100, 10, 'not_going', 'athlete', 500, '', $guard);
+            self::fail('Starší formulář nesmí přepsat rodiče.');
+        } catch (\TrainingRsvpException $exception) {
+            self::assertStringContainsString('Mezitím', $exception->getMessage());
+        }
+        self::assertSame($before, $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC));
+    }
+
     public function testRevokedGuardianCannotReadOrChangeExistingExcuseButChildAccessRemainsIndependent(): void
     {
         $pdo = $this->database();

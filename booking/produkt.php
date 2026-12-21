@@ -189,9 +189,13 @@ if ($product !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     $current = (int)$item['quantity'];
                 }
             }
-            shopCartSetQuantity($pdo, $accountId, $variantId, $offer ? 1 : min(99, $current + 1), $offer ? (int)($_POST['sportovec_id'] ?? 0) : null);
+            $ids = $offer ? array_values(array_unique(array_map('intval', (array)($_POST['participants'] ?? [$_POST['sportovec_id'] ?? 0])))) : [];
+            if ($offer && (!$ids || min($ids) < 1 || count($ids) > count($people))) {
+                throw new ShopCheckoutException('Vyberte dítě nebo účastníka.');
+            }
+            shopCartSetQuantity($pdo, $accountId, $variantId, $offer ? 1 : min(99, $current + 1), $ids[0] ?? null, null, array_slice($ids, 1));
             $_SESSION['flash_shop'] = $offer
-                ? 'Období kroužku bylo přidáno pro vybrané dítě.'
+                ? 'Výběr je v košíku. Zkontrolujte účastníky a dokončete objednávku.'
                 : 'Položka byla přidána do košíku.';
             header('Location: eshop.php#kosik', true, 303);
             exit;
@@ -244,6 +248,10 @@ shopPublicNavigation($pdo, $product['categories'][0] ?? null); ?>
 <ol class="breadcrumb mb-0">
 <li class="breadcrumb-item">
 <a href="eshop.php">E-shop</a>
+<?php if (isset($_GET['back'])):
+    parse_str((string)$_GET['back'], $back);
+    $back = array_filter(array_intersect_key($back, array_flip(['q','kategorie','strana','razeni','velikost','skladem'])), 'is_string');
+    ?><a class="btn btn-sm btn-outline-primary" href="eshop.php?<?=shopProductH(http_build_query($back))?>">Zpět na výsledky</a><?php endif;?>
 </li><?php if ($product !== null && ($product['categories'][0] ?? '') !== ''): ?><li class="breadcrumb-item">
 <a href="eshop.php?kategorie=<?=rawurlencode((string)$product['categories'][0])?>"><?=shopProductH(str_replace(' > ', ' › ', (string)$product['categories'][0]))?></a>
 </li><?php endif; ?><li class="breadcrumb-item active" aria-current="page"><?=shopProductH($product['public_name'] ?? 'Produkt')
@@ -287,9 +295,13 @@ shopPublicNavigation($pdo, $product['categories'][0] ?? null); ?>
                         <p class="text-muted"><?= $interestOnlyCourse ?
                         'Kurz pro nejmenší děti otevíráme podle zájmu. Termín, rozsah a cenu celého kurzu vám sdělí klub e-mailem.'
                         : nl2br(shopProductH($product['public_summary'])) ?></p>
-                        <h2 class="h5 mt-4"><?= $hasMonthlyOffer ? 'Tarif a sjednání členství' : ($interestOnlyCourse ? 'Informace o kurzu' : ($isProgram ? 'Termín a přihlášení' : 'Vyberte variantu'))
+                        <h2 class="h5 mt-4"><?= $hasMonthlyOffer ? 'Tarif a sjednání členství' : ($interestOnlyCourse ? 'Informace o kurzu' : ($isProgram ? 'Termín a přihlášení' : (count($product['variants']) === 1 ? 'Cena a dostupnost' : 'Vyberte variantu')))
 ?></h2>
                         <?php $preferredVariantId = 0;
+if (!$isProgram && !$hasMonthlyOffer && !$interestOnlyCourse) {
+    usort($product['variants'], static fn ($a, $b) => strnatcasecmp(shopProductVariantLabel($a), shopProductVariantLabel($b)));
+    echo '<p class="small">Osobní odběr na velodromu po potvrzení připravenosti. Čas předání si domluvte <a href="mailto:velodromtrebesin@gmail.com?subject=Osobni%20odber">s klubem</a>. Při nákupu bez účtu máte k dispozici bankovní převod. Další možnosti uvidíte podle dostupnosti před objednáním.</p>';
+}
 if (!$interestOnlyCourse && !$isProgram && $product['variants'] !== []) {
     $requestedVariantId = (int)($_POST['variant_id'] ?? $_GET['variant_id'] ?? 0);
     foreach ($product['variants'] as $option) {
@@ -372,9 +384,9 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
     $preferredVariantId ? 'hidden' : ''?>>
                                     <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
                                         <div>
-                                            <strong><?= shopProductH($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : shopProductVariantLabel($variant))
+                                            <strong><?= shopProductH($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : (count($product['variants']) === 1 && empty($variant['attributes_detail']) ? 'Cena za kus' : shopProductVariantLabel($variant)))
                                 ?></strong>
-                                            <?php if (!$offer): ?><div class="small text-muted">SKU <?=
+                                            <?php if (!$offer && count($product['variants']) > 1): ?><div class="small text-muted">SKU <?=
 
 
      shopProductH($variant['sku']) ?></div><?php endif;
@@ -483,34 +495,29 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
 
 
                                                      (int)$variant['variant_id'] ?>">
-                                                <?php if ($offer):?><label class="form-label small" for="program-person-<?=
+<?php if ($offer):?>
+<fieldset class="mb-2"><legend class="fs-6">Dítě / účastník</legend>
+<?php foreach ($people as $person):
+    $pid = (int)$person['sportovec_id'];
+    $ageWarning = clubProgramBeneficiaryBirthYearWarning($pdo, $offer, $pid);
+    ?>
+<label class="d-block border rounded p-2 mb-1">
+<input type="checkbox" class="form-check-input" name="participants[]" value="<?=$pid?>" <?=count($people) === 1 || ((int)($_POST['variant_id'] ?? 0) === (int)$variant['variant_id'] && in_array($pid, array_map('intval', (array)($_POST['participants'] ?? [])), true)) ? 'checked' : ''?>>
+<?=shopProductH($person['jmeno'].' '.$person['prijmeni'])?> · <?=shopProductMoney((int)$variant['amount_minor'], (string)$variant['currency'])?>
+<?php if ($ageWarning !== null):?><span class="d-block text-warning-emphasis">Mimo doporučený věk. Přihlášení je možné.</span><?php endif;?>
+</label>
+<?php endforeach;?></fieldset>
+<p class="small text-muted">Sourozence můžete vybrat najednou a zaplatit jednou objednávkou. Místa se znovu ověří před nákupem.</p><?php
 
 
-                                                    (int)$variant['variant_id']?>">Dítě / účastník</label>
-<select class="form-select form-select-sm mb-2" id="program-person-<?=(int)$variant['variant_id']
-                                                    ?>" name="sportovec_id" required>
-<option value="">Vyberte</option><?php
- foreach ($people as $person):$ageWarning = clubProgramBeneficiaryBirthYearWarning($pdo, $offer, (int)$person['sportovec_id']);
-     ?><option value="<?=
-     (int)$person['sportovec_id']
-     ?>"><?=shopProductH($person['prijmeni'].' '.$person['jmeno'].($ageWarning
-                                                     !== null ? ' ⚠ mimo doporučený věk' : ''))
-     ?></option><?php
- endforeach;?></select>
-<div class="small text-warning mb-2">
-<i class="bi bi-exclamation-triangle me-1">
-</i>Nesoulad věku zobrazíme jako varování, přihlášení ale povolíme.</div>
-<div class="small text-muted mb-2">Pro více dětí přidejte stejný kurz postupně pro každé dítě. V košíku je uhradíte jednou společnou objednávkou.</div><?php
+         if ($people === []):?><div class="small text-danger mb-2">Nejdříve <a href="moje_osoby.php?return=<?=
 
 
-     if ($people === []):?><div class="small text-danger mb-2">Nejdříve <a href="moje_osoby.php?return=<?=
+     rawurlencode('produkt.php?id='.$productId.'&variant_id='.(int)$variant['variant_id'].'#varianta-'.(int)$variant['variant_id'])
+             ?>#propojeni">propojte dítě v části Moje osoby</a>. Po schválení se vraťte k tomuto termínu.</div><?php
 
 
- rawurlencode('produkt.php?id='.$productId.'&variant_id='.(int)$variant['variant_id'].'#varianta-'.(int)$variant['variant_id'])
-         ?>#propojeni">propojte dítě v části Moje osoby</a>. Po schválení se vraťte k tomuto termínu.</div><?php
-
-
-     endif;?><?php endif;?>
+         endif;?><?php endif;?>
                                                 <?php if (!$offer && !$variant['in_stock']):
                                                     ?><a class="btn btn-outline-primary btn-sm" href="#mam-zajem">Zeptat se na variantu</a><?php else:
                                                         ?><button class="btn btn-primary btn-sm" <?=
@@ -518,7 +525,7 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
 
                                                                                                         ($offer ? $programSaleable : $variant['in_stock'])
     ? '' : 'disabled'
-                                                        ?>><?= $offer ? ($programSaleable ? 'Přihlásit účastníka' : 'Přihlášení teď není dostupné')
+                                                        ?>><?= $offer ? ($programSaleable ? 'Přidat do košíku' : 'Přihlášení teď není dostupné')
                                                                                                         : 'Přidat do košíku'
                                                         ?></button><?php endif;
                                 ?>
@@ -560,24 +567,25 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
     'Cena a volná kapacita se před dokončením přihlášení znovu ověří. Nesoulad věku je pouze upozornění a nákup neblokuje.'
                                 : 'Před potvrzením objednávky znovu zkontrolujeme cenu a dostupnost.')
 ?></p><?php endif; ?>
-                        <section id="mam-zajem" class="card bg-body-tertiary border-0 mt-4">
+                        <?php if ($isProgram || $interestOnlyCourse || $hasMonthlyOffer || count($product['variants']) > 1 || empty($product['variants'][0]['in_stock'])): ?>
+<section id="mam-zajem" class="card bg-body-tertiary border-0 mt-4">
 <div class="card-body">
                             <h2 class="h5"><?= $hasMonthlyOffer ? 'Zajímají vás jiné možnosti členství?' :
     ($interestOnlyCourse ? 'Máte zájem o tento kurz?' : ($isProgram ? 'Nevyhovuje vám termín?' : 'Chybí vaše velikost nebo varianta?'))
-?></h2>
+                            ?></h2>
 <p class="small text-muted"><?= $hasMonthlyOffer ? 'Zanechte nám e-mail. Ozveme se k dalším možnostem členství v klubu.' :
-    ($interestOnlyCourse ? 'Zanechte nám e-mail. Klub vám sdělí, zda a kdy kurz otevře, a potvrdí cenu celého kurzu.' :
-($isProgram ? 'Zanechte nám e-mail. Ozveme se, až vypíšeme další vhodný termín.' : 'Zanechte nám e-mail. Ozveme se, až bude dostupná vhodná varianta.'))
-?></p>
+                                ($interestOnlyCourse ? 'Zanechte nám e-mail. Klub vám sdělí, zda a kdy kurz otevře, a potvrdí cenu celého kurzu.' :
+                            ($isProgram ? 'Zanechte nám e-mail. Ozveme se, až vypíšeme další vhodný termín.' : 'Zanechte nám e-mail. Ozveme se, až bude dostupná vhodná varianta.'))
+                            ?></p>
                             <form method="post" class="row g-2 align-items-end"><?=csrf_field()
-?><input type="hidden" name="action" value="interest">
+                            ?><input type="hidden" name="action" value="interest">
 <div class="<?= $interestOnlyCourse ? 'col-12' : 'col-md-6' ?>">
 <label class="form-label" for="interest-email">E-mail</label>
 <input id="interest-email" type="email" name="interest_email" class="form-control" maxlength="254" value="<?=
 
 
-    shopProductH($_POST['interest_email']
-?? '')?>" required>
+                                shopProductH($_POST['interest_email']
+                            ?? '')?>" required>
 </div><?php if (!$interestOnlyCourse): ?><div class="col-md-6">
 <label class="form-label" for="interest-variant"><?= $hasMonthlyOffer ? 'Tarif / varianta' : 'Termín / varianta' ?> <span class="text-muted">(nepovinné)</span>
 </label>
@@ -595,11 +603,11 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
 </div>
 <div class="col-12">
 <button class="btn btn-outline-primary"><?= $hasMonthlyOffer ? 'Chci informace o členství' : ($interestOnlyCourse ? 'Požádat o informace o kurzu' : 'Chci vědět o další možnosti')
-?></button>
+                            ?></button>
 </div>
 </form>
                         </div>
-</section>
+</section><?php endif; ?>
                     </div>
                 </div>
             </div>

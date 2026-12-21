@@ -87,6 +87,21 @@ function shopCatalogPageSelect(PDO $pdo, array $products, array $input, ?array $
                 : str_contains(mb_strtolower((string) $product['public_name'] . ' ' . (string) $product['public_summary'], 'UTF-8'), $needle);
         }));
     }
+    $size = trim((string)($input['velikost'] ?? ''));
+    $stock = ($input['skladem'] ?? '') === '1';
+    if ($size !== '' || $stock) {
+        $products = array_values(array_filter($products, static function (array $product) use ($size, $stock): bool {
+            foreach ($product['variants'] as $variant) {
+                if ($stock && empty($variant['in_stock'])) {
+                    continue;
+                }
+                if ($size === '' || mb_strtolower(shopCatalogSize($variant)) === mb_strtolower($size)) {
+                    return true;
+                }
+            }
+            return false;
+        }));
+    }
     $sortKeys = [];
     $sortNames = [];
     $sortIds = [];
@@ -235,7 +250,7 @@ function shopCatalogPageRead(PDO $pdo, ?int $accountId, array $input): array
 {
     // Small catalogs do not amortize a second projection. This bounded probe
     // selects an algorithm only; canonical saleability still selects products.
-    $useFullCatalog = $pdo->inTransaction();
+    $useFullCatalog = $pdo->inTransaction() || trim((string)($input['velikost'] ?? '')) !== '';
     if (!$useFullCatalog) {
         $probe = $pdo->query("SELECT id FROM shop_products WHERE catalog_status='active' AND offer_type IN ('goods','program') LIMIT 65");
         $useFullCatalog = count($probe->fetchAll(PDO::FETCH_COLUMN)) <= 64;
@@ -321,4 +336,14 @@ function shopCatalogPageRead(PDO $pdo, ?int $accountId, array $input): array
         $state['products'][] = shopCatalogPageAmounts($product);
     }
     return $state;
+}
+
+function shopCatalogSize(array $variant): string
+{
+    foreach ($variant['attributes_detail'] ?? [] as $attribute) {
+        if (preg_match('/velikost|size/iu', ($attribute['key'] ?? '').' '.($attribute['display_name'] ?? ''))) {
+            return trim((string)$attribute['formatted_value']);
+        }
+    }
+    return '';
 }
