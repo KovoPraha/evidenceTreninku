@@ -5,6 +5,8 @@ require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/shop_checkout.php';
 
+require_once __DIR__ . '/includes/lesson_payments.php';
+
 staffRequireActivePosition('finance_manager');
 if (!isset($pdo) || !$pdo instanceof PDO) {
     throw new RuntimeException('Databázové připojení není dostupné.');
@@ -26,6 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors[] = 'Formulář vypršel. Obnovte stránku.';
     } else {
         try {
+            $result = [];
             $action = (string)($_POST['action'] ?? '');
             $actor = (int)$_SESSION['trener_id'];
             $reason = (string)($_POST['reason'] ?? '');
@@ -38,6 +41,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             } elseif ($action === 'confirm_refund') {
                 $result = shopOrderAdminConfirmRefund($pdo, (int)($_POST['order_id'] ?? 0), $actor, (string)($_POST['refund_reference'] ?? ''), $reason, $confirmed);
                 $message = $result['changed'] ? 'Odeslaná vratka byla auditovaně potvrzena.' : 'Vratka už byla potvrzena.';
+            } elseif ($action === 'confirm_lesson_payment') {
+                $changed = lessonPaymentConfirm(
+                    $pdo,
+                    (int)($_POST['reservation_id'] ?? 0),
+                    $actor,
+                    (int)($_POST['amount_minor'] ?? 0),
+                    $reason,
+                    $confirmed
+                );
+                $message = $changed ? 'Úhrada lekce je zaevidovaná.' : 'Úhrada již byla zaevidovaná.';
             } elseif ($action === 'confirm_velodrome_payment') {
                 $result = publicVelodromeManualConfirm($pdo, (int)($_POST['reservation_id'] ?? 0), $actor, $reason, $confirmed);
                 $message = $result['changed'] ? 'Platba rezervace velodromu byla potvrzena.' : 'Platba rezervace už byla potvrzena.';
@@ -45,7 +58,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 throw new InvalidArgumentException('Neznámá finanční akce.');
             }
             $_SESSION['flash_payment_admin'] = $message;
-            $fragment = isset($result['order_id']) ? '#order-'.(int)$result['order_id'] : '#velodrome-'.(int)$result['id'];
+            $fragment = match ($action) {
+                'confirm_lesson_payment' => '#lekce',
+                'confirm_velodrome_payment' => '#velodrome-'.(int)$_POST['reservation_id'],
+                default => '#order-'.(int)$result['order_id'],
+            };
             header('Location: eshop_payments_admin.php' . '?'.http_build_query(['q' => $query,'strana' => max(1, (int)($_GET['strana'] ?? 1))]) . $fragment, true, 303);
             exit;
         } catch (PDOException $exception) {
@@ -62,14 +79,7 @@ unset($_SESSION['flash_payment_admin']);
 $queue = shopOrderQueue($pdo, $query, 'finance', (int)($_GET['strana'] ?? 1));
 $orders = $queue['rows'];
 $velodromePayments = publicVelodromeAdminReservations($pdo, true, $query);
-$context = individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_LESSON);
-$lessons = $pdo->prepare("SELECT r.id, il.datum, il.nazev, r.slot_cas_od, il.cena_kc, u.jmeno, u.prijmeni, u.email
-    FROM verejne_rezervace r JOIN individualni_lekce il ON il.id=r.lekce_id
-    JOIN verejni_uzivatele u ON u.id=r.uzivatel_id
-    WHERE $context AND r.stav='potvrzena' AND r.zaplaceno=0 AND il.cena_kc>0
-    AND (u.jmeno LIKE ? OR u.prijmeni LIKE ? OR u.email LIKE ? OR il.nazev LIKE ?)
-    ORDER BY il.datum, r.slot_cas_od, r.id");
-$lessons->execute(array_fill(0, 4, '%'.$query.'%'));
+$lessonPayments = lessonPaymentQueue($pdo, $query);
 ?>
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Platby a vratky</title><link
  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -100,7 +110,8 @@ $lessons->execute(array_fill(0, 4, '%'.$query.'%'));
 <form method="get" class="card card-body border-0 shadow-sm mb-3"><label class="form-label fw-semibold">Najít platbu</label><div class="input-group"><input
  class="form-control" name="q" value="<?= paymentAdminH($query) ?>" maxlength="100" placeholder="Objednávka, zákazník, e-mail nebo variabilní symbol"><button
  class="btn btn-primary">Hledat</button></div></form>
-<p class="small">Hledání podle objednávky, jména, e-mailu nebo VS. U rezervací mimo obchod hledejte jméno nebo e-mail.</p>
+<p class="small">Hledání podle objednávky, jména, e-mailu nebo VS. U rezervací hledejte jméno nebo e-mail, u lekcí také číslo rezervace.
+<a href="#lekce">Individuální lekce (<?= count($lessonPayments) ?>)</a></p>
 <?=shopQueuePager($queue, $query, 'finance')?>
 <div class="card border-0 shadow-sm"><div class="table-responsive journey-orders"><table class="table align-middle mb-0"><thead><tr><th>Objednávka</th><?php
 ?><th>Zákazník</th><th>Částka / VS</th><th>Finanční úkol</th></tr></thead><tbody>
@@ -130,6 +141,30 @@ $lessons->execute(array_fill(0, 4, '%'.$query.'%'));
 </td></tr><?php endforeach; ?>
 <?php if ($orders === []): ?><tr><td colspan="4" class="text-center text-muted py-5">V tomto výběru nejsou objednávky k úhradě ani vratky.</td></tr><?php endif; ?>
 </tbody></table></div></div>
+<section id="lekce" class="card card-body mb-3 text-break">
+    <h2 class="h5">Individuální lekce bez objednávky (<?= count($lessonPayments) ?>)</h2>
+    <?php if (!$lessonPayments): ?><p>Žádné nevyřízené lekce pro tento výběr.</p><?php else: ?>
+    <p>Potvrďte jen doloženou platbu za konkrétní lekci. Zápis neodesílá peníze ani nevytváří objednávku.</p>
+    <?php foreach ($lessonPayments as $row): $amount = publicVelodromeCzkToMinor((string)$row['cena_kc']); ?>
+    <details class="border-top py-2">
+        <summary>#<?= (int)$row['id'] ?> · <?= paymentAdminH($row['nazev'] . ' · ' . $row['datum'] . ' ' .
+            $row['slot_cas_od'] . ' · ' . $row['jmeno'] . ' ' . $row['prijmeni']) ?> · <?= paymentAdminMoney($amount, 'CZK') ?></summary>
+        <form method="post" class="mt-2">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="confirm_lesson_payment">
+            <input type="hidden" name="reservation_id" value="<?= (int)$row['id'] ?>">
+            <input type="hidden" name="amount_minor" value="<?= $amount ?>">
+            <p><?= paymentAdminH($row['email']) ?></p>
+            <label class="d-block">Způsob úhrady a reference dokladu
+                <input class="form-control" required name="reason" maxlength="800"></label>
+            <label class="d-block my-2"><input type="checkbox" name="confirm_action" value="1" required>
+                Ověřil/a jsem příjem celé částky za tuto lekci.</label>
+            <button type="submit" class="btn btn-success">Zaevidovat úhradu lekce</button>
+        </form>
+    </details>
+    <?php endforeach; ?>
+<?php endif; ?>
+</section>
 <div class="card border-0 shadow-sm mt-4"><div class="card-header bg-white fw-semibold">Placené rezervace velodromu mimo objednávku</div><div class="table-responsive"><?php
 ?><table class="table align-middle mb-0"><thead><tr><th>Rezervace</th><th>Účastník</th><th>Částka</th><th>Finanční úkol</th></tr></thead><tbody>
 <?php foreach ($velodromePayments as $r):?><tr id="velodrome-<?=(int)$r['id']?>"><td><?=paymentAdminH($r['datum'].' '.substr((string)$r['cas_od'], 0,
@@ -139,9 +174,4 @@ $lessons->execute(array_fill(0, 4, '%'.$query.'%'));
  maxlength="1000" required placeholder="Jak byla platba ověřena a její reference"><label class="small d-block"><input type="checkbox" name="confirm_action"
  value="1" required> Ověřil/a jsem platbu v bance</label><button class="btn btn-success btn-sm mt-1">Potvrdit platbu</button></form></td></tr><?php endforeach;?><?php
 if ($velodromePayments === []):?><tr><td colspan="4" class="text-center text-muted py-4">Žádná samostatná platba velodromu nečeká.</td></tr><?php endif;?></tbody></table></div></div>
-<section class="card card-body mt-3"><h2 class="h5">Potvrzené individuální lekce bez evidované úhrady</h2>
-<p>Ke kontrole s trenérem. Tento seznam nevystavuje předpis ani nepotvrzuje příjem peněz.</p>
-<?php foreach ($lessons->fetchAll(PDO::FETCH_ASSOC) as $lesson): ?>
-<div class="border-top py-2 text-break"><?= paymentAdminH($lesson['datum'].' '.substr((string)$lesson['slot_cas_od'], 0,
-    5).' · '.$lesson['nazev'].' · '.$lesson['jmeno'].' '.$lesson['prijmeni'].' · '.$lesson['email']) ?> · <?=number_format((float)$lesson['cena_kc'], 2, ',', ' ')?> Kč</div>
-<?php endforeach; ?></section></main></body></html>
+</main></body></html>

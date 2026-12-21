@@ -416,6 +416,9 @@ function trainingWebNext(array $rows, bool $family, int $child = 0, bool $allowM
     $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Prague'));
     echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong>'
         . ($board ? '<a href="oznameni.php">Nástěnka</a>' : '') . '</div>';
+    if (!$rows) {
+        echo '<p class="mb-1">Ve vybraném období nejsou další tréninky k potvrzení.</p>';
+    }
     $first = '';
     $changes = [];
     foreach ($rows as $i => $row) {
