@@ -1,6 +1,6 @@
 # KIS-UX-02
 
-21. 12. 2026 · Marek a vývoj KIS · NASAZENO / NÁVRAT FILTRŮ A LIDSKÁ PŘEJÍMKA OTEVŘENÉ · codex/kis-ux-overeni-20261221 v evidencePavel-ux-20261221. Navazuje na [#663](RESULTS.md), [#660](../../UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) a sdílenou realizaci [#667](https://github.com/KovoPraha/evidenceTreninku/pull/667). Vlastník schválil realizaci, testování, zápis výsledků a koordinaci. Společné vydání s KIS-CESTY-02 a následné kontroly jsou v závěru.
+21. 12. 2026 · Marek a vývoj KIS · NASAZENO / NÁVRAT FILTRŮ OVĚŘEN / LIDSKÁ PŘEJÍMKA OTEVŘENA · codex/kis-ux-overeni-20261221 v evidencePavel-ux-20261221. Navazuje na [#663](RESULTS.md), [#660](../../UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) a sdílenou realizaci [#667](https://github.com/KovoPraha/evidenceTreninku/pull/667). Vlastník schválil realizaci, testování, zápis výsledků a koordinaci. Společné vydání s KIS-CESTY-02 a následné kontroly jsou v závěru.
 
 V pořadí ověřit úplnost finančních úkolů, nákup kroužků a zboží, rezervace sportovišť, odpovědi rodiče a závodníka, provozní obsluhu a měření. Zachovat oprávnění a předchozí měsíční plány. Podmínkou je izolovaná databáze, místní prohlížeč a následně samostatná lidská přejímka podle scénářů obou auditů.
 
@@ -82,7 +82,7 @@ Po přesměrování PR na main doplněna kontrola vyhledání přes #1, odmítnu
 
 ## Vydání PR #669
 
-Doklad na GitHubu · [návrh PR #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) do main. Před předáním převzaty změny přehledů z #668. Jde o evidenci k již provedenému vydání, samostatné sloučení dokladu je otevřené.
+Doklad vydání #669 · [PR #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) do main převzal přehledy z #668. Sloučeno jako 306abf20 před opravou návratu filtrů.
 
 21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-669-vydani-20261221, evidencePavel-ux-20261221. Vlastník výslovně schválil sloučení #669 do main, produkční nasazení, následnou kontrolu a předání. Vydání zahrnuje #667 a #670. Závisí na zelených kontrolách přesné revize a chráněném postupu včetně zálohy. Bez importů, změn přepínačů, živých nákupů či schválení lidské přejímky. Prověřit veřejné průchody i ochranu neveřejných stránek, dostupné přihlášené průchody oddělit od simulací. Při chybě zastavit, vyhodnotit fázi vydání a rozsah dopadu. Aktuální stav patří do [CURRENT](../../CURRENT_STATE.md).
 
@@ -119,18 +119,18 @@ Opakování přihlášených scénářů po nasazení ve 13.14 SEČ · PASS v iz
 
 V posledním průchodu kroužky bylo načtení nabídky po událost load přibližně 5,4 a 6,6 s, z toho čekání na první bajt odpovědi 1,4 a 1,7 s. Jde o dvě orientační pozorování s blokovanými externími zdroji. Rychlost podle skutečných návštěv a čas do dokončení úkolu ještě ověřit.
 
-Otevřeno KIS-UX-03. Při změnách filtru zachovat den, věk a hledaný text jen ve fragmentu URL, po resetu je odstranit. Ověřit více změn, návrat a reset v Chromium. Vlastníkem je vývoj KIS pro Marka. Důkaz o vydání #669 se předává samostatně, bez dalšího zásahu do produkce. Přihlášená produkční přejímka, skutečné transakce, odeslání zpráv, fyzické telefony a časování s lidmi zůstávají NOT RUN.
+Z nálezu při vydání #669 vzniklo KIS-UX-03. Při změnách filtru zachovat den, věk a hledaný text jen ve fragmentu URL, po resetu je odstranit. Ověřit více změn, návrat a reset v Chromium. Vlastníkem je vývoj KIS pro Marka. Důkaz o vydání #669 se předává samostatně, bez dalšího zásahu do produkce. Přihlášená produkční přejímka, skutečné transakce, odeslání zpráv, fyzické telefony a časování s lidmi zůstávají NOT RUN.
 
 ## KIS-UX-03
 
-21. 12. 2026 · Marek a vývoj KIS · OPRAVENO V SAMOSTATNÉ VĚTVI · [návrh PR #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · codex/kis-ux-669-filtry-20261221 v evidencePavel-ux-20261221. Navazuje na [doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a souhlas s realizací uživatelských cest. Rozsah je oprava přenosu filtrů do již existujících odkazů na přihlášku, prohlížečový test a dokumentace. Bez sloučení a nového vydání. Zachovat přesný výběr původních odkazů před prvním nastavením fragmentu. Není třeba měnit serverovou logiku, ukládat údaje do účtu ani rozšiřovat výběr o libovolné adresy. Ověřit neúspěch před opravou a úspěch po ní pro opakovanou změnu, návrat, správné ID varianty a reset.
+21. 12. 2026 · Marek a vývoj KIS · NASAZENO · [PR #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · codex/kis-ux-669-filtry-20261221 v evidencePavel-ux-20261221. Navazuje na [doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a souhlas s realizací uživatelských cest. Rozsah je oprava přenosu filtrů do již existujících odkazů na přihlášku, prohlížečový test a dokumentace. Původní návrh nezahrnoval vydání. Pozdější souhlas a výsledky jsou níže. Zachovat přesný výběr původních odkazů před prvním nastavením fragmentu. Není třeba měnit serverovou logiku, ukládat údaje do účtu ani rozšiřovat výběr o libovolné adresy. Ověřit neúspěch před opravou a úspěch po ní pro opakovanou změnu, návrat, správné ID varianty a reset.
 
 ### Kontrola opravy
 
 - FAIL před opravou na verzi e5dae9fc. Při dalším výběru dne se po návratu očekávala hodnota 1, prohlížeč dostal prázdnou hodnotu. Na produkci se z jedné skupiny stalo 26.
 - PASS po opravě na obou šířkách 390 a 1 366 px. [Test pro Chromium](../../../tests/Support/ClubFiltersBrowser.cjs) spustit příkazem `node tests/Support/ClubFiltersBrowser.cjs` s dostupným Playwrightem. Lze použít PLAYWRIGHT_MODULE a KIS_UX_CHROMIUM pro cestu k modulu a prohlížeči. Test načítá oba skutečné skripty včetně přihlášky, stránky a odkazy dodává z paměti. Ověří změny dne, věku a názvu včetně diakritiky a znaku &, obě varianty, návrat a reset.
 - PASS i na skutečné veřejné nabídce v prohlížeči s lokálně nahrazeným skriptem. Na obou šířkách po návratu zůstala jedna vybraná skupina se správným dnem i názvem, reset opět ukázal všech 26. Změna proběhla pouze v paměti testovacího prohlížeče.
-- PASS PHP syntaxe a ShopStorefrontWiringTest, 4 testy a 49 ověření. Doklad vydání je v samostatném [návrhu #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) do main. Oprava navazuje na tuto větev, aby bylo možné přijmout dokumentaci nezávisle. Další krok je revize opravy, samostatné rozhodnutí o jejím vydání a poté zopakování návratu bez místní náhrady skriptu.
+- PASS PHP syntaxe a ShopStorefrontWiringTest, 4 testy a 49 ověření. Oprava původně navazovala na doklad #671. Po jeho sloučení ověřena proti main.
 
 ### Vydání PR #672
 
@@ -141,3 +141,32 @@ Vlastník schválil přijetí dokladu #671 a opravy #672 v tomto pořadí. Podkl
 [Doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) sloučen jako 306abf20. GitHub pro tento cíl odmítl spojovací commit, použit squash. Po přesměrování #672 na main sjednoceno šest dokumentů po ověření shody stromu 306abf20 s aa406470. Nová revize b8df1718 je obsahově totožná s 4998ef57. Čeká na CI. [Výchozí stav](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50802727169) na serveru e5dae9fc, 14 účetních kontrol a sklad PASS. [Pravidla databáze](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50802904960) PASS 16/16. Před změnou návrat z jedné skupiny na všech 26 potvrzen v obou šířkách.
 
 [#672](https://github.com/KovoPraha/evidenceTreninku/pull/672) po změně cíle [PASS 12/12](https://github.com/KovoPraha/evidenceTreninku/pull/672/checks), sloučeno do main jako aaba0d12. Strom shodný s b8df1718. Proti produkční revizi e5dae9fc se mimo dokumentaci mění jen skript na stránce kroužků a přibývá samostatný test. Bez změny migrací. Před nasazením ověřit [testy main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50805183384) a ostatní kontroly.
+
+Main aaba0d12 PASS pro [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50805183384) včetně MariaDB 10.3 i 11.4, [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50805183283), [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50805182173) a [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50805183144). Znovu ověřena shoda main a absence jiného vydání. Zahájeno [vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50806893943) bez importu a schválení UAT. Další krok je ověření aktivace na serveru.
+
+[Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50806893943) PASS včetně ověření zálohy, shody variabilních symbolů, indexu, přístupu Správce systému před i po aktivaci, ochrany klíče a HTTP kontroly. Import přeskočen. [Server](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50808103270) potvrdil aaba0d12, 14 účetních kontrol a sklad PASS bez schválení UAT. Živý návrat, změna varianty i reset PASS při 390 i 1 366 px. Zbývá uzavřít širší ověření.
+
+[Databázová pravidla](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50808250158) po vydání PASS 16/16. Vedle opraveného návratu filtrů úspěšně prošlo všech 12 veřejných scénářů a 19 přesměrování na přihlášení. Na místním demu opakovaně PASS pro zákazníka, rodiče, závodníka, trenéra a hospodáře. Koordinace vydání ukončena. Lidská přejímka otevřená, došetřit kolísání doby načtení obrázků.
+
+### KIS-UX-03 · Výsledky po aktivaci
+
+Produkce kis.kovopraha.cz vrátila revizi `aaba0d12fed579455d1a2c94c327c712651e1f58`, běh 50806893943 s časem sestavení vydání 14.09.18 SEČ. Aktivace dokončena ve 14.10.16 SEČ. Skript v živé stránce kroužků, soubory journey-steps.js, journey-catalog.js a journeys.css odpovídají obsahu této revize po sjednocení konců řádků. V prohlížeči nebyl skript nahrazen. Povolené byly jen požadavky GET na stejnou doménu. Služby mimo KIS nebyly součástí ověření.
+
+**Opakovatelný průchod v Chromium** při šířkách 390 a 1 366 px. Z otevřené skupiny převzít den a nejnižší nabízený věk. Zadat neexistující text, pak jej změnit na název skupiny. Otevřít druhou variantu, ověřit identifikátory a zvolit „Změnit skupinu“. Po návratu vymazat filtry, otevřít první variantu a vrátit se znovu.
+
+| Stav | 390 px | 1 366 px |
+| --- | --- | --- |
+| Před vydáním po návratu | FAIL, 26 místo 1 | FAIL, 26 místo 1 |
+| Po vydání se zvolenými filtry | PASS, 1 z 26 | PASS, 1 z 26 |
+| Po resetu a návratu přes jinou variantu | PASS, všech 26 | PASS, všech 26 |
+
+V obou průchodech se zachoval správný produkt a odlišné ID obou variant. Den, věk a hledaný text se přenesly ve fragmentu odkazu. Dotaz přihlášky obsahoval jen identifikátory, cílový seznam neměl parametry dotazu. Po resetu zůstala pole prázdná. Bez vodorovného přesahu, JS výjimek a chyb 4xx nebo 5xx.
+
+**Další ověření po vydání**
+
+- PASS 12/12 ve veřejné části. Na obou šířkách úvod, nabídka a tři kroky přihlášky včetně neúplných údajů, zachování adresy a návratu na zvolený termín, e-shop s přepočtem dvou knih na 900 Kč a odmítnutím nuly, kalendáře posilovny i velodromu a sdílené jízdy.
+- PASS 19/19 bez přihlášení. Stejná sada šesti zákaznických a třinácti obslužných stránek jako u #669 vedla k přihlášení. Celá širší kontrola měla 41 načtení stránek bez zachycené chyby.
+- PASS [KisJourneys](../../../tests/Support/KisJourneys.cjs) na izolované kopii aplikace odpovídající aaba0d12. Host, zákazník a košík, sportoviště a objednávka, rodič a závodník včetně prázdného měsíce, detail trenéra a kontroly plateb hospodáře. Dočasné servery zastaveny.
+- NOT RUN skutečné nákupy, platby, oznámení, produkční přihlášení uživatelů, fyzické telefony a lidské časování. Pro tyto průchody platí [scénáře přejímky](#lidská-přejímka--not-run).
+
+**Rychlost nabídky** zůstává podnětem k samostatnému měření. Před vydáním jeden pokus na desktopu překročil limit 18 s. Opakování dokončilo zpracování dokumentu za 4,8 s a načtení stránky za 34,0 s. Mezi posledními dobíhaly obrázky. Po vydání trvalo úvodní načtení v cíleném testu 5,3 a 10,2 s, v širší kontrole 4,5 a 6,7 s v pořadí mobilní a desktopové šířky. Jde o jednotlivé průchody bez mezipaměti. Z rozdílu nelze usuzovat na zrychlení vlivem opravy. Při dalším měření oddělit čekání na odpověď serveru, čas do použitelného filtru a stažení obrázků.
