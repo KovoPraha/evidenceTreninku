@@ -1,7 +1,7 @@
 # Deník událostí projektu
 ## 21. 12. 2026 · KIS-CESTY-02
 
-[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Implementováno v PR. Kontroly a stav sloučení u PR, vydání se ověřuje samostatně. Vlastník schválil realizaci auditu, testy a produkční vydání.
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Následná kontrola](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50764265521) odhalila odlišný čas v testu členství. Před vydáním ověřit opravený test na obou MariaDB. Vydání samostatným chráněným postupem. Vlastník schválil realizaci auditu, testy a produkční vydání.
 
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 

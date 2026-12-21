@@ -152,3 +152,9 @@ PASS izolovaný JavaScript součtu se simulovanými vstupy. Dvakrát 450 Kč s o
 ### Převzetí a provoz
 
 Výsledky posledního běhu a stav sloučení sleduje [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667). Po úspěchu všech kontrol ověřit přesný main a použít [Nasadit produkci](https://github.com/KovoPraha/evidenceTreninku/actions/workflows/deploy-production.yml) s potvrzením NASADIT, bez importu a bez schválení UAT. Zkontrolovat výsledek workflow, veřejné cíle a verzi. Samotné sloučení nenasazuje. Při chybě zastavit vydání, postupovat podle produkčního postupu a zaznamenat výsledek do CURRENT.  NOT RUN živá objednávka, platba, zprávy, fyzické přístroje, časované úkoly jedenácti pracovních pozic a lidská přejímka.
+
+### KIS-CESTY-02 · Kontrola po sloučení
+
+[PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) sloučen 21. 12. 2026 jako `d2b0a44c`. [Kontroly větve](https://github.com/KovoPraha/evidenceTreninku/pull/667/checks) PASS 16/16 včetně obou verzí MariaDB a Chrome. [PHPUnit](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50761587337/job/156642046603) PASS 2 714 testů a 65 053 ověření. Dokumentace 7 267 odkazů, 0 chyb. Ověřen shodný obsah všech 67 souborů po sloučení.
+
+[Kontrola na main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50764265521/job/156650977969) FAIL na samostatném porovnání členství v rodinném přehledu. Dva izolované procesy dosud přebíraly různé časy zahájení požadavku. Větev `codex/kis-cesty-mereni-20261221` předává oběma stejný čas pro každou velikost rodiny, stejně jako v testu schématu. Nepřeskakuje žádný dotaz ani kontrolu parametrů, HTML či počtů řádků. Beze změny aplikace a živých dat. Přejímkou je průchod FamilyMembershipPageProfile pro běžný průchod, historii i POST na MariaDB 10.3 a 11.4. Nasazení vyžaduje chráněné workflow na výsledném main, bez přepínačů UAT a importu.
