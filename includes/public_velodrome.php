@@ -253,7 +253,8 @@ function publicVelodromeAdminCancelReservation(PDO$pdo, int$reservationId, int$a
     try {
         if (function_exists('publicVelodromeShopReservationIsOrderLinked') && publicVelodromeShopReservationIsOrderLinked($pdo, $reservationId)) {
             throw new PublicVelodromeException('Rezervace je součástí objednávky; storno proveďte přes objednávku.');
-        }$sql = "SELECT r.*,s.kod FROM verejne_rezervace r JOIN individualni_lekce il ON il.id=r.lekce_id JOIN sportovist s ON s.id=il.sportoviste_id WHERE r.id=?";
+        }$sql = "SELECT r.*,s.kod FROM verejne_rezervace r JOIN individualni_lekce il ON il.id=r.lekce_id JOIN sportovist s ON s.id=il.sportoviste_id WHERE r.id=?"
+            . ' AND ' . individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_VELODROME);
         if ((string)$pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
             $sql .= ' FOR UPDATE';
         }$st = $pdo->prepare($sql);
@@ -414,7 +415,8 @@ function publicVelodromeManualConfirm(
         }
         $sql = 'SELECT r.*,il.cena_kc,s.kod FROM verejne_rezervace r '
             . 'JOIN individualni_lekce il ON il.id=r.lekce_id '
-            . 'JOIN sportovist s ON s.id=il.sportoviste_id WHERE r.id=?';
+            . 'JOIN sportovist s ON s.id=il.sportoviste_id WHERE r.id=?'
+            . ' AND ' . individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_VELODROME);
         if ((string)$pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
             $sql .= ' FOR UPDATE';
         }
@@ -584,7 +586,8 @@ function publicVelodromeCancel(PDO $pdo, int $reservationId, int $accountId, str
         }
         $sql = 'SELECT r.* FROM verejne_rezervace r JOIN individualni_lekce il ON il.id=r.lekce_id '
             . "JOIN sportovist s ON s.id=il.sportoviste_id WHERE r.id=? AND s.kod='velodrom' "
-            . 'AND r.sportovec_id IS NOT NULL';
+            . 'AND r.sportovec_id IS NOT NULL'
+            . ' AND ' . individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_VELODROME);
         if ((string)$pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
             $sql .= ' FOR UPDATE';
         }

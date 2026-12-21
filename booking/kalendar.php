@@ -45,11 +45,20 @@ $sportovist = $pdo->query(
     "SELECT * FROM sportovist WHERE je_verejne=1 AND aktivni=1 ORDER BY poradi"
 )->fetchAll(PDO::FETCH_ASSOC);
 
+function calendarVenueMatches(array $venue, string $choice): bool
+{
+    $code = mb_strtolower((string)$venue['kod']);
+    $name = mb_strtolower((string)$venue['nazev']);
+    return str_starts_with($code, $choice)
+        || ($choice === 'posilovna' && (preg_match('/^gym(?:_|-|$)/', $code) || str_contains($name, 'posilovna')))
+        || ($choice === 'velodrom' && str_contains($name, 'velodrom'));
+}
+
 $filterSport = (int)($_GET['sportoviste_id'] ?? 0);
 $venueChoice = (string)($_GET['misto'] ?? '');
 if (in_array($venueChoice, ['posilovna','velodrom'], true)) {
     foreach ($sportovist as $venue) {
-        if (str_starts_with((string)$venue['kod'], $venueChoice)) {
+        if (calendarVenueMatches($venue, $venueChoice)) {
             $filterSport = (int)$venue['id'];
             break;
         }
@@ -420,7 +429,7 @@ publicShellNav('lessons');
 <?php
 $choices = [];
 foreach ($sportovist as $place) {
-    if (in_array($venueChoice, ['velodrom','posilovna'], true) && !str_starts_with($place['kod'], $venueChoice)) {
+    if (in_array($venueChoice, ['velodrom','posilovna'], true) && !calendarVenueMatches($place, $venueChoice)) {
         continue;
     }
     $choices[(int)$place['id']] = $place['nazev'] . ' · lekce s trenérem';
@@ -430,6 +439,9 @@ if ($venueChoice !== 'posilovna') {
 }
 ?>
 <?php if ($availabilityError): ?><div class="alert alert-warning">Část nabídky se nepodařilo ověřit. <a href="kalendar.php">Zkusit znovu</a></div><?php endif; ?>
+<?php if (!$choices): ?>
+<p>Pro toto sportoviště teď nejsou vypsané lekce. <a href="?misto=vse#terminy">Všechna sportoviště</a></p>
+<?php endif; ?>
 <div class="row g-2">
 <?php foreach ($choices as $key => $title): $offer = $nearest[$key] ?? null; ?>
 <div class="col-md-6"><div class="card card-body h-100"><strong><?= h($title) ?></strong>

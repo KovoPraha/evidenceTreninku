@@ -69,6 +69,18 @@ async function run() {
     assert.match(await body(), /Sportovec A/);
     assert.match(await body(), /Sportovec B/);
     console.log('PASS guest, family, cart');
+    await go('booking/kalendar.php?misto=posilovna');
+    assert.match(await p.locator('#terminy').innerText(), /Posilovna · lekce s trenérem/);
+    await go('booking/moje_rezervace.php');
+    assert.match(await body(), /Posilovna/);
+    assert.equal(await p.locator('article').count(), 2);
+    assert.match(await body(), /Splatnost/);
+    const order = await p.locator('article a[href*="objednavka.php?code="]').getAttribute('href');
+    await go('booking/' + order);
+    assert.match(await body(), /250/);
+    await go('booking/velodrom.php');
+    assert.match(await body(), /Sdílená hodina/);
+    console.log('PASS gym, track, order');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
