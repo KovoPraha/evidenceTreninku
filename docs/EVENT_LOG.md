@@ -18,6 +18,8 @@ Zahájen a dokončen [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) podl
 
 ## 21. 12. 2026 · KIS-KNIHOVNA-09
 
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Mobil hlásil nedostupný nástroj pro obrázky. Po ručním obnovení katalogu ve správě pluginů ChatGPT ověřeno 6 nástrojů včetně create_illustrated_draft na kartě aplikace i v Codexu. Beze změny přístupů a bez zápisu článku.
+
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Vlastník zadal implementaci a po testech nasazení v obou systémech. Doplněna kontrola úplnosti, privátní zpracování v KIS a samostatný nástroj. Lokální přenos i opakování po výpadku PASS. [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) sloučen, dokončena obě vydání. [Provozní stav](CURRENT_STATE.md). Mobilní ověření otevřené.
 
 ## 20. 12. 2026 · KIS-KNIHOVNA-09

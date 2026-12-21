@@ -12,7 +12,7 @@ Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE
 ## Nejbližší přejímky
 
 - [Správa a pozice](KIS_ADMIN_UX_2026-12-13.md) · projít oprávnění a návraty se skutečnými rolemi. [Widgety](TESTER_KIS_WIDGETY_2026-12-12.md) projít na fyzických telefonech.
-- [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Přímé uložení s obrázky. Lokální přenos PASS, dostupnost příkazu a souborů z mobilního vlákna ověřit s vlastníkem.
+- [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Katalog ChatGPT obnoven z 5 na 6 nástrojů. Příkaz pro obrázky ověřen na webu a v Codexu. Přenos z telefonu otevřený.
 - [Nástěnka](TESTER_KIS_NASTENKA_2026-12-16.md) · projít web, iOS a Android. [Více subjektů](KIS_MULTI_SUBJECT_2026-12-15.md) · ruční mapa a přejímka.
 - [Správce systému](KIS_SPRAVCE_SYSTEMU_2026-12-10.md) · čtení v oprávněné produkční relaci, zkoušky zápisu v izolaci.
 - [Ruční osoba](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md) a [účty](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md) · ověřit individuálně, bez opakování zápisů. Doručení a první přihlášení evidovat zvlášť.
