@@ -82,6 +82,8 @@ Po přesměrování PR na main doplněna kontrola vyhledání přes #1, odmítnu
 
 ## Vydání PR #669
 
+Doklad na GitHubu · [návrh PR #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) do main. Před předáním převzaty změny přehledů z #668. Jde o evidenci k již provedenému vydání, samostatné sloučení dokladu je otevřené.
+
 21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-669-vydani-20261221, evidencePavel-ux-20261221. Vlastník výslovně schválil sloučení #669 do main, produkční nasazení, následnou kontrolu a předání. Vydání zahrnuje #667 a #670. Závisí na zelených kontrolách přesné revize a chráněném postupu včetně zálohy. Bez importů, změn přepínačů, živých nákupů či schválení lidské přejímky. Prověřit veřejné průchody i ochranu neveřejných stránek, dostupné přihlášené průchody oddělit od simulací. Při chybě zastavit, vyhodnotit fázi vydání a rozsah dopadu. Aktuální stav patří do [CURRENT](../../CURRENT_STATE.md).
 
 Vlastník schválil vydání #669. Po 18/18 kontrolách d9e619d5 nad f8161d19 zvoleno jediné vydání včetně #667 a #670, bez souběžného nasazení nebo změny nastavení. Další krok je sloučení a ověření main.

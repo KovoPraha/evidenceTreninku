@@ -132,3 +132,29 @@ Výchozích 41 PR vyřízeno. #659 a #653 sloučena samostatně, dalších 39 a 
 - PASS [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 19/19 kontrol, [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50697037631) včetně 2 708 testů a 64 749 ověření. Strom `600c5a92` totožný s main `c899f8e63506bed7b249cd8538e55ace32491669`. Po převzetí #653 znovu PASS oba [rodinné průchody](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026).
 - PASS [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a kontrola na kis.kovopraha.cz. Úvod 200, bez relace Moje programy a sportovní přehled 302 na přihlášení, měsíční plán 303 na přihlášení, oznámení 302 na login. Nový skript hlavičky z původního 404 na 200, SHA-256 shodné s verzí v repozitáři.
 - NOT RUN skutečné rodinné účty, fyzické zařízení a doručení oznámení. Stav vydání eviduje [CURRENT](../../CURRENT_STATE.md), samostatnou kontrolu kategorií řeší [měsíční plán](../kis-rozpis-20261220/RESULTS.md).
+
+## DOC-LOCAL-03
+
+21. 12. 2026 · MÍSTNÍ ÚKLID HOTOV · Marek a vývoj KIS · `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221`, výchozí main `1f48e76e`.
+
+Po DOC-BRANCH-CLOSE-02 vlastník povolil odstranit místní dokončené kopie a větve, pokud je lze obnovit z main nebo z archivu. Zachovat práci ostatních vláken, hlavní adresář, místní main, změny sledovaných souborů a nejasné případy. Ověřit aktivitu, inventuru včetně ignorovaných souborů, shodu revizí, čitelnost zálohy nezávisle na zdrojovém repozitáři a výsledný stav adresářů i Git. Bez vzdáleného mazání a bez zásahu do produkce.
+
+### Kontroly před odstraněním
+
+Výchozí inventura zahrnula 262 kopií včetně hlavního adresáře a 624 místních větví včetně této dokumentační větve. Při souběhu se počty mění. Rozhoduje cesta, přiřazení větve, revize a stav souborů při zásahu. Nové větve nejsou kandidátem. Vlákna knihovny a UX mají vlastní pracovní plochy. Při souběhu platí ochrana i pro původní adresář v XAMPP.
+
+- PASS samostatný Git bundle všech výchozích větví, porovnání názvů a identifikátorů, kontrolní klon bez sdílených objektů a `git fsck --strict --full`. V archivu jsou i výchozí revize všech registrovaných kopií.
+- U starých větví zohledněno převzetí funkcí ve #102, #167, #191, #206, #207, #314 a [dřívější inventura](../worktree-reconciliation-20261121/RESULTS.md). Historické varianty návratu a nepoužité prototypy ponechat obnovitelné. Archiv není schválením jejich nasazení.
+- Místní výstupy a ignorované soubory přesunuty v rámci stejného svazku mimo Git. U odkazů zachovat informaci o cíli bez rekurzivního zásahu do cílových adresářů. Odstranění přes `git worktree remove` bez vynucení. Při změně stavu, zámku či chybě kopii znovu ověřit.
+
+### Doklad místního úklidu
+
+- PASS odstraněno 256 z 262 pracovních kopií. Žádná z odstraněných cest nezůstala na disku ani v registru Git. Kontrola `git worktree prune -n -v` bez nálezu. Ze šesti zachovaných kopií jedna patří hlavnímu adresáři, jedna tomuto dokladu, dvě UX a knihovně a dvě historickým úpravám UIUX-SEC-01 a #610. Obě historické sady odpovídají zálohám soubor po souboru včetně binárního rozdílu.
+- PASS odstraněno 618 z 624 původních místních větví. Při kontrole zůstalo osm včetně dvou nových větví UX. Uvolněný místní main posunut pouze vpřed na `1f48e76e`. Hlavní pracovní adresář zůstal na své původní větvi. Vzdálené větve nebyly odstraňovány.
+- PASS výstupy a konfigurace z 209 odstraněných kopií zachovány mimo repozitář. U 142 adresářových odkazů uloženo mapování a odpojeny pouze odkazy. Dříve sdílené zdroje odstraňovány až po odpojení závislých kopií. Lokální archiv obsahuje tabulky `kopie.csv`, `vetve.csv`, návod `OBNOVA.md` a úplný Git bundle.
+- Dočasné zamčení konfigurace při změně větví a překryv adresářů s ignorovanými soubory vedly k opakování části kontrol. Před opakováním znovu ověřen stav. U kopie z 5. 11. zůstal příznak `initializing` z doby před následnými commity. Odemčena po ověření čistého stavu, celé historie místního reflogu v archivu a revize v main. Všechny opakované pokusy PASS.
+- PASS `php tools/check-current-docs.php` (7 269 odkazů, 0 chyb), CurrentDocumentationContractTest (2 testy, 14 kontrol) a `git diff --check`. Produkční nasazení a lidská přejímka se na tuto místní operaci nevztahují. Dokumentační větev se předává odděleně od rozpracovaných změn ostatních vláken.
+
+### Předání [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668)
+
+Počty výše zachycují stav před předáním. Původní revize `ce539178` prošla 12/12 kontrolami. Po změně main je potřeba opakovat CI nad společnou verzí. Vlastník povolil sloučení po úspěšných kontrolách a následné odstranění pouze `ep-clean-1221` a vlastní větve `codex/kis-lokalni-uklid-20261221` včetně jejího vzdáleného protějšku. Před odstraněním ověřit shodu souborů v main, stav pracovní kopie a přesnou revizi větve. Dokladem sloučení a kontrol je [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Bez nasazení nebo zásahů do ostatních pracovních kopií.
