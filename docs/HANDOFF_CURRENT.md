@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · místní Chrome a Node PASS, společné CI otevřené.
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 42 převzatých či odložených PR uzavřeno. Zbývá lidská přejímka rodinného kalendáře, kroužků a oznámení na skutečném zařízení. [Vydání](CURRENT_STATE.md).
 Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE](CURRENT_STATE.md).
 - [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · OVĚŘENÍ OTEVŘENO · [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Opravit spuštění bez parametrů PHP, po čtecí zkoušce doplnit tři zaměření a ověřit obě skupiny.
 

@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main po 19/19 kontrolách. Uzavřeno 39 z původní sady a tři souběžné PR. #653 a #659 byly vydány samostatně. [Produkční stav](CURRENT_STATE.md).
+
 ## 21. 12. 2026 · UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Na pokyn vlastníka proveden audit pěti rolí a obsluhy. [Výsledky a pořadí návrhů](verification/ux-cesty-20261221/RESULTS.md), [matice 11 pozic](verification/ux-cesty-20261221/POZICE.md). Jen dokumentace.

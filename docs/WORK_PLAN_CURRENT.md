@@ -10,7 +10,7 @@
 
 ## DOC-BRANCH-CLOSE-02
 
-Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Kontroly nad společným main, archivace po převzetí. [Stav vydání](CURRENT_STATE.md).
+Marek a vývoj KIS · `codex/kis-uzavreni-20261221`, `ep-clean-1221`. [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · HOTOVO · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main, 42 PR uzavřeno. Přijetí funkcí zůstává u KIS-VAZBY-01 a UIUX-SEC-01. [Stav vydání](CURRENT_STATE.md).
 KIS-ACT-KOLIZE · #581 pokrývá #590, zachována [diagnostika](IMPORTOVANE_UCTY_AKTIVACE_2026-11-12.md). Skutečné případy jen individuálně.
 
 ## KIS-VAZBY-01 — produktový průzkum napříč moduly

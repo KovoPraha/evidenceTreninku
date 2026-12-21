@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
+
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Historické revize zůstávají dohledatelné přes původní PR. U souběžných změn rozhoduje shoda obsahu a důkazy v [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661). Tím se zachovají i podklady odložených změn bez vracení dřívější konfigurace.
+
 ## 21. 12. 2026 · UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Vývoj doporučuje nejprve ověřit úplnost finančních úkolů a cestu platby za lekci. [Důvody a meze](verification/ux-cesty-20261221/RESULTS.md). Samotný počet funkcí ani odezva serveru nevystihují náročnost obsluhy. Návrhy jsou KONCEPT, bez schválení realizace.

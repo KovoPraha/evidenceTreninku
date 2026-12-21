@@ -53,9 +53,9 @@ Navržené pořadí: 1. produktově určit, zda P15 má nyní pokračovat; 2. vy
 
 ## DOC-BRANCH-CLOSE-02
 
-21. 12. 2026 · ROZPRACOVÁNO · Marek / vývoj KIS. Větev `codex/kis-uzavreni-20261221`, worktree `ep-clean-1221`, základ `72edb146`.
+21. 12. 2026 · HOTOVO v rozsahu inventury a integrace · Marek / vývoj KIS. Větev `codex/kis-uzavreni-20261221`, worktree `ep-clean-1221`, základ `72edb146`.
 Vlastník žádá koordinované dokončení, vydání smysluplných změn a archivaci. Porovnat všech 41 otevřených PR, lokální kopie i chráněná vydání. Převzít doklady bez návratu starého stavu, funkční změny ověřit v CI před vydáním. Závislost na pořadí #659 a #653. Bez mazání větví, přepínání integrací, importů či změn účtů.
-Přijetí vyžaduje dohledatelný výsledek pro každý PR, zachování WIP, zelené kontroly a samostatné doložení nasazení a zbývající přejímky. Nyní porovnání s main.
+Přijetí vyžaduje dohledatelný výsledek pro každý PR, zachování WIP, zelené kontroly a samostatné doložení nasazení a zbývající přejímky.
 
 ### Rozdělení práce
 
@@ -124,3 +124,11 @@ K původním 41 PR přibyly [#660](https://github.com/KovoPraha/evidenceTreninku
 Následná kontrola dočasné kopie f2626b86 potvrdila chybějících 1 564 / 1 564 souborů, bez nových či připravených souborů. Obnova chybějících souborů z vlastního indexu bez přepisování, čistý stav PASS. Dvě historické sady místních změn (UIUX-SEC-01 a navazující záměr u #610) mají soukromé archivy včetně binárního rozdílu, úplných změněných souborů a identifikace revize. Porovnání každé uložené položky s originálem PASS. [Opakované kontroly rodinných účtů](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026) PASS. Doplňující revize auditů #660 beb8ecd5 a #663 91ae5931 a doklad #662 dfde0d5b převzaty do řezu.
 
 Po kontrole 13/13 a merge #653 převzat 0bb3c89c. Shoda jeho stromu s 83588314 PASS. Překryvy v CURRENT, předání a plánu vyřešeny se zachováním samostatných částí pro věk náhrad i měsíční plán. [Samostatné ověření hlavičky](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50696145111) nad opravenou přípravou prošlo na MariaDB 10.3. Rozhodující bude nové CI společného řezu.
+
+### Uzavření 21. 12. 2026
+
+Výchozích 41 PR vyřízeno. #659 a #653 sloučena samostatně, dalších 39 a souběžné #660, #662 a #663 uzavřeny po ověření původních revizí. Větve a původní lokální změny zachovány. Doložení na větvi `codex/kis-661-predani` v témže worktree. P15 čeká na inventuru stanice, doplňkové měření #384 se nevydává. Z návrhů UX nevzniká automaticky zadání.
+
+- PASS [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 19/19 kontrol, [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50697037631) včetně 2 708 testů a 64 749 ověření. Strom `600c5a92` totožný s main `c899f8e63506bed7b249cd8538e55ace32491669`. Po převzetí #653 znovu PASS oba [rodinné průchody](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026).
+- PASS [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a kontrola na kis.kovopraha.cz. Úvod 200, bez relace Moje programy a sportovní přehled 302 na přihlášení, měsíční plán 303 na přihlášení, oznámení 302 na login. Nový skript hlavičky z původního 404 na 200, SHA-256 shodné s verzí v repozitáři.
+- NOT RUN skutečné rodinné účty, fyzické zařízení a doručení oznámení. Stav vydání eviduje [CURRENT](../../CURRENT_STATE.md), samostatnou kontrolu kategorií řeší [měsíční plán](../kis-rozpis-20261220/RESULTS.md).
