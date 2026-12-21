@@ -1,7 +1,7 @@
 # Deník událostí projektu
 ## 21. 12. 2026 · KIS-CESTY-02
 
-[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · IMPLEMENTACE · ověřování před vydáním. Merge a vydání NOT RUN. Vlastník schválil realizaci auditu, testy a produkční vydání.
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Implementace a ověřování v CI. Vlastník schválil realizaci auditu, testy a produkční vydání.
 
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 

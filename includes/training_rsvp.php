@@ -416,6 +416,7 @@ function trainingWebNext(array $rows, bool $family, int $child = 0): void
     $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Prague'));
     echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong><a href="oznameni.php">Nástěnka</a></div>';
     $first = '';
+    $changes = [];
     foreach ($rows as $i => $row) {
         $date = (string)$row['datum'];
         $href = '?mesic=' . substr($date, 0, 7) . ($child ? '&amp;dite=' . $child : '') . '#training-rsvp-' . (int)$row['plan_id']
@@ -436,7 +437,8 @@ function trainingWebNext(array $rows, bool $family, int $child = 0): void
         $label = $family ? $row['jmeno'] . ' ' . $row['prijmeni'] . ' · ' : '';
         $key = 'schedule_' . (int)$row['plan_id'];
         $signature = hash('sha256', $date . $time . $row['venue']);
-        $changed = isset($_SESSION[$key]) && $_SESSION[$key] !== $signature;
+        $changes[$key] ??= isset($_SESSION[$key]) && $_SESSION[$key] !== $signature;
+        $changed = $changes[$key];
         $_SESSION[$key] = $signature;
         echo '<div class="border-top py-2"><strong>' . $escape($label . $when . ' ' . $time) . '</strong> · ' . $escape($row['nazev'] . ' ' . $row['venue'])
             . ($changed ? ' <strong class="text-danger">Změna času nebo místa</strong>' : '')

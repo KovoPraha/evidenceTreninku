@@ -160,9 +160,9 @@ $customerStatuses = shopOrderCustomerStatusDefinitions($pdo);
     ?><strong><?=orderAdminH(shopOrderSystemStatusLabel($order))?></strong><?php endif;?><?php if ($isPpl):?><div class="small text-primary">Doručení PPL box</div>
 <?php elseif ($isPacketa):?><div class="small text-primary">Doručení Zásilkovna Z-BOX</div><?php endif;?><?php if ($order['customer_status_label'] !== null &&
     in_array($order['status'], ['placed','processing'], true)):?><div class="small text-muted">Zákaznické upřesnění: <?=orderAdminH($order['customer_status_label'])?><?php
-        ?></div><?php endif;?><?php if (!$isProgramOrder && $order['ready_at'] !== null):?><div class="small text-muted">Připraveno <?=orderAdminH($order['ready_at'])?><?php
-            ?></div><?php endif;?><?php if (!$isProgramOrder && $order['completed_at'] !== null):?><div class="small text-muted"><?=$isPpl ? 'Předáno PPL' : ($isPacketa ?
-            'Podáno do Z-BOXu' : 'Vydáno')?> <?=orderAdminH($order['completed_at'])?></div><?php endif;?><?php if ($order['cancelled_at'] !== null):?><div
+    ?></div><?php endif;?><?php if (!$isProgramOrder && $order['ready_at'] !== null):?><div class="small text-muted">Připraveno <?=orderAdminH($order['ready_at'])?><?php
+        ?></div><?php endif;?><?php if (!$isProgramOrder && $order['completed_at'] !== null):?><div class="small text-muted"><?=$isPpl ? 'Předáno PPL' : ($isPacketa ?
+        'Podáno do Z-BOXu' : 'Vydáno')?> <?=orderAdminH($order['completed_at'])?></div><?php endif;?><?php if ($order['cancelled_at'] !== null):?><div
  class="small text-muted">Storno <?=orderAdminH($order['cancelled_at'])?></div><?php endif;?></td>
 <td><span class="badge text-bg-<?=$order['payment_record_status'] === 'paid' ? 'success' : ($order['payment_record_status'] === 'pending' ? 'warning' : 'secondary')
     ?>"><?=$order['payment_record_status'] === 'paid' ? '● ' : ''?><?=orderAdminH(orderAdminPaymentLabel((string)$order['payment_record_status']))?><?php
@@ -187,10 +187,10 @@ $customerStatuses = shopOrderCustomerStatusDefinitions($pdo);
  for="customer-status-<?=(int)$order['id']?>">Zákaznické upřesnění</label><select class="form-select form-select-sm my-1" id="customer-status-<?=(int)$order['id']?>"
  name="customer_status_id"><option value="0" <?=((int)($order['customer_status_id'] ?? 0) === 0 ? 'selected' : '')?>>Bez vlastního upřesnění</option>
 <?php foreach ($customerStatuses as $customerStatus):if ((int)$customerStatus['active'] !== 1 && (int)($order['customer_status_id'] ?? 0) !== (int)$customerStatus['id']) {
-     continue;
- }?><option value="<?=(int)$customerStatus['id']?>" <?=((int)($order['customer_status_id'] ?? 0) === (int)$customerStatus['id'] ? 'selected' : '')
-     ?>><?=orderAdminH($customerStatus['label'])?><?=((int)$customerStatus['active'] !== 1 ? ' · deaktivován' : ((int)$customerStatus['email_enabled'] === 1 ? ' · e-mail' :
-     ''))?></option><?php endforeach;?></select><button class="btn btn-sm btn-outline-primary">Uložit stav</button><div
+    continue;
+}?><option value="<?=(int)$customerStatus['id']?>" <?=((int)($order['customer_status_id'] ?? 0) === (int)$customerStatus['id'] ? 'selected' : '')
+    ?>><?=orderAdminH($customerStatus['label'])?><?=((int)$customerStatus['active'] !== 1 ? ' · deaktivován' : ((int)$customerStatus['email_enabled'] === 1 ? ' · e-mail' :
+    ''))?></option><?php endforeach;?></select><button class="btn btn-sm btn-outline-primary">Uložit stav</button><div
  class="form-text">Při změně na stav s e-mailem se zpráva zařadí do fronty.</div></form><?php endif;?>
 <?php if ($fulfillmentAction === 'ready'):?>
 <form method="post" class="border rounded p-2 mb-2"><?=csrf_field()?><input type="hidden" name="action" value="ready"><input type="hidden" name="order_id"
@@ -287,7 +287,7 @@ $customerStatuses = shopOrderCustomerStatusDefinitions($pdo);
     '').' '.(string)($item['prijmeni'] ?? '')) !== '' ? orderAdminH(trim((string)$item['jmeno'].' '.(string)$item['prijmeni'])) : 'čeká na kontrolu'?></td><td
  class="text-end fw-semibold"><?=(int)$item['quantity']?></td><td class="text-end"><?=orderAdminMoney((int)$item['unit_amount_minor'], (string)$item['currency'])?></td><?php
     ?><td class="text-end fw-semibold"><?=orderAdminMoney((int)$item['line_amount_minor'], (string)$item['currency'])?></td></tr><?php endforeach;?></tbody></table><?php
-?></div><?php else:?><div class="alert alert-warning py-2 mb-0 mt-2">Objednávka nemá žádnou dohledatelnou položku. Před změnou stavu ji prověřte.</div><?php endif;?></td></tr><?php endforeach;?>
+     ?></div><?php else:?><div class="alert alert-warning py-2 mb-0 mt-2">Objednávka nemá žádnou dohledatelnou položku. Před změnou stavu ji prověřte.</div><?php endif;?></td></tr><?php endforeach;?>
 <?php if ($orders === []):?><tr><td colspan="7" class="text-center text-muted py-4"><?=$query !== '' ? 'Tomuto hledání neodpovídá žádná objednávka.' :
-'Zatím není žádná objednávka.'?></td></tr><?php endif;?>
+     'Zatím není žádná objednávka.'?></td></tr><?php endif;?>
 </tbody></table></div></div><?=shopQueuePager($queue, $query, $scope)?></main></body></html>

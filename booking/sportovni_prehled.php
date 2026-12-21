@@ -25,6 +25,7 @@ require_once dirname(__DIR__) . '/includes/family_roster_status.php';
 $rosterStatusDate = (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->format('Y-m-d');
 require_once dirname(__DIR__) . '/includes/medical_clearance.php';
 require_once dirname(__DIR__) . '/includes/family_tasks.php';
+require_once dirname(__DIR__) . '/includes/family_priorities.php';
 require_once dirname(__DIR__) . '/includes/family_calendar_feed.php';
 require_once dirname(__DIR__) . '/includes/family_weekly_summary.php';
 require_once dirname(__DIR__) . '/includes/family_weekly_delivery.php';
@@ -307,6 +308,16 @@ try {
     } catch (PDOException $e) {
         error_log('Family pending claims unavailable');
     }
+    $priorities = familyPaymentActions($overview, $accountId, $selectedChild);
+    $raceUnavailable = false;
+    try {
+        $raceNow = new DateTimeImmutable('now', new DateTimeZone('Europe/Prague'));
+        $priorities = array_merge($priorities, familyRaceActions($pdo, $overview, $accountId, $selectedChild, $raceNow));
+    } catch (Throwable $exception) {
+        error_log('Family race deadlines unavailable: ' . get_class($exception));
+        $raceUnavailable = true;
+    }
+    usort($priorities, static fn (array $a, array $b): int => ($a['date'] ?? '9999-12-31') <=> ($b['date'] ?? '9999-12-31'));
     $pendingCharges = 0;
     foreach ($overview as $profileSummary) {
         foreach ($profileSummary['member_charges'] as $chargeSummary) {
@@ -358,11 +369,26 @@ try {
 <?php if ($overview !== []): ?>
 <form method="get" class="input-group mb-2">
 <input type="hidden" name="mesic" value="<?= $trainingCalendarMonth->format('Y-m') ?>">
-<label for="training-child" class="input-group-text">Tréninky</label>
+<label for="training-child" class="input-group-text">Tréninky a úkoly</label>
 <select id="training-child" name="dite" class="form-select"><option value="0">Všechny děti</option>
 <?php foreach ($overview as $p): $id = (int)$p['person']['sportovec_id']; ?>
 <option value="<?= $id ?>" <?= $selectedChild === $id ? 'selected' : '' ?>><?= familyPageH($p['person']['jmeno'].' '.$p['person']['prijmeni']) ?></option>
 <?php endforeach; ?></select><button class="btn btn-outline-primary">Zobrazit</button></form>
+<?php if ($raceUnavailable): ?>
+<p class="alert alert-warning">Uzávěrky se nepodařilo načíst. <a href="klubovy_kalendar.php?zobrazeni=register">Otevřít přihlášky</a></p>
+<?php endif; ?>
+<?php if ($priorities): ?>
+<section class="card card-body mb-3"><h2 class="h6">Čeká na vás</h2>
+<?php foreach ($priorities as $priority): ?>
+<div class="border-top py-2"><strong><?= familyPageH($priority['name']) ?></strong> · <?= familyPageH($priority['title']) ?>
+<?php if ($priority['date'] !== null): ?>
+<?php if ($priority['race']): ?> · Uzávěrka <?= familyPageH(uiFormatDateTime($priority['date'])) ?>
+<?php else: ?> · Splatnost <?= familyPageH(uiFormatDate($priority['date'])) ?><?php endif; ?>
+<?php endif; ?>
+<a class="d-block" href="<?= familyPageH($priority['href']) ?>"><?= familyPageH($priority['action']) ?></a></div>
+<?php endforeach; ?>
+</section>
+<?php endif; ?>
 <?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m')
     ?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
 <?php trainingWebNext($nextTrainings, true, $selectedChild); ?>

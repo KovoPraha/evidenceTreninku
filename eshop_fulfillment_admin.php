@@ -125,14 +125,14 @@ appUiAssets();?><style nonce="<?=fulfillmentH(app_csp_nonce())?>">@media print{n
     ?></select></label><label>ID vydaného opravného dokladu<input class="form-control" name="correction_id" type="number" min="1" required></label><label>Důvod<input
  class="form-control" name="reason" maxlength="1000" required></label><label><input type="checkbox" name="confirmed"
  value="1" required> Zbytek nebyl předán a oprava odpovídá zrušeným kusům.</label><button class="btn btn-outline-danger mt-2">Uvolnit doložený nevydaný zbytek</button><?php
-?></form></details><?php endif;?>
+    ?></form></details><?php endif;?>
 <?php if ($carrier && (!empty($order['ppl_dispatched_at']) || !empty($order['packeta_deposited_at']))):?><form method="post"
  class="card card-body mt-3"><?=csrf_field()?><input type="hidden" name="action" value="delivery"><input type="hidden" name="order_id" value="<?=$orderId?>"><input
  type="hidden" name="request_key" value="<?=bin2hex(random_bytes(16))?>"><h2 class="h5">Ověřený výsledek doručení</h2><select class="form-select"
  name="delivery_status"><option value="delivered">Převzato zákazníkem</option><option value="undelivered">Nedoručeno / nevyzvednuto</option><option
  value="lost">Ztraceno</option><option value="damaged">Poškozeno</option></select><label>Příjemce nebo ověřený kontakt<input class="form-control" name="recipient"
  maxlength="200" required></label><label>Skutečný čas<input class="form-control" type="datetime-local" name="occurred_at" value="<?=date('Y-m-d\TH:i')?>" required><?php
-    ?></label><label>Zdroj ověření a další postup<input class="form-control" name="reason" maxlength="1000" required></label><label><input type="checkbox" name="confirmed"
+        ?></label><label>Zdroj ověření a další postup<input class="form-control" name="reason" maxlength="1000" required></label><label><input type="checkbox" name="confirmed"
  value="1" required> Stav jsem ověřil/a. Tento záznam nepřijímá zboží zpět na sklad.</label><button class="btn btn-outline-primary mt-2">Zaznamenat výsledek</button></form><?php endif;?>
 <h2 class="h4 mt-4">Předávací podklad</h2><table class="table"><thead><tr><th>Výdej</th><th>Čas</th><th>SKU / kusy</th><th>Přebírající</th><th>Pracovník</th><?php
 ?><th>Poznámka</th></tr></thead><tbody><?php foreach ($history as $line):?><tr><td>#<?=(int)$line['id']?> · <?=fulfillmentH($line['channel'])?><br><a class="no-print"
