@@ -43,7 +43,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-KNIHOVNA-09
 
-[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Katalog ChatGPT obnoven z 5 na 6 nástrojů. Příkaz pro obrázky ověřen na webu a v Codexu. Přenos z telefonu otevřený. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219, doklad codex/kis-knihovna-659-release.
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Katalog ChatGPT obnoven z 5 na 6 nástrojů. Příkaz pro obrázky ověřen na webu a v Codexu. Přenos DOCX přes MCP z Codexu PASS, v editoru 5/5 obrázků na správných místech. Mobilní přejímka otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219, doklad codex/kis-knihovna-659-release.
 
 ## KIS-KNIHOVNA-08
 
