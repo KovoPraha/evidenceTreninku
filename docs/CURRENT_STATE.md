@@ -1,6 +1,8 @@
 # Aktuální stav projektu
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · IMPLEMENTACE · ověřování před vydáním. Merge a vydání NOT RUN.
 
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · Ověření a doplnění #667 v codex/kis-ux-overeni-20261221. Pokračuje E1.
+
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · main `c899f8e6`, CI 19/19, [nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a živé HTTP PASS. Bez importu kroužků a změn přepínačů. Lidská přejímka NOT RUN.
 
 - [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · NASAZENO · [#653](https://github.com/KovoPraha/evidenceTreninku/pull/653), [vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50696993442) 0bb3c89c a [navazující vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) c899f8e6 PASS. [Změna tří soupisek](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50701419718) a [kontrola oprávnění](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50701523038) PASS. 10 závodních, 34 kroužků. Lidská přejímka otevřená.
