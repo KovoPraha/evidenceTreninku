@@ -175,7 +175,7 @@ V obou průchodech se zachoval správný produkt a odlišné ID obou variant. De
 
 ## KIS-UX-04
 
-21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-obrazky-20261221 v evidencePavel-ux-20261221. Schváleno sloučení #674 a samostatná optimalizace obrázků kroužků s porovnáním před a po, testy a dokumentací. Bez dalšího vydání. Zachovat vzhled, aktuální obrázek, textovou alternativu, volbu varianty, filtry a návrat. Porovnat objem a počet požadavků, rychlost načtení a použitelnost filtru při 390 i 1 366 px ve stejných podmínkách. Oddělit živou výchozí stránku od místního srovnání. Nepřepisovat originály, neměnit zákaznická data.
+21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-obrazky-20261221 v evidencePavel-ux-20261221. Schváleno sloučení #674 a samostatná optimalizace obrázků kroužků s porovnáním před a po, testy a dokumentací. Souhlas s vydáním následoval až po místním ověření, viz oddíl níže. Zachovat vzhled, aktuální obrázek, textovou alternativu, volbu varianty, filtry a návrat. Porovnat objem a počet požadavků, rychlost načtení a použitelnost filtru při 390 i 1 366 px ve stejných podmínkách. Oddělit živou výchozí stránku od místního srovnání. Nepřepisovat originály, neměnit zákaznická data.
 
 [Doklad #674](https://github.com/KovoPraha/evidenceTreninku/pull/674) sloučen po 12/12 kontrolách jako d5e1265e. Strom shodný s b3d54ee5. Koordinace se správou větví. Nejprve ověřit, které soubory prohlížeč skutečně stahuje a kdy. Zachovat možnost zobrazit původní obrázek při chybějícím náhledu.
 
@@ -213,11 +213,11 @@ Karty používají náhled z veřejného JPEG, při prvním vyžádání vzniká
 | První vyplněné počítadlo filtru v ms | 1 237 | 1 239 | 1 212 | 1 219 |
 | Po vynucení všech 27 obrázků v B | 6 925 722 | 1 156 923 | 6 925 722 | 1 156 923 |
 
-Výsledek PASS pro úsporu obrázků při otevření (91,0 % a 85,2 %), načtení viditelných obrázků (o 31,9 % a 36,2 % dříve) a celý soubor 27 obrázků (83,3 %). Čas do inicializace filtru zůstal prakticky stejný. I při prvním průchodu bez vytvořených náhledů klesl čas do dokončení viditelných obrázků na mobilní šířce z 2 409 na 1 591 ms. Toto ověřuje přenos a příznak dokončení obrázků v prohlížeči, nikoli přesný okamžik vykreslení na fyzickém displeji. Rychlost produkčního serveru po úpravě nebyla měřena.
+Výsledek PASS pro úsporu obrázků při otevření (91,0 % a 85,2 %), načtení viditelných obrázků (o 31,9 % a 36,2 % dříve) a celý soubor 27 obrázků (83,3 %). Čas do inicializace filtru zůstal prakticky stejný. I při prvním průchodu bez vytvořených náhledů klesl čas do dokončení viditelných obrázků na mobilní šířce z 2 409 na 1 591 ms. Toto ověřuje přenos a příznak dokončení obrázků v prohlížeči, nikoli přesný okamžik vykreslení na fyzickém displeji. Pro produkční rychlost použít samostatné měření v oddílu o vydání.
 
 **Funkční ověření** · Po úpravě skutečná výška rámečku 135 a 148 px, spodní fotografie 125 a 385 px. Vizuální kontrola obou šířek zachytila celou ilustraci i původní popis. Původní měření samotného obsahu bez odsazení bylo opraveno na kontrolu vnějšího rámečku. HTTP GET a HEAD PASS pro JPEG se správnou délkou bez vytvoření relace. Chybějící ID vrací 404, POST vrací 405. Jednotkové testy ověřují neměnnost originálu, rozměry, opakované čtení, nedostupný originál, neplatná ID, malý soubor a nedostupnou mezipaměť.
 
-Místní porovnání 20 průchodů PASS. Úspora dat obrázků při otevření 91,0 % a 85,2 %. Viditelné obrázky dokončeny o 31,9 % a 36,2 % dříve. První příprava samostatné ukázky vyžadovala doplnit vytvoření adresářů a místní URL. Po opravě opakování na čisté ukázce PASS v obou šířkách včetně stejného objemu dat. Závěrem 38 testů / 3 265 ověření, test návratu filtrů v obou šířkách, styl sedmi souborů PHP a cílený PHPStan PASS. Předání přes samostatný návrh do main. Nasazení, následné měření na produkci a fyzická přejímka NOT RUN.
+Místní porovnání 20 průchodů PASS. Úspora dat obrázků při otevření 91,0 % a 85,2 %. Viditelné obrázky dokončeny o 31,9 % a 36,2 % dříve. První příprava samostatné ukázky vyžadovala doplnit vytvoření adresářů a místní URL. Po opravě opakování na čisté ukázce PASS v obou šířkách včetně stejného objemu dat. Závěrem 38 testů / 3 265 ověření, test návratu filtrů v obou šířkách, styl sedmi souborů PHP a cílený PHPStan PASS. Předání přes samostatný návrh do main. Při předání návrhu byly nasazení, měření na produkci a fyzická přejímka ještě otevřené.
 
 ### Vydání PR #675
 
@@ -226,3 +226,46 @@ Místní porovnání 20 průchodů PASS. Úspora dat obrázků při otevření 9
 [Návrh #675](https://github.com/KovoPraha/evidenceTreninku/pull/675) 0f0542ef nad d5e1265e prošel 12/12 kontrolami. Vlastník schválil jedno chráněné vydání. Pro srovnání použít stejný prohlížeč, výřezy 390 × 844 a 1 366 × 900 a pět opakování na živé síti bez mezipaměti prohlížeče. Celou sadu obrázků změřit jednou před a jednou po změně. Pokračovat po ověření výsledné revize.
 
 Sloučeno do main jako 5ea6bc43. Strom shodný s 0f0542ef. Od předchozí verze žádná nová migrace. [Kontrola před vydáním](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50847706417) potvrdila aaba0d12 z běhu 50806893943, účetní vazby 14 kontrol a sklad PASS bez schválení UAT. [Databázová pravidla](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50847880665) PASS 16/16. Dokončit výchozí měření a kontroly sloučené verze.
+
+#### Měření na produkci
+
+Veřejná stránka kis.kovopraha.cz/booking/cyklisticke_krouzky.php, Chromium 156.0.8078.4 na jedné stanici, pět návštěv pro každou šířku, střídání pořadí podle kola. Pro každou návštěvu nový kontext bez uložené relace a s vypnutou mezipamětí prohlížeče. Povolené pouze požadavky GET na stejnou doménu. Skutečné spojení bez umělého omezení přenosu. Tyto výsledky porovnávat mezi sebou, odděleně od místního testu s omezením na 5 Mbit/s.
+
+Kritéria podle [místního testu](../../../tests/Support/ClubImagesBrowser.cjs). Ve všech průchodech 26 karet. Čas filtru odpovídá inicializaci počítadla. Čas viditelných obrázků je první pozorování po inicializaci, kdy všechny karty s obrázkem začínajícím ve výřezu hlásí dokončené načtení a nenulovou přirozenou šířku. Není to čas do vykreslení na fyzickém displeji. Čas load nezahrnuje všechny odložené obrázky. Objem při otevření je součet encodedBodySize pro obrázky kroužků po uklidnění sítě, bez hlaviček, písma a loga. Až na závěr pátého desktopového průchodu vynuceno načtení a dekódování všech 26 obrázků a dolní fotografie.
+
+Výchozí měření dokončeno na aaba0d12. Při otevření obrázky 1 417 530 B na mobilní šířce a 2 626 884 B na desktopu, po načtení všech 27 souborů 7 242 435 B. Na main 5ea6bc43 PASS pro [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50848050283) s MariaDB 10.3 i 11.4, [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50848050159), [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50848049407) a [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50848050134). Po ověření shody spuštěno chráněné [vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50850700101). Další krok je měření po aktivaci.
+
+[Aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50850700101) 5ea6bc43 PASS. [Verze, účetní vazby a sklad](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50851669473) i [16 databázových pravidel](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50851925525) PASS. Na produkci náhledy 24/24 a dvě náhradní fotografie. Úvodní přenos obrázků klesl o 87,6 % a 84,8 %. Veřejné scénáře 12/12 a přesměrování 19/19 PASS. Při širší kontrole zaznamenán odkaz na už uzavřenou účast a dvojí platnost mezipaměti. Okno vydání uvolněno.
+
+#### Srovnání po nasazení
+
+[Zdrojová data ze všech 20 návštěv](club-images-production.csv) obsahují stav před i po, číslo kola, šířku, časy v milisekundách a objem obrázků v bajtech. Sloupce fullBytes, fullRequests a rozměry jsou vyplněny jen pro celý katalog. Hodnota thumb320 byla sledována až po vydání. V tabulce jsou mediány z pěti návštěv pro každou kombinaci. Záporná změna znamená nižší hodnotu.
+
+| Ukazatel | 390 px před | Po | Změna | 1 366 px před | Po | Změna |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Obrázky při otevření v B | 1 417 530 | 175 577 | −87,6 % | 2 626 884 | 398 270 | −84,8 % |
+| Počet přenosů obrázků | 8 | 7 | −12,5 % | 17 | 16 | −5,9 % |
+| Viditelné obrázky v ms | 3 326 | 1 981 | −40,4 % | 3 233 | 2 287 | −29,3 % |
+| Poslední úvodní obrázek v ms | 5 972 | 2 243 | −62,4 % | 7 778 | 2 980 | −61,7 % |
+| Událost load v ms | 4 714 | 2 042 | −56,7 % | 4 536 | 1 817 | −59,9 % |
+| První vyplněné počítadlo v ms | 1 454 | 1 315 | −9,6 % | 1 630 | 1 340 | −17,8 % |
+| První bajt HTML od odeslání v ms | 750 | 674 | −10,1 % | 671 | 697 | +3,9 % |
+
+Načtení viditelných obrázků kolísalo při 390 px v rozsahu 2 190–5 371 ms před a 1 697–2 881 ms po změně. Při 1 366 px byly rozsahy 2 946–5 611 a 1 895–2 462 ms. Výsledky zahrnují první úplný průchod po opravě předpokladu o počtu náhledů. Měření před a po proběhla za sebou na živém serveru. Rozdíly v časech zahrnují i aktuální zátěž a síť.
+
+Po vynucení všech 27 obrázků se přeneslo 7 242 435 B před a 1 875 434 B po změně (−74,1 %). V obou případech jde o jeden úplný průchod. Původní obrázky dosahovaly výšky 1 800 px. Po vydání mělo 24 z 26 obrázků karet výšku 320 px.
+
+#### Kontroly a otevřená zjištění
+
+- [GitHub na main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50848050283/job/156937402936) PASS 2 720 testů a 65 142 ověření, odděleně tři testy unixových oprávnění a 45 ověření. PASS na MariaDB 10.3 i 11.4. Cílené místní opakování osmi testů náhledů a e-shopu s 66 ověřeními a návrat filtrů na obou šířkách PASS.
+- [Nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50850700101) PASS včetně ověření zálohy, shody variabilních symbolů, databázového indexu, přístupu Správce systému před i po aktivaci, ochrany klíče a HTTP kontroly. Založení produktů přeskočeno. [Produkční stav](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50851669473) uvádí revizi `5ea6bc43ff01f3439888b929528fcf900c625cac`, běh 50850700101 a čas vydání 17.53.48 SEČ. Aktivace dokončena v 17.54.23 SEČ. Schválení UAT vypnuté. Všech 14 účetních kontrol, sklad i [16 databázových pravidel](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50851925525) PASS.
+- Náhledy PASS u všech 24 nahraných JPEG. První kontrolní návštěva po vydání skončila na očekávání 26 náhledů podle místního katalogu. Dvě karty na produkci používají výchozí children-trail.webp a children-descent.webp přímo z assets/clubs. Po ověření zdrojů kontrola vyžadovala 24 náhledů a 2 výchozí obrázky. Objem nadále zahrnuje i tyto dvě fotografie. Čas neúplného pokusu nebyl použit. Tento pokus již mohl vytvořit část serverových náhledů. Samostatnou dobu prvního generování proto nelze z výsledků určit.
+- HTTP GET a HEAD prvního a posledního náhledu PASS, JPEG se správnou délkou, bez cookie relace, opakovaný přenos vrací stejné bajty. Otevření v novém panelu téhož kontextu Chromium s běžnou mezipamětí vrátilo obrázek z disku s přenosem 0 B. Kontrola vzhledu první karty na obou šířkách PASS, celé ilustrace, alternativní text a správné rozměry. Skript nabídky, oba skripty průchodů a styl odpovídají vydaným souborům po normalizaci konců řádků.
+- Návrat filtrů na živé stránce PASS na obou šířkách. Po výběru dne, věku a názvu a volbě „Změnit skupinu“ zůstala jedna vybraná skupina. Po resetu a návratu přes jinou variantu opět všech 26. Širší sada PASS pro 12 veřejných scénářů a 19 přesměrování k přihlášení. Celkem 41 načtení bez chyby JS nebo odpovědí 4xx či 5xx vlastního serveru. Zahrnuje neúplnou přihlášku, tři kroky, návrat na termín, dvě knihy za 900 Kč a odmítnutí nuly, kalendáře obou sportovišť i veřejné jízdy.
+- Přihlášené scénáře [KisJourneys](../../../tests/Support/KisJourneys.cjs) na izolovaném demu. Při prvním průchodu místní trénink ze 16.00 již začal. Odkaz na odpověď v rodičovském přehledu vedl na chybějící cíl i po další sekundě (FAIL). Po dočasném posunu jediné ukázky na 23. 12. prošel tentýž nezměněný test pro hosta, rodinu, košík, obě sportoviště, objednávku, rodiče, závodníka, prázdný měsíc, trenéra i hospodáře. Obnoveno původní datum ukázky a zastaveny obě místní služby. Na produkční data se změna nevztahovala.
+- NOT RUN přihlášená uživatelská přejímka na produkci, fyzické telefony, skutečné platby, objednávky a odesílání zpráv. Měření šířky odpovídá rozměrům okna v Chromium.
+
+**Otevřené podněty pro další revizi** bez změny vydané aplikace.
+
+1. Sjednotit platnost náhledů. Server vedle aplikačního max-age=3600 poslal i max-age=1209600. Opakované načtení z disku bylo ověřeno, dobu platnosti mezi prohlížeči nelze z těchto protichůdných údajů potvrdit. Ověřit zdroj druhé hodnoty a po případné úpravě otestovat čerstvý i uložený náhled.
+2. V rodinném přehledu skrýt odkaz na odpověď, pokud už není příslušný formulář dostupný. Ověřit přechod přes čas zahájení tréninku a ponechat pravidlo, které po začátku nepřijímá odpovědi. Tyto stránky se v #675 neměnily.
