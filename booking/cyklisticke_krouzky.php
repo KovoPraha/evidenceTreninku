@@ -206,11 +206,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
   const text=document.getElementById('filter-text');
   if(!day||!age||!text)return;
   const reset=document.getElementById('filter-reset');
+  // Setting a.hash turns relative hrefs into absolute URLs. Keep the original links.
+  const signupLinks=document.querySelectorAll('a[href^="rychla_prihlaska.php?"]');
   const fromFilters=new URLSearchParams(location.hash.slice(1));
   if(fromFilters.has('den')){day.value=fromFilters.get('den');age.value=fromFilters.get('vek')||'';text.value=fromFilters.get('hledat')||'';}
   const apply=()=>{
     const filters=new URLSearchParams({den:day.value,vek:age.value,hledat:text.value.slice(0,100)});
-    document.querySelectorAll('a[href^="rychla_prihlaska.php?"]').forEach(a=>{a.hash=filters.toString()});
+    signupLinks.forEach(a=>{a.hash=filters.toString()});
     const q=text.value.trim().toLocaleLowerCase('cs');
     const selectedAge=age.value===''?null:Number(age.value);
     let visible=0;
