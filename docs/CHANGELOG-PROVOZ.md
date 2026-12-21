@@ -5,9 +5,13 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 21. 12. 2026 — KIS-UX-03
+
+[Doklad #671](https://github.com/KovoPraha/evidenceTreninku/pull/671) a [oprava #672](https://github.com/KovoPraha/evidenceTreninku/pull/672) sloučeny. [Plán, vydání a kontrola návratu filtrů](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-03). Stav produkce v [CURRENT](CURRENT_STATE.md).
+
 ## 21. 12. 2026 — KIS-UX-02 a KIS-CESTY-02
 
-[#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) společně s #667 a #670. [Plán a ověření po nasazení](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669) zahrnuje i otevřenou ztrátu filtrů při změně skupiny. Provozní stav sleduje [CURRENT](CURRENT_STATE.md).
+[#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) společně s #667 a #670. [Plán a ověření po nasazení](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669) popisuje i tehdejší ztrátu filtrů při změně skupiny, vyřešenou v #672. Provozní stav sleduje [CURRENT](CURRENT_STATE.md).
 
 ## 8. 12. 2026 — první etapa mobilního KIS
 
