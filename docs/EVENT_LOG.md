@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## 21. 12. 2026 · DOC-LOCAL-03
+
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Na pokyn vlastníka zahájen samostatný místní úklid po #665. Inventura a zkušební obnova archivu PASS. Odstraněno 256 místních kopií a 618 větví. Dvě nově vzniklé větve UX ponechány. Žádné mazání vzdálených větví.
+
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main po 19/19 kontrolách. Uzavřeno 39 z původní sady a tři souběžné PR. #653 a #659 byly vydány samostatně. [Produkční stav](CURRENT_STATE.md).

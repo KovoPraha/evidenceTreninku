@@ -1,5 +1,9 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## DOC-LOCAL-03
+
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
+
 ## UX-CESTY-01
 
 [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.

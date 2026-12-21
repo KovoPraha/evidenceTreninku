@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## 21. 12. 2026 · DOC-LOCAL-03
+
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Po sloučení squash se mohou lišit původní revize. Proto před odstraněním dokončených větví uchovat přesné objekty Git i mapování pracovních kopií v soukromém archivu. Živé změny jiných vláken zůstávají na místě. Kopie s rozpracovanými soubory byly ponechány i při existenci zálohy. [Výsledek](verification/branch-documentation-audit-20261121/RESULTS.md#doklad-místního-úklidu).
+
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Historické revize zůstávají dohledatelné přes původní PR. U souběžných změn rozhoduje shoda obsahu a důkazy v [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661). Tím se zachovají i podklady odložených změn bez vracení dřívější konfigurace.

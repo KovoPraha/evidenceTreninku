@@ -1,6 +1,6 @@
 # Aktuální session handoff
 
-[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 42 převzatých či odložených PR uzavřeno. Zbývá lidská přejímka rodinného kalendáře, kroužků a oznámení na skutečném zařízení. [Vydání](CURRENT_STATE.md).
+[DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 42 převzatých či odložených PR uzavřeno. Zbývá lidská přejímka rodinného kalendáře, kroužků a oznámení na skutečném zařízení. [Vydání](CURRENT_STATE.md). [DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Místní úklid dokončen, bez dopadu na vydání.
 Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE](CURRENT_STATE.md).
 - [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · Serverová kontrola obou skupin PASS. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Zbývá lidská přejímka a papírová A4. U ověřeného závodního profilu byl leden prázdný.
 
