@@ -1,7 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 ## KIS-UX-02
 
-[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · E1–E5 lokálně ověřeny, E6 po převzetí #667 a #670.
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · E1–E6 lokálně ověřeny po převzetí #667 a #670. CI a lidská přejímka otevřené.
 
 ## KIS-CESTY-02
 

@@ -1,5 +1,5 @@
 # Aktuální session handoff
-[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · E1–E5 lokálně ověřeny, E6 po převzetí #667 a #670.
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · E1–E6 lokálně ověřeny po převzetí #667 a #670. CI a lidská přejímka otevřené.
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Následná kontrola](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50764265521) odhalila odlišný čas v testu členství. Před vydáním ověřit opravený test na obou MariaDB. Vydání samostatným chráněným postupem.
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 42 převzatých či odložených PR uzavřeno. Zbývá lidská přejímka rodinného kalendáře, kroužků a oznámení na skutečném zařízení. [Vydání](CURRENT_STATE.md).
 Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE](CURRENT_STATE.md).

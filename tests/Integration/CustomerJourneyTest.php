@@ -68,6 +68,14 @@ final class CustomerJourneyTest extends TestCase
         $_SESSION = ['trener_id' => 7, 'staff_positions' => ['finance_manager'], 'staff_active_position' => 'finance_manager'];
         try {
             self::assertSame([1], array_column(lessonPaymentQueue($db, 'test@'), 'id'));
+            self::assertSame([1], array_column(lessonPaymentQueue($db, '#1'), 'id'));
+            self::assertSame([], lessonPaymentQueue($db, '#1x'));
+            try {
+                lessonPaymentConfirm($db, 1, 7, 25000, '   ', true);
+                self::fail('Prázdný doklad nesmí potvrdit úhradu.');
+            } catch (\InvalidArgumentException $expected) {
+                self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM public_velodrome_reservation_events')->fetchColumn());
+            }
             foreach ([[2, 25000, true], [3, 25000, true], [1, 20000, true], [1, 25000, false]] as [$id, $amount, $ok]) {
                 try {
                     lessonPaymentConfirm($db, $id, 7, $amount, 'Test', $ok);
