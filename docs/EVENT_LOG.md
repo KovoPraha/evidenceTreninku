@@ -5,7 +5,7 @@
 
 ## 21. 12. 2026 · DOC-LOCAL-03
 
-[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Na pokyn vlastníka zahájen samostatný místní úklid po #665. Inventura a zkušební obnova archivu PASS. Odstraněno 256 místních kopií a 618 větví. Dvě nově vzniklé větve UX ponechány. Žádné mazání vzdálených větví.
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Na pokyn vlastníka zahájen samostatný místní úklid po #665. Inventura a zkušební obnova archivu PASS. Odstraněno 256 místních kopií a 618 větví. Dvě nově vzniklé větve UX ponechány. Původní úklid se týkal místních větví. Vlastník následně povolil po úspěšných kontrolách sloučit [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668) a odstranit i jeho vlastní pracovní kopii a větev.
 
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 

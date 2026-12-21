@@ -5,7 +5,7 @@
 
 ## DOC-LOCAL-03
 
-[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Inventura před předáním [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
 
 ## UX-CESTY-01
 
