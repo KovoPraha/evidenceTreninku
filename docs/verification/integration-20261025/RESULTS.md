@@ -3,7 +3,7 @@
 **Dokončené změny jsou sjednocené a technicky ověřené v izolaci. Nic nebylo
 nasazeno na produkci, sloučeno do main ani provozně aktivováno.**
 
-Větev: [`codex/integration-20261025`](https://github.com/KovoPraha/evidenceTreninku/tree/codex/integration-20261025).
+Větev: [`codex/integration-20261025`](https://github.com/KovoPraha/evidenceTreninku/tree/12736e86b66ecb22d334ebe247f59e3c66d0798d).
 Pracovní kopie: `C:\xampp\htdocs\evidencePavel-integration-20261025`.
 Ověřený technický commit: `075d92ac19182c8da514a0ca9f56ebbe632ffe7b`.
 Následné dokumentační změny nemění aplikaci ani testy.

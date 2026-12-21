@@ -134,6 +134,8 @@ Z nálezu při vydání #669 vzniklo KIS-UX-03. Při změnách filtru zachovat d
 
 ### Vydání PR #672
 
+Předání na GitHubu · [návrh PR #674](https://github.com/KovoPraha/evidenceTreninku/pull/674) do main. První revize 0bc07420 prošla 12/12 kontrolami. Převzaty souběžné přehledy a historické odkazy z #673, kontrola dokumentace PASS. Návrh doplňuje pouze doklad, bez opakovaného vydání.
+
 21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-672-vydani-20261221 v evidencePavel-ux-20261221. Schválené sloučení #671 a #672 a nasazení opravy. Před vydáním ověřit čistý rozdíl, zelené kontroly výsledné revize a připravit zálohu. Přijmout po kontrole skutečné verze serveru, účetních a databázových pravidel, návratu z přihlášky a resetu při 390 i 1 366 px. Bez importů, reálných objednávek nebo změn UAT. Při chybě zastavit a posoudit stav aktivace před dalším krokem. Provozní stav sleduje [CURRENT](../../CURRENT_STATE.md).
 
 Vlastník schválil přijetí dokladu #671 a opravy #672 v tomto pořadí. Podklad #671 obsahuje pouze dokumentaci. Pro zachování společné historie obou větví upřednostnit spojení #671 se zachováním commitů a poté zkontrolovat změny #672 proti main. Jediné chráněné vydání až pro výslednou revizi. Před změnou cíle CI PASS 12/12 a 7/7, lokální test návratu a resetu PASS na obou šířkách.

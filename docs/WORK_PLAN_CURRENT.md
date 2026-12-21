@@ -7,6 +7,10 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Oprava #670](https://github.com/KovoPraha/evidenceTreninku/pull/670) PASS na obou MariaDB. Společný [doklad s #669](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669). 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
 
+## DOC-REMOTE-04
+
+[DOC-REMOTE-04](verification/branch-documentation-audit-20261121/RESULTS.md#doc-remote-04) · Marek a vývoj KIS, `codex/kis-archiv-github-20261221`, `ep-remote-1221`. Ověřeno 581 odstraněných větví. U čtyř dalších nejprve předat náhradu odkazů do main.
+
 ## DOC-LOCAL-03
 
 [DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Inventura před předáním [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
@@ -125,7 +129,7 @@ K OVĚŘENÍ · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-co
 
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
-NASAZENO, KLUBOVÁ PŘEJÍMKA OTEVŘENÁ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Společné CI 11/11 a merge [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) PASS. Stav vydání a čtecí postcheck v [CURRENT_STATE](CURRENT_STATE.md); další krok je první ruční založení registrářem.
+NASAZENO, KLUBOVÁ PŘEJÍMKA OTEVŘENÁ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Původní revize](https://github.com/KovoPraha/evidenceTreninku/tree/d063e1fc178718f9562ee0176ae77dba570f6495), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Společné CI 11/11 a merge [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) PASS. Stav vydání a čtecí postcheck v [CURRENT_STATE](CURRENT_STATE.md); další krok je první ruční založení registrářem.
 
 ## KIS-MOBILE-01
 
