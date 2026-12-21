@@ -434,7 +434,8 @@ integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEw
 </i>
             <?= $editId ? 'Upravit plánovaný trénink' : 'Nový plánovaný trénink' ?>
         </h1>
-        <a href="planovac.php" class="btn btn-outline-secondary btn-sm">
+        <?php if ($editId): ?><a href="training_rsvps_admin.php?plan_id=<?= $editId ?>" class="btn btn-outline-primary btn-sm">Dotčení sportovci a oznámení</a><?php endif; ?>
+<a href="planovac.php" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1">
 </i>Plánovač
         </a>

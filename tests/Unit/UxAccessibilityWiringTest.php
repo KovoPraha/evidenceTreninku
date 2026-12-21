@@ -212,7 +212,7 @@ final class UxAccessibilityWiringTest extends TestCase
         self::assertStringContainsString('role="search"', $orders);
         self::assertStringContainsString('id="order-search"', $orders);
         self::assertStringContainsString("#order-'.(int)\$result['order_id']", $orders);
-        self::assertStringContainsString("'confirm_bank_payment'=>'Bankovní platba potvrzena'", $orders);
+        self::assertMatchesRegularExpression("/'confirm_bank_payment'\\s*=>\\s*'Bankovní platba potvrzena'/", $orders);
         self::assertStringNotContainsString('<code><?=orderAdminH($order[\'last_event_action\'])?></code>', $orders);
 
         $checkout = (string)file_get_contents($this->root . 'includes/shop_checkout.php');

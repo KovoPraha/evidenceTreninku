@@ -1,4 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
+## KIS-CESTY-02
+
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Implementováno v PR. Kontroly a stav sloučení u PR, vydání se ověřuje samostatně. 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
 
 ## UX-CESTY-01
 

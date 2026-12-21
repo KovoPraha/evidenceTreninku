@@ -101,6 +101,8 @@ $is_admin     = $is_logged_in && function_exists('roleAtLeast') && roleAtLeast('
               <div class="d-flex flex-wrap gap-2">
                 <a href="booking/cyklisticke_krouzky.php" class="btn btn-light btn-lg"><i class="bi bi-people me-2"></i>Vybrat kroužek</a>
                 <a href="booking/kalendar.php" class="btn btn-outline-light btn-lg"><i class="bi bi-calendar3 me-2"></i>Najít termín</a>
+                        <a href="booking/kalendar.php?misto=posilovna#terminy" class="btn btn-outline-light btn-lg">Posilovna s trenérem</a>
+                        <a href="booking/kalendar.php?misto=velodrom#terminy" class="btn btn-outline-light btn-lg">Velodrom</a>
                 <a href="<?= htmlspecialchars($shopUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-light btn-lg"><i class="bi bi-bag me-2"></i>E-shop</a>
               </div>
             </div>

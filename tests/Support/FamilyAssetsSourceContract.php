@@ -63,6 +63,11 @@ $insertions = json_decode('{
 }', true, 512, JSON_THROW_ON_ERROR);
 $tag = '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"'
         . ' integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">';
+// KIS-CESTY-02. Keep the historical token comparison on its exact predecessor.
+// HTTP profiles replay only the old duplicate link on today's pinned markup.
+$journeySources = [
+    'booking/moje_rezervace.php' => '0843fb44fdec503f95407f309a81393f45993bbe074706fcc267e1be89419d31',
+];
 $routes = [];
 foreach ($insertions as $path => $changes) {
     $process = proc_open(['git', 'show', $base . ':' . $path], [1 => ['pipe', 'w'], 2 => STDERR], $pipes, $root);
@@ -100,9 +105,9 @@ foreach ($insertions as $path => $changes) {
         continue;
     }
     if ($path === 'booking/moje_programy.php') {
-        // KIS-VAZBY-01 also displays dated external enrollments on the schedule preview route.
+        // KIS-CESTY-02 adds contact guidance. KIS-VAZBY-01 also displays dated external enrollments on the schedule preview route.
         // Keep the complete reviewed source pinned; the other routes retain token parity.
-        $approvedHash = '433ac6208c21d85f0ba283027dda1116ae3e5964162c5ea04a2f9c1bcf5c371e';
+        $approvedHash = 'd6d365124175164887283bb3288a092eeb269d4eba3a9f672c5008f49be44605';
         if (hash('sha256', $after) !== $approvedHash) {
             throw new RuntimeException('Program route differs from the verified family enrollment source.');
         }
@@ -111,6 +116,24 @@ foreach ($insertions as $path => $changes) {
             'whole_literal_html_except_exact_duplicate_equal' => false,
             'php_tokens_except_exact_listed_guard_braces_equal' => false,
             'brace_insertions' => []];
+        continue;
+    }
+    if (isset($journeySources[$path])) {
+        if (hash('sha256', $after) !== $journeySources[$path] || str_contains($after, $tag) || substr_count($after, 'appUiAssets();') !== 1) {
+            throw new RuntimeException('Unexpected KIS-CESTY-02 route or asset loader: ' . $path);
+        }
+        $prior = proc_open(['git', 'show', '1f48e76ed3183769ad5ff76ab44a407bc3dc9f62:' . $path], [1 => ['pipe', 'w'], 2 => STDERR], $pipes, $root);
+        if (!is_resource($prior)) {
+            throw new RuntimeException('Historical route unavailable.');
+        }
+        $original = str_replace("\r\n", "\n", (string)stream_get_contents($pipes[1]));
+        fclose($pipes[1]);
+        if (proc_close($prior) !== 0 || $tokens !== $signature($original)) {
+            throw new RuntimeException('Historical asset change failed token comparison: ' . $path);
+        }
+        $routes[$path] = ['source_sha256' => $journeySources[$path], 'historical_token_parity' => true,
+            'journey_revision' => true, 'whole_literal_html_except_exact_duplicate_equal' => false,
+            'php_tokens_except_exact_listed_guard_braces_equal' => false, 'brace_insertions' => $changes];
         continue;
     }
     if ($tokens !== $signature($after)) {

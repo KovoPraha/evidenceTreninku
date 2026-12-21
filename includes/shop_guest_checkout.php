@@ -149,6 +149,9 @@ function shopGuestCheckoutPlace(
                 }
             }
             $unit = (int)$variant['amount_minor'];
+            if (isset($billingInput['expected_unit_minor']) && $unit !== (int)$billingInput['expected_unit_minor']) {
+                throw new ShopCheckoutException('Cena se změnila. Zkontrolujte novou částku a znovu potvrďte objednávku.');
+            }
             if ($staffSale !== null && isset($staffSale['expected_price']) && (int)$staffSale['expected_price'] !== $unit
             ) {
                 throw new ShopCheckoutException('Cena se změnila. Nejdříve znovu ověřte cenu prodeje.');

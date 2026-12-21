@@ -175,7 +175,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $success = (string)($_SESSION['flash_shop'] ?? '');
 unset($_SESSION['flash_shop']);
 require_once dirname(__DIR__) . '/includes/shop_catalog_page_read.php';
-$catalogPage = shopCatalogPageRead($pdo, $isLoggedIn ? $accountId : null, $_GET);
+require_once dirname(__DIR__).'/includes/journey_catalog.php';
+if (trim((string)($_GET['velikost'] ?? '')) !== '' || ($_GET['skladem'] ?? '') === '1') {
+    $catalogPage = journeyFilteredCatalog($pdo, $isLoggedIn ? $accountId : null, $_GET);
+} else {
+    $catalogPage = shopCatalogPageRead($pdo, $isLoggedIn ? $accountId : null, $_GET);
+}
 $products = $catalogPage['products'];
 $activeCatalogCount = $catalogPage['activeCatalogCount'];
 $categoryNodes = $catalogPage['categoryNodes'];
@@ -197,6 +202,8 @@ $catalogPageUrl = static function (int $number) use ($selectedCategory, $catalog
         'q' => $catalogSearch,
         'razeni' => $catalogSort,
         'strana' => $number,
+        'velikost' => trim((string)($_GET['velikost'] ?? '')),
+        'skladem' => ($_GET['skladem'] ?? '') === '1' ? '1' : '',
     ], static fn ($value): bool => $value !== ''));
     return '?' . shopPublicH($query);
 };
@@ -266,6 +273,10 @@ if ($isLoggedIn && (!isset($_SESSION['shop_checkout_key']) || preg_match('/^[a-f
     $_SESSION['shop_checkout_key'] = bin2hex(random_bytes(16));
 }
 
+require_once dirname(__DIR__).'/includes/journey_counts.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    journeyCounts('catalog');
+}
 ?>
 <!doctype html>
 <html
@@ -329,6 +340,7 @@ shopPublicNavigation(
 if ($isLoggedIn):
     ?><div
  class="d-flex flex-wrap gap-2">
+<a class="btn btn-success btn-sm" href="#kosik">Košík (<?=(int)$cartLineCount?>)</a>
 <a
  href="moje_programy.php" class="btn btn-outline-primary btn-sm">Moje kroužky</a
 >
@@ -366,50 +378,7 @@ if (!$isLoggedIn):
 ><?php
 endif;
 ?>
-<?php
-if ($selectedCategory === '' && $catalogSearch === '' && count($topCategories) > 1):
-    ?><section
- class="mb-4" aria-labelledby="shop-categories-title">
-<h2
- class="h5" id="shop-categories-title">Co hledáte?</h2
->
-<div
- class="row g-2"><?php
-foreach ($topCategories as $topCategory):
-    ?><div
- class="col-6 col-lg-3">
-<a
- class="card card-body h-100 text-decoration-none border-0 shadow-sm" href="eshop.php?kategorie=<?=
 
-
-
-    rawurlencode($topCategory['path'])
-    ?>">
-<i
- class="bi bi-grid text-primary fs-4 mb-2" aria-hidden="true">
-</i
->
-<strong
-><?=
-    shopPublicH($topCategory['name'])
-    ?></strong
->
-<span
- class="small text-muted"><?=
-    shopPublicOfferCountLabel((int)$topCategory['count'])
-    ?></span
->
-</a
->
-</div
-><?php
-endforeach;
-    ?></div
->
-</section
-><?php
-endif;
-?>
 <div
  class="row g-4">
 <section
@@ -427,12 +396,12 @@ if ($selectedCategory !== ''):
     ?>"><?php
 endif;
 ?><div
- class="col-md-7">
+ class="col-md-4">
 <label
  class="form-label" for="storefront-search">Hledat v názvu a popisu</label
 >
 <input
- class="form-control" id="storefront-search" name="q" value="<?=
+ class="form-control" id="storefront-search" placeholder="Co hledáte?" name="q" value="<?=
 shopPublicH($catalogSearch)
 ?>">
 </div
@@ -463,8 +432,10 @@ $catalogSort === 'price' ? 'selected' : ''
 >
 </div
 >
-<div
- class="col-md-2 d-grid">
+<div class="col-6 col-md-2"><label class="form-label" for="shop-size">Velikost</label>
+<input id="shop-size" class="form-control" name="velikost" maxlength="30" placeholder="např. M" value="<?=shopPublicH($_GET['velikost'] ?? '')?>"></div>
+<label class="col-6 col-md-2 py-2"><input class="form-check-input" type="checkbox" name="skladem" value="1" <?=($_GET['skladem'] ?? '') === '1' ? 'checked' : ''?>> Skladem</label>
+<div class="col-md-1 d-grid">
 <button
  class="btn btn-primary">Použít</button
 >
@@ -630,16 +601,31 @@ if ($product['has_member_price'] && !$product['interest_only_course']):
 ><?php
 endif;
     ?>
-            <a
- class="btn btn-sm btn-primary" href="produkt.php?id=<?=
-    (int)$product['product_id']
-    ?>"><?=
-    $hasMonthlyOffer ? 'Detail členství' : ($product['interest_only_course'] ? 'Zeptat se na kurz'
-        : ($product['is_program'] ? ($product['program_offers'] !== [] ? 'Detail a přihlášení' : 'Detail a zájem') : ($product
-    ['in_stock'] ? 'Detail a varianty'
-                : 'Zobrazit detail')))
-    ?></a
->
+<?php
+    $path = 'produkt.php?id='.(int)$product['product_id'];
+    $back = http_build_query(['q' => $catalogSearch,'kategorie' => $selectedCategory,'strana' => $page,'razeni' => $catalogSort,
+'velikost' => (string)($_GET['velikost'] ?? ''),'skladem' => (string)($_GET['skladem'] ?? '')]);
+    $sizeLinks = [];
+    if (!$product['is_program'] && !$hasMonthlyOffer) {
+        foreach ($product['variants'] as $v) {
+            $size = shopCatalogSize($v);
+            if ($size !== '') {
+                $sizeLinks[] = ['name' => $size,'available' => $v['in_stock'],'id' => (int)$v['variant_id']];
+            }
+        }
+    }
+    usort($sizeLinks, static fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
+    $quick = !$isLoggedIn && !$hasMonthlyOffer && !$product['is_program'] && !$product['interest_only_course'] && $variantCount === 1 && $product['in_stock'];
+    ?>
+<?php if ($sizeLinks):?><div class="d-flex flex-wrap gap-1 my-2" aria-label="Velikosti">
+<?php foreach ($sizeLinks as $size):?><a class="btn btn-sm <?=$size['available'] ? 'btn-outline-success' : 'btn-outline-secondary'?>"
+ href="<?=shopPublicH($path.'&variant_id='.$size['id'].'&back='.rawurlencode($back).($size['available'] ? '#shop-variant-select' : '#mam-zajem'))
+    ?>"><?=shopPublicH($size['name'])?><?=$size['available'] ? '' : ' · hlídat'?></a><?php endforeach;?></div><?php endif;?>
+<?php if ($quick):?><a class="btn btn-sm btn-success" href="rychly_nakup.php?product_id=<?=(int)$product['product_id']
+        ?>&amp;variant_id=<?=(int)$product['variants'][0]['variant_id']?>">Koupit za <?=shopPublicMoney((int)$product['min_amount_minor'], (string)$product['currency'])?></a><?php endif;?>
+<a class="btn btn-sm <?=$quick ? 'btn-outline-primary' : 'btn-primary'?>" href="produkt.php?id=<?=(int)$product['product_id']?>&amp;back=<?=rawurlencode($back)?>"><?=
+        $hasMonthlyOffer ? 'Detail členství' : ($product['interest_only_course'] ? 'Zeptat se na kurz' : ($product['is_program'] ? 'Detail kroužku' : ($variantCount > 1 ?
+        'Detail a varianty' : 'Detail'))) ?></a>
         </div
 >
     </div

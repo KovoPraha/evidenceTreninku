@@ -236,6 +236,12 @@ shopPublicNavigation($pdo); ?>
     <?php endif;?>
 <div class="alert alert-<?=$messageStyle?>"><?=orderPublicH($messageText)?>
 </div>
+<?php if ($isQuickProgram && $order['status'] !== 'cancelled'): ?>
+<p>Ověřte e-mail a zkontrolujte <a href="moje_programy.php">aktivaci a první návštěvu v části Moje kroužky</a>. Při čekání na ověření klubem přihlášku neposílejte <?php
+    ?>znovu. <a href="mailto:velodromtrebesin@gmail.com?subject=Prihlaska">Napsat klubu</a></p>
+<?php elseif (($order['fulfillment_method'] ?? '') === 'personal_pickup' && $order['status'] === 'ready' && empty($order['velodrome_items']) && empty($order['event_items'])): ?>
+<p><a href="mailto:velodromtrebesin@gmail.com?subject=Osobni%20odber">Domluvit čas osobního odběru na velodromu</a></p>
+<?php endif; ?>
 <?php if ($documents): ?>
 <section class="card card-body mb-3">
 <h2 class="h5">Doklady</h2>

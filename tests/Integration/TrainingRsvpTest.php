@@ -26,6 +26,48 @@ final class TrainingRsvpTest extends TestCase
             ? 'APP_BASE_URL'
             : 'APP_BASE_URL=' . $this->widgetPreviousBaseUrl);
     }
+    public function testNextTrainingActionsKeepProfileMonthNoteAndRevision(): void
+    {
+        require_once dirname(__DIR__, 2) . '/csrf_helper.php';
+        $previous = $_SESSION ?? [];
+        $row = [
+            'datum' => '2027-01-03', 'cas_od' => '13:00', 'cas_do' => '14:00', 'plan_id' => 80, 'sportovec_id' => 7,
+            'jmeno' => 'Eva', 'prijmeni' => 'A', 'nazev' => 'Sprint', 'venue' => 'Dráha', 'member_note' => 'A & B',
+        ];
+        ob_start();
+        try {
+            \trainingWebNext([$row], true, 7, false, false);
+            $html = (string)ob_get_contents();
+        } finally {
+            ob_end_clean();
+            $_SESSION = $previous;
+        }
+        self::assertStringContainsString('action="?mesic=2027-01&amp;dite=7#potvrzeni-treninku"', $html);
+        self::assertStringContainsString('name="profile_id" value="7"', $html);
+        self::assertStringContainsString('name="revision" value="' . \trainingWebRevision($row) . '"', $html);
+        self::assertStringContainsString('name="csrf_token"', $html);
+        self::assertStringContainsString('A &amp; B</textarea>', $html);
+        self::assertStringContainsString('name="response" value="going"', $html);
+        self::assertStringContainsString('name="response" value="not_going"', $html);
+        self::assertStringNotContainsString('value="maybe"', $html);
+        self::assertStringNotContainsString('oznameni.php', $html);
+    }
+
+    public function testOlderAthleteWindowCannotOverwriteParent(): void
+    {
+        $pdo = $this->database();
+        $guard = \trainingWebGuard(\trainingWebRevision([]));
+        \trainingRsvpSave($pdo, 100, 10, 'going', 'account', 100, 'Rodič', $guard);
+        $before = $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC);
+        try {
+            \trainingRsvpSave($pdo, 100, 10, 'not_going', 'athlete', 500, '', $guard);
+            self::fail('Starší formulář nesmí přepsat rodiče.');
+        } catch (\TrainingRsvpException $exception) {
+            self::assertStringContainsString('Mezitím', $exception->getMessage());
+        }
+        self::assertSame($before, $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC));
+    }
+
     public function testRevokedGuardianCannotReadOrChangeExistingExcuseButChildAccessRemainsIndependent(): void
     {
         $pdo = $this->database();

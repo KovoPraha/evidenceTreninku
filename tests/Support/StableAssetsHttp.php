@@ -57,7 +57,7 @@ $normalize = static function (array $response): string {
     return str_replace('data-app-csp-handler="' . "\n    OWN_NONCE\"", 'data-app-csp-handler="OWN_NONCE"', $html);
 };
 $cases = ['login' => '/booking/prihlaseni.php', 'registration' => '/booking/registrace.php',
-    'athlete' => '/booking/sportovec_prihlaseni.php', 'reset' => '/booking/zapomenute_heslo.php',
+    'athlete' => '/booking/prihlaseni.php?sportovec=1', 'reset' => '/booking/zapomenute_heslo.php',
     'catalog' => '/booking/eshop.php', 'price' => '/booking/eshop.php?razeni=price',
     'page2' => '/booking/eshop.php?strana=2', 'search' => '/booking/eshop.php?q=10010',
     'empty' => '/booking/eshop.php?q=NOTFOUND'];

@@ -15,6 +15,22 @@ final class ClubProgramPaymentLifecycleTest extends TestCase
     private const BANK = ['iban' => 'CZ6508000000192000145399','bic' => 'GIBACZPX','account_label' => 'KOVO Praha',
     'due_days' => 7];
 
+    public function testAddBothSiblingsOrNeither(): void
+    {
+        $pdo = $this->database();
+        $this->offer($pdo, 601, 501, 10, 1, 'PAIR');
+        try {
+            \shopCartSetQuantity($pdo, 10, 601, 1, 101, null, [104]);
+            self::fail('Místo zbývá jen pro jedno dítě.');
+        } catch (\ShopCheckoutException $exception) {
+            self::assertStringContainsString('není místo', $exception->getMessage());
+        }
+        self::assertSame([], \shopCartDetail($pdo, 10)['items']);
+        $pdo->exec('UPDATE club_program_offers SET capacity=2 WHERE variant_id=601');
+        \shopCartSetQuantity($pdo, 10, 601, 1, 101, null, [104,101]);
+        self::assertCount(2, \shopCartDetail($pdo, 10)['items']);
+    }
+
     public function testSiblingsHaveIndependentCartLinesAndOneAtomicPayment(): void
     {
         $pdo = $this->database();

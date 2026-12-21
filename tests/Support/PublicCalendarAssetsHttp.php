@@ -32,8 +32,10 @@ if ($mode === '--seed') {
         VALUES(101,'LOCALHOST lesson','LOCALHOST-LESSON',1,1,1),(102,'LOCALHOST velodrome','velodrom',1,1,2)");
     $insert = $admin->prepare('INSERT INTO individualni_lekce(id,nazev,datum,cas_od,cas_do,cena_kc,sportoviste_id,trener_id,
         stav,booking_context,slot_delka_min,max_osob,typ,popis) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    // Keep the month view populated and the two public rides bookable across month boundaries.
+    $rideDate = (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->modify('+5 days')->format('Y-m-d');
     foreach (range(1, 4) as $i) {
-        $insert->execute([900000 + $i, 'LOCALHOST slot ' . $i, date('Y-m-20'), sprintf('%02d:00:00', 9 + $i), sprintf('%02d:00:00', 10 + $i),
+        $insert->execute([900000 + $i, 'LOCALHOST slot ' . $i, $i <= 2 ? date('Y-m-20') : $rideDate, sprintf('%02d:00:00', 9 + $i), sprintf('%02d:00:00', 10 + $i),
             $i % 2 ? 420 : 0, $i <= 2 ? 101 : 102, 7, 'aktivni', $i <= 2 ? 'individual_lesson' : 'public_velodrome', 30, 4, 'zelena', 'SYNTHETIC ONLY']);
     }
     exit;

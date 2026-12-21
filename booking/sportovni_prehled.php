@@ -25,6 +25,7 @@ require_once dirname(__DIR__) . '/includes/family_roster_status.php';
 $rosterStatusDate = (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->format('Y-m-d');
 require_once dirname(__DIR__) . '/includes/medical_clearance.php';
 require_once dirname(__DIR__) . '/includes/family_tasks.php';
+require_once dirname(__DIR__) . '/includes/family_priorities.php';
 require_once dirname(__DIR__) . '/includes/family_calendar_feed.php';
 require_once dirname(__DIR__) . '/includes/family_weekly_summary.php';
 require_once dirname(__DIR__) . '/includes/family_weekly_delivery.php';
@@ -74,6 +75,8 @@ function familyPageItemCount(int $count): string
 
 $accountId = (int)$_SESSION['verejny_uzivatel_id'];
 $trainingCalendarMonth = trainingRsvpCalendarMonth((string)($_GET['mesic'] ?? ''));
+$nextTrainings = [];
+$selectedChild = max(0, (int)($_GET['dite'] ?? 0));
 $trainingCalendarRange = trainingRsvpCalendarRange($trainingCalendarMonth);
 $calendarMessage = (string)($_SESSION['family_calendar_message'] ?? '');
 $calendarToken = (string)($_SESSION['family_calendar_token_once'] ?? '');
@@ -110,13 +113,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     (string)($_POST['response'] ?? ''),
                     'account',
                     $accountId,
-                    (string)($_POST['member_note'] ?? '')
+                    (string)($_POST['member_note'] ?? ''),
+                    trainingWebGuard((string)($_POST['revision'] ?? ''))
                 );
                 $_SESSION['training_rsvp_message'] = trainingRsvpSavedMessage($saved);
                 header('Location: sportovni_prehled.php?mesic=' . $trainingCalendarMonth->format('Y-m') .
 
 
-     '#potvrzeni-treninku', true, 303);
+     ($selectedChild ? '&dite=' . $selectedChild : '') . '&ulozeno=' . (int)$_POST['plan_id'] . '&osoba=' . (int)$_POST['profile_id'] . '#training-rsvp-' .
+(int)$_POST['plan_id'] . '-' . (int)$_POST['profile_id'], true, 303);
                 exit;
             }
             if ($action === 'family_calendar_issue') {
@@ -247,8 +252,13 @@ try {
             $pdo,
             $accountId,
             $trainingCalendarRange['from'],
-            $trainingCalendarRange['to']
+            max($trainingCalendarRange['to'], (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->modify('+30 days')->format('Y-m-d'))
         );
+        if ($selectedChild > 0) {
+            $trainingRsvps = array_values(array_filter($trainingRsvps, static fn (array $t): bool => (int)$t['sportovec_id'] === $selectedChild));
+        }
+        $nextTrainings = $trainingRsvps;
+        $trainingRsvps = array_values(array_filter($trainingRsvps, static fn (array $t): bool => $t['datum'] <= $trainingCalendarRange['to']));
     } catch (Throwable $exception) {
         error_log('booking/sportovni_prehled.php agenda: ' . $exception->getMessage());
         $agendaError = 'Rodinný program se nyní nepodařilo načíst.';
@@ -298,6 +308,16 @@ try {
     } catch (PDOException $e) {
         error_log('Family pending claims unavailable');
     }
+    $priorities = familyPaymentActions($overview, $accountId, $selectedChild);
+    $raceUnavailable = false;
+    try {
+        $raceNow = (new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')))->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+        $priorities = array_merge($priorities, familyRaceActions($pdo, $overview, $accountId, $selectedChild, $raceNow));
+    } catch (Throwable $exception) {
+        error_log('Family race deadlines unavailable: ' . get_class($exception));
+        $raceUnavailable = true;
+    }
+    usort($priorities, static fn (array $a, array $b): int => ($a['date'] ?? '9999-12-31') <=> ($b['date'] ?? '9999-12-31'));
     $pendingCharges = 0;
     foreach ($overview as $profileSummary) {
         foreach ($profileSummary['member_charges'] as $chargeSummary) {
@@ -339,13 +359,41 @@ try {
         appUiAssets();
 
     ?>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light">
 <?php
         publicShellNav();
 
     ?>
 <main class="container py-4" style="max-width:1100px">
+<?php if ($overview !== []): ?>
+<form method="get" class="input-group mb-2">
+<input type="hidden" name="mesic" value="<?= $trainingCalendarMonth->format('Y-m') ?>">
+<label for="training-child" class="input-group-text">Tréninky a úkoly</label>
+<select id="training-child" name="dite" class="form-select"><option value="0">Všechny děti</option>
+<?php foreach ($overview as $p): $id = (int)$p['person']['sportovec_id']; ?>
+<option value="<?= $id ?>" <?= $selectedChild === $id ? 'selected' : '' ?>><?= familyPageH($p['person']['jmeno'].' '.$p['person']['prijmeni']) ?></option>
+<?php endforeach; ?></select><button class="btn btn-outline-primary">Zobrazit</button></form>
+<?php if ($raceUnavailable): ?>
+<p class="alert alert-warning">Uzávěrky se nepodařilo načíst. <a href="klubovy_kalendar.php?zobrazeni=register">Otevřít přihlášky</a></p>
+<?php endif; ?>
+<?php if ($priorities): ?>
+<section class="card card-body mb-3"><h2 class="h6">Čeká na vás</h2>
+<?php foreach ($priorities as $priority): ?>
+<div class="border-top py-2"><strong><?= familyPageH($priority['name']) ?></strong> · <?= familyPageH($priority['title']) ?>
+<?php if ($priority['date'] !== null): ?>
+<?php if ($priority['race']): ?> · Uzávěrka <?= familyPageH(uiFormatDateTime($priority['date'])) ?>
+<?php else: ?> · Splatnost <?= familyPageH(uiFormatDate($priority['date'])) ?><?php endif; ?>
+<?php endif; ?>
+<a class="d-block" href="<?= familyPageH($priority['href']) ?>"><?= familyPageH($priority['action']) ?></a></div>
+<?php endforeach; ?>
+</section>
+<?php endif; ?>
+<?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m')
+    ?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php'; ?>
+<?php trainingWebNext($nextTrainings, true, $selectedChild, $widgetEnabled, announcementBoardEnabled($pdo)); ?>
+<?php endif; endif; ?>
 <?php if ($loadError === '' && $overview !== []): ?>
 <a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
     <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
@@ -545,8 +593,6 @@ endif;
 
     ?>
             <?php
-if ($trainingRsvps !== []):
-
     ?><nav class="d-flex justify-content-between align-items-center gap-2 mb-3" aria-label="Měsíc tréninků">
                 <?php
 if ($trainingCalendarMonth > trainingRsvpCalendarMonth('')):
@@ -555,7 +601,7 @@ if ($trainingCalendarMonth > trainingRsvpCalendarMonth('')):
 
          $trainingCalendarMonth->modify('-1 month')->format('Y-m')
 
-    ?>#potvrzeni-treninku">Předchozí měsíc</a><?php else:
+    ?>&amp;dite=<?= $selectedChild ?>#potvrzeni-treninku">Předchozí měsíc</a><?php else:
 
         ?><span></span><?php
     endif;
@@ -573,18 +619,18 @@ if ($trainingCalendarMonth < trainingRsvpCalendarMonth('9999-12')):
 
          $trainingCalendarMonth->modify('+1 month')->format('Y-m')
 
-    ?>#potvrzeni-treninku">Další měsíc</a><?php else:
+    ?>&amp;dite=<?= $selectedChild ?>#potvrzeni-treninku">Další měsíc</a><?php else:
 
         ?><span></span><?php
     endif;
 
     ?>
             </nav>
-            <?=
+            <?php if ($trainingRsvps !== []): ?><?=
 
          calendarUiRender($trainingCalendarMonth, $trainingCalendarItems, 'Bez plánovaného tréninku.')
 
-    ?>
+                ?>
             <div class="list-group list-group-flush"><?php
 foreach ($trainingRsvps as $training): $response = (string)($training['response'] ?? '');
 
@@ -631,9 +677,12 @@ if (trim((string)$training['popis']) !== ''):
     ?></div><?php
 endif;
 
-    ?></div><div><span class="badge <?=
+    ?></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= familyPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= familyPageH($training['venue'] ?? '') ?>
 
-         $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary' : 'text-bg-warning')
+<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id'] && (int)($_GET['osoba'] ?? 0) === (int)$training['sportovec_id']):
+    ?><div role="status" class="text-success"><?= familyPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
+
+             $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary' : 'text-bg-warning')
 
     ?> mb-2"><?=
 
@@ -643,7 +692,7 @@ endif;
 
          csrf_field()
 
-    ?><input type="hidden" name="action" value="training_rsvp_save"><input type="hidden" name="plan_id" value="<?=
+    ?><input type="hidden" name="action" value="training_rsvp_save"><input type="hidden" name="revision" value="<?= trainingWebRevision($training) ?>"><input type="hidden" name="plan_id" value="<?=
 
          (int)$training['plan_id']
 
@@ -651,7 +700,7 @@ endif;
 
          (int)$training['sportovec_id']
 
-    ?>"><label class="form-label small" for="training-note-<?=
+    ?>"><details <?= !empty($training['member_note']) ? 'open' : '' ?>><summary>Poznámka trenérovi</summary><label class="form-label small" for="training-note-<?=
 
          (int)$training['plan_id']
 
@@ -671,7 +720,7 @@ endif;
 
          familyPageH($training['member_note'] ?? '')
 
-    ?></textarea><div class="d-flex flex-wrap gap-2"><button class="btn btn-sm <?=
+    ?></textarea></details><div class="d-flex flex-wrap gap-2"><button class="btn btn-sm <?=
 
          $response === 'going' ? 'btn-success' : 'btn-outline-success'
 
@@ -684,10 +733,10 @@ endif;
             <?php
 endforeach;
 
-    ?></div><?php else:
+                ?></div><?php else:
 
-        ?><p class="text-muted mb-0">V tomto měsíci nemáte žádný plánovaný trénink.</p><?php
-    endif;
+                    ?><p class="text-muted mb-0">V tomto měsíci nemáte žádný plánovaný trénink.</p><?php
+                endif;
 
     ?>
 <?php
@@ -775,7 +824,10 @@ endif;
 
          familyPageH($item['time_label'])
 
-    ?></div></div></div></div>
+    ?>
+<?php if (preg_match('/^family-training-(\d+)-person-(\d+)$/D', $item['uid'], $target)): ?>
+<a class="d-block" href="?mesic=<?= familyPageH(substr($item['start'], 0, 7)) ?>&amp;dite=<?= (int)$target[2] ?>#training-rsvp-<?= (int)$target[1] ?>-<?= (int)$target[2] ?>">Účast na tréninku</a>
+<?php endif; ?></div></div></div></div>
                 <?php
 endforeach;
 

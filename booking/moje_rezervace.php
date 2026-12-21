@@ -6,6 +6,9 @@ if (!isset($_SESSION['verejny_uzivatel_id'])) {
     exit;
 }
 require_once __DIR__ . '/../db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once __DIR__ . '/../csrf_helper.php';
 require_once __DIR__ . '/../includes/individual_lesson_context.php';
 
@@ -75,6 +78,29 @@ $rezervace = $pdo->prepare("
 ");
 $rezervace->execute([$uzivatelId]);
 $rezervace = $rezervace->fetchAll(PDO::FETCH_ASSOC);
+require_once dirname(__DIR__) . '/includes/public_velodrome_shop.php';
+$ridesFailed = false;
+$dueDates = [];
+try {
+    $rides = publicVelodromeReservationsForAccount($pdo, $uzivatelId);
+    $rezervace = array_merge($rezervace, $rides);
+    $orderIds = array_filter(array_map('intval', array_column($rides, 'shop_order_id')));
+    if ($orderIds !== []) {
+        $marks = implode(',', array_fill(0, count($orderIds), '?'));
+        $dates = $pdo->prepare("SELECT payable_id,due_at FROM payments WHERE payable_type='shop_order' AND payable_id IN ($marks)");
+        $dates->execute(array_values($orderIds));
+        $dueDates = $dates->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+} catch (Throwable $exception) {
+    $ridesFailed = true;
+    error_log('Velodrome reservations: '.$exception->getMessage());
+}
+$now = (new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')))->format('Y-m-d H:i');
+usort($rezervace, static function (array $a, array $b) use ($now): int {
+    $x = $a['datum'].' '.substr($a['slot_cas_od'] ?: $a['cas_od'], 0, 5);
+    $y = $b['datum'].' '.substr($b['slot_cas_od'] ?: $b['cas_od'], 0, 5);
+    return ($x < $now && $y < $now) ? $y <=> $x : [($x < $now),$x] <=> [($y < $now),$y];
+});
 
 $minDatum3 = (new DateTime())->modify('+3 days')->format('Y-m-d');
 
@@ -105,6 +131,8 @@ publicShellNav();
 ?>
 <div class="container mt-4" style="max-width:700px">
     <h1 class="h5 mb-3"><i class="bi bi-calendar-check me-2"></i>Moje rezervace</h1>
+<p><a href="kalendar.php#terminy">Najít další hodinu</a> · <a href="velodrom.php">Správa hodin velodromu</a></p>
+<?php if ($ridesFailed): ?><p role="alert">Hodiny velodromu či splatnosti se nepodařilo načíst. <a href="moje_rezervace.php">Zkusit znovu</a></p><?php endif; ?>
 
     <?php
 if ($success):
@@ -128,6 +156,25 @@ endif;
 
     <?php
 foreach ($rezervace as $r):
+    if (isset($r['sportoviste_name'])): ?>
+<article class="card card-body mb-3">
+<strong><?= h($r['sportoviste_name'].' · '.$r['nazev'].' · '.$r['jmeno'].' '.$r['prijmeni']) ?></strong>
+<div><?= h($r['datum'].' '.substr($r['cas_od'], 0, 5).'–'.substr($r['cas_do'], 0, 5)) ?> · <?= number_format((float)$r['cena_kc'], 2, ',', ' ') ?> Kč</div>
+<div>Rezervace · <?= h(publicVelodromeStatusLabel($r['stav'])) ?></div>
+<?php if ($r['shop_order_id'] || $r['stav'] === 'potvrzena'): ?>
+<div>Platba · <?= h(publicVelodromeReservationPaymentLabel($r)) ?>
+<?php if ($r['shop_payment_status'] === 'pending' && !empty($dueDates[$r['shop_order_id']])): ?>
+ · Splatnost <?= h($dueDates[$r['shop_order_id']]) ?>
+<?php endif; ?></div>
+<?php endif; ?>
+<?php if ($r['shop_order_code']): ?>
+<a href="objednavka.php?code=<?= rawurlencode($r['shop_order_code']) ?>">Objednávka a platba</a>
+<a href="mailto:velodromtrebesin@gmail.com?subject=Storno%20hodiny">Požádat klub o storno objednávky</a>
+<?php else: ?>
+<a href="velodrom.php#rezervace-<?= (int)$r['id'] ?>">Detail a možnosti storna</a>
+<?php endif; ?>
+</article>
+<?php continue; endif;
     [$bColor, $bLabel] = $stavBadge[$r['stav']] ?? ['secondary', $r['stav']];
     $isCekaci       = $r['stav'] === 'cekaci_listina';
     $muzeStoornovat = $isCekaci // z čekací listiny vždy
@@ -157,9 +204,10 @@ if ((float)$r['cena_kc'] <= 0 && $r['stav'] === 'potvrzena'):
                         <span class="badge bg-success ms-1"><i class="bi bi-check-circle me-1"></i>Zaplaceno</span>
                     <?php elseif ($r['stav'] === 'potvrzena'):
                         ?>
-                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span>
+                        <span class="badge bg-warning text-dark ms-1">Nezaplaceno</span> <a href="mailto:velodromtrebesin@gmail.com?subject=Platba%20lekce">Vyžádat pokyny k úhradě od klubu</a>
+<?php elseif ($isCekaci): ?>Místo zatím není potvrzené. Nic neplaťte.
                     <?php
-                    endif;
+endif;
     ?>
                 </div>
                 <span class="fw-bold text-primary"><?=
