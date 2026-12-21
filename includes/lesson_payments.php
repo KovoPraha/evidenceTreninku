@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/public_velodrome.php';
@@ -61,8 +62,16 @@ function lessonPaymentConfirm(PDO $pdo, int $id, int $actor, int $minor, string 
             return false;
         }
         $pdo->prepare('UPDATE verejne_rezervace SET zaplaceno=1 WHERE id=?')->execute([$id]);
-        publicVelodromeAudit($pdo, $id, 'trainer', $actor, 'lesson_payment_confirm', 'potvrzena', 'potvrzena',
-            $minor . ' hal. CZK · ' . $reference);
+        publicVelodromeAudit(
+            $pdo,
+            $id,
+            'trainer',
+            $actor,
+            'lesson_payment_confirm',
+            'potvrzena',
+            'potvrzena',
+            $minor . ' hal. CZK · ' . $reference
+        );
         $pdo->commit();
         return true;
     } catch (Throwable $e) {

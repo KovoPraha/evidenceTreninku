@@ -295,12 +295,15 @@ shopPublicNavigation($pdo, $product['categories'][0] ?? null); ?>
                         <p class="text-muted"><?= $interestOnlyCourse ?
                         'Kurz pro nejmenší děti otevíráme podle zájmu. Termín, rozsah a cenu celého kurzu vám sdělí klub e-mailem.'
                         : nl2br(shopProductH($product['public_summary'])) ?></p>
-                        <h2 class="h5 mt-4"><?= $hasMonthlyOffer ? 'Tarif a sjednání členství' : ($interestOnlyCourse ? 'Informace o kurzu' : ($isProgram ? 'Termín a přihlášení' : (count($product['variants']) === 1 ? 'Cena a dostupnost' : 'Vyberte variantu')))
+                        <h2 class="h5 mt-4"><?= $hasMonthlyOffer ? 'Tarif a sjednání členství' : ($interestOnlyCourse ? 'Informace o kurzu' : ($isProgram ?
+'Termín a přihlášení' : (count($product['variants']) === 1 ? 'Cena a dostupnost' : 'Vyberte variantu')))
 ?></h2>
                         <?php $preferredVariantId = 0;
 if (!$isProgram && !$hasMonthlyOffer && !$interestOnlyCourse) {
     usort($product['variants'], static fn ($a, $b) => strnatcasecmp(shopProductVariantLabel($a), shopProductVariantLabel($b)));
-    echo '<p class="small">Osobní odběr na velodromu po potvrzení připravenosti. Čas předání si domluvte <a href="mailto:velodromtrebesin@gmail.com?subject=Osobni%20odber">s klubem</a>. Při nákupu bez účtu máte k dispozici bankovní převod. Další možnosti uvidíte podle dostupnosti před objednáním.</p>';
+    echo '<p class="small">Osobní odběr na velodromu po potvrzení připravenosti. Čas předání si domluvte <a' .
+' href="mailto:velodromtrebesin@gmail.com?subject=Osobni%20odber">s klubem</a>. Při nákupu bez účtu máte k dispozici bankovní převod. Další možnosti uvidíte podle' .
+' dostupnosti před objednáním.</p>';
 }
 if (!$interestOnlyCourse && !$isProgram && $product['variants'] !== []) {
     $requestedVariantId = (int)($_POST['variant_id'] ?? $_GET['variant_id'] ?? 0);
@@ -384,7 +387,8 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
     $preferredVariantId ? 'hidden' : ''?>>
                                     <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
                                         <div>
-                                            <strong><?= shopProductH(!$offer && count($product['variants']) === 1 && empty($variant['attributes_detail']) ? 'Cena za kus' : ($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : shopProductVariantLabel($variant)))
+                                            <strong><?= shopProductH(!$offer && count($product['variants']) === 1 && empty($variant['attributes_detail']) ?
+'Cena za kus' : ($offer ? shopProductProgramPeriodLabel((string)$offer['purchase_option']) : shopProductVariantLabel($variant)))
                                 ?></strong>
                                             <?php if (!$offer && count($product['variants']) > 1): ?><div class="small text-muted">SKU <?=
 
@@ -502,7 +506,8 @@ nám kontakt</a> a ozveme se vám s možností přihlášení.</div><?php endif;
     $ageWarning = clubProgramBeneficiaryBirthYearWarning($pdo, $offer, $pid);
     ?>
 <label class="d-block border rounded p-2 mb-1">
-<input type="checkbox" class="form-check-input" name="participants[]" value="<?=$pid?>" <?=count($people) === 1 || ((int)($_POST['variant_id'] ?? 0) === (int)$variant['variant_id'] && in_array($pid, array_map('intval', (array)($_POST['participants'] ?? [])), true)) ? 'checked' : ''?>>
+<input type="checkbox" class="form-check-input" name="participants[]" value="<?=$pid?>" <?=count($people) === 1 || ((int)($_POST['variant_id'] ?? 0) ===
+(int)$variant['variant_id'] && in_array($pid, array_map('intval', (array)($_POST['participants'] ?? [])), true)) ? 'checked' : ''?>>
 <?=shopProductH($person['jmeno'].' '.$person['prijmeni'])?> · <?=shopProductMoney((int)$variant['amount_minor'], (string)$variant['currency'])?>
 <?php if ($ageWarning !== null):?><span class="d-block text-warning-emphasis">Mimo doporučený věk. Přihlášení je možné.</span><?php endif;?>
 </label>

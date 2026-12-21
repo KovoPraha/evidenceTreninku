@@ -203,7 +203,8 @@ endif;
 endforeach;
 ?><?php
 if ($slots === []):
-    ?><div class="col-12"><div class="alert alert-secondary">Není vypsána žádná veřejná hodina velodromu. <a href="mailto:velodromtrebesin@gmail.com?subject=Velodrom">Požádat o upozornění na nový termín</a>. <a<?php
+    ?><div class="col-12"><div class="alert alert-secondary">Není vypsána žádná veřejná hodina velodromu. <a
+ href="mailto:velodromtrebesin@gmail.com?subject=Velodrom">Požádat o upozornění na nový termín</a>. <a<?php
 
     ?> href="kalendar.php">Zobrazit individuální lekce na dalších sportovištích</a>.</div></div><?php
 endif;

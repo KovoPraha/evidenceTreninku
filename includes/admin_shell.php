@@ -20,6 +20,13 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
         }
     }
     $areas = workspaceMenu($position, $isLocal);
+    $restrictedWindow = $position === 'sports_lead' && function_exists('canAccess') && !canAccess('nastaveni_zadavani');
+    if ($restrictedWindow) {
+        foreach ($areas as $title => $items) {
+            $areas[$title] = array_values(array_filter($items, static fn (array $item): bool => $item['route'] !== 'nastaveni_zadavani.php'));
+        }
+        $areas = array_filter($areas);
+    }
     $active = workspaceParentRoute($route);
     $aliases = workspaceSearchTerms();
     $current = '';
@@ -50,16 +57,25 @@ function appAdminSidebar(string $position, string $route, bool $isLocal): void
           <?=publicShellH(staffPositionDefinitions()[$position]['label'] ?? 'Pracovní rozcestník')?>
         </a>
         <?php
-$lookups = array_intersect_key(['sprava_sportovcu.php' => 'Sportovci','eshop_identity_admin.php' => 'Vazby a přihlášky','eshop_orders_admin.php' => 'Objednávky','eshop_payments_admin.php' => 'Platby'], $terms);
+$lookups = array_intersect_key(['sprava_sportovcu.php' => 'Sportovci','eshop_identity_admin.php' => 'Vazby a přihlášky','eshop_orders_admin.php' => 'Objednávky',
+'eshop_payments_admin.php' => 'Platby', 'eshop_produkt_admin.php' => 'Produkty', 'eshop_ceny_admin.php' => 'Ceny', 'eshop_sklad_admin.php' => 'Sklad'], $terms);
     if ($lookups): ?>
 <form class="small mt-2" method="get" action="<?= publicShellH(appUiUrl((string)array_key_first($lookups))) ?>">
 <label class="w-100">Hledat v evidenci
-<input class="form-control form-control-sm" name="q" minlength="2" maxlength="100" required autocomplete="off" placeholder="Jméno nebo kontakt" value="<?= publicShellH(is_string($_GET['q'] ?? null) ? $_GET['q'] : '') ?>"></label>
+<input class="form-control form-control-sm" name="q" minlength="2" maxlength="100" required autocomplete="off"
+ placeholder="<?= isset($lookups['eshop_produkt_admin.php']) ? 'Název nebo kód' : 'Jméno nebo kontakt' ?>"
+ value="<?= publicShellH(is_string($_GET['q'] ?? null) ? $_GET['q'] : '') ?>"></label>
 <div class="d-flex flex-wrap gap-1 mt-1">
 <?php foreach ($lookups as $destination => $caption): ?>
 <button class="btn btn-light btn-sm" formaction="<?= publicShellH(appUiUrl($destination)) ?>"><?= publicShellH($caption) ?></button>
 <?php endforeach; ?>
 </div></form>
+<?php endif; ?>
+<?php if ($position === 'catalog_manager' && in_array($route, ['eshop_produkt_admin.php', 'eshop_ceny_admin.php', 'eshop_sklad_admin.php'], true)): ?>
+<script nonce="<?=$nonce?>" defer src="<?=publicShellH(appUiUrl('assets/journey-catalog.js'))?>?v=1"></script>
+<?php endif; ?>
+<?php if ($restrictedWindow): ?>
+<p class="small">Okno zadávání může změnit jen pověřený správce. O změnu požádejte správce systému.</p>
 <?php endif; ?>
 <label id="work-search" class="small w-100 my-2" hidden>Najít v této pozici
           <input type="search" class="form-control form-control-sm" autocomplete="off" placeholder="Název nebo úkol">

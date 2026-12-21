@@ -76,7 +76,9 @@ if (!isset($_SESSION[$keyName]) || !is_array($_SESSION[$keyName])) {
 }
 $weeklySlots = [];
 if (clubProgramRuntimeTableExists($pdo, 'club_program_schedule_slots') && clubProgramRuntimeTableExists($pdo, 'club_program_presentations')) {
-    $weekly = $pdo->prepare('SELECT ss.weekday,ss.starts_at,ss.ends_at,pr.location_name FROM club_program_schedule_slots ss JOIN club_program_presentations pr ON pr.program_id=ss.program_id AND pr.listing_status=\'published\' WHERE ss.program_id=? AND (valid_from IS NULL OR valid_from<=?) AND (valid_to IS NULL OR valid_to>=?) ORDER BY weekday,starts_at');
+    $weekly = $pdo->prepare('SELECT ss.weekday,ss.starts_at,ss.ends_at,pr.location_name FROM club_program_schedule_slots ss JOIN club_program_presentations pr ON' .
+' pr.program_id=ss.program_id AND pr.listing_status=\'published\' WHERE ss.program_id=? AND (valid_from IS NULL OR valid_from<=?) AND (valid_to IS NULL OR valid_to>=?)' .
+' ORDER BY weekday,starts_at');
     $on = date('Y-m-d');
     $weekly->execute([(int)$offer['program_id'],$on,$on]);
     $weeklySlots = $weekly->fetchAll(PDO::FETCH_ASSOC);
@@ -191,7 +193,8 @@ quickProgramMoney((int)$variant['amount_minor'], (string)$variant['currency'])
 ?>
 </div>
 <?php foreach ($weeklySlots as $slot): ?>
-<div class="small fw-semibold"><?= quickProgramH((['','Po','Út','St','Čt','Pá','So','Ne'][(int)$slot['weekday']] ?? '').' '.substr($slot['starts_at'], 0, 5).'–'.substr($slot['ends_at'], 0, 5).' '.$slot['location_name']) ?></div>
+<div class="small fw-semibold"><?= quickProgramH((['','Po','Út','St','Čt','Pá','So','Ne'][(int)$slot['weekday']] ?? '').' '.substr($slot['starts_at'], 0,
+    5).'–'.substr($slot['ends_at'], 0, 5).' '.$slot['location_name']) ?></div>
 <?php endforeach; ?>
 <p class="small mb-1"><?=quickProgramH($product['public_summary'] ?? '')?></p>
 <?php if ($offer['starts_on'] < date('Y-m-d')):?><p class="small">Období už začalo. Platí uvedená cena za období. První lekci po přijetí ověřte v části Moje kroužky.</p><?php endif;?>
@@ -340,8 +343,7 @@ $value('prijmeni')
 <label class="form-label">Datum narození</label>
 <input class="form-control" id="quick-birth-date" type="date" name="narozeni" min="1900-01-01" max="<?=
 date('Y-m-d')
-?>" value="
-    <?=
+?>" value="<?=
 $value('narozeni')
 ?>" required>
 </div>

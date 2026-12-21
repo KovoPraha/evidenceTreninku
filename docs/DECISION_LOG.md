@@ -1,9 +1,8 @@
 # Rozhodovací log a rejstřík uzavřených plánů
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E0 · Základ d6d4f0f9 přebíráme přímo z #667, abychom nezdvojili dvě implementace. Původní codex/kis-ux-etapy-20261221 nezahrnovat do vydání. V prototypu prošla E1 (112 testů, 4 312 kontrol) i nákup dvou dětí v Chromium. Statická kontrola odkazu v E2 selhala v 1 ze 70 testů. Výsledky dále patří společné verzi. Další krok je ověření a doplnění finanční fronty pro placené lekce bez objednávky.
 ## 21. 12. 2026 · KIS-CESTY-02
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · Na pokyn vlastníka přijaty návrhy KIS-CESTY-01. Přednost mají úplná fronta před stránkováním a ověřené stavy před domnělým potvrzením. Sdílet existující pravidla rolí, kapacit, plateb a souhlasů. Měření bez osobních údajů.
-
-[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E0 · Základ d6d4f0f9 přebíráme přímo z #667, abychom nezdvojili dvě implementace. Původní codex/kis-ux-etapy-20261221 nezahrnovat do vydání. V prototypu prošla E1 (112 testů, 4 312 kontrol) i nákup dvou dětí v Chromium. Statická kontrola odkazu v E2 selhala v 1 ze 70 testů. Výsledky dále patří společné verzi. Další krok je ověření a doplnění finanční fronty pro placené lekce bez objednávky.
 
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 

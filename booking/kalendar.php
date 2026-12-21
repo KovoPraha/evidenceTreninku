@@ -446,8 +446,10 @@ if ($venueChoice !== 'posilovna') {
 <?php foreach ($choices as $key => $title): $offer = $nearest[$key] ?? null; ?>
 <div class="col-md-6"><div class="card card-body h-100"><strong><?= h($title) ?></strong>
 <?php if ($offer): ?>
-<a href="<?= h($offer['url']) ?>"><?= h((new DateTimeImmutable($offer['start']))->format('j. n. Y H:i').'–'.$offer['end']) ?> · <?= (int)$offer['left'] ?> volno · <?= number_format((float)$offer['price'], 2, ',', ' ') ?> Kč</a>
-<small><?= is_int($key) ? 'Potvrzení najdete v rezervacích. Platbu řešte po potvrzení s klubem. Storno nejpozději 3 dny předem.' : ((float)$offer['price'] > 0 ? 'Objednávka a úhrada QR nebo převodem. Storno řešte s klubem přes objednávku.' : 'Potvrzení a storno v rezervacích velodromu.') ?></small>
+<a href="<?= h($offer['url']) ?>"><?= h((new DateTimeImmutable($offer['start']))->format('j. n. Y H:i').'–'.$offer['end']) ?> · <?= (int)$offer['left'] ?> volno · <?=
+number_format((float)$offer['price'], 2, ',', ' ') ?> Kč</a>
+<small><?= is_int($key) ? 'Potvrzení najdete v rezervacích. Platbu řešte po potvrzení s klubem. Storno nejpozději 3 dny předem.' : ((float)$offer['price'] > 0 ?
+'Objednávka a úhrada QR nebo převodem. Storno řešte s klubem přes objednávku.' : 'Potvrzení a storno v rezervacích velodromu.') ?></small>
 <?php else: ?>
 <span><?= $availabilityError ? 'Dostupnost neověřena' : 'Bez volného termínu' ?></span>
 <a href="mailto:velodromtrebesin@gmail.com?subject=<?= rawurlencode('Prosím o upozornění na volný termín – '.$title) ?>">Požádat e-mailem o upozornění</a>

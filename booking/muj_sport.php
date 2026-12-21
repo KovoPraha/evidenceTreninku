@@ -221,10 +221,13 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-<?php
-require_once dirname(__DIR__) . '/includes/announcement_board.php';
-trainingWebNext($nextTrainings, false, 0, announcementBoardEnabled($pdo));
-?>
+<?php if ($trainingRsvpError !== ''): ?>
+<div class="alert alert-warning"><?= childPageH($trainingRsvpError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">Zkusit znovu</a></div>
+<?php endif; ?>
+<?php if ($nextTrainings || $trainingRsvpError === ''): ?>
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php'; ?>
+<?php trainingWebNext($nextTrainings, false, 0, $widgetEnabled, announcementBoardEnabled($pdo)); ?>
+<?php endif; ?>
 <a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
     <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
 </a>
@@ -425,7 +428,8 @@ foreach ($upcomingTrainingRsvps as $training): $response = (string)($training['r
 
     ?></div></div><div><?php if (!empty($training['cas_do'])): ?>Do <?= childPageH(substr((string)$training['cas_do'], 0, 5)) ?> · <?php endif; ?><?= childPageH($training['venue'] ?? '') ?>
 <div class="small"><?= childPageH($training['popis'] ?? '') ?></div>
-<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id']): ?><div role="status" class="text-success"><?= childPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
+<?php if ($trainingRsvpMessage !== '' && (int)($_GET['ulozeno'] ?? 0) === (int)$training['plan_id']): ?><div role="status"
+ class="text-success"><?= childPageH($trainingRsvpMessage) ?></div><?php endif; ?><br><span class="badge <?=
      $response === 'going' ? 'text-bg-success' : ($response === 'not_going' ? 'text-bg-secondary'
                     : 'text-bg-warning')
     ?> mb-2"><?=

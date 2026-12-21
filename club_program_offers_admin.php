@@ -188,7 +188,8 @@ integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxq
 <tbody>
 <?php $shownOffers = 0;
 foreach ($offers as $offer):
-    if (($blockedOnly && $offer['saleable']) || ($phrase !== '' && mb_stripos(implode(' ', [$offer['program_name'],$offer['name'],$offer['sku'],$offer['starts_on'],$offer['ends_on']]), $phrase) === false)) {
+    if (($blockedOnly && $offer['saleable']) || ($phrase !== '' && mb_stripos(implode(' ', [$offer['program_name'],$offer['name'],$offer['sku'],$offer['starts_on'],
+$offer['ends_on']]), $phrase) === false)) {
         continue;
     }
     $shownOffers++;
@@ -228,7 +229,8 @@ foreach ($offers as $offer):
 </td>
 <td>
 <a class="btn btn-sm btn-outline-primary" href="?id=<?=(int)$offer['id']?>&amp;<?= offerAdminH($filters) ?>#editor">Upravit</a>
-<?php if (!empty($offer['product_id']) && $offer['saleable']): ?><a href="booking/produkt.php?id=<?= (int)$offer['product_id'] ?>&amp;variant_id=<?= (int)$offer['variant_id'] ?>#varianta-<?= (int)$offer['variant_id'] ?>">Náhled</a><?php endif; ?>
+<?php if (!empty($offer['product_id']) && $offer['saleable']): ?><a href="booking/produkt.php?id=<?= (int)$offer['product_id'] ?>&amp;variant_id=<?=
+(int)$offer['variant_id'] ?>#varianta-<?= (int)$offer['variant_id'] ?>">Náhled</a><?php endif; ?>
 </td>
 </tr>
 <?php endforeach;?>

@@ -63,8 +63,17 @@ function publicVelodromeCreateSlot(
 }
 
 /** @return array{id:int,created:bool} */
-function publicVelodromeCreateSlotInTransaction(PDO $pdo, int $actorTrainerId, DateTimeImmutable $start, DateTimeImmutable $end, int $capacity, bool $exclusive, int $priceMinor, string $reason, string $name): array
-{
+function publicVelodromeCreateSlotInTransaction(
+    PDO $pdo,
+    int $actorTrainerId,
+    DateTimeImmutable $start,
+    DateTimeImmutable $end,
+    int $capacity,
+    bool $exclusive,
+    int $priceMinor,
+    string $reason,
+    string $name
+): array {
     if (!$pdo->inTransaction()) {
         throw new LogicException('Založení termínu vyžaduje otevřenou transakci.');
     }
@@ -87,23 +96,45 @@ function publicVelodromeCreateSlotInTransaction(PDO $pdo, int $actorTrainerId, D
         throw new PublicVelodromeException('Termín '.$start->format('d. m. Y H:i').' se překrývá s jinou aktivní lekcí velodromu.');
     }
     $hasContext = individualLessonContextAvailable($pdo);
-    $insert = $pdo->prepare('INSERT INTO individualni_lekce (trener_id,sportoviste_id,datum,cas_od,cas_do,slot_delka_min,typ,nazev,popis,cena_kc,max_osob,vyjimka_3_dny,stav,public_exclusive_booking'.($hasContext ? ',booking_context' : '').") VALUES (?,?,?,?,?,?,'zelena',?,?,?, ?,1,'aktivni',?".($hasContext ? ',?' : '').')');
+    $insert = $pdo->prepare('INSERT INTO individualni_lekce' .
+' (trener_id,sportoviste_id,datum,cas_od,cas_do,slot_delka_min,typ,nazev,popis,cena_kc,max_osob,vyjimka_3_dny,stav,public_exclusive_booking'.($hasContext ?
+',booking_context' : '').") VALUES (?,?,?,?,?,?,'zelena',?,?,?, ?,1,'aktivni',?".($hasContext ? ',?' : '').')');
     $minutes = max(1, (int)(($end->getTimestamp() - $start->getTimestamp()) / 60));
-    $insert->execute([$actorTrainerId,$sportovisteId,$start->format('Y-m-d'),$start->format('H:i:s'),$end->format('H:i:s'),$minutes,$name,$exclusive ? 'Výhradní rezervace celého slotu.' : 'Veřejná rezervace místa ve slotu.',number_format($priceMinor / 100, 2, '.', ''),$exclusive ? 1 : $capacity,$exclusive ? 1 : 0,...($hasContext ? [INDIVIDUAL_LESSON_CONTEXT_VELODROME] : [])]);
+    $insert->execute([$actorTrainerId,$sportovisteId,$start->format('Y-m-d'),$start->format('H:i:s'),$end->format('H:i:s'),$minutes,$name,
+$exclusive ? 'Výhradní rezervace celého slotu.' : 'Veřejná rezervace místa ve slotu.',number_format($priceMinor / 100, 2, '.', ''),$exclusive ? 1 : $capacity,
+$exclusive ? 1 : 0,...($hasContext ? [INDIVIDUAL_LESSON_CONTEXT_VELODROME] : [])]);
     $id = (int)$pdo->lastInsertId();
-    venueOperationAudit($pdo, 'lesson', $id, $actorTrainerId, 'create', $reason, ['date' => $start->format('Y-m-d'),'starts_at' => $start->format('H:i'),'ends_at' => $end->format('H:i'),'capacity' => $exclusive ? 1 : $capacity,'exclusive' => $exclusive,'price_minor' => $priceMinor]);
+    venueOperationAudit($pdo, 'lesson', $id, $actorTrainerId, 'create', $reason, ['date' => $start->format('Y-m-d'),'starts_at' => $start->format('H:i'),
+'ends_at' => $end->format('H:i'),'capacity' => $exclusive ? 1 : $capacity,'exclusive' => $exclusive,'price_minor' => $priceMinor]);
     return['id' => $id,'created' => true];
 }
 
 /** @param list<int> $weekdays @return array{created:int,ids:list<int>} */
-function publicVelodromeCreateRecurringSlots(PDO $pdo, int $actorTrainerId, string $from, string $to, array $weekdays, string $startsAt, string $endsAt, int $capacity, bool $exclusive, int $priceMinor, string $name, string $reason, bool $confirmed): array
-{
+function publicVelodromeCreateRecurringSlots(
+    PDO $pdo,
+    int $actorTrainerId,
+    string $from,
+    string $to,
+    array $weekdays,
+    string $startsAt,
+    string $endsAt,
+    int $capacity,
+    bool $exclusive,
+    int $priceMinor,
+    string $name,
+    string $reason,
+    bool $confirmed
+): array {
     $startDate = DateTimeImmutable::createFromFormat('!Y-m-d', trim($from));
     $endDate = DateTimeImmutable::createFromFormat('!Y-m-d', trim($to));
     $days = array_values(array_unique(array_map('intval', $weekdays)));
     sort($days);
     $name = trim($name);
-    if (!$confirmed || $actorTrainerId < 1 || !$startDate || !$endDate || $startDate->format('Y-m-d') !== trim($from) || $endDate->format('Y-m-d') !== trim($to) || $startDate > $endDate || $startDate->diff($endDate)->days > 366 || $days === [] || array_diff($days, [1,2,3,4,5,6,7]) !== [] || $name === '' || mb_strlen($name, 'UTF-8') > 255 || preg_match('/[<>]/u', $name) === 1 || trim($reason) === '' || mb_strlen(trim($reason), 'UTF-8') > 1000) {
+    if (!$confirmed || $actorTrainerId < 1 || !$startDate || !$endDate || $startDate->format('Y-m-d') !== trim($from) || $endDate->format('Y-m-d') !== trim($to) ||
+$startDate > $endDate || $startDate->diff($endDate)->days > 366 || $days === [] || array_diff($days, [1,2,3,4,5,6,7]) !== [] || $name === '' || mb_strlen(
+    $name,
+    'UTF-8'
+) > 255 || preg_match('/[<>]/u', $name) === 1 || trim($reason) === '' || mb_strlen(trim($reason), 'UTF-8') > 1000) {
         throw new InvalidArgumentException('Série vyžaduje platný název, období do jednoho roku, dny, důvod a potvrzení.');
     }
     $slots = [];
@@ -182,15 +213,21 @@ function publicVelodromeUpdateSlot(
         if ($reserved > $effectiveCapacity) {
             throw new PublicVelodromeException('Kapacitu nelze snížit pod počet aktivních rezervací.');
         }
-        $scheduleChanged = (string)$slot['datum'] !== $start->format('Y-m-d') || substr((string)$slot['cas_od'], 0, 5) !== $start->format('H:i') || substr((string)$slot['cas_do'], 0, 5) !== $end->format('H:i');
+        $scheduleChanged = (string)$slot['datum'] !== $start->format('Y-m-d') || substr(
+            (string)$slot['cas_od'],
+            0,
+            5
+        ) !== $start->format('H:i') || substr((string)$slot['cas_do'], 0, 5) !== $end->format('H:i');
         $commercialChanged = (int)$slot['public_exclusive_booking'] !== ($exclusive ? 1 : 0) || (int)round((float)$slot['cena_kc'] * 100) !== $priceMinor;
         if ($reserved > 0 && ($scheduleChanged || $commercialChanged)) {
             throw new PublicVelodromeException('Termín s aktivní rezervací nelze přesunout ani změnit jeho cenu nebo režim. Nejprve vyřešte rezervace.');
         }
         $minutes = max(1, (int)(($end->getTimestamp() - $start->getTimestamp()) / 60));
-        $pdo->prepare('UPDATE individualni_lekce SET datum=?,cas_od=?,cas_do=?,slot_delka_min=?,cena_kc=?,max_osob=?,public_exclusive_booking=? WHERE id=?')->execute([$start->format('Y-m-d'),$start->format('H:i:s'),$end->format('H:i:s'),$minutes,number_format($priceMinor / 100, 2, '.', ''),$effectiveCapacity,$exclusive ? 1 : 0,$slotId]);
+        $pdo->prepare('UPDATE individualni_lekce SET datum=?,cas_od=?,cas_do=?,slot_delka_min=?,cena_kc=?,max_osob=?,public_exclusive_booking=? WHERE' .
+' id=?')->execute([$start->format('Y-m-d'),$start->format('H:i:s'),$end->format('H:i:s'),$minutes,number_format($priceMinor / 100, 2, '.', ''),$effectiveCapacity,$exclusive ? 1 : 0,$slotId]);
         if (function_exists('venueOperationAudit')) {
-            venueOperationAudit($pdo, 'lesson', $slotId, $actorTrainerId, 'update', $reason, ['from' => $slot,'to' => ['date' => $date,'starts_at' => $startsAt,'ends_at' => $endsAt,'capacity' => $effectiveCapacity,'price_minor' => $priceMinor,'exclusive' => $exclusive]]);
+            venueOperationAudit($pdo, 'lesson', $slotId, $actorTrainerId, 'update', $reason, ['from' => $slot,'to' => ['date' => $date,'starts_at' => $startsAt,
+'ends_at' => $endsAt,'capacity' => $effectiveCapacity,'price_minor' => $priceMinor,'exclusive' => $exclusive]]);
         }
         $pdo->commit();
         return['id' => $slotId,'changed' => true];
@@ -284,7 +321,9 @@ function publicVelodromeAdminCancelReservation(PDO$pdo, int$reservationId, int$a
 function publicVelodromeAdminSlots(PDO$pdo): array
 {
     $context = individualLessonContextCondition($pdo, 'il', INDIVIDUAL_LESSON_CONTEXT_VELODROME);
-    return$pdo->query("SELECT il.*,s.nazev AS sportoviste_name,(SELECT COUNT(*) FROM verejne_rezervace r WHERE r.lekce_id=il.id AND r.stav IN ('ceka','potvrzena')) AS reserved_count FROM individualni_lekce il JOIN sportovist s ON s.id=il.sportoviste_id WHERE s.kod='velodrom' AND ".$context." AND il.datum>=CURRENT_DATE ORDER BY il.datum,il.cas_od,il.id")->fetchAll(PDO::FETCH_ASSOC);
+    return$pdo->query("SELECT il.*,s.nazev AS sportoviste_name,(SELECT COUNT(*) FROM verejne_rezervace r WHERE r.lekce_id=il.id AND r.stav IN ('ceka','potvrzena')) AS" .
+" reserved_count FROM individualni_lekce il JOIN sportovist s ON s.id=il.sportoviste_id WHERE s.kod='velodrom' AND ".$context." AND il.datum>=CURRENT_DATE ORDER BY" .
+" il.datum,il.cas_od,il.id")->fetchAll(PDO::FETCH_ASSOC);
 }
 
 /** @return list<array<string,mixed>> */

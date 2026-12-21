@@ -258,19 +258,19 @@ if ($r['zaplaceno'] && (float)$r['cena_kc'] > 0 && in_array($r['stav'], ['potvrz
                     Vyřešit s klubem storno a platbu za lekci #<?= (int)$r['id'] ?>
                 </a>
             <?php elseif ($muzeStoornovat):
-    ?>
+                ?>
                 <details class="mt-2">
                 <summary class="text-danger">Zrušit rezervaci</summary>
                 <p class="small mt-2">Opravdu zrušit rezervaci <?=
-     h($r['nazev'])
-    ?>? Uvolněné místo může získat další zájemce.</p>
+                 h($r['nazev'])
+                ?>? Uvolněné místo může získat další zájemce.</p>
                 <form method="post">
                     <?=
-     csrf_field()
-    ?>
+                 csrf_field()
+                ?>
                     <input type="hidden" name="rezervace_id" value="<?=
-     $r['id']
-    ?>">
+                 $r['id']
+                ?>">
                     <button type="submit" class="btn btn-sm btn-outline-danger">
                         <i class="bi bi-x-circle me-1"></i>Potvrdit zrušení rezervace
                     </button>

@@ -58,15 +58,18 @@ function journeyFinanceOverview(PDO $pdo): void
     $orders = $pdo->prepare("SELECT COUNT(*) AS placed, SUM(payment_status='paid') AS paid, SUM(status='completed') AS done FROM shop_orders WHERE created_at>=?");
     $orders->execute([$from]);
     $summary = $orders->fetch(PDO::FETCH_ASSOC);
-    $active = $pdo->prepare("SELECT COUNT(*) FROM club_program_enrollments e JOIN shop_order_items i ON i.id=e.source_order_item_id JOIN shop_orders o ON o.id=i.order_id WHERE o.created_at>=? AND e.status='active'");
+    $active = $pdo->prepare("SELECT COUNT(*) FROM club_program_enrollments e JOIN shop_order_items i ON i.id=e.source_order_item_id JOIN shop_orders o ON" .
+" o.id=i.order_id WHERE o.created_at>=? AND e.status='active'");
     $active->execute([$from]);
-    echo '<p>Objednávky za 30 dní · vytvořeno ' . (int)$summary['placed'] . ' · nyní zaplaceno ' . (int)$summary['paid'] . ' · dokončeno ' . (int)$summary['done'] . ' · aktivní účasti z těchto objednávek ' . (int)$active->fetchColumn() . '</p>';
+    echo '<p>Objednávky za 30 dní · vytvořeno ' . (int)$summary['placed'] . ' · nyní zaplaceno ' . (int)$summary['paid'] . ' · dokončeno ' . (int)$summary['done'] .
+' · aktivní účasti z těchto objednávek ' . (int)$active->fetchColumn() . '</p>';
     if ($totals === null) {
         echo '<p>Počítadla návštěv nejsou dostupná.</p>';
         return;
     }
     echo '<p>Otevření od zavedení měření za posledních 30 dní, včetně opakování. Počty návštěv a objednávek se nepárují.</p>';
-    foreach (['catalog' => 'Katalog','guest_form' => 'Nákup hosta','invalid_guest' => 'Chyby hosta','club' => 'Kroužky','club_form' => 'Přihláška','invalid_club' => 'Chyby přihlášky','hours' => 'Termíny','no_hours' => 'Bez dostupné nabídky'] as $key => $label) {
+    foreach (['catalog' => 'Katalog','guest_form' => 'Nákup hosta','invalid_guest' => 'Chyby hosta','club' => 'Kroužky','club_form' => 'Přihláška',
+'invalid_club' => 'Chyby přihlášky','hours' => 'Termíny','no_hours' => 'Bez dostupné nabídky'] as $key => $label) {
         echo '<span class="me-3">' . $label . ' · ' . $totals[$key] . '</span>';
     }
 }

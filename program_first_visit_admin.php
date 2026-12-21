@@ -19,7 +19,8 @@ header('Cache-Control: no-store, private');
 $offerId = max(0, (int) ($_GET['offer_id'] ?? 0));
 $before = max(0, (int) ($_GET['before'] ?? 0));
 $tasksOnly = isset($_GET['tasks']);
-$filters = ['offer_id' => $offerId] + ($tasksOnly ? ['tasks' => 1] : []);
+$personId = max(0, (int) ($_GET['person_id'] ?? 0));
+$filters = ['offer_id' => $offerId, 'person_id' => $personId] + ($tasksOnly ? ['tasks' => 1] : []);
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_verify((string) ($_POST['csrf_token'] ?? ''))) {
@@ -40,7 +41,7 @@ $offers = $pdo->query('SELECT o.id,o.name,o.starts_on,o.ends_on,o.visit_meeting,
     FROM club_program_offers o JOIN club_programs cp ON cp.id=o.program_id WHERE o.ends_on>=CURRENT_DATE
     ORDER BY cp.name,o.starts_on,o.name,o.id')->fetchAll(PDO::FETCH_ASSOC);
 $offer = array_column($offers, null, 'id')[$offerId] ?? null;
-$list = firstVisitRegistrarPage($pdo, $offerId, $before, $tasksOnly);
+$list = firstVisitRegistrarPage($pdo, $offerId, $before, $tasksOnly, $personId);
 ?>
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>První návštěvy</title><?php appUiAssets(); ?></head><body>
@@ -49,7 +50,11 @@ $list = firstVisitRegistrarPage($pdo, $offerId, $before, $tasksOnly);
 <h1>První návštěvy</h1>
 <?php if ($error !== ''): ?><p class="alert alert-danger"><?= firstVisitH($error) ?></p><?php endif; ?>
 <?php if (isset($_GET['saved']) && !$error): ?><p class="alert alert-success">Změna je uložená.</p><?php endif; ?>
-<form method="get" class="mb-3"><label for="offer">Nabídka kroužku</label>
+<?php if ($personId): ?>
+<p>Výběr pro člena č. <?= $personId ?> · <a href="sportovec_karta.php?sportovec_id=<?= $personId ?>">Zpět na kartu</a>
+ · <a href="program_first_visit_admin.php">Všichni členové</a></p>
+<?php endif; ?>
+<form method="get" class="mb-3"><input type="hidden" name="person_id" value="<?= $personId ?>"><label for="offer">Nabídka kroužku</label>
 <select id="offer" class="form-select" name="offer_id"><option value="">Všechny aktivní účasti</option>
 <?php foreach ($offers as $item): ?>
     <option value="<?= (int) $item['id'] ?>" <?= (int) $item['id'] === $offerId ? 'selected' : '' ?>>
@@ -72,13 +77,14 @@ $list = firstVisitRegistrarPage($pdo, $offerId, $before, $tasksOnly);
     $plans = $row['plans'];
     $plan = $row['plan'];
     ?>
-    <article class="card card-body mb-3"><h3 class="h6"><?= firstVisitH($row['prijmeni'] . ' ' . $row['jmeno'] . ' · ' . $row['program_name'] . ' / ' . $row['offer_name']) ?></h3>
+    <article class="card card-body mb-3" id="ucast-<?= (int) $row['id'] ?>">
+    <h3 class="h6"><?= firstVisitH($row['prijmeni'] . ' ' . $row['jmeno'] . ' · ' . $row['program_name'] . ' / ' . $row['offer_name']) ?></h3>
     <?php if (!$plan): ?>
         <p class="alert alert-warning">Úkol registráře: ověřte skupinu a určete první lekci tohoto člena.</p>
     <?php endif; ?>
     <?php firstVisitDetails($row, $plan); ?>
     <?php if ($row['missing']): ?><p>Doplňte chybějící pokyny pro rodiny v nabídce.</p><?php endif; ?>
-    <a href="?offer_id=<?= (int) $row['offer_id'] ?>">Upravit pokyny této nabídky</a>
+    <a href="?offer_id=<?= (int) $row['offer_id'] ?>&amp;person_id=<?= $personId ?>">Upravit pokyny této nabídky</a>
     <?php if (!$plans): ?>
         <p>Ověřte zařazení do fyzické skupiny a požádejte plánovače o vypsání lekce pro příslušnou soupisku.</p>
     <?php else: ?>
