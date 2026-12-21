@@ -2,6 +2,8 @@
 
 ## KIS-UX-02
 
+- E1 · PASS · SQLite 2 testy / 25 kontrol v CustomerJourneyTest včetně 199, 200, 201 a 2 000 objednávek, platby po odebrání role, opakování a pořadníku. Místní Chromium 390 px a MariaDB ověřily přepočet 2 × 249 Kč, správnou kotvu, prázdný měsíc, kontakt u nezaplacené lekce a dohledání lekce i objednávky u hospodáře. Zvolena evidence již doložené úhrady s referencí, bez automatického převodu, pokynů k neověřenému účtu a tvorby další objednávky. Širší regrese běží.
+
 [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Zahájena realizace auditů #663 a #660 po schválení vlastníkem. Oslovena vlákna předání, měsíčních plánů a knihovny.
 
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření

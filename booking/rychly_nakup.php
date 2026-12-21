@@ -113,7 +113,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 (int)($_POST['shipping_price_minor'] ?? 0),
                 null,
                 (string)($_POST['packeta_point_id'] ?? ''),
-                (int)($_POST['packeta_shipping_price_minor'] ?? 0)
+                (int)($_POST['packeta_shipping_price_minor'] ?? 0),
+                expectedUnitMinor: (int)($_POST['expected_unit_minor'] ?? -1)
             );
             unset($_SESSION[$checkoutKeyName]);
             header(
@@ -302,6 +303,32 @@ if ($pplCanShip) {
     ), '', (int)$variant['amount_minor'], true);
 }
 ?>
+<input type="hidden" name="expected_unit_minor" value="<?= (int)$variant['amount_minor'] ?>">
+<?php if (!$pplCanShip): ?>
+<div class="border rounded p-3 mt-3 bg-light">
+    <div>Osobní odběr zdarma · bankovní převod</div>
+    <div class="fw-semibold" role="status" id="guest-pickup-total">
+        Celkem <?= guestCheckoutMoney((int)$variant['amount_minor'] * max(1, min(99, (int)($_POST['quantity'] ?? 1))), 'CZK') ?>
+    </div>
+</div>
+<script nonce="<?= guestCheckoutH(app_csp_nonce()) ?>">
+(() => {
+    const quantity = document.getElementById('guest-quantity');
+    const unit = <?= (int)$variant['amount_minor'] ?>;
+    const money = minor => (minor / 100).toLocaleString('cs-CZ', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' Kč';
+    function updateTotal() {
+        const n = quantity.valueAsNumber;
+        document.getElementById('guest-pickup-total').textContent =
+            Number.isInteger(n) && quantity.validity.valid
+                ? n + ' × ' + money(unit) + ' · Celkem ' + money(n * unit)
+                : 'Zadejte celé množství od 1 do 99.';
+    }
+    quantity.addEventListener('input', updateTotal);
+    window.addEventListener('pageshow', updateTotal);
+    updateTotal();
+})();
+</script>
+<?php endif; ?>
 <div class="form-check mt-4">
 <input id="guest-confirm" class="form-check-input" type="checkbox" name="confirmed" value="1" required>
 <label class="form-check-label small" for="guest-confirm">Potvrzuji správnost údajů a objednávám zboží se zvoleným způsobem předání a<?php

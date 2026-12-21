@@ -2,7 +2,7 @@
 
 ## KIS-UX-02
 
-[KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Marek / vývoj, codex/kis-ux-etapy-20261221 v evidencePavel-ux-20261221. Schváleny E1–E6 v pořadí auditů. E1 rozpracována. Další krok je ověřit finanční fronty.
+[KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Marek / vývoj, codex/kis-ux-etapy-20261221 v evidencePavel-ux-20261221. Schváleny E1–E6 v pořadí auditů. E1 ověřena, pokračuje E2.
 
 ## UX-CESTY-01
 

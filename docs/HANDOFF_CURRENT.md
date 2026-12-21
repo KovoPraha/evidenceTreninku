@@ -6,7 +6,7 @@ Základ vždy načíst z origin/main. Vydání a přepínače viz [CURRENT_STATE
 
 ## Závěry auditů
 
-- [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit uzavřen, schválené úpravy viz [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · E1 rozpracována.
+- [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit uzavřen, schválené úpravy viz [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · E1 ověřena, pokračuje E2.
 - [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit uzavřen, schválené úpravy viz [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02).
 
 ## Nejbližší přejímky

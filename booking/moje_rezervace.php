@@ -166,6 +166,11 @@ if ((float)$r['cena_kc'] <= 0 && $r['stav'] === 'potvrzena'):
      number_format($r['cena_kc'], 0)
     ?> Kč</span>
             </div>
+            <?php if ($r['stav'] === 'potvrzena' && !$r['zaplaceno'] && (float)$r['cena_kc'] > 0): ?>
+                <p class="alert alert-warning mt-2">Místo máte potvrzené. Způsob úhrady si před návštěvou ověřte
+                    <a href="mailto:velodromtrebesin@gmail.com?subject=Rezervace%20<?= (int)$r['id'] ?>">u klubu</a>.
+                    Uveďte rezervaci #<?= (int)$r['id'] ?>. Pokud už jste zaplatili, neposílejte platbu znovu.</p>
+            <?php endif; ?>
             <div class="text-muted small mt-2">
                 <i class="bi bi-building me-1"></i><?=
      h($r['sport_nazev'])

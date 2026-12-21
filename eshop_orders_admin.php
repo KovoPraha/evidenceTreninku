@@ -57,7 +57,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
         }
     }
 }
-$success=(string)($_SESSION['flash_order_admin']??'');unset($_SESSION['flash_order_admin']);$orders=shopOrderAdminList($pdo,200,$query);$orderItems=shopOrderAdminItemMap($pdo,array_column($orders,'id'));$customerStatuses=shopOrderCustomerStatusDefinitions($pdo);
+$success=(string)($_SESSION['flash_order_admin']??'');unset($_SESSION['flash_order_admin']);$workPage = shopWorkPage($pdo, $query, (int)($_GET['page'] ?? 1), false);
+$orders = $workPage['items'];
+$orderItems=shopOrderAdminItemMap($pdo,array_column($orders,'id'));$customerStatuses=shopOrderCustomerStatusDefinitions($pdo);
 ?>
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Objednávky</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous"></head>
@@ -70,8 +72,9 @@ $success=(string)($_SESSION['flash_order_admin']??'');unset($_SESSION['flash_ord
 <form method="get" class="card card-body border-0 shadow-sm mb-3" role="search">
 <label for="order-search" class="form-label fw-semibold">Najít objednávku</label>
 <div class="input-group"><input id="order-search" name="q" class="form-control" value="<?=orderAdminH($query)?>" maxlength="100" placeholder="Kód objednávky, zákazník, e-mail nebo variabilní symbol"><button class="btn btn-primary" type="submit">Hledat</button><?php if($query!==''):?><a class="btn btn-outline-secondary" href="eshop_orders_admin.php">Zrušit filtr</a><?php endif;?></div>
-<?php if($query!==''):?><div class="form-text">Počet výsledků: <?=count($orders)?>.</div><?php endif;?>
+
 </form>
+<?php shopWorkPagination($workPage, $query, false); ?>
 <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Objednávka</th><th>Zákazník</th><th>Částka / VS</th><th>Stav</th><th>Platba</th><th>Poslední změna</th><th style="min-width:330px">Dostupné akce</th></tr></thead><tbody>
 <?php foreach($orders as$order):?><?php $items=$orderItems[(int)$order['id']]??[];$isProgramOrder=in_array('program',array_column($items,'line_type'),true);$isPpl=($order['fulfillment_method']??'')==='ppl_box';$isPacketa=($order['fulfillment_method']??'')==='packeta_zbox';$fulfillmentAction=shopOrderFulfillmentAction($order,$isProgramOrder);$managedOrder=shopFulfillmentHasManagedItems($pdo,(int)$order['id']);$issuedQuantity=shopFulfillmentIssuedQuantity($pdo,(int)$order['id']);$resolutionLabel=shopFulfillmentResolutionLabel(shopFulfillmentResolution($pdo,(int)$order['id']));if($resolutionLabel!=='')$fulfillmentAction=null;if($managedOrder&&$fulfillmentAction==='complete')$fulfillmentAction='item_issue';?><tr id="order-<?=(int)$order['id']?>">
 <td><code><?=orderAdminH($order['public_code'])?></code><div class="small text-muted"><?=orderAdminH($order['created_at'])?></div></td>

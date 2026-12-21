@@ -155,8 +155,7 @@ shopPublicNavigation($pdo, $product['categories'][0] ?? null);
 $productId
 ?>&amp;variant_id=<?=
 $variantId
-?>#varianta-
-    <?=
+?>#varianta-<?=
 $variantId
 ?>">← Zpět na vybraný termín</a>
 <div class="row g-4">

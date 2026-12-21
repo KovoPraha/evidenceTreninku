@@ -116,7 +116,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 header('Location: sportovni_prehled.php?mesic=' . $trainingCalendarMonth->format('Y-m') .
 
 
-     '#potvrzeni-treninku', true, 303);
+     '#training-rsvp-' . (int)$_POST['plan_id'] . '-' . (int)$_POST['profile_id'], true, 303);
                 exit;
             }
             if ($action === 'family_calendar_issue') {
@@ -545,9 +545,7 @@ endif;
 
     ?>
             <?php
-if ($trainingRsvps !== []):
-
-    ?><nav class="d-flex justify-content-between align-items-center gap-2 mb-3" aria-label="Měsíc tréninků">
+?><nav class="d-flex justify-content-between align-items-center gap-2 mb-3" aria-label="Měsíc tréninků">
                 <?php
 if ($trainingCalendarMonth > trainingRsvpCalendarMonth('')):
 
@@ -580,6 +578,7 @@ if ($trainingCalendarMonth < trainingRsvpCalendarMonth('9999-12')):
 
     ?>
             </nav>
+            <?php if ($trainingRsvps !== []): ?>
             <?=
 
          calendarUiRender($trainingCalendarMonth, $trainingCalendarItems, 'Bez plánovaného tréninku.')

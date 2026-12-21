@@ -154,7 +154,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         );
         $_SESSION['training_rsvp_message'] = trainingRsvpSavedMessage($saved);
         header(
-            'Location: muj_sport.php?mesic=' . $trainingCalendarMonth->format('Y-m') . '#potvrzeni-treninku',
+            'Location: muj_sport.php?mesic=' . $trainingCalendarMonth->format('Y-m') . '#training-rsvp-' . (int)$_POST['plan_id'],
             true,
             303
         );

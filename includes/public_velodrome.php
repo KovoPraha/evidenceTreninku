@@ -222,7 +222,7 @@ function publicVelodromeReservationsForAccount(PDO $pdo, int $accountId): array
 }
 
 /** @return list<array<string,mixed>> */
-function publicVelodromeAdminReservations(PDO $pdo): array
+function publicVelodromeAdminReservations(PDO $pdo, bool $unpaid = false, string $query = ''): array
 {
     $shopAvailable = function_exists('publicVelodromeShopAvailable') && publicVelodromeShopAvailable($pdo);
     $shopSelect = $shopAvailable
@@ -231,7 +231,19 @@ function publicVelodromeAdminReservations(PDO $pdo): array
     $shopJoin = $shopAvailable
         ? 'LEFT JOIN public_velodrome_order_items voi ON voi.reservation_id=r.id LEFT JOIN shop_orders o ON o.id=voi.order_id '
         : '';
-    return $pdo->query(
+    $conditions = "WHERE s.kod='velodrom' AND r.sportovec_id IS NOT NULL ";
+    $params = [];
+    if ($unpaid) {
+        $conditions .= "AND r.stav='ceka' AND r.zaplaceno=0 AND il.cena_kc>0 AND r.active_token='active' ";
+        if ($shopAvailable) {
+            $conditions .= 'AND voi.order_id IS NULL ';
+        }
+        if ($query !== '') {
+            $conditions .= 'AND (r.id=? OR vu.email LIKE ? OR sp.jmeno LIKE ? OR sp.prijmeni LIKE ?) ';
+            $params = array_merge([(int)ltrim($query, '#')], array_fill(0, 3, '%' . $query . '%'));
+        }
+    }
+    $statement = $pdo->prepare(
         'SELECT r.*,il.nazev,il.datum,il.cas_od,il.cas_do,il.cena_kc '
         . $shopSelect . ',vu.email,sp.jmeno,sp.prijmeni FROM verejne_rezervace r '
         . 'JOIN individualni_lekce il ON il.id=r.lekce_id '
@@ -239,8 +251,10 @@ function publicVelodromeAdminReservations(PDO $pdo): array
         . 'JOIN verejni_uzivatele vu ON vu.id=r.uzivatel_id '
         . 'JOIN sportovci sp ON sp.id=r.sportovec_id '
         . $shopJoin
-        . "WHERE s.kod='velodrom' AND r.sportovec_id IS NOT NULL ORDER BY r.id DESC LIMIT 200"
-    )->fetchAll(PDO::FETCH_ASSOC);
+        . $conditions . ($unpaid ? 'ORDER BY r.id ASC' : 'ORDER BY r.id DESC LIMIT 200')
+    );
+    $statement->execute($params);
+    return $statement->fetchAll(PDO::FETCH_ASSOC);
 }
 
 /** @return array{id:int,status:string,changed:bool} */

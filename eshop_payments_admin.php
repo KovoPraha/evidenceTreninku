@@ -6,6 +6,7 @@ require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/includes/shop_checkout.php';
 
 staffRequireActivePosition('finance_manager');
+require_once __DIR__ . '/includes/lesson_payments.php';
 
 function paymentAdminH(mixed $value): string { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function paymentAdminMoney(int $minor, string $currency): string { return number_format($minor / 100, 2, ',', ' ') . ' ' . paymentAdminH($currency); }
@@ -28,6 +29,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             } elseif ($action === 'confirm_refund') {
                 $result = shopOrderAdminConfirmRefund($pdo, (int)($_POST['order_id'] ?? 0), $actor, (string)($_POST['refund_reference'] ?? ''), $reason, $confirmed);
                 $message = $result['changed'] ? 'Odeslaná vratka byla auditovaně potvrzena.' : 'Vratka už byla potvrzena.';
+            } elseif ($action === 'confirm_lesson_payment') {
+                $changed = lessonPaymentConfirm($pdo, (int)($_POST['reservation_id'] ?? 0), $actor,
+                    (int)($_POST['amount_minor'] ?? 0), $reason, $confirmed);
+                $message = $changed ? 'Úhrada lekce je zaevidovaná.' : 'Úhrada již byla zaevidovaná.';
+                $result = ['id' => (int)$_POST['reservation_id']];
             } elseif ($action === 'confirm_velodrome_payment') {
                 $result = publicVelodromeManualConfirm($pdo, (int)($_POST['reservation_id'] ?? 0), $actor, $reason, $confirmed);
                 $message = $result['changed'] ? 'Platba rezervace velodromu byla potvrzena.' : 'Platba rezervace už byla potvrzena.';
@@ -35,8 +41,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 throw new InvalidArgumentException('Neznámá finanční akce.');
             }
             $_SESSION['flash_payment_admin'] = $message;
-            $fragment=isset($result['order_id'])?'#order-'.(int)$result['order_id']:'#velodrome-'.(int)$result['id'];
-            header('Location: eshop_payments_admin.php' . ($query !== '' ? '?q=' . rawurlencode($query) : '') . $fragment, true, 303);
+            $fragment=$action === 'confirm_lesson_payment' ? '#lekce' : (isset($result['order_id'])?'#order-'.(int)$result['order_id']:'#velodrome-'.(int)$result['id']);
+            header('Location: eshop_payments_admin.php' . '?' . http_build_query(['q' => $query, 'page' => max(1, (int)($_GET['page'] ?? 1))]) . $fragment, true, 303);
             exit;
         } catch (PDOException $exception) {
             error_log('eshop_payments_admin.php: ' . $exception->getMessage());
@@ -49,12 +55,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 $success = (string)($_SESSION['flash_payment_admin'] ?? '');
 unset($_SESSION['flash_payment_admin']);
-$orders = array_values(array_filter(
-    shopOrderAdminList($pdo, 200, $query),
-    static fn(array $order): bool => ($order['status'] === 'placed' && $order['payment_record_status'] === 'pending')
-        || $order['payment_record_status'] === 'refund_required'
-));
-$velodromePayments=array_values(array_filter(publicVelodromeAdminReservations($pdo),static fn(array$r):bool=>$r['stav']==='ceka'&&!(int)$r['zaplaceno']&&(float)$r['cena_kc']>0&&!$r['shop_order_id']));
+$workPage = shopWorkPage($pdo, $query, (int)($_GET['page'] ?? 1), true);
+$orders = $workPage['items'];
+$velodromePayments = publicVelodromeAdminReservations($pdo, true, $query);
+$lessonPayments = lessonPaymentQueue($pdo, $query);
 ?>
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Platby a vratky</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous"></head>
 <body class="bg-light"><?php include __DIR__ . '/hlavicka.php'; ?>
@@ -63,6 +67,31 @@ $velodromePayments=array_values(array_filter(publicVelodromeAdminReservations($p
 <?php foreach ($errors as $error): ?><div class="alert alert-danger"><?= paymentAdminH($error) ?></div><?php endforeach; ?>
 <?php if ($success !== ''): ?><div class="alert alert-success"><?= paymentAdminH($success) ?></div><?php endif; ?>
 <form method="get" class="card card-body border-0 shadow-sm mb-3"><label class="form-label fw-semibold">Najít platbu</label><div class="input-group"><input class="form-control" name="q" value="<?= paymentAdminH($query) ?>" maxlength="100" placeholder="Objednávka, zákazník, e-mail nebo variabilní symbol"><button class="btn btn-primary">Hledat</button></div></form>
+<?php shopWorkPagination($workPage, $query, true); ?>
+<?php if ($lessonPayments): ?>
+<section id="lekce" class="card card-body mb-3">
+    <h2 class="h5">Individuální lekce bez objednávky (<?= count($lessonPayments) ?>)</h2>
+    <p>Potvrďte jen doloženou platbu za konkrétní lekci. Zápis neodesílá peníze ani nevytváří objednávku.</p>
+    <?php foreach ($lessonPayments as $row): $amount = publicVelodromeCzkToMinor((string)$row['cena_kc']); ?>
+    <details class="border-top py-2">
+        <summary>#<?= (int)$row['id'] ?> · <?= paymentAdminH($row['nazev'] . ' · ' . $row['datum'] . ' ' .
+            $row['slot_cas_od'] . ' · ' . $row['jmeno'] . ' ' . $row['prijmeni']) ?> · <?= paymentAdminMoney($amount, 'CZK') ?></summary>
+        <form method="post" class="mt-2">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="confirm_lesson_payment">
+            <input type="hidden" name="reservation_id" value="<?= (int)$row['id'] ?>">
+            <input type="hidden" name="amount_minor" value="<?= $amount ?>">
+            <p><?= paymentAdminH($row['email']) ?></p>
+            <label class="d-block">Způsob úhrady a reference dokladu
+                <input class="form-control" required name="reason" maxlength="800"></label>
+            <label class="d-block my-2"><input type="checkbox" name="confirm_action" value="1" required>
+                Ověřil/a jsem příjem celé částky za tuto lekci.</label>
+            <button type="submit" class="btn btn-success">Zaevidovat úhradu lekce</button>
+        </form>
+    </details>
+    <?php endforeach; ?>
+</section>
+<?php endif; ?>
 <div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Objednávka</th><th>Zákazník</th><th>Částka / VS</th><th>Finanční úkol</th></tr></thead><tbody>
 <?php foreach ($orders as $order): ?><tr id="order-<?= (int)$order['id'] ?>"><td><code><?= paymentAdminH($order['public_code']) ?></code><div class="small text-muted"><?= paymentAdminH($order['created_at']) ?></div></td><td><?= paymentAdminH($order['customer_name_snapshot']) ?><div class="small"><?= paymentAdminH($order['customer_email_snapshot']) ?></div></td><td><?= paymentAdminMoney((int)$order['total_minor'], (string)$order['currency']) ?><div><code>VS <?= paymentAdminH($order['variable_symbol']) ?></code></div></td><td style="min-width:360px">
 <?php if ($order['status'] === 'placed' && $order['payment_record_status'] === 'pending'): ?>

@@ -95,7 +95,8 @@ function shopGuestCheckoutPlace(
     string $packetaPointId = '',
     int $expectedPacketaShippingMinor = 0,
     ?callable $packetaLookup = null,
-    ?array $staffSale = null
+    ?array $staffSale = null,
+    ?int $expectedUnitMinor = null
 ): array {
     if ($variantId < 1 || $quantity < 1 || $quantity > 99
         || preg_match('/^[a-f0-9]{32}$/D', $idempotencyKey) !== 1
@@ -149,6 +150,9 @@ function shopGuestCheckoutPlace(
                 }
             }
             $unit = (int)$variant['amount_minor'];
+            if ($expectedUnitMinor !== null && $unit !== $expectedUnitMinor) {
+                throw new ShopCheckoutException('Cena se změnila. Zkontrolujte novou částku a znovu ji potvrďte.');
+            }
             if ($staffSale !== null && isset($staffSale['expected_price']) && (int)$staffSale['expected_price'] !== $unit
             ) {
                 throw new ShopCheckoutException('Cena se změnila. Nejdříve znovu ověřte cenu prodeje.');

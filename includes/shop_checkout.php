@@ -1265,6 +1265,36 @@ function shopOrderAdminList(PDO $pdo, int $limit = 200, string $query = ''): arr
 {
     $limit = max(1, min(500, $limit));
     $query = trim($query);
+    $result = shopWorkPage($pdo, $query, 1, false, $limit);
+    return $result['items'];
+}
+
+/** @return array{items:array,total:int,page:int,pages:int,oldest:?string} */
+function shopWorkPage(PDO $pdo, string $query, int $page, bool $finance, int $size = 50): array
+{
+    $size = max(1, min(500, $size));
+    $params = [];
+    $criteria = [];
+    if ($finance) {
+        $criteria[] = "((o.status='placed' AND p.status='pending') OR p.status='refund_required')";
+    }
+    $query = trim($query);
+    if ($query !== '') {
+        $criteria[] = '(o.public_code LIKE ? OR o.customer_name_snapshot LIKE ?'
+            . ' OR o.customer_email_snapshot LIKE ? OR p.variable_symbol LIKE ?)';
+        $params = array_fill(0, 4, '%' . $query . '%');
+    }
+    $where = $criteria ? ' WHERE ' . implode(' AND ', $criteria) : '';
+    $count = $pdo->prepare(
+        "SELECT COUNT(*) AS n, MIN(o.created_at) AS oldest FROM shop_orders o"
+        . " JOIN payments p ON p.payable_type='shop_order' AND p.payable_id=o.id" . $where
+    );
+    $count->execute($params);
+    $summary = $count->fetch(PDO::FETCH_ASSOC);
+    $total = (int)$summary['n'];
+    $pages = max(1, (int)ceil($total / $size));
+    $page = max(1, min($pages, $page));
+    $sort = $finance ? 'o.created_at ASC,o.id ASC' : 'o.created_at DESC,o.id DESC';
     $withCustomerStatus = shopCheckoutColumnExists($pdo, 'shop_orders', 'customer_status_id');
     $sql = 'SELECT o.*,'.
         ($withCustomerStatus ? 'cs.label' : 'NULL').
@@ -1278,19 +1308,37 @@ function shopOrderAdminList(PDO $pdo, int $limit = 200, string $query = ''): arr
             . 'shop_coupon_redemptions r ON r.order_id=o.id '
         .($withCustomerStatus ? 'LEFT JOIN shop_order_status_definitions cs ON cs.id=o.customer_status_id ' : '')
         .'LEFT JOIN shop_order_events e ON e.id=(SELECT MAX(e2.id) FROM shop_order_events e2 WHERE e2.order_id=o.id) ';
-    $parameters = [];
-    if ($query !== '') {
-        $sql .= ('WHERE o.public_code LIKE ? OR o.customer_name_snapshot LIKE ? OR ' .
-    'o.customer_email_snapshot LIKE ? OR p.variable_symbol LIKE ? ')
-        ;
-        $needle = '%'.$query.'%';
-        $parameters = [$needle,$needle,$needle,$needle];
-    }
-    $sql .= 'ORDER BY o.created_at DESC,o.id DESC LIMIT '.$limit;
+    $sql .= $where . ' ORDER BY ' . $sort . ' LIMIT ' . $size . ' OFFSET ' . (($page - 1) * $size);
     $statement = $pdo->prepare($sql);
-    $statement->execute($parameters);
-    return $statement->fetchAll(PDO::FETCH_ASSOC);
+    $statement->execute($params);
+    $items = $statement->fetchAll(PDO::FETCH_ASSOC);
+    return ['items' => $items, 'total' => $total, 'pages' => $pages,
+        'page' => $page, 'oldest' => $summary['oldest']];
 }
+
+function shopWorkPagination(array $result, string $query, bool $finance): void
+{
+    $page = $result['page'];
+    $pages = $result['pages'];
+    echo '<nav class="d-flex flex-wrap gap-2 align-items-center mb-3" aria-label="Stránky výsledků">';
+    echo '<strong>Celkem ' . (int)$result['total'] . '</strong>';
+    if ($finance && $result['oldest']) {
+        echo ' · Nejstarší objednávka ve frontě ' . date('j. n. Y H:i', strtotime($result['oldest']));
+    }
+    if ($pages > 1) {
+        echo ' · Strana ' . (int)$page . ' z ' . (int)$pages;
+        foreach ([-1 => 'Předchozí', 1 => 'Další'] as $step => $label) {
+            $to = $page + $step;
+            if ($to > 0 && $to <= $pages) {
+                $url = http_build_query(['q' => $query, 'page' => $to]);
+                echo '<a class="btn btn-sm btn-outline-primary" href="?'
+                    . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">' . $label . '</a>';
+            }
+        }
+    }
+    echo '</nav>';
+}
+
 
 /**
  * Complete immutable fulfillment lines, grouped by order id.
