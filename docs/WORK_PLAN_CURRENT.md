@@ -1,12 +1,16 @@
 # Průběžný plán, registr rozpracované a plánované práce
 
+## KIS-UX-02
+
+[KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Marek / vývoj, codex/kis-ux-etapy-20261221 v evidencePavel-ux-20261221. Schváleny E1–E6 v pořadí auditů. E1 rozpracována. Další krok je ověřit finanční fronty.
+
 ## UX-CESTY-01
 
-[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov, návrhy KONCEPT · Marek / vývoj KIS, codex/ux-cesty-20261221 v evidencePavel-ux-20261221. [Výsledky](verification/ux-cesty-20261221/RESULTS.md) doplňují #660. Další krok je výběr oprav vlastníkem.
+[UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · Audit uzavřen, schválené úpravy viz [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02).
 
 ## KIS-CESTY-01
 
-[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Vývoj KIS, větev `codex/kis-cesty-20261221`, vlastní pracovní strom kis-cesty-1221 z 72edb146. [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Další krok je rozhodnutí vlastníka o opravách, přihlášený test a měření se zkušebními rolemi.
+[KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit uzavřen, schválené úpravy viz [KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02).
 
 ## DOC-BRANCH-CLOSE-02
 

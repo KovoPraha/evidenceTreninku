@@ -1,5 +1,9 @@
 # Deník událostí projektu
 
+## KIS-UX-02
+
+[KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Zahájena realizace auditů #663 a #660 po schválení vlastníkem. Oslovena vlákna předání, měsíčních plánů a knihovny.
+
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) v main po 19/19 kontrolách. Uzavřeno 39 z původní sady a tři souběžné PR. #653 a #659 byly vydány samostatně. [Produkční stav](CURRENT_STATE.md).

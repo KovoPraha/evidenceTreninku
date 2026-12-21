@@ -126,3 +126,9 @@ Navržené cíle pro první test s pěti lidmi na roli jsou alespoň čtyři sam
 - PASS php tools/check-current-docs.php (7 028 odkazů, 0 chyb), git diff --check i git diff --cached --check. [První kontrola dokumentace na GitHubu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50694855442) PASS. [První PHP quality](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50694855353) PASS. Lokální a vzdálený commit mají odlišné identifikátory, první společný strom 7b537072.
 - NOT RUN nové přihlášené průchody rolemi v produkci, ostrý nákup, platba, vratka, doručení, fyzický telefon, lidská přejímka a měření celých odezev v provozu. Pokus o oddělené lokální HTTP prostředí skončil timeoutem spojení PHP s izolovanou MariaDB. Zdrojová kontrola a starší protokoly jsou uvedeny zvlášť.
 - [PR #660](https://github.com/KovoPraha/evidenceTreninku/pull/660). Pouze dokumentace. Merge, implementace, vydání a aktivace NOT RUN. Stav CI sledovat na PR.
+
+## KIS-UX-02
+
+21. 12. 2026 · SCHVÁLENO / ROZPRACOVÁNO · Marek a vývoj KIS. [Registr](WORK_PLAN_CURRENT.md#kis-ux-02), základ 1f48e76e, codex/kis-ux-etapy-20261221 v evidencePavel-ux-20261221. Vlastník schválil autonomní implementaci, testování, koordinaci a dokumentaci [#663](verification/ux-cesty-20261221/RESULTS.md) a [#660](#kis-cesty-01). Bez schválení ostrých zápisů, aktivace či nasazení.
+
+Postup v pořadí E1 funkční chyby a finanční úkoly, E2 nákup kroužků a zboží, E3 rezervace, E4 rodina a sportovec, E5 obsluha, E6 přejímka. Po každé etapě ověřit scénáře z auditů, zapsat výsledky a meze. Využít sdílené služby, zabránit dvojím závazkům, zachovat přístupová práva, stávající měsíční plány, platby a evidenci souhlasů. Závislosti zahrnují izolovanou MariaDB, prohlížeč a pro lidské testy skutečné dobrovolníky. První krok je E1.

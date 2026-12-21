@@ -1,5 +1,9 @@
 # Rozhodovací log a rejstřík uzavřených plánů
 
+## KIS-UX-02
+
+[KIS-UX-02](UI_UX_AUDIT_2026-12-01.md#kis-ux-02) · 21. 12. 2026 · Vlastník schválil návrhy z obou auditů a pořadí šesti etap. Neznámé provozní podmínky úhrady lekce se nesmějí vydávat za ověřený převod nebo hotovost. Zachovat oddělení oprávnění a audit plateb.
+
 ## 21. 12. 2026 · DOC-BRANCH-CLOSE-02 · uzavření
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Historické revize zůstávají dohledatelné přes původní PR. U souběžných změn rozhoduje shoda obsahu a důkazy v [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661). Tím se zachovají i podklady odložených změn bez vracení dřívější konfigurace.
