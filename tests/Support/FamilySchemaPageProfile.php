@@ -14,6 +14,8 @@ if ($worker) {
     $pdo = w72Connection($database, $instrument);
     $root = dirname(__DIR__, 2);
     $_SERVER['REQUEST_METHOD'] = ($argv[5] ?? '') === 'POST' ? 'POST' : 'GET';
+    // Each cache mode must observe the exact same request time, including second-precision race deadlines.
+    $_SERVER['REQUEST_TIME'] = (int)$argv[6];
     $_SERVER['HTTP_HOST'] = 'localhost';
     $_SERVER['SERVER_NAME'] = 'localhost';
     $_SERVER['SCRIPT_NAME'] = '/booking/sportovni_prehled.php';
@@ -29,8 +31,16 @@ if ($worker) {
     if (!auth_session_validate($pdo)) {
         throw new RuntimeException('Synthetic session invalid.');
     }
-    $source = (string)file_get_contents($mode === 'baseline' ? __DIR__.'/FamilyOverviewPageW72.txt' : $root.
-    '/booking/sportovni_prehled.php');
+    // Compare the same live template with and without schema caching. W72
+    // predates the new household controls and 30-day answer horizon.
+    $source = (string)file_get_contents($root.'/booking/sportovni_prehled.php');
+    if ($mode === 'baseline') {
+        $scope = 'FamilySchemaReadScope::begin($pdo)';
+        if (substr_count($source, $scope) !== 1) {
+            throw new RuntimeException('Expected exactly one schema cache scope.');
+        }
+        $source = str_replace($scope, 'null', $source);
+    }
     if (substr_count($source, "require_once dirname(__DIR__) . '/db.php';") !== 1
         || substr_count($source, 'familyPortalOverview($pdo, $accountId)') !== 1) {
         throw new RuntimeException('Page profile substitution contract changed.');
@@ -171,6 +181,7 @@ try {
         $queries = [];
         $hash = null;
         $htmlHash = null;
+        $requestTime = time();
         for ($iteration = -1;$iteration < ($before ? 1 : 5);$iteration++) {
             foreach ($iteration % 2 === 0 ? ['baseline','current'] : ['current','baseline'] as $mode) {
                 $instrument = $iteration === -1;
@@ -182,7 +193,7 @@ try {
                     $database,
                     $mode,
                     $instrument ? 'profile' : 'plain',
-                    in_array('--post', $argv, true) ? 'POST' : 'GET'],
+                    in_array('--post', $argv, true) ? 'POST' : 'GET', (string)$requestTime],
                     [0 => ['pipe',
                     'r'],
                     1 => ['file',

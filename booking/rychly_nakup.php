@@ -141,6 +141,12 @@ foreach (($variant['attributes_detail'] ?? []) as $attribute) {
 }
 $variantLabel = $attributes !== [] ? implode(' · ', $attributes) : (string)$variant['sku']
 ;
+require_once dirname(__DIR__).'/includes/journey_counts.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    journeyCounts('guest_form');
+} elseif (!empty($errors)) {
+    journeyCounts('invalid_guest');
+}
 ?>
 <!doctype html>
 <html lang="cs">
@@ -174,7 +180,7 @@ guestCheckoutH($product['public_name'])
 ?>
 </h1>
 <p class="mb-2"><?=
-guestCheckoutH($variantLabel)
+$variantLabel === (string)$variant['sku'] ? '' : guestCheckoutH($variantLabel)
 ?>
 </p>
 <div class="h5 text-primary mb-3"><?=
@@ -302,6 +308,9 @@ if ($pplCanShip) {
     ), '', (int)$variant['amount_minor'], true);
 }
 ?>
+<input type="hidden" name="expected_unit_minor" value="<?=(int)$variant['amount_minor']?>">
+<div class="border-top mt-3 pt-3"><output id="guest-total" class="fw-semibold" aria-live="polite">Cena za kus <?=guestCheckoutMoney((int)$variant['amount_minor'],
+    (string)$variant['currency'])?></output></div>
 <div class="form-check mt-4">
 <input id="guest-confirm" class="form-check-input" type="checkbox" name="confirmed" value="1" required>
 <label class="form-check-label small" for="guest-confirm">Potvrzuji správnost údajů a objednávám zboží se zvoleným způsobem předání a<?php
@@ -316,5 +325,19 @@ if ($pplCanShip) {
 </main><?php
 publicShellFooter();
 ?>
-</body>
+<script nonce="<?=guestCheckoutH(app_csp_nonce())?>">
+(()=>{
+const qty=document.getElementById('guest-quantity'), form=qty.form, total=document.getElementById('guest-total');
+const currency=new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',minimumFractionDigits:0});
+function render(){
+ const n=qty.valueAsNumber, unit=Number(form.elements.expected_unit_minor.value);
+ if(!qty.validity.valid || !Number.isInteger(n)){total.textContent='Vyberte množství od 1 do 99.';return;}
+ const d=form.querySelector('[data-box-delivery]')?.dataset, method=form.elements.delivery_method?.value;
+ const fee=Number(method==='ppl_box'?d.pplPrice:method==='packeta_zbox'?d.packetaPrice:0);
+ const money=minor=>currency.format(minor/100);
+ total.textContent=n+' × '+money(unit)+' + předání '+money(fee)+' · Celkem '+money(n*unit+fee);
+}
+form.addEventListener('input',render);form.addEventListener('change',render);window.addEventListener('pageshow',render);render();
+})();
+</script></body>
 </html>

@@ -48,5 +48,20 @@ final class ShopOrderAdminListSortTest extends TestCase
             static fn (array $row): int => (int)$row['id'],
             \shopOrderAdminList($pdo, 200, 'Novější')
         ));
+        $pdo->exec("ALTER TABLE shop_orders ADD COLUMN status TEXT DEFAULT 'placed'");
+        $pdo->exec("UPDATE shop_orders SET status='cancelled' WHERE id=3");
+        $pdo->beginTransaction();
+        for ($i = 4; $i <= 515; ++$i) {
+            $pdo->exec("INSERT INTO shop_orders(id,created_at,status) VALUES($i,'2026-12-01','completed')");
+            $pdo->exec("INSERT INTO payments(id,payable_type,payable_id,status) VALUES($i,'shop_order',$i,'paid')");
+        }
+        $pdo->commit();
+        $queue = \shopOrderQueue($pdo, '', 'finance', 1, 1);
+        self::assertSame(2, $queue['total']);
+        self::assertSame([1], array_column($queue['rows'], 'id'));
+        self::assertSame([3], array_column(\shopOrderQueue($pdo, '', 'finance', 2, 1)['rows'], 'id'));
+        self::assertSame(0, \shopOrderQueue($pdo, 'Novější', 'finance', 1)['total']);
+        self::assertSame(1, \shopOrderQueue($pdo, '0000000003', 'finance', 1)['total']);
+        self::assertSame(515, \shopOrderQueue($pdo, '', 'all', 1)['total']);
     }
 }

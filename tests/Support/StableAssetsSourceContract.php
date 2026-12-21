@@ -102,8 +102,8 @@ HTML;
         $expected = $expectedBeforeNav . $navEnd . $expectedFooter;
     }
     if ($path === 'booking/eshop.php') {
-        // The catalog pagination is a separately reviewed UI change, not part of this historical asset-only comparison.
-        $approvedHash = '3fe581b045d2931d203728b214475e5b355fc1373097265309fc410d33a7d624';
+        // KIS-CESTY-02 filters, quick actions and pagination are separate UI changes, not part of this historical asset-only comparison.
+        $approvedHash = '301b201919f0306bd1655b67884213651933c34882b85747b9e73aef5e36c3c0';
         if (hash('sha256', $after) !== $approvedHash) {
             throw new RuntimeException('Reviewed catalog pagination changed.');
         }

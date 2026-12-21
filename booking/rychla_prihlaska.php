@@ -25,7 +25,7 @@ function quickProgramH(mixed $value): string
 }
 function quickProgramMoney(int $minor, string $currency): string
 {
-    return number_format($minor / 100, 2, ',', ' ').' '.quickProgramH($currency);
+    return number_format($minor / 100, 2, ',', ' ').' '.quickProgramH($currency === 'CZK' ? 'Kč' : $currency);
 }
 
 $productId = (int)($_POST['product_id'] ?? $_GET['product_id'] ?? 0);
@@ -74,12 +74,24 @@ if (!isset($_SESSION[$keyName]) || !is_array($_SESSION[$keyName])) {
         32
     ))];
 }
+$weeklySlots = [];
+if (clubProgramRuntimeTableExists($pdo, 'club_program_schedule_slots') && clubProgramRuntimeTableExists($pdo, 'club_program_presentations')) {
+    $weekly = $pdo->prepare('SELECT ss.weekday,ss.starts_at,ss.ends_at,pr.location_name FROM club_program_schedule_slots ss JOIN club_program_presentations pr ON' .
+' pr.program_id=ss.program_id AND pr.listing_status=\'published\' WHERE ss.program_id=? AND (valid_from IS NULL OR valid_from<=?) AND (valid_to IS NULL OR valid_to>=?)' .
+' ORDER BY weekday,starts_at');
+    $on = date('Y-m-d');
+    $weekly->execute([(int)$offer['program_id'],$on,$on]);
+    $weeklySlots = $weekly->fetchAll(PDO::FETCH_ASSOC);
+}
 $errors = [];
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_verify((string)($_POST['csrf_token'] ?? ''))) {
         $errors[] = 'Formulář vypršel. Obnovte stránku a zkuste to znovu.';
     } else {
         try {
+            if (isset($_POST['expected_unit_minor']) && (int)$_POST['expected_unit_minor'] !== (int)$variant['amount_minor']) {
+                throw new ShopCheckoutException('Cena se změnila. Zkontrolujte novou částku a znovu potvrďte přihlášku.');
+            }
             if ((string)($_POST['requested_role'] ?? 'guardian') === 'self') {
                 $_POST['jmeno'] = (string)($_POST['parent_first_name'] ?? '');
                 $_POST['prijmeni'] = (string)($_POST['parent_last_name'] ?? '');
@@ -131,6 +143,12 @@ if ($errors !== []) {
 $value = static fn (string$key, string$default = ''): string => quickProgramH(
     $_POST[$key] ?? $default
 );
+require_once dirname(__DIR__).'/includes/journey_counts.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    journeyCounts('club_form');
+} elseif (!empty($errors)) {
+    journeyCounts('invalid_club');
+}
 ?>
 <!doctype html>
 <html lang="cs">
@@ -145,20 +163,14 @@ quickProgramH($product['public_name'])
 <?php
 appUiAssets();
 ?>
-</head>
+<link rel="stylesheet" href="../assets/journeys.css?v=2"></head>
 <body class="bg-light"><?php
 publicShellNav('shop');
 shopPublicNavigation($pdo, $product['categories'][0] ?? null);
 ?>
 <main class="container py-4" style="max-width:980px">
-<a class="btn btn-sm btn-outline-secondary mb-3" href="produkt.php?id=<?=
-$productId
-?>&amp;variant_id=<?=
-$variantId
-?>#varianta-
-    <?=
-$variantId
-?>">← Zpět na vybraný termín</a>
+<a class="btn btn-sm btn-outline-secondary mb-3" href="produkt.php?id=<?=$productId?>&amp;variant_id=<?=$variantId?>#varianta-<?=$variantId?>">← Zpět na vybraný termín</a>
+<a id="club-return" class="btn btn-link mb-3" href="cyklisticke_krouzky.php#nabidka">Změnit skupinu</a>
 <div class="row g-4">
 <aside class="col-lg-4">
 <div class="card border-0 shadow-sm sticky-lg-top" style="top:1rem">
@@ -173,13 +185,19 @@ quickProgramH($offer['name'])
 ?>
 </div>
 <div class="small text-muted"><?=
-quickProgramH($offer['starts_on'].' – '.$offer['ends_on'])
+quickProgramH(date('j. n. Y', (int)strtotime($offer['starts_on'])).' – '.date('j. n. Y', (int)strtotime($offer['ends_on'])))
 ?>
 </div>
 <div class="h5 text-primary mt-3"><?=
 quickProgramMoney((int)$variant['amount_minor'], (string)$variant['currency'])
 ?>
 </div>
+<?php foreach ($weeklySlots as $slot): ?>
+<div class="small fw-semibold"><?= quickProgramH((['','Po','Út','St','Čt','Pá','So','Ne'][(int)$slot['weekday']] ?? '').' '.substr($slot['starts_at'], 0,
+    5).'–'.substr($slot['ends_at'], 0, 5).' '.$slot['location_name']) ?></div>
+<?php endforeach; ?>
+<p class="small mb-1"><?=quickProgramH($product['public_summary'] ?? '')?></p>
+<?php if ($offer['starts_on'] < date('Y-m-d')):?><p class="small">Období už začalo. Platí uvedená cena za období. První lekci po přijetí ověřte v části Moje kroužky.</p><?php endif;?>
 <div class="small"><?php
 if ($offer['capacity'] !== null):
     ?>Volná místa: <strong><?=
@@ -199,7 +217,8 @@ if ($offer['capacity'] !== null):
 <a class="btn btn-outline-primary btn-sm w-100" href="prihlaseni.php?redirect=<?=
 rawurlencode('produkt.php?id='.$productId
     .'&variant_id='.$variantId.'#varianta-'.$variantId)
-?>">Přihlásit se</a>
+?>">Už mám účet · přihlásit se</a>
+<a class="btn btn-link w-100" href="#prihlaska">Přihlašuji poprvé</a>
 </div>
 </div>
 </aside>
@@ -213,10 +232,11 @@ foreach ($errors as $error):
     <?php
 endforeach;
 ?>
-<form method="post" class="card border-0 shadow-sm" autocomplete="on">
+<form method="post" id="prihlaska" class="card border-0 shadow-sm" autocomplete="on">
 <div class="card-body p-4"><?=
 csrf_field()
 ?>
+<input type="hidden" name="expected_unit_minor" value="<?=(int)$variant['amount_minor']?>">
 <input type="hidden" name="product_id" value="<?=
 $productId
 ?>">
@@ -246,7 +266,8 @@ foreach ($programTerms as $purpose => $term):
     ?>"><?php
 endforeach;
 ?>
-<fieldset class="mb-4">
+<p id="step-title" tabindex="-1" class="fw-semibold text-primary" hidden></p>
+<div data-step><p class="small">Hvězdička označuje povinná pole.</p><fieldset class="mb-4">
 <legend class="h5">Koho přihlašujete?</legend>
 <div class="d-flex flex-column flex-sm-row gap-2">
 <label class="form-check border rounded p-3 flex-fill">
@@ -300,10 +321,7 @@ $value('contact_phone')
 ?>" autocomplete="tel" required>
 </div>
 </div>
-<?php
-require_once dirname(__DIR__).'/includes/shop_document_automation.php';
-shopDocumentBillingFields($pdo, $_POST);
-?>
+</div><div data-step>
 <hr class="my-4">
 <h2 class="h5" id="quick-athlete-title">Údaje dítěte</h2>
 <div class="row g-3">
@@ -325,8 +343,7 @@ $value('prijmeni')
 <label class="form-label">Datum narození</label>
 <input class="form-control" id="quick-birth-date" type="date" name="narozeni" min="1900-01-01" max="<?=
 date('Y-m-d')
-?>" value="
-    <?=
+?>" value="<?=
 $value('narozeni')
 ?>" required>
 </div>
@@ -391,17 +408,22 @@ $value('has_czech_birth_number') === '0' ? 'selected' : ''
 </div>
 <div class="col-sm-6">
 <label class="form-label">České rodné číslo</label>
+<p class="small">Slouží pro evidenci člena. Předání svazu je dobrovolné. Podrobnosti najdete v informacích před potvrzením.</p>
 <input class="form-control" name="birth_number" maxlength="11" inputmode="numeric" autocomplete="new-password">
 <div class="form-text">Po chybě se z bezpečnostních důvodů znovu nevyplní.</div>
 </div>
 </div>
-<hr class="my-4">
-<h2 class="h5">Informace a podmínky objednávky</h2>
+<div id="copy-address" hidden><label><input type="checkbox" class="form-check-input"> Fakturační adresa je stejná jako adresa účastníka</label></div>
+<?php
+require_once dirname(__DIR__).'/includes/shop_document_automation.php';
+shopDocumentBillingFields($pdo, $_POST);
+?>
+</div><div data-step>
+<h2 class="h5">Kontrola a platba</h2>
+<p id="review-person" class="text-break"></p>
+<p class="fw-semibold"><?=quickProgramH($product['public_name'].' · '.$offer['name'])?> · <?=quickProgramMoney((int)$variant['amount_minor'], (string)$variant['currency'])?></p>
 <div class="border rounded p-3 small mb-3">
-<strong><?=
-quickProgramH($terms['member_data_notice']['version'])
-?> ·
-<?=
+<details><summary>Verze informace</summary><?=quickProgramH($terms['member_data_notice']['version'])?></details><strong><?=
 quickProgramH($terms['member_data_notice']['title'])
 ?>
 </strong>
@@ -411,10 +433,7 @@ quickProgramH($terms['member_data_notice']['text'])
 </p>
 </div>
 <div class="border rounded p-3 small mb-3">
-<strong><?=
-quickProgramH($terms['birth_number_legal_notice']['version'])
-?> ·
-<?=
+<details><summary>Verze informace</summary><?=quickProgramH($terms['birth_number_legal_notice']['version'])?></details><strong><?=
 quickProgramH($terms['birth_number_legal_notice']['title'])
 ?>
 </strong>
@@ -478,6 +497,9 @@ clubConsentFields($pdo, $_POST);
 <button class="btn btn-primary btn-lg w-100 mt-4">Objednat a zobrazit platbu</button>
 <p class="small text-muted text-center mt-2 mb-0">Místo rezervujeme hned. E-mail a sportovce zkontrolujeme následně; platbu tím nezdržujeme.</p>
 </div>
+</div><div id="steps-nav" class="d-flex justify-content-between gap-2 mt-3">
+<button type="button" class="btn btn-outline-secondary" hidden>Zpět</button>
+<button type="button" class="btn btn-primary" hidden>Pokračovat</button></div>
 </form>
 </section>
 </div>
@@ -546,5 +568,6 @@ form?.addEventListener('submit',()=>{if(roles.some(role=>role.checked&&role.valu
 update();
 })();
 </script>
+<script nonce="<?=quickProgramH(app_csp_nonce())?>" defer src="../assets/journey-steps.js?v=1"></script>
 </body>
 </html>

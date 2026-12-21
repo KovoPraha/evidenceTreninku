@@ -126,6 +126,10 @@ async (page) => {
       await quantity.fill('2');
       if(await quantity.inputValue()!=='2')throw new Error('Guest draft quantity lost');
       if(await page.locator('input[name="product_id"][value="9001"]').count()!==1)throw new Error('Wrong goods identity');
+      const unit=Number(await page.locator('input[name="expected_unit_minor"]').inputValue());
+      const sum=await page.locator('#guest-total').innerText();
+      const expected=new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',minimumFractionDigits:0}).format(2*unit/100);
+      if(!unit||!sum.replace(/\s/g,'').includes(('Celkem'+expected).replace(/\s/g,'')))throw new Error('Missing two-item total');
       row.quantity_and_identity=true;
     } else if(item.id==='program') {
       const versions=()=>page.locator('input[name^="term_version"],input[name^="program_term_version"]').evaluateAll(nodes=>nodes.map(n=>[n.name,n.value]));
@@ -137,6 +141,9 @@ async (page) => {
       if(await page.locator('#quick-athlete-name-fields').isVisible())throw new Error('Self form did not hide duplicate name fields');
       if(await page.locator('input[name="jmeno"]').inputValue()!=='LOCALHOST')throw new Error('Self name did not synchronize');
       await page.locator('input[name="requested_role"][value="guardian"]').check();
+      await page.locator('[name="email"]').fill('test@example.invalid');
+      await page.locator('[name="contact_phone"]').fill('123456789');
+      await page.locator('#steps-nav button').last().click();
       if(!await page.locator('#quick-athlete-name-fields').isVisible())throw new Error('Guardian name fields not restored');
       await page.locator('#quick-birth-date').fill('2010-01-01');
       await page.locator('#quick-birth-date').dispatchEvent('change');
@@ -144,6 +151,17 @@ async (page) => {
       await page.locator('#quick-birth-date').fill('2017-01-01');
       await page.locator('#quick-birth-date').dispatchEvent('change');
       if(await page.locator('#quick-age-warning').isVisible())throw new Error('Age warning not cleared');
+      await page.locator('[name="address_street"]').fill('LOCALHOST');
+      await page.locator('[name="address_house_number"]').fill('11');
+      await page.locator('[name="address_city"]').fill('Praha');
+      await page.locator('[name="address_postcode"]').fill('10000');
+      await page.locator('[name="has_czech_birth_number"]').selectOption('0');
+      if(await page.locator('#copy-address input').isVisible()){
+        await page.locator('#copy-address input').check();
+        if(await page.locator('[name="billing_street"]').inputValue()!=='LOCALHOST 11')throw new Error('Wrong billing street');
+      }
+      await page.locator('#steps-nav button').last().click();
+      if(!await page.locator('#review-person').isVisible())throw new Error('Review step missing');
       await page.locator('input[name="registration_acknowledged"]').check();
       await page.locator('input[name="registration_acknowledged"]').uncheck();
       if(await page.locator('input[name="csc_birth_number_sharing"]').count()) {

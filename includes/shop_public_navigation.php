@@ -184,5 +184,7 @@ function shopPublicNavigationHtml(array $items, ?string $activeCategory = null, 
 /** @param list<array<string,mixed>>|null $items */
 function shopPublicNavigation(PDO $pdo, ?string $activeCategory = null, bool $homeActive = false, ?array $items = null): void
 {
+    echo '<details class="container py-2"><summary class="fw-semibold p-2">Kategorie e-shopu</summary>';
     echo shopPublicNavigationHtml($items ?? shopPublicNavigationItems($pdo), $activeCategory, $homeActive);
+    echo '</details>';
 }

@@ -363,7 +363,7 @@ $success = (string)($_SESSION['flash_success'] ?? '');
 unset($_SESSION['flash_success']);
 $accountTotal = (int)$pdo->query('SELECT COUNT(*) FROM verejni_uzivatele')->fetchColumn();
 $peopleTotal = (int)$pdo->query('SELECT COUNT(*) FROM sportovci')->fetchColumn();
-$personSearch = trim((string)($_GET['person_q'] ?? ''));
+$personSearch = trim((string)($_GET['person_q'] ?? $_GET['q'] ?? ''));
 $people = [];
 if (ctype_digit($personSearch) || mb_strlen($personSearch, 'UTF-8') >= 2) {
     try {
@@ -477,6 +477,16 @@ endif;
         </div>
     </div>
 
+    <?php if ($people && canAccess('sprava_sportovcu')): ?>
+    <details class="card card-body mb-3" open>
+    <summary>Karty členů · vazby, úhrady, první návštěvy a historie zpráv (<?= count($people) ?>)</summary>
+    <ul class="mt-2 mb-0">
+    <?php foreach ($people as $found): ?>
+    <li><a href="sportovec_karta.php?sportovec_id=<?= (int)$found['id'] ?>"><?= identityAdminH($found['prijmeni'] . ' ' . $found['jmeno']) ?></a>
+    · <?= identityAdminH($found['narozeni'] ?? '') ?> · č. <?= (int)$found['id'] ?></li>
+    <?php endforeach; ?>
+    </ul></details>
+    <?php endif; ?>
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-header bg-white fw-semibold">Žádosti čekající na ověření <span class="badge bg-warning text-dark ms-1"><?=
 

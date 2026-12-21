@@ -191,10 +191,19 @@ if ($responses === []):
                 <div class="alert alert-warning mb-0">Trénink nemá připojenou soupisku se sportovci. Odpovědi proto nelze sbírat.</div>
             <?php else:
                 ?>
-                <div class="table-responsive"><table class="table align-middle mb-0">
+                <div class="d-flex flex-wrap gap-2 mb-2">
+<a class="btn btn-outline-primary btn-sm" href="?plan_id=<?= $planId ?>&amp;odchylky=1#odpovedi">Omluvy, nejisté, chybějící a zprávy</a>
+<a class="btn btn-outline-primary btn-sm" href="?plan_id=<?= $planId ?>#odpovedi">Všichni</a>
+<a class="btn btn-link btn-sm" href="announcement_board_admin.php">Vybrat příjemce a zkontrolovat oznámení</a>
+</div>
+<p class="small" id="odpovedi">Součty platí pro celou skupinu. <?= isset($_GET['odchylky']) ? 'Zobrazeny pouze odchylky.' : '' ?></p>
+<div class="table-responsive"><table class="table journey-cards align-middle mb-0">
                     <thead><tr><th>Sportovec</th><th>Soupiska</th><th>Odpověď</th><th>Zpráva pro trenéra</th><th>Změněno</th></tr></thead>
                     <tbody><?php
 foreach ($responses as $row): $response = (string)($row['response'] ?? '');
+    if (isset($_GET['odchylky']) && $response === 'going' && trim((string)$row['member_note']) === '') {
+        continue;
+    }
     ?><tr>
                         <td><strong><?=
      trainingRsvpAdminH(trim((string)$row['prijmeni'] . ' ' . (string)$row['jmeno']))

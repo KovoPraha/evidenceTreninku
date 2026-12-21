@@ -1,4 +1,7 @@
 # Rozhodovací log a rejstřík uzavřených plánů
+## 21. 12. 2026 · KIS-CESTY-02
+
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · Na pokyn vlastníka přijaty návrhy KIS-CESTY-01. Přednost mají úplná fronta před stránkováním a ověřené stavy před domnělým potvrzením. Sdílet existující pravidla rolí, kapacit, plateb a souhlasů. Měření bez osobních údajů.
 
 ## 21. 12. 2026 · DOC-LOCAL-03
 

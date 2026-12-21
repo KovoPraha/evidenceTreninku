@@ -522,11 +522,6 @@ parameters:
 			count: 1
 			path: booking/kalendar.php
 
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: booking/kalendar.php
 
 		-
 			message: '#^Offset ''created'' on array\{id\: int, status\: ''waitlisted'', payer_missing\: bool, charge_id\: int\|null\} on left side of \?\? does not exist\.$#'
@@ -558,11 +553,6 @@ parameters:
 			count: 3
 			path: booking/moje_programy.php
 
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: booking/moje_rezervace.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
@@ -1044,11 +1034,6 @@ parameters:
 			count: 7
 			path: eshop_payment_methods_admin.php
 
-		-
-			message: '#^Variable \$pdo might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: eshop_payments_admin.php
 
 		-
 			message: '#^Variable \$pdo might not be defined\.$#'
