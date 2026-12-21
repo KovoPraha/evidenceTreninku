@@ -55,7 +55,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-ROSTER-CALENDAR-02
 
-[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · OVĚŘENÍ OTEVŘENO · Marek / vývoj, codex/kis-month-hosting-20261221, worktree kis-athlete-month-20261220. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Opravit spuštění bez parametrů PHP, po čtecí zkoušce doplnit tři zaměření a ověřit obě skupiny.
+[KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · TECHNICKY OVĚŘENO · Marek / vývoj, codex/kis-athlete-month-release-20261221, worktree kis-athlete-month-20261220. [Výsledky](verification/kis-rozpis-20261220/RESULTS.md). Následuje lidská přejímka po přihlášení na telefonu a fyzický tisk.
 
 ## KIS-KNIHOVNA-06
 

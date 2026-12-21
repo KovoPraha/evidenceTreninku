@@ -2,14 +2,14 @@
 
 ## KIS-ROSTER-CALENDAR-02
 
-21. 12. 2026 · SLOUČENO · [Registr](WORK_PLAN_CURRENT.md#kis-roster-calendar-02).
+21. 12. 2026 · TECHNICKY OVĚŘENO · [Registr](WORK_PLAN_CURRENT.md#kis-roster-calendar-02).
 Vlastník Marek / vývoj KIS schválil implementaci obou variant, výběr tisku a sdílení závodních
 soupisek. Výchozí A na počítači, B na telefonu. Kroužky pouze vlastní.
 Přímé závodní členství ověřit dnes i v den tréninku, v rodině po jednotlivých osobách.
 Zachovat existující oprávnění k odpovědím. Ověřit izolovaně role, souběhy, tisk a mobil.
-Implementace v [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653), sloučeno jako 0bb3c89c. Ověřovací workflow na větvi codex/kis-month-hosting-20261221. Po odmítnutí parametrů PHP na hostingu použít samostatný soukromý soubor po vzoru inventury. Ověřit nasazenou revizi i shodu aplikace s main před spuštěním.
+Implementace v [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653), sloučeno jako 0bb3c89c. Oprava kontroly po odmítnutí parametrů PHP na hostingu v [#664](https://github.com/KovoPraha/evidenceTreninku/pull/664). Doklad ve větvi codex/kis-athlete-month-release-20261221. Ověřena shoda kódu a čtení obou skupin, zbývá lidská přejímka.
 [Použití, výsledky a otevřená přejímka](verification/kis-rozpis-20261220/RESULTS.md).
-Marek schválil ověření ostrého označení soupisek, merge, chráněné vydání a ověření závodníků a kroužků v produkci. Po inventuře výslovně schváleno zařazení MTB, Silnice a Dráhy jako závodních. Bez změny skupiny, členů, tarifů či účasti. Po ověřené záloze a vydání použít chráněný běh training-month-production.yml. Režim classify kontroluje nasazenou revizi i přesnou trojici kódů a jmen. Změní pouze nezařazené soupisky v jedné transakci včetně tří záznamů o změně pod neaktivní technickou identitou převodu evidence s číslem běhu. Režim probe je čtecí. Ověřit volby a zamítnutí cizích soupisek, rozhraní A/B a tisk bez změn účtů či účasti. Níže je původní analýza a historie návrhu.
+Marek schválil ověření ostrého označení soupisek, merge, chráněné vydání a ověření závodníků a kroužků v produkci. Po inventuře výslovně schváleno zařazení MTB, Silnice a Dráhy jako závodních. Bez změny skupiny, členů, tarifů či účasti. Po ověřené záloze a vydání použit chráněný běh training-month-production.yml. Režim classify kontroluje nasazenou revizi i přesnou trojici kódů a jmen. Změní pouze nezařazené soupisky v jedné transakci včetně tří záznamů o změně pod neaktivní technickou identitou převodu evidence s číslem běhu. Režim probe je čtecí. Ověřeny volby, zamítnutí cizích soupisek a vykreslení A/B i tiskové šablony bez změn účtů či účasti. Níže je původní analýza a historie návrhu.
 Větev `codex/kis-athlete-month-20261220`, worktree `kis-athlete-month-20261220`, základ `6dc292e9`.
 
 Cílem je rychlý vstup po přihlášení, měsíční rozpis vlastní soupisky, výběr povolených dalších

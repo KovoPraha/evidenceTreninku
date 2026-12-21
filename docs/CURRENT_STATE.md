@@ -2,7 +2,7 @@
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · 21. 12. 2026 · [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · KIS-VAZBY-01 a UIUX-SEC-01 · main `c899f8e6`, CI 19/19, [nasazení](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a živé HTTP PASS. Bez importu kroužků a změn přepínačů. Lidská přejímka NOT RUN.
 
-- [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · NASAZENO · [PR #653](https://github.com/KovoPraha/evidenceTreninku/pull/653), [vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50696993442) 0bb3c89c PASS. Hosting odmítl příznaky PHP, čtecí zkouška a změna tří soupisek otevřené. [Scénáře](verification/kis-rozpis-20261220/RESULTS.md).
+- [KIS-ROSTER-CALENDAR-02](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#kis-roster-calendar-02) · NASAZENO · [#653](https://github.com/KovoPraha/evidenceTreninku/pull/653), [vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50696993442) 0bb3c89c a [navazující vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) c899f8e6 PASS. [Změna tří soupisek](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50701419718) a [kontrola oprávnění](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50701523038) PASS. 10 závodních, 34 kroužků. Lidská přejímka otevřená.
 - [UX-CESTY-01](UI_UX_AUDIT_2026-12-01.md#ux-cesty-01) · [PR #663](https://github.com/KovoPraha/evidenceTreninku/pull/663) · Audit hotov · 11 pozic, návrhy KONCEPT.
 - [KIS-CESTY-01](UI_UX_AUDIT_2026-12-01.md#kis-cesty-01) · Audit hotov, návrhy KONCEPT. Fronta plateb může skrýt otevřený úkol. Bez změny provozu.
 
