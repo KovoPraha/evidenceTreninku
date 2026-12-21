@@ -3,6 +3,8 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · IMPLEMENTACE · ověřování před vydáním. Merge a vydání NOT RUN. Vlastník schválil realizaci auditu, testy a produkční vydání.
 
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E4 · PASS · rodič s filtrem dítěte i závodník přešli na vlastní existující odpověď s revizí. V prázdném měsíci zůstává další měsíc. Původně odkaz na vypnutou nástěnku vedl na 503, nyní zmizí u obou rolí. Neznámé dítě nepředstírá prázdný program. PHPUnit 41 / 509 včetně změny odpovědi v souběhu. Bez zásahu do měsíčního plánování nebo skutečné docházky.
+
 [KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E3 · FAIL → PASS · společné rezervace vracely 500, protože popis stavu byl funkcí jiné stránky. Po opravě Chromium ověřilo posilovnu (i s kódem gym_ux), dvě rezervace dráhy, splatnost a detail objednávky 250 Kč. Zápisy dráhy kontrolují kontext, storno lekce ověřuje i původní stav a úhradu v UPDATE. U uhrazené lekce vede odkaz na řešení s klubem, peníze se nevracejí automaticky. PHPUnit 40 / 487 PASS.
 
 [KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · 21. 12. 2026 · E2 · Chromium PASS na místním demu v 390 px. Katalog skladem → host, dvě položky za 498 Kč, nula odmítnuta. Přihláška vrací stejnou variantu, tři kroky a návrat zachovají adresu. Sourozenci A a B v košíku za 498 Kč. Nový test tests/Support/KisJourneys.cjs neodesílá objednávku. V PHP regresi 1 ze 105 selhal na textu vyhledávání, po doplnění zástupného textu UxJourneyWiringTest PASS 2 / 20. Celá regrese bude zopakována.

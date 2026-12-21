@@ -410,11 +410,18 @@ function trainingWebGuard(string $revision): Closure
 }
 
 /** @param list<array<string,mixed>> $rows */
-function trainingWebNext(array $rows, bool $family, int $child = 0): void
+function trainingWebNext(array $rows, bool $family, int $child = 0, bool $boardEnabled = false): void
 {
     $escape = static fn ($value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Prague'));
-    echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong><a href="oznameni.php">Nástěnka</a></div>';
+    echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong>';
+    if ($boardEnabled) {
+        echo '<a href="oznameni.php">Nástěnka</a>';
+    }
+    echo '</div>';
+    if (!$rows) {
+        echo '<p class="mb-1">Ve vybraném období nejsou další tréninky k potvrzení.</p>';
+    }
     $first = '';
     foreach ($rows as $i => $row) {
         $date = (string)$row['datum'];

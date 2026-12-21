@@ -81,6 +81,27 @@ async function run() {
     await go('booking/velodrom.php');
     assert.match(await body(), /Sdílená hodina/);
     console.log('PASS gym, track, order');
+    async function checkTraining(path) {
+      await go('booking/' + path);
+      assert.equal(await p.locator('a[href="oznameni.php"]').count(), 0);
+      const next = p.locator('a[href*="#training-rsvp-"]').first();
+      await next.click();
+      await p.waitForLoadState();
+      assert.match(new URL(p.url()).hash, /^#training-rsvp-/);
+      const target = p.locator(new URL(p.url()).hash);
+      assert.ok(await target.isVisible());
+      assert.equal(await target.locator('[name=revision]').count(), 1);
+    }
+    await go('booking/sportovni_prehled.php');
+    const child = await p.locator('#training-child option').filter({hasText:'Sportovec A'}).getAttribute('value');
+    await checkTraining('sportovni_prehled.php?dite=' + child);
+    assert.equal(await p.locator('#training-child').inputValue(), child);
+    await go('booking/sportovni_prehled.php?mesic=2027-01&dite=' + child);
+    assert.ok(await p.getByText('Další měsíc', {exact:true}).count());
+    assert.match(await body(), /nejsou další tréninky/);
+    await login('child');
+    await checkTraining('muj_sport.php');
+    console.log('PASS parent, empty month, athlete');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
