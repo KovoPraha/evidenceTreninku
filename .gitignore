@@ -29,6 +29,7 @@
 
 # Lokalni importy a prilohy z pracovnich vlaken
 /var/imports/
+/var/club-cards-v1/
 /var/acceptance-feedback.json
 /var/member-charge-reminder-outbox/
 /var/family-weekly-summary-outbox/

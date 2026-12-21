@@ -172,3 +172,49 @@ V obou průchodech se zachoval správný produkt a odlišné ID obou variant. De
 - NOT RUN skutečné nákupy, platby, oznámení, produkční přihlášení uživatelů, fyzické telefony a lidské časování. Pro tyto průchody platí [scénáře přejímky](#lidská-přejímka--not-run).
 
 **Rychlost nabídky** zůstává podnětem k samostatnému měření. Před vydáním jeden pokus na desktopu překročil limit 18 s. Opakování dokončilo zpracování dokumentu za 4,8 s a načtení stránky za 34,0 s. Mezi posledními dobíhaly obrázky. Po vydání trvalo úvodní načtení v cíleném testu 5,3 a 10,2 s, v širší kontrole 4,5 a 6,7 s v pořadí mobilní a desktopové šířky. Jde o jednotlivé průchody bez mezipaměti. Z rozdílu nelze usuzovat na zrychlení vlivem opravy. Při dalším měření oddělit čekání na odpověď serveru, čas do použitelného filtru a stažení obrázků.
+
+## KIS-UX-04
+
+21. 12. 2026 · Marek a vývoj KIS · codex/kis-ux-obrazky-20261221 v evidencePavel-ux-20261221. Schváleno sloučení #674 a samostatná optimalizace obrázků kroužků s porovnáním před a po, testy a dokumentací. Bez dalšího vydání. Zachovat vzhled, aktuální obrázek, textovou alternativu, volbu varianty, filtry a návrat. Porovnat objem a počet požadavků, rychlost načtení a použitelnost filtru při 390 i 1 366 px ve stejných podmínkách. Oddělit živou výchozí stránku od místního srovnání. Nepřepisovat originály, neměnit zákaznická data.
+
+[Doklad #674](https://github.com/KovoPraha/evidenceTreninku/pull/674) sloučen po 12/12 kontrolách jako d5e1265e. Strom shodný s b3d54ee5. Koordinace se správou větví. Nejprve ověřit, které soubory prohlížeč skutečně stahuje a kdy. Zachovat možnost zobrazit původní obrázek při chybějícím náhledu.
+
+V živé nabídce bylo 26 karet a 26 různých URL obrázků. Při prvním otevření se přeneslo 1 417 530 B při 390 px a 1 150 854 B při 1 366 px včetně fotografie dole. Původní JPEG mají až 1 800 px, karta je vysoká nejvýše 148 px. Pro malé zobrazení zvolit zmenšený náhled uložený mimo veřejné soubory a načíst dolní fotografii až u její sekce. Vybírat podle skutečného uloženého souboru, ne podle názvu skupiny. Pro srovnání použít stejnou sadu 26 skupin v místní SQLite a Chromium se simulovanou sítí.
+
+Karty používají náhled z veřejného JPEG, při prvním vyžádání vzniká v neveřejném adresáři var/club-cards-v1. Dolní fotografie je samostatný obrázek načítaný odloženě. Test karet původně kontroloval i dolní fotografii. Po oddělení požadavku na celý obrázek karty a na výplň spodní fotografie PASS. První místní sada 38 testů a 3 265 ověření PASS, kontrola stylu a PHPStan PASS. Následuje opakování s reprodukovatelným měřením.
+
+### Provedení
+
+- [Šablona nabídky](../../../booking/cyklisticke_krouzky.php) používá pro existující obrázky z veřejného úložiště [náhled JPEG](../../../booking/club_image.php). Obrázek karty se vejde do výšky 135 nebo 148 px bez oříznutí. Spodní fotografie vyplňuje původní prostor a načte se až poblíž zobrazení. Původní obrázek pro sdílení a náhradní obrázky skupin bez vlastního souboru zůstávají.
+- [Zmenšení](../../../includes/club_card_image.php) zachovává poměr stran do 1 200 × 320 px a nikdy nezvětšuje. Při prvním vyžádání vzniká kopie s kvalitou 82, použitá jen pokud je menší. Další požadavky stejnou kopii čtou bez práce s databází a bez otevření relace. Malé a nadlimitní soubory, chybějící GD nebo nezapisovatelná mezipaměť ponechají původní obrázek.
+- Povoleny jsou jen GET a HEAD s 32místným šestnáctkovým identifikátorem veřejného souboru v uploads/shop-products. Volná cesta, vlastní rozměry ani vzdálená adresa se nepřijímají. Odstraněný zdroj vrací 404 i při existující kopii, nahrání nové fotografie má nové ID. Náhled může v soukromé mezipaměti zůstat do jejího vyčištění a v prohlížeči až hodinu. Při návratu ke starému kódu se znovu použijí originály, bez zásahu do dat.
+- Technický předpoklad pro úsporu na serveru je PHP GD s podporou JPEG a zapisovatelný neveřejný adresář var. Ověřit po případném schváleném nasazení podle rozměrů a počtu přenesených bajtů. Samotné HTTP 200 neprokazuje menší soubor.
+
+### Jak měření opakovat
+
+1. V repozitáři s výchozí revizí d5e1265e, testovacími závislostmi Composeru, SQLite a GD spustit `php tests/Support/ClubImagesFixture.php`. Vypíše cestu k dočasnému webu. Používá pouze syntetický katalog a obrázky uložené v repozitáři.
+2. Nastavit APP_BASE_URL na `http://127.0.0.1:18975`. Nad vypsanou cestou jako kořenem spustit `php -S 127.0.0.1:18975 -t "<cesta>"`. V druhém terminálu nastavit stejnou APP_BASE_URL a spustit `node tests/Support/ClubImagesBrowser.cjs 5`. Modul Playwright a prohlížeč mohou být zadány přes PLAYWRIGHT_MODULE a KIS_UX_CHROMIUM. Po kontrole ukončit místní server.
+3. [Měření](../../../tests/Support/ClubImagesBrowser.cjs) střídá po každém kole pořadí původní a upravené stránky. Počítá těla odpovědí pro obrázky kroužků včetně dolní fotografie, bez hlaviček, písma a loga. Zaznamená dokončení dokumentu a viditelných obrázků, první vyplněné počítadlo filtru a stav po uklidnění sítě. Nakonec vyhledá poslední skupinu, zruší filtr a vynutí dekódování všech obrázků. Nejde o měření lidské přejímky.
+
+### KIS-UX-04 · Výsledky
+
+**Výchozí produkce** dne 21. 12. 2026 před změnou. Na kis.kovopraha.cz v Chromium bylo 26 karet a 26 různých adres. Při šířce 390 px se zobrazila jedna karta, stáhlo se osm obrázků kroužků včetně dolní fotografie (1 417 530 B) a událost load nastala za 22,1 s. Při 1 366 px byly vidět čtyři karty, šest přenosů obrázků (1 150 854 B) a load za 16,5 s. Jednotlivé návštěvy bez mezipaměti a s požadavky omezenými na vlastní server. Neúplný sběr těl odpovědí při přechodu mezi šířkami nebyl použit k výpočtu velikosti celé nabídky. Pro srovnání před a po se používají pouze následující párové běhy.
+
+**Místní srovnání** · [20 měření v CSV](club-images.csv). Chromium 156.0.8078.4, PHP 8.2.12, SQLite, 26 skupin z testovacího importu. Stejná data a server, 5 kol v každé šířce, bez mezipaměti prohlížeče, model 5 Mbit/s, latence 60 ms. Mezipaměť náhledů byla na začátku prázdná. Hodnoty v tabulce jsou mediány. Časy zahrnují načtení stránky od navigace.
+
+| Metrika | 390 × 844 před | 390 × 844 po | 1 366 × 900 před | 1 366 × 900 po |
+| --- | ---: | ---: | ---: | ---: |
+| Obrázky při otevření v B | 797 575 | 72 039 | 1 344 284 | 199 589 |
+| Počet požadavků na obrázky kroužků | 4 | 3 | 9 | 8 |
+| Dokončení viditelných obrázků v ms | 2 137 | 1 455 | 2 342 | 1 494 |
+| Dokončení všech úvodních obrázků v ms | 2 776 | 1 449 | 3 644 | 1 707 |
+| Událost load v ms | 2 779 | 1 632 | 3 646 | 1 795 |
+| První bajt HTML od odeslání požadavku v ms | 113 | 113 | 86 | 96 |
+| První vyplněné počítadlo filtru v ms | 1 237 | 1 239 | 1 212 | 1 219 |
+| Po vynucení všech 27 obrázků v B | 6 925 722 | 1 156 923 | 6 925 722 | 1 156 923 |
+
+Výsledek PASS pro úsporu obrázků při otevření (91,0 % a 85,2 %), načtení viditelných obrázků (o 31,9 % a 36,2 % dříve) a celý soubor 27 obrázků (83,3 %). Čas do inicializace filtru zůstal prakticky stejný. I při prvním průchodu bez vytvořených náhledů klesl čas do dokončení viditelných obrázků na mobilní šířce z 2 409 na 1 591 ms. Toto ověřuje přenos a příznak dokončení obrázků v prohlížeči, nikoli přesný okamžik vykreslení na fyzickém displeji. Rychlost produkčního serveru po úpravě nebyla měřena.
+
+**Funkční ověření** · Po úpravě skutečná výška rámečku 135 a 148 px, spodní fotografie 125 a 385 px. Vizuální kontrola obou šířek zachytila celou ilustraci i původní popis. Původní měření samotného obsahu bez odsazení bylo opraveno na kontrolu vnějšího rámečku. HTTP GET a HEAD PASS pro JPEG se správnou délkou bez vytvoření relace. Chybějící ID vrací 404, POST vrací 405. Jednotkové testy ověřují neměnnost originálu, rozměry, opakované čtení, nedostupný originál, neplatná ID, malý soubor a nedostupnou mezipaměť.
+
+Místní porovnání 20 průchodů PASS. Úspora dat obrázků při otevření 91,0 % a 85,2 %. Viditelné obrázky dokončeny o 31,9 % a 36,2 % dříve. První příprava samostatné ukázky vyžadovala doplnit vytvoření adresářů a místní URL. Po opravě opakování na čisté ukázce PASS v obou šířkách včetně stejného objemu dat. Závěrem 38 testů / 3 265 ověření, test návratu filtrů v obou šířkách, styl sedmi souborů PHP a cílený PHPStan PASS. Předání přes samostatný návrh do main. Nasazení, následné měření na produkci a fyzická přejímka NOT RUN.
