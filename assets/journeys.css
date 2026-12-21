@@ -9,6 +9,6 @@
   :is(.journey-orders table, table.journey-cards) > tbody > tr {display:block;margin:.75rem .25rem;padding:.5rem;border:1px solid #ced8e2;border-radius:12px}
   :is(.journey-orders table, table.journey-cards) > tbody > tr > td {display:block;min-width:0!important;width:100%!important;max-width:100%!important;white-space:normal;overflow-wrap:anywhere;border:0}
   .journey-orders td .d-flex, .journey-cards td .d-flex {flex-wrap:wrap}
-  [id^="training-rsvp-"] button[name=response] {min-height:44px}
+  .training-answers button, [id^="training-rsvp-"] button[name=response] {min-height:44px}
   #prihlaska .form-control {font-size:16px}
 }

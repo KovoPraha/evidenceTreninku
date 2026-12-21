@@ -221,7 +221,13 @@ appUiAssets();
 publicShellNav();
 ?>
 <main class="container py-4" style="max-width:1050px">
-<?php trainingWebNext($nextTrainings, false); ?>
+<?php if ($trainingRsvpError !== ''): ?>
+<div class="alert alert-warning"><?= childPageH($trainingRsvpError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">Zkusit znovu</a></div>
+<?php endif; ?>
+<?php if ($nextTrainings || $trainingRsvpError === ''): ?>
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php'; ?>
+<?php trainingWebNext($nextTrainings, false, 0, $widgetEnabled, announcementBoardEnabled($pdo)); ?>
+<?php endif; ?>
 <a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">
     <i class="bi bi-calendar3 me-2"></i>Měsíční plán tréninků
 </a>

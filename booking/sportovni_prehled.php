@@ -391,7 +391,8 @@ try {
 <?php endif; ?>
 <?php if ($agendaError !== ''): ?><div class="alert alert-warning"><?= familyPageH($agendaError) ?> <a href="?mesic=<?= $trainingCalendarMonth->format('Y-m')
     ?>&amp;dite=<?= $selectedChild ?>">Zkusit znovu</a></div><?php else: ?>
-<?php trainingWebNext($nextTrainings, true, $selectedChild); ?>
+<?php require_once dirname(__DIR__).'/includes/announcement_board_ui.php'; ?>
+<?php trainingWebNext($nextTrainings, true, $selectedChild, $widgetEnabled, announcementBoardEnabled($pdo)); ?>
 <?php endif; endif; ?>
 <?php if ($loadError === '' && $overview !== []): ?>
 <a class="btn btn-primary mb-3" href="mesicni_plan.php?mesic=<?= $trainingCalendarMonth->format('Y-m') ?>">

@@ -410,11 +410,12 @@ function trainingWebGuard(string $revision): Closure
 }
 
 /** @param list<array<string,mixed>> $rows */
-function trainingWebNext(array $rows, bool $family, int $child = 0): void
+function trainingWebNext(array $rows, bool $family, int $child = 0, bool $allowMaybe = false, bool $board = false): void
 {
     $escape = static fn ($value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Prague'));
-    echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong><a href="oznameni.php">Nástěnka</a></div>';
+    echo '<section class="card card-body mb-3"><div class="d-flex justify-content-between"><strong>Nejbližší tréninky</strong>'
+        . ($board ? '<a href="oznameni.php">Nástěnka</a>' : '') . '</div>';
     $first = '';
     $changes = [];
     foreach ($rows as $i => $row) {
@@ -442,13 +443,39 @@ function trainingWebNext(array $rows, bool $family, int $child = 0): void
         $_SESSION[$key] = $signature;
         echo '<div class="border-top py-2"><strong>' . $escape($label . $when . ' ' . $time) . '</strong> · ' . $escape($row['nazev'] . ' ' . $row['venue'])
             . ($changed ? ' <strong class="text-danger">Změna času nebo místa</strong>' : '')
-            . '<br><a href="' . $href . '">' . ($unanswered ? 'Potvrdit účast' : $escape(trainingRsvpLabel((string)$row['response'])) . ' · Změnit') . '</a>';
+            . '<br><a href="' . $href . '">' . ($unanswered ? 'Detail tréninku' : $escape(trainingRsvpLabel((string)$row['response']))) . '</a>';
+        if (!empty($row['responded_at'])) {
+            echo ' · <small>' . $escape((new DateTimeImmutable($row['responded_at']))->format('j. n. H:i')) . '</small>';
+        }
+        echo '<form method="post" action="' . explode('#', $href)[0] . '#potvrzeni-treninku">' . csrf_field()
+            . '<input type="hidden" name="action" value="training_rsvp_save">'
+            . '<input type="hidden" name="revision" value="' . trainingWebRevision($row) . '">'
+            . '<input type="hidden" name="plan_id" value="' . (int)$row['plan_id'] . '">';
+        if ($family) {
+            echo '<input type="hidden" name="profile_id" value="' . (int)$row['sportovec_id'] . '">';
+        }
+        echo '<details' . (!empty($row['member_note']) ? ' open' : '') . '><summary>Poznámka trenérovi</summary>'
+            . '<textarea class="form-control" rows="2" name="member_note" maxlength="500" aria-label="Poznámka trenérovi">' . $escape($row['member_note'] ?? '') . '</textarea></details>'
+            . '<div class="d-flex flex-wrap gap-2 mt-1 training-answers">';
+        $options = ['going' => 'Budu', 'not_going' => 'Nebudu'];
+        if ($allowMaybe) {
+            $options['maybe'] = 'Nevím';
+        }
+        foreach ($options as $response => $caption) {
+            $active = ($row['response'] ?? '') === $response;
+            $color = $response === 'going' ? 'success' : ($response === 'maybe' ? 'primary' : 'secondary');
+            echo '<button class="btn btn-' . ($active ? '' : 'outline-') . $color . '" name="response" value="' . $response . '" aria-pressed="' . ($active ? 'true' : 'false') . '">'
+                . $caption . '</button>';
+        }
+        echo '</div></form>';
         if (!empty($row['popis'])) {
             echo '<details><summary>Pokyny</summary>' . nl2br($escape($row['popis'])) . '</details>';
         }
         echo '</div>';
     }
-    if ($first !== '') {
+    if ($rows === []) {
+        echo '<p class="text-muted mb-1">V zobrazeném období není další trénink k potvrzení.</p>';
+    } elseif ($first !== '') {
         echo '<a class="btn btn-primary" href="' . $first . '">První trénink bez odpovědi</a>';
     }
     echo '<a class="mt-1" href="#potvrzeni-treninku">Měsíční kalendář a odpovědi</a></section>';
