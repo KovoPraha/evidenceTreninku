@@ -44,6 +44,10 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Následná kontrola](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50764265521) odhalila odlišný čas v testu členství. Před vydáním ověřit opravený test na obou MariaDB. Vydání samostatným chráněným postupem. Vlastník schválil realizaci auditu, testy a produkční vydání.
 
+## 22. 12. 2026 · DOC-UX-05
+
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Vlastník povolil úklid místních i vzdálených větví po #674, #675 a #676. Obnova z archivu a kontrola stromů PASS. Na každé straně odstraněny přesně tři větve, ostatní beze změny. Navazující pokyn zahrnuje #677 až #681 a sloučení dokumentace #678 po kontrolách. Ověřená obnova a úklid čtyř větví PASS. Větev #678 čeká na vlastní sloučení.
+
 ## 21. 12. 2026 · DOC-REMOTE-04
 
 [DOC-REMOTE-04](verification/branch-documentation-audit-20261121/RESULTS.md#doc-remote-04) · Po #668 vlastník samostatně povolil úklid větví na GitHubu. Obnovení 595 původních větví PASS. Po odstranění 581 znovu ověřeny GitHub i dvě konkrétní obnovy z archivu.

@@ -16,6 +16,10 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · Na pokyn vlastníka přijaty návrhy KIS-CESTY-01. Přednost mají úplná fronta před stránkováním a ověřené stavy před domnělým potvrzením. Sdílet existující pravidla rolí, kapacit, plateb a souhlasů. Měření bez osobních údajů.
 
+## 22. 12. 2026 · DOC-UX-05
+
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Po sloučení porovnat přesné stromy Git a chránit revize při odstranění. Podobnost názvů větví není dokladem převzetí. #677 spravuje samostatné vlákno. Větev dokladu #682 má stejné číslo vydání v názvu jako část uklízených větví. Rozhodují přesná jména a revize zdrojů PR, nikoli společná předpona.
+
 ## 21. 12. 2026 · DOC-REMOTE-04
 
 [DOC-REMOTE-04](verification/branch-documentation-audit-20261121/RESULTS.md#doc-remote-04) · Po squash merge nemusí být původní revize předkem main. Proto před úklidem uchovat úplný archiv s názvy a revizemi. Při souběhu má zachování živé práce přednost i u již archivovaných větví. U čtyř větví nejprve nahradit odkazy v main, aby historické doklady zůstaly použitelné.
