@@ -52,7 +52,7 @@
 
 ## 22. 12. 2026 · DOC-UX-05
 
-[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Vlastník povolil úklid místních i vzdálených větví po #674, #675 a #676. Obnova z archivu a kontrola stromů PASS. Na každé straně odstraněny přesně tři větve, ostatní beze změny. Navazující pokyn zahrnuje #677 až #681 a sloučení dokumentace #678 po kontrolách. Ověřená obnova a úklid čtyř větví PASS. Větev #678 čeká na vlastní sloučení.
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Vlastník povolil úklid místních i vzdálených větví po #674, #675 a #676. Obnova z archivu a kontrola stromů PASS. Na každé straně odstraněny přesně tři větve, ostatní beze změny. Navazující pokyn zahrnuje #677 až #681 a sloučení dokumentace #678 po kontrolách. Ověřená obnova a úklid čtyř větví PASS. Po sloučení #678 odstraněna také jeho větev. Na main prošly všechny čtyři běhy CI. Na další pokyn vlastníka po ověřené obnově odstraněna pouze větev #682 na obou stranách. #683 při této kontrole zachován. Následně vlastník schválil úklid po #683 až #685 a sloučení #684 po CI. Obnova a úklid obou větví #683 a #685 PASS. Větev #684 čeká na vlastní sloučení.
 
 ## 21. 12. 2026 · DOC-REMOTE-04
 
