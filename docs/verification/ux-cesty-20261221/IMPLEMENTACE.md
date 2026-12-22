@@ -324,3 +324,38 @@ Dodatečně schváleno vlastníkem dne 22. 12. 2026. Po úspěšných kontrolác
 Rozšíření `.github/scripts/training-month-release.php` běží při `mode=probe` ze stávajícího workflow na main. Nejdříve ověřuje nasazenou revizi. V transakci READ ONLY používá funkce z nasazeného webu. Na dvojici umělých položek pouze v paměti otestuje propojení na správné dítě sekundu před začátkem, v okamžiku startu a sekundu po něm. Vzorek z již ověřených profilů dovoluje navíc zkontrolovat skutečné dostupné formuláře a odkazy v třicetidenním programu. Hodnota null znamená nedostupnou roli a nula prázdný výsledek. Počty nevypovídají o ruční přejímce. Do protokolu nejdou jména, identifikátory osob či tréninků, HTML ani texty odpovědí. Porovnat také otisky přehledu, stránky závodníka a knihovny účasti s vydaným commitem.
 
 Čtecí test lokálně PASS. SQLite v režimu query_only včetně kladného příkladu pro obě role a chybějících profilů. Cílená sada 42 testů a 334 kontrol. Samostatný PHPStan upozornil na dvě duplicitní podmínky původní diagnostiky. Zjednodušeno se zachováním vstupní kontroly CLI a výběru vzorku, opakovaně PHPStan i styl PASS. Kód pro zařazování soupisek se nemění.
+
+### Doklad vydání a provozní zkoušky
+
+KIS-UX-05 · 22. 12. 2026 · Marek a vývoj KIS. Samostatná dokumentace ve větvi `codex/kis-ux-677-overeni-20261222`, stejný vyhrazený worktree. Čtecí test odeslán v [#679](https://github.com/KovoPraha/evidenceTreninku/pull/679) jako 80383a39. Před sloučením testu vydat schválenou aplikaci a ověřit, že aktuální verze na hostingu zůstává stejná i po doplnění zkoušky.
+
+Na main 06ab3a0a PASS pro [testy včetně obou verzí MariaDB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059093625), [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059093362), [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059093469) a [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059093393). Ověřena shoda main s testovaným stromem, spuštěno [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062009015) bez importu a bez schválení UAT.
+
+[Aktivace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062009015) PASS. [Kontrola běžící verze a účetnictví](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062958544) potvrdila 06ab3a0a, běh 51062009015, platnost účetních vazeb a sklad. [Kontrola DB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51063076886) PASS 16/16. Obrázky 24/24 se shodným obsahem, po opakovaném načtení 0 B. Účast ověřit samostatně.
+
+#### Nasazení a veřejná kontrola 22. 12. 2026
+
+- Aktivace ve 13:54:53 SEČ. Ověřená záloha, zachování variabilních symbolů, zdravotní index, přístup Správce systému před i po aktivaci, ochrana klíče a kontrola HTTP prošly. Import přeskočen. Čtecí kontrola 14 účetních pravidel a skladu PASS, databáze bez porušení, `uat_approved=false`.
+- Na [živém katalogu](https://kis.kovopraha.cz/booking/cyklisticke_krouzky.php) porovnány všechny jedinečné URL náhledů z HTML před a po nasazení. GET i HEAD 200, image/jpeg, žádná cookie, délka souhlasí a HEAD bez těla. Shodné otisky SHA-256 pro 24/24 dvojic obrázků, celkem 599 926 B. Kontrolní statický originál nadále 14 dní.
+
+| Měření na hostingu | Před změnou | Po změně |
+| --- | --- | --- |
+| 24 GET a 24 HEAD, max-age v sekundách | 3 600 i 1 209 600 u všech | pouze 3 600 u všech |
+| Expires minus Date | 1 209 600 s u všech | 47× 3 600 s a 1× 3 599 s |
+
+V čerstvém kontextu Chromium a pak v nové kartě téhož kontextu nechat dekódovat všech 26 obrázků včetně dvou náhradních. V obou šířkách bez přetečení stránky. Síťový přenos podle Resource Timing zahrnuje režii a týká se jen 24 náhledů, nikoli celé stránky. Zásahy disku ověřeny přes Network.responseReceived.
+
+| Výřez | První otevření všech náhledů | Druhé otevření | Z disku podruhé |
+| --- | ---: | ---: | ---: |
+| 390 × 844 | 607 126 B | 0 B | 24/24 |
+| 1 366 × 900 | 607 126 B | 0 B | 24/24 |
+
+Zpětný návrat k výběru i po resetu filtrů na obou šířkách PASS. Veřejný průchod 41 načtení bez chyby, 12/12 scénářů (úvod, kroužky, e-shop, posilovna, velodrom a jízdy ve dvou šířkách), 19/19 chráněných stránek vyžádalo přihlášení včetně rodiny a sportovce. Bez objednávek, plateb a odesílání produkčních formulářů.
+
+#### Kontrola shody nasazené aplikace a testu
+
+[Kontroly #679](https://github.com/KovoPraha/evidenceTreninku/pull/679/checks) PASS 12/12. Main 16bb8ce2 má shodný strom s 80383a39, žádné další vydání. [První zkouška](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51063630349) FAIL ještě před SSH. Nasazená revize byla správná. Původní porovnání uznávalo mezi verzemi pouze dokumentaci a jeden soubor workflow. Samotné doplnění testu ve skriptu a PHPUnit proto zkoušku zastavilo.
+
+Oprava spouštění schváleného testu ve větvi dokladu zachovává stejnou kontrolu pro zápisový režim. U režimu probe vyžaduje přesné SHA dvou schválených předků. Samostatně porovná rozdíl #677 → #679 (jen dokumentace, diagnostický skript a jeho test) a rozdíl od #679 (jen dokumentace a tento workflow). SSH je až za oběma kroky. Test na oddělené lokální kopii spustil přímo příkazy z YAML, 11/11 očekávaných výsledků včetně reprodukce původního odmítnutí. Povolena totožná revize, běžný předek pro oba režimy a přesná čtecí kombinace. Odmítnut zápis přes dvě revize, jiná verze, změněné UI, dodatečná změna diagnostiky, jiný workflow i neplatné SHA.
+
+Po vydání prošla také místní přihlášená regrese nad aplikačním stromem shodným s 06ab3a0a. Při prvním startu nebyla soukromá MariaDB ještě připravena. Po ověření datového adresáře a zopakování otevřeli rodič a závodník formuláře 69 a 65 sekund před začátkem. Obě opožděná odeslání zamítnuta, bez změny odpovědi a historie, bez neplatných odkazů. Prošly nákupní, sportovní a administrativní scénáře včetně přechodu od sourozence. Obnoven původní termín, služby ukončeny.
