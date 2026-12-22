@@ -213,3 +213,15 @@ Vlastník schválil sloučení [#678](https://github.com/KovoPraha/evidenceTreni
 - PASS · Ověřena obnova 4/4 větví v odděleném repozitáři, `git bundle verify`, `git fsck --strict --full` a shoda obnovených revizí. Soukromá záloha `KIS-archiv-20261222/pr-677-681/kis-677-679-681.bundle` má SHA-256 `20a75ef39e919c7d576a15ee461b636e6757350be2471707b3bc6792707afbf4`.
 - PASS · Atomické odstranění na GitHubu s kontrolou očekávaných revizí a následný místní úklid. Při porovnání před a po zásahu zmizely pouze čtyři uvedené větve na každé straně. Větev dokladu #682 zůstala na `d337f20e`.
 - #678 · Původní verze `f8d0073a` prošla 12/12 kontrolami. Po převzetí #682 z main `de6e635c` znovu ověřit CI. Výslednou revizi a stav sloučení dokládá [PR #678](https://github.com/KovoPraha/evidenceTreninku/pull/678). Úklid nezahrnuje vydání aplikace ani přejímku.
+
+### Kontrola main po #678 a úklid po #682
+
+22. 12. 2026 · Marek a vývoj KIS · `codex/kis-archiv-682-20261222`, `ep-pr-682-1222`.
+
+Vlastník povolil po úspěšném CI na main po #678 odstranit pouze místní a vzdálenou větev [#682](https://github.com/KovoPraha/evidenceTreninku/pull/682). Úklid dokončen. [#683](https://github.com/KovoPraha/evidenceTreninku/pull/683) a další rozpracované změny spravují původní vlákna.
+
+- PASS · [#678](https://github.com/KovoPraha/evidenceTreninku/pull/678) byl po 12/12 kontrolách sloučen do main jako `2bf4d09f`. Po ověření shody stromů a obnově ze zálohy `pr-677-681/kis-678.bundle` byla odstraněna také jeho vlastní větev.
+- PASS · Na `2bf4d09f` uspělo 11/11 kontrol ve čtyřech bězích na main. [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941576), [kvalita PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941626), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941470) a [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086939276).
+- PASS · Místní i vzdálená větev `codex/kis-ux-677-doklad-20261222` odpovídala zdrojové revizi #682 `d337f20ec89e9ebd6c7f8323d1395e3d9ca40a81`. Její strom se shodoval s výsledkem sloučení `de6e635c` v historii main. Žádná pracovní kopie, otevřený PR ani aktivní běh tuto větev nepoužívaly.
+- PASS · Soukromá záloha vlastníka `KIS-archiv-20261222/pr-682/kis-682.bundle` má SHA-256 `1d05e0fe0418994db352d442a986c8b1621b992a32cd8e10db60e6735c4a903f`. V samostatném repozitáři prošly obnova větve, `git bundle verify`, `git fsck --strict --full` i kontrola revize a stromu.
+- PASS · Po odstranění s kontrolou očekávané revize na GitHubu a místním úklidu chyběla na každé straně jen zdrojová větev #682. Všechny ostatní revize včetně větve #683 (`5bb46164`) byly při porovnání beze změny. Bez zásahu do produkce.
