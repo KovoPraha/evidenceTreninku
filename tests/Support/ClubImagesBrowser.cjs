@@ -4,6 +4,38 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const origin = new URL(process.env.APP_BASE_URL).origin;
 assert.equal(new URL(origin).hostname, '127.0.0.1');
 
+async function checkCache(browser) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(origin + '/booking/cyklisticke_krouzky.php');
+    const url = await page.locator('.club-card img').first().evaluate(img => img.src);
+    assert.equal(new URL(url).origin, origin);
+    assert.equal(new URL(url).pathname, '/booking/club_image.php');
+    for (const method of ['GET', 'HEAD']) {
+      const response = await context.request.fetch(url, {method, maxRedirects:0});
+      assert.equal(response.status(), 200);
+      const h = response.headers();
+      assert.equal(h['content-type'], 'image/jpeg');
+      assert.equal(h['cache-control'], 'public, max-age=3600');
+      assert.ok(Math.abs(Date.parse(h.expires) - Date.parse(h.date) - 3600000) <= 1000);
+      assert.ok(Number(h['content-length']) > 0);
+      assert.equal((await response.body()).length, method === 'HEAD' ? 0 : Number(h['content-length']));
+    }
+    const next = await context.newPage();
+    const cdp = await context.newCDPSession(next);
+    await cdp.send('Network.enable');
+    let cached = false;
+    cdp.on('Network.responseReceived', ({response}) => {
+      if (response.url === url) cached = response.fromDiskCache;
+    });
+    await next.goto(origin + '/booking/cyklisticke_krouzky.php');
+    await next.locator('.club-card img').first().evaluate(img => img.decode());
+    assert.equal(cached, true);
+    console.log(JSON.stringify({cache:'PASS', methods:['GET','HEAD'], disk:true}));
+  } finally { await context.close(); }
+}
+
 async function sample(browser, width, path) {
   const page = await browser.newPage({viewport: {width, height: width === 390 ? 844 : 900}, locale:'cs-CZ'});
   const cdp = await page.context().newCDPSession(page);
@@ -77,5 +109,6 @@ async function sample(browser, width, path) {
         for (const path of pages) console.log(JSON.stringify(await sample(browser,width,path)));
       }
     }
+    await checkCache(browser);
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err); process.exitCode=1;});

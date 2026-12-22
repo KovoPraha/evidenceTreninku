@@ -269,3 +269,32 @@ Po vynucení všech 27 obrázků se přeneslo 7 242 435 B před a 1 875 434 B po
 
 1. Sjednotit platnost náhledů. Server vedle aplikačního max-age=3600 poslal i max-age=1209600. Opakované načtení z disku bylo ověřeno, dobu platnosti mezi prohlížeči nelze z těchto protichůdných údajů potvrdit. Ověřit zdroj druhé hodnoty a po případné úpravě otestovat čerstvý i uložený náhled.
 2. V rodinném přehledu skrýt odkaz na odpověď, pokud už není příslušný formulář dostupný. Ověřit přechod přes čas zahájení tréninku a ponechat pravidlo, které po začátku nepřijímá odpovědi. Tyto stránky se v #675 neměnily.
+
+## KIS-UX-05
+
+22. 12. 2026 · Vlastník Marek, provedení vývoj KIS. Větev `codex/kis-ux-cache-ucast-20261222`, worktree `evidencePavel-ux-20261221`. Oprávnění zahrnuje sloučení [#676](https://github.com/KovoPraha/evidenceTreninku/pull/676), řešení obou nálezů, testy a dokumentaci. Nové opravy mají vlastní PR. Bez nasazení nebo změn přepínačů.
+
+- Doklad #676 prošel 12/12 kontrolami a je v main jako fda74a65 se shodným stromem jako 33b32fd7.
+- Cíl pro náhledy je jediná hodinová platnost u GET i HEAD při zapnuté automatické platnosti JPEG na serveru. Ověřit i opakované načtení, obsah, chyby a zachování pravidel pro ostatní fotografie. Upřednostnit místní úpravu odpovědi před plošnou změnou konfigurace.
+- Rodinný program má zachovat informaci o tréninku a nabízet odpověď pouze tam, kde existuje odpovídající formulář. Závisí na termínu a osobě. Ověřit okamžik startu, oba směry od něj, sourozence, přepnutí měsíce i závodníka. Zachovat serverový zákaz pozdního zápisu.
+- Zahájeno ve vlastním worktree po koordinaci se správou větví. Další krok je reprodukce na Apache a v izolované rodině.
+
+### Ověření platnosti obrázků
+
+- Výchozí produkce 22. 12. 2026, pouze čtení. Veřejný náhled z nabídky kroužků při GET i HEAD vrátil HTTP 200, dvě hodnoty `max-age` (3 600 a 1 209 600 s) a `Expires` za 14 dní. Statický originál měl jen 1 209 600 s. Konfigurace hostingu nebyla měněna ani přímo zjištěna.
+- Izolovaný Apache s PHP a `mod_expires`, `ExpiresActive On` a `ExpiresByType image/jpeg "access plus 14 days"`. Ve dvou kořenech použít stejnou fotografii `assets/clubs/source-group.jpg` pod 32místným hexadecimálním jménem v `uploads/shop-products`. Porovnat `booking/club_image.php?id=…` z fda74a65 a z této větve. Původní verze přidávala ke 3 600 s dalších 1 209 600 s, na místním serveru v jednom poli.
+- Po úpravě PASS. Jeden údaj `Cache-Control: public, max-age=3600` a jediný `Expires` za hodinu při prvním i druhém GET a HEAD. Náhled před a po úpravě shodný po bajtech, 43 938 B, šířka 480 px. HEAD bez těla, se správnou délkou. Bez cookie. Chybné ID 404, POST 405, obojí bez veřejné hodinové platnosti. Originál 779 145 B dál 14 dní. Chromium při opakovaném otevření v nové kartě potvrdilo zásah diskové mezipaměti.
+- Druhé prostředí bez pravidla Apache, místní PHP a SQLite. `tests/Support/ClubImagesFixture.php`, `node tests/Support/ClubImagesBrowser.cjs 1` a `node tests/Support/ClubFiltersBrowser.cjs` PASS. Chromium 156, 390 a 1 366 px, 26 karet a 27 obrázků po úplném načtení. Celkem 1 156 923 B oproti starému katalogu bez náhledů s 6 925 722 B. Toto srovnání ověřuje zachování přínosu #675. Samotná úprava hlaviček nemění velikost obrázků. Kontrola GET, HEAD a diskové mezipaměti běží až po měření.
+
+### Ověření účasti
+
+- Zobrazení i zápis používají stejnou hranici v Europe/Prague. Bez uvedeného času zůstává uzávěrka ve 23:59:59. Zápis znovu posuzuje oprávnění a čas po zamčení plánu. Žádné nové oprávnění, migrace ani změna kalendářového exportu.
+- V běžném měsíci žádný další dotaz. Pokud se při zvoleném pozdějším měsíci v rodinném programu objeví dřívější tréninky, aplikace pro ně jednou dočte rozsah od prvního do posledního takového data. Tím funguje přechod na jiné dítě i měsíc. Odkaz se vytváří při načtení stránky, otevřená karta nemá časovač.
+- PASS `php vendor/bin/phpunit tests/Integration/TrainingRsvpTest.php tests/Integration/FamilyCalendarFeedTest.php tests/Integration/TrainingMonthTest.php tests/Unit/ClubCardImageTest.php` (41 testů, 330 kontrol). Včetně sekundy před startem, při startu a po něm, letního času bez uvedené hodiny, jiného profilu, chybějícího formuláře a zákazu zápisu po zahájení pro oba typy účtu.
+- V izolované ukázce s MariaDB při posunu začátku na dnešních 08:00 před úpravou FAIL. Rodič viděl jednu položku a jeden odkaz bez formuláře v prosinci i při volbě druhého dítěte v lednu. Po opravě PASS, položka zůstala v obou případech a počet odkazů i formulářů byl nula. Závodník také bez odkazu a formuláře. Při posunu na 23. 12. 16:00 všechny zobrazené odkazy vedly na formulář se správnou revizí.
+- PASS `node tests/Support/KisJourneys.cjs` v izolované ukázce. Host, rodina, košík, posilovna, velodrom, objednávka, rodič včetně přechodu od sourozence z lednového přehledu, závodník, trenér a hospodář. Ukázkový trénink po každém běhu obnoven na 21. 12. 16:00 a lokální služby ukončeny.
+- PASS styl čtyř změněných souborů PHP, PHPStan tří změněných aplikačních souborů, kontrola dokumentace a rozdílů.
+
+### Předání KIS-UX-05
+
+Lokální implementace a ověření dokončeny. Následuje samostatný návrh změny a CI. Sloučení oprav, nasazení, aktivace, kontrola změněných hlaviček na skutečném hostingu a přihlášená přejímka na produkci NOT RUN. Bez skutečných objednávek nebo plateb. Po případném vydání zopakovat GET, HEAD, kontrolu stáří proti Date u nového požadavku a opakované otevření stejného obrázku. U rodiče i závodníka ověřit budoucí a již zahájený trénink po načtení stránky.

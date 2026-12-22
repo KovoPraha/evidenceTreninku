@@ -94,11 +94,19 @@ async function run() {
     }
     await go('booking/sportovni_prehled.php');
     const child = await p.locator('#training-child option').filter({hasText:'Sportovec A'}).getAttribute('value');
+    const sibling = await p.locator('#training-child option').filter({hasText:'Sportovec B'}).getAttribute('value');
     await checkTraining('sportovni_prehled.php?dite=' + child);
     assert.equal(await p.locator('#training-child').inputValue(), child);
-    await go('booking/sportovni_prehled.php?mesic=2027-01&dite=' + child);
+    await go('booking/sportovni_prehled.php?mesic=2027-01&dite=' + sibling);
     assert.ok(await p.getByText('Další měsíc', {exact:true}).count());
     assert.match(await body(), /nejsou další tréninky/);
+    const agenda = p.getByRole('link', {name:'Účast na tréninku', exact:true});
+    await agenda.first().click();
+    await p.waitForLoadState();
+    assert.equal(await p.locator('#training-child').inputValue(), child);
+    const anchor = new URL(p.url()).hash;
+    assert.ok(anchor.startsWith('#training-rsvp-') && anchor.endsWith('-' + child));
+    assert.equal(await p.locator(anchor + ' [name=revision]').count(), 1);
     await login('child');
     await checkTraining('muj_sport.php');
     console.log('PASS parent, empty month, athlete');
