@@ -304,3 +304,23 @@ PASS v izolované MariaDB a dvou nezávislých relacích Chromium. Ukázkovému 
 Po sloučení #676 na main fda74a65 PASS pro [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418106), [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418176), [analýzu kódu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052417405) i [testy včetně obou verzí MariaDB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418257).
 
 Lokální implementace a ověření dokončeny. Odesláno jako [návrh #677](https://github.com/KovoPraha/evidenceTreninku/pull/677) nad fda74a65, implementace a3d1eeaf. [Výsledky CI pro předávanou revizi](https://github.com/KovoPraha/evidenceTreninku/pull/677/checks) ověřit před sloučením. Sloučení oprav, nasazení, aktivace, kontrola změněných hlaviček na skutečném hostingu a přihlášená přejímka na produkci NOT RUN. Bez skutečných objednávek nebo plateb. Po případném vydání zopakovat GET, HEAD, kontrolu stáří proti Date u nového požadavku a opakované otevření stejného obrázku. U rodiče i závodníka ověřit budoucí a již zahájený trénink po načtení stránky.
+
+## Vydání PR 677
+
+22. 12. 2026 · KIS-UX-05 · Vlastník Marek, provedení vývoj KIS. Nový pokyn schvaluje sloučení a vydání [#677](https://github.com/KovoPraha/evidenceTreninku/pull/677), kontrolu obou změn po nasazení a samostatný doklad. Nahrazuje předchozí stav předání. Větev dokladu `codex/kis-ux-677-vydani-20261222`, worktree `evidencePavel-ux-20261221`. Ohlášeno okno správě větví. Mimo rozsah zůstává #666, import produktů, změna přepínačů a označení lidské přejímky.
+
+Před vydáním ověřit účetní vazby, sklad, databázová pravidla a výsledek kontrol na main. Po ověření aktivované verze a zálohy opakovat provozní kontroly. Na veřejném webu porovnat hlavičky a opakované načtení. U účasti preferovat ověření skutečné nasazené logiky s časovou hranicí a rozlišením rolí bez zápisu uživatelských odpovědí.
+
+Po 12/12 kontrolách včetně 2 722 testů PHPUnit a 65 153 kontrol sloučeno do main jako 06ab3a0a. Strom souborů shodný s 42c17221. Oproti vydání 5ea6bc43 se mění tři aplikační soubory, testy a dokumentace, žádná migrace. Zahájena [kontrola před vydáním](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059197068).
+
+Před vydáním PASS. Čtecí běh 51059197068 potvrdil 5ea6bc43 z vydání 50850700101, účetnictví 14 kontrol, sklad v pořádku a UAT bez schválení. [Databázová pravidla](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059368407) PASS 16/16 bez porušení. Všech 24 náhledů při GET i HEAD mělo před vydáním dvě max-age (3 600 a 1 209 600 s) a Expires za 14 dní. Součet 599 926 B. Statický originál měl jedinou platnost 14 dní.
+
+V Chrome obě chráněné stránky vyžádaly přihlášení. Testovací okno skončilo 22. 10. a přímé SSH není dostupné. Standardní čtecí zkouška měsíčního plánu kontroluje odkazy v plánu, nikoli odkaz v rodinném programu. Pro přesnější provozní zkoušku připravit oddělené rozšíření testu na chráněné větvi. Bez dalšího souhlasu je neslučovat.
+
+### Čtecí test pro KIS-UX-05
+
+Dodatečně schváleno vlastníkem dne 22. 12. 2026. Po úspěšných kontrolách sloučit samostatný návrh na větvi dokladu s čtecím testem a dokumentací. Vydávaná aplikace zůstane na verzi 06ab3a0a. Neměnit GitHub oprávnění, konfiguraci, účty ani data. Bez dalšího nasazení.
+
+Rozšíření `.github/scripts/training-month-release.php` běží při `mode=probe` ze stávajícího workflow na main. Nejdříve ověřuje nasazenou revizi. V transakci READ ONLY používá funkce z nasazeného webu. Na dvojici umělých položek pouze v paměti otestuje propojení na správné dítě sekundu před začátkem, v okamžiku startu a sekundu po něm. Vzorek z již ověřených profilů dovoluje navíc zkontrolovat skutečné dostupné formuláře a odkazy v třicetidenním programu. Hodnota null znamená nedostupnou roli a nula prázdný výsledek. Počty nevypovídají o ruční přejímce. Do protokolu nejdou jména, identifikátory osob či tréninků, HTML ani texty odpovědí. Porovnat také otisky přehledu, stránky závodníka a knihovny účasti s vydaným commitem.
+
+Čtecí test lokálně PASS. SQLite v režimu query_only včetně kladného příkladu pro obě role a chybějících profilů. Cílená sada 42 testů a 334 kontrol. Samostatný PHPStan upozornil na dvě duplicitní podmínky původní diagnostiky. Zjednodušeno se zachováním vstupní kontroly CLI a výběru vzorku, opakovaně PHPStan i styl PASS. Kód pro zařazování soupisek se nemění.

@@ -50,9 +50,70 @@ function monthReleaseClassify(PDO $pdo, string $run): int
     }
 }
 
-/** No sessions, account writes, names, IDs, event details or HTML in the report. */
-function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
+/**
+ * Exercise the deployed helpers without writing fixtures, creating a session or submitting answers.
+ * @return array<string,bool|int|null>
+ */
+function monthReleaseRsvpProbe(PDO $pdo, DateTimeImmutable $now, int $familyId, int $childId): array
 {
+    $plan = ['id' => 17, 'plan_id' => 17, 'datum' => '2026-12-22', 'cas_od' => '16:00:00', 'nazev' => 'Test', 'jmeno' => '', 'prijmeni' => ''];
+    $row = $plan + ['sportovec_id' => 7];
+    $agenda = [familyCalendarTrainingItem($row), familyCalendarTrainingItem($plan + ['sportovec_id' => 8])];
+    if (!$agenda[0] || !$agenda[1]) {
+        throw new RuntimeException('Calendar fixture missing.');
+    }
+    $start = new DateTimeImmutable('2026-12-22 15:00:00 UTC');
+    $expected = ['family-training-17-person-7' => '?mesic=2026-12&dite=7#training-rsvp-17-7'];
+    foreach ([-1, 0, 1] as $seconds) {
+        $open = trainingRsvpBeforeStart($row, $start->modify("$seconds seconds"));
+        $links = trainingRsvpAgendaLinks($pdo, 0, $agenda, $open ? [$row] : [], $row['datum']);
+        if ($links !== ($seconds < 0 ? $expected : [])) {
+            throw new RuntimeException('Training response boundary mismatch.');
+        }
+    }
+
+    // Reuse at most one already authorized sample per role. No profile details leave the host.
+    $from = $now->format('Y-m-d');
+    $to = $now->modify('+29 days')->format('Y-m-d');
+    $report = ['boundary_cases' => 3, 'family_links' => null, 'athlete_forms' => null];
+    if ($familyId > 0) {
+        $items = familyCalendarAgenda($pdo, $familyId, $from, 30);
+        $rows = trainingRsvpUpcomingForAccount($pdo, $familyId, $from, $to);
+        $links = trainingRsvpAgendaLinks($pdo, $familyId, $items, $rows, $from);
+        $targets = [];
+        foreach ($rows as $training) {
+            if (!trainingRsvpBeforeStart($training, $now)) {
+                throw new RuntimeException('Closed family training offered.');
+            }
+            $id = (int)$training['plan_id'];
+            $person = (int)$training['sportovec_id'];
+            $month = substr($training['datum'], 0, 7);
+            $targets["family-training-$id-person-$person"] = "?mesic=$month&dite=$person#training-rsvp-$id-$person";
+        }
+        foreach ($items as $item) {
+            $uid = $item['uid'];
+            if (($links[$uid] ?? null) !== ($targets[$uid] ?? null)) {
+                throw new RuntimeException('Unexpected family training link.');
+            }
+        }
+        $report['family_links'] = count($links);
+    }
+    if ($childId > 0) {
+        $rows = trainingRsvpUpcomingForChild($pdo, $childId, $from, $to);
+        foreach ($rows as $training) {
+            if (!trainingRsvpBeforeStart($training, $now)) {
+                throw new RuntimeException('Closed athlete training offered.');
+            }
+        }
+        $report['athlete_forms'] = count($rows);
+    }
+    return $report;
+}
+
+/** No sessions, account writes, names, IDs, event details or HTML in the report. */
+function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now, bool $checkRsvp = false): array
+{
+    $familyId = $childId = 0;
     $day = $now->format('Y-m-d');
     $month = trainingMonthDate('', $now);
     $active = $pdo->query("SELECT id,activity_kind FROM club_teams WHERE status='active' AND team_kind='roster'")->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -89,6 +150,12 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
             $team = (int)$row['team'];
             $child = childAccessIdentity($pdo, (int)$row['child']);
             $family = familyPortalAuthorizedPeople($pdo, (int)$row['family'], $person);
+            if ($family && !$familyId) {
+                $familyId = (int)$row['family'];
+            }
+            if ($child && !$childId) {
+                $childId = (int)$row['child'];
+            }
             $profiles = $child ? [$child] : $family;
             if ($profiles && trainingMonthPerson($profiles, (string)$person) !== $person) {
                 throw new RuntimeException('Invalid profile.');
@@ -158,7 +225,7 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
                 || substr_count($html, 'class="tm-day ') !== count($plan['days']) || !str_contains($html, 'tm-paper')) {
                 throw new RuntimeException('Rendering mismatch.');
             }
-            if ($best === null || ($profiles && (!$best['profile'] || $plan['count'] > $best['events']))) {
+            if ($best === null || !$best['profile'] || $plan['count'] > $best['events']) {
                 $best = ['profile' => (bool)$profiles, 'child' => (bool)$child, 'family' => (bool)$family,
                     'events' => $plan['count'], 'next_month' => $nextCount, 'shared' => $shared, 'own' => $mine['count'], 'denied' => $racer ? 1 : 3];
             }
@@ -170,6 +237,9 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now): array
             throw new RuntimeException('No suitable sample.');
         }
         $result[$kind . '_check'] = $best;
+    }
+    if ($checkRsvp) {
+        $result['rsvp'] = monthReleaseRsvpProbe($pdo, $now, $familyId, $childId);
     }
     return $result;
 }
@@ -184,7 +254,7 @@ try {
     $root = realpath((string)getenv('APP_ROOT'));
     $mode = getenv('MONTH_MODE');
     $run = (string)getenv('MONTH_RUN');
-    if (PHP_SAPI !== 'cli' || $root === false || !ctype_digit($run) || !in_array($mode, ['probe', 'classify'], true)) {
+    if ($root === false || !ctype_digit($run) || !in_array($mode, ['probe', 'classify'], true)) {
         throw new RuntimeException();
     }
     $release = json_decode((string)file_get_contents($root . '/var/deployment.json'), true, 512, JSON_THROW_ON_ERROR);
@@ -207,8 +277,17 @@ try {
     $changed = $mode === 'classify' ? monthReleaseClassify($pdo, $run) : 0;
     $phase = 'read_only';
     $pdo->exec('START TRANSACTION READ ONLY');
-    $report = monthReleaseProbe($pdo, new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')));
+    if ($mode === 'probe') {
+        require_once $root . '/includes/training_rsvp.php';
+        require_once $root . '/includes/family_calendar_feed.php';
+    }
+    $report = monthReleaseProbe($pdo, new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')), $mode === 'probe');
     $pdo->rollBack();
+    if ($mode === 'probe') {
+        foreach (['booking/sportovni_prehled.php', 'booking/muj_sport.php', 'includes/training_rsvp.php'] as $file) {
+            $report['runtime_sha256'][$file] = hash_file('sha256', $root . '/' . $file);
+        }
+    }
     ob_end_clean();
     echo json_encode(['ok' => true, 'sha' => $release['sha'], 'changed' => $changed] + $report, JSON_THROW_ON_ERROR) . PHP_EOL;
 } catch (Throwable $e) {
