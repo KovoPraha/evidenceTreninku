@@ -418,3 +418,11 @@ Po samostatném souhlasu vlastníka a úspěchu kontrol lze sloučit [ruční te
 Vždy zkontrolovat krok uzavření i při selhání prohlížeče. Vyžadovat `closed=true active=0 answers=0`. Zruší se oba termíny, členství na soupisce i vazba rodiče, uzavře se soupiska, profil se archivuje, zneplatní se relace a přístupy. Uzavřené TEST záznamy a auditní historie zůstanou v databázi. Po tvrdém přerušení před potvrzeným úklidem použít samostatné `UKLID-677` a přesný `cleanup_tag` z původního běhu. Při chybě rozsahu zastavit a posoudit stav, nikdy nerozšiřovat výběr na jiné účty.
 
 Převzato [#678](https://github.com/KovoPraha/evidenceTreninku/pull/678) z main 2bf4d09f. Návrh chráněného testu se předává samostatně přes GitHub. Čeká na schválení sloučení a dočasných TEST dat. Žádná aktivace ani nové nasazení.
+
+### Produkční přejímka po #683
+
+Vlastník 22. 12. 2026 schválil sloučení [#683](https://github.com/KovoPraha/evidenceTreninku/pull/683) i použití dočasné rodiny a neveřejných tréninků včetně následného úklidu. Test 5bb46164 po 12/12 kontrolách sloučen nad 2bf4d09f, výsledek b5f8f0f8 je obsahově totožný. Marek a vývoj KIS, doklad na větvi `codex/kis-ux-rodina-doklad-20261222` v původní pracovní kopii. Po koordinaci s úklidem následuje izolovaný běh a ověření uzavření.
+
+[První běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095937885) FAIL v přípravě prohlížeče. Ubuntu 26.04 z ubuntu-latest odmítl Playwright 1.56.1. SSH, příprava rodiny i přihlášení přeskočeny. Odstranění dočasných souborů běhového prostředí PASS. Na produkci nevznikla data k uzavření.
+
+Jednořádková oprava prostředí testu na téže větvi dokladu. Playwright 1.56.1 má pro ubuntu-24.04 závislosti a instalační plán Chromium 1194. Ověřen přesný rozdíl proti #683, syntaxe YAML, Bash a odkazy dokumentace. Po kontrolách zopakovat schválený scénář.
