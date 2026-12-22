@@ -84,6 +84,8 @@ try {
         $queries = [];
         $hash = null;
         $htmlHash = null;
+        // Pin the request start across all workers, including the comparison of SQL parameters.
+        $requestTime = time();
         for ($iteration = -1;$iteration < ($before ? 1 : 5);$iteration++) {
             foreach ($iteration % 2 === 0 ? ['baseline','current'] : ['current','baseline'] as $mode) {
                 $instrument = $iteration === -1;
@@ -96,7 +98,8 @@ try {
                     $mode,
                     $instrument ? 'profile' : 'plain',
                     in_array('--post', $argv, true) ? 'POST' : 'GET',
-                    $mode === 'baseline' ? $baselineRoot : dirname(__DIR__, 2)],
+                    $mode === 'baseline' ? $baselineRoot : dirname(__DIR__, 2),
+                    (string)$requestTime],
                     [0 => ['pipe',
                     'r'],
                     1 => ['file',

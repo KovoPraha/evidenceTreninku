@@ -132,3 +132,112 @@ Výchozích 41 PR vyřízeno. #659 a #653 sloučena samostatně, dalších 39 a 
 - PASS [#661](https://github.com/KovoPraha/evidenceTreninku/pull/661) · 19/19 kontrol, [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50697037631) včetně 2 708 testů a 64 749 ověření. Strom `600c5a92` totožný s main `c899f8e63506bed7b249cd8538e55ace32491669`. Po převzetí #653 znovu PASS oba [rodinné průchody](../family-calendar-programs-20261203/RESULTS.md#převzetí-21-12-2026).
 - PASS [chráněné vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/50698932198) a kontrola na kis.kovopraha.cz. Úvod 200, bez relace Moje programy a sportovní přehled 302 na přihlášení, měsíční plán 303 na přihlášení, oznámení 302 na login. Nový skript hlavičky z původního 404 na 200, SHA-256 shodné s verzí v repozitáři.
 - NOT RUN skutečné rodinné účty, fyzické zařízení a doručení oznámení. Stav vydání eviduje [CURRENT](../../CURRENT_STATE.md), samostatnou kontrolu kategorií řeší [měsíční plán](../kis-rozpis-20261220/RESULTS.md).
+
+## DOC-LOCAL-03
+
+21. 12. 2026 · MÍSTNÍ ÚKLID HOTOV · Marek a vývoj KIS · `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221`, výchozí main `1f48e76e`.
+
+Po DOC-BRANCH-CLOSE-02 vlastník povolil odstranit místní dokončené kopie a větve, pokud je lze obnovit z main nebo z archivu. Zachovat práci ostatních vláken, hlavní adresář, místní main, změny sledovaných souborů a nejasné případy. Ověřit aktivitu, inventuru včetně ignorovaných souborů, shodu revizí, čitelnost zálohy nezávisle na zdrojovém repozitáři a výsledný stav adresářů i Git. Bez vzdáleného mazání a bez zásahu do produkce.
+
+### Kontroly před odstraněním
+
+Výchozí inventura zahrnula 262 kopií včetně hlavního adresáře a 624 místních větví včetně této dokumentační větve. Při souběhu se počty mění. Rozhoduje cesta, přiřazení větve, revize a stav souborů při zásahu. Nové větve nejsou kandidátem. Vlákna knihovny a UX mají vlastní pracovní plochy. Při souběhu platí ochrana i pro původní adresář v XAMPP.
+
+- PASS samostatný Git bundle všech výchozích větví, porovnání názvů a identifikátorů, kontrolní klon bez sdílených objektů a `git fsck --strict --full`. V archivu jsou i výchozí revize všech registrovaných kopií.
+- U starých větví zohledněno převzetí funkcí ve #102, #167, #191, #206, #207, #314 a [dřívější inventura](../worktree-reconciliation-20261121/RESULTS.md). Historické varianty návratu a nepoužité prototypy ponechat obnovitelné. Archiv není schválením jejich nasazení.
+- Místní výstupy a ignorované soubory přesunuty v rámci stejného svazku mimo Git. U odkazů zachovat informaci o cíli bez rekurzivního zásahu do cílových adresářů. Odstranění přes `git worktree remove` bez vynucení. Při změně stavu, zámku či chybě kopii znovu ověřit.
+
+### Doklad místního úklidu
+
+- PASS odstraněno 256 z 262 pracovních kopií. Žádná z odstraněných cest nezůstala na disku ani v registru Git. Kontrola `git worktree prune -n -v` bez nálezu. Ze šesti zachovaných kopií jedna patří hlavnímu adresáři, jedna tomuto dokladu, dvě UX a knihovně a dvě historickým úpravám UIUX-SEC-01 a #610. Obě historické sady odpovídají zálohám soubor po souboru včetně binárního rozdílu.
+- PASS odstraněno 618 z 624 původních místních větví. Při kontrole zůstalo osm včetně dvou nových větví UX. Uvolněný místní main posunut pouze vpřed na `1f48e76e`. Hlavní pracovní adresář zůstal na své původní větvi. Vzdálené větve nebyly odstraňovány.
+- PASS výstupy a konfigurace z 209 odstraněných kopií zachovány mimo repozitář. U 142 adresářových odkazů uloženo mapování a odpojeny pouze odkazy. Dříve sdílené zdroje odstraňovány až po odpojení závislých kopií. Lokální archiv obsahuje tabulky `kopie.csv`, `vetve.csv`, návod `OBNOVA.md` a úplný Git bundle.
+- Dočasné zamčení konfigurace při změně větví a překryv adresářů s ignorovanými soubory vedly k opakování části kontrol. Před opakováním znovu ověřen stav. U kopie z 5. 11. zůstal příznak `initializing` z doby před následnými commity. Odemčena po ověření čistého stavu, celé historie místního reflogu v archivu a revize v main. Všechny opakované pokusy PASS.
+- PASS `php tools/check-current-docs.php` (7 269 odkazů, 0 chyb), CurrentDocumentationContractTest (2 testy, 14 kontrol) a `git diff --check`. Produkční nasazení a lidská přejímka se na tuto místní operaci nevztahují. Dokumentační větev se předává odděleně od rozpracovaných změn ostatních vláken.
+
+### Předání [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668)
+
+Počty výše zachycují stav před předáním. Původní revize `ce539178` prošla 12/12 kontrolami. Po změně main je potřeba opakovat CI nad společnou verzí. Vlastník povolil sloučení po úspěšných kontrolách a následné odstranění pouze `ep-clean-1221` a vlastní větve `codex/kis-lokalni-uklid-20261221` včetně jejího vzdáleného protějšku. Před odstraněním ověřit shodu souborů v main, stav pracovní kopie a přesnou revizi větve. Dokladem sloučení a kontrol je [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Bez nasazení nebo zásahů do ostatních pracovních kopií.
+
+## DOC-REMOTE-04
+
+21. 12. 2026 · OVĚŘENO · Marek a vývoj KIS · `codex/kis-archiv-github-20261221`, `ep-remote-1221`, výchozí main `4a0ea447`.
+
+Vlastník po uzavření #668 povolil odstranit z GitHubu pouze větve bezpečně zachované v main nebo v ověřeném archivu. Zachovat práci ostatních vláken, výchozí a chráněné větve, otevřené PR včetně základů a nové nebo změněné revize. Bez nasazení a bez změn v cizích kopiích. Závislost na souběžném vydání #671 a #672.
+
+Před odstraněním porovnat jména i celé revize, obnovit samostatný archiv do prázdného repozitáře, zkontrolovat úplnost objektů, známé odkazy a využití větví. Při zápisu vyžadovat shodu očekávané revize. Po úklidu znovu načíst GitHub, porovnat výsledek s inventurou a doložit možnost obnovy.
+
+### Výsledek inventury a první kontrola po úklidu
+
+- PASS obnova 595 z 595 původních větví v odděleném repozitáři bez sdílených objektů. `git bundle verify`, `git fsck --strict --full` a shoda všech názvů a celých revizí. Druhá nezávislá kopie z GitHubu už zahrnula #671. Lišila se pouze v main.
+- PASS odstraněno 581 původních větví v 11 dávkách. Z toho 516 odpovídalo revizi sloučeného PR, 55 revizi uzavřeného PR a 10 dalším archivovaným revizím. Každá dávka používala atomický zápis s přesnou očekávanou revizí každé větve. Opakovaně ověřeny chráněné větve, místní větve, otevřené PR a běžící úlohy. Kontrola GitHubu potvrdila přesnou shodu odstraněných větví se seznamem kandidátů.
+- Při kontrole před odesláním tohoto dokladu zůstalo z původní sady 14 větví. Vedle main jde o pět větví UX a knihovny, dvě větve navázané na místní kopie, dva odložené prototypy a čtyři větve odkazované z dokumentace. Nové větve po inventuře nejsou součástí tohoto počtu. Posun main a změna revize #672 byly zachovány.
+- Odkazy na podklady #191, #569 a #606 přesměrovány na celé revize, jejichž dostupnost ověřují také reference příslušných PR. U říjnového návratu bez vlastního PR uvádí původní protokol název, revizi i cestu k obnově. Čtyři odkazované větve ponechat do začlenění těchto odkazů do main a nové kontroly revizí a aktivity.
+- PASS kontrola dokumentace po #671 (7 305 místních odkazů bez chyb), CurrentDocumentationContractTest (2 testy, 14 kontrol) a `git diff --check`.
+
+### Obnova větve
+
+Na stanici vlastníka je soukromý archiv `KIS-archiv-20261221/github`. Tabulka `vetve.csv` uvádí původní názvy, revize, odpovídající PR a výsledky. Postup je v `OBNOVA.md`. Z úplného archivu `puvodni-vetve.bundle` lze obnovit konkrétní větev do nové složky pomocí `git clone --branch <původní-název> --single-branch ./puvodni-vetve.bundle ./obnova-kis`. Před použitím porovnat HEAD s plnou revizí v tabulce. Zkouška obnovení větví `codex/kis-uzavreni-20261221` a `codex/integration-rollback-ready-20261025` do čistého repozitáře včetně kontroly objektů PASS. Úklid nemění produkční verzi ani přepínače.
+
+## DOC-UX-05
+
+22. 12. 2026 · HOTOVO · Marek a vývoj KIS · `codex/kis-archiv-674-676-20261222`, `ep-pr-674-676-1222`, základ `fda74a65`.
+
+Po DOC-REMOTE-04 vlastník výslovně povolil odstranit místní a vzdálené větve sloučených #674, #675 a #676. Rozsah je omezen na tři zdrojové revize. #677, ostatní práce, hlavní adresář a cizí pracovní kopie zůstávají mimo zásah. Bez nasazení nebo změny main.
+
+| PR | Odstraněná větev | Archivovaná revize | Výsledek v main |
+| --- | --- | --- | --- |
+| [#674](https://github.com/KovoPraha/evidenceTreninku/pull/674) | `codex/kis-ux-672-vydani-20261221` | `b3d54ee5b78a966af996407cd6e585ab2489ae96` | `d5e1265e` |
+| [#675](https://github.com/KovoPraha/evidenceTreninku/pull/675) | `codex/kis-ux-obrazky-20261221` | `0f0542ef1abdf496470671da9a8e0bca5815ab4a` | `5ea6bc43` |
+| [#676](https://github.com/KovoPraha/evidenceTreninku/pull/676) | `codex/kis-ux-675-vydani-20261221` | `33b32fd7a0fcd0f5db524894858c22215450219f` | `fda74a65` |
+
+- PASS · U všech tří PR se obsah zdrojové revize přesně shodoval se stromem příslušného commitu v historii `main`. Žádnou z větví nepoužívala pracovní kopie, otevřený PR ani aktivní běh při kontrole.
+- PASS · Obnova všech tří větví ze samostatného archivu, `git bundle verify`, `git fsck --strict --full` a shoda obnovených revizí i stromů. Soukromý archiv vlastníka `KIS-archiv-20261222/pr-674-676` obsahuje návod `OBNOVA.md` a soubor `kis-674-676.bundle` se SHA-256 `c5eb4c0868df9224f7c5092c979101e75cb63bae0d0117247f53094487d5c617`.
+- PASS · GitHub odstranil všechny tři větve atomicky s kontrolou očekávaných revizí. Po místním úklidu chybějí i odpovídající odkazy `origin`. Bezprostřední porovnání místních a vzdálených větví před a po zásahu potvrdilo odebrání právě těchto tří na každé straně. Všechny ostatní revize včetně větve #677 (`42c17221`) zůstaly stejné.
+- Úklid je dokončen. Samostatný dokumentační PR předává výsledek. Sloučení a produkční vydání #677 eviduje jeho vlastní vlákno.
+
+### Pokračování po #677 až #681
+
+22. 12. 2026 · Marek a vývoj KIS · `codex/kis-archiv-674-676-20261222`, pracovní kopie `ep-pr-677-681-1222`.
+
+Vlastník schválil sloučení [#678](https://github.com/KovoPraha/evidenceTreninku/pull/678) po úspěšném CI a úklid místních i vzdálených zdrojových větví #677 až #681. Zvlášť chránit [doklad #682](https://github.com/KovoPraha/evidenceTreninku/pull/682) a pracovní kopie dalších vláken. Větev samotného #678 odebrat až po ověření výsledku v main.
+
+| PR | Odstraněná větev | Archivovaná revize | Výsledek v main |
+| --- | --- | --- | --- |
+| [#677](https://github.com/KovoPraha/evidenceTreninku/pull/677) | `codex/kis-ux-cache-ucast-20261222` | `42c1722177d4b51e770de00de50951e4bceb4432` | `06ab3a0a` |
+| [#679](https://github.com/KovoPraha/evidenceTreninku/pull/679) | `codex/kis-ux-677-vydani-20261222` | `80383a395460e6c2f6ed8cf4bea4bc6faf027936` | `16bb8ce2` |
+| [#680](https://github.com/KovoPraha/evidenceTreninku/pull/680) | `codex/kis-ux-677-overeni-20261222` | `337cab96385d2c3e09ea33070f205765ae8ab9ff` | `d74f9056` |
+| [#681](https://github.com/KovoPraha/evidenceTreninku/pull/681) | `codex/kis-ux-677-vysledek-20261222` | `be1afc4d92bf34ae988f6d9d55360c7cadc48150` | `6d0b440d` |
+
+- PASS · U všech čtyř větví se shodovaly místní a vzdálené revize s hlavičkami PR a jejich stromy s výsledky sloučení v historii main. Žádná větev nebyla chráněná, otevřená v pracovní kopii ani použitá v otevřeném PR nebo aktivním běhu při kontrole.
+- PASS · Ověřena obnova 4/4 větví v odděleném repozitáři, `git bundle verify`, `git fsck --strict --full` a shoda obnovených revizí. Soukromá záloha `KIS-archiv-20261222/pr-677-681/kis-677-679-681.bundle` má SHA-256 `20a75ef39e919c7d576a15ee461b636e6757350be2471707b3bc6792707afbf4`.
+- PASS · Atomické odstranění na GitHubu s kontrolou očekávaných revizí a následný místní úklid. Při porovnání před a po zásahu zmizely pouze čtyři uvedené větve na každé straně. Větev dokladu #682 zůstala na `d337f20e`.
+- #678 · Původní verze `f8d0073a` prošla 12/12 kontrolami. Po převzetí #682 z main `de6e635c` znovu ověřit CI. Výslednou revizi a stav sloučení dokládá [PR #678](https://github.com/KovoPraha/evidenceTreninku/pull/678). Úklid nezahrnuje vydání aplikace ani přejímku.
+
+### Kontrola main po #678 a úklid po #682
+
+22. 12. 2026 · Marek a vývoj KIS · `codex/kis-archiv-682-20261222`, `ep-pr-682-1222`.
+
+Vlastník povolil po úspěšném CI na main po #678 odstranit pouze místní a vzdálenou větev [#682](https://github.com/KovoPraha/evidenceTreninku/pull/682). Úklid dokončen. [#683](https://github.com/KovoPraha/evidenceTreninku/pull/683) a další rozpracované změny spravují původní vlákna.
+
+- PASS · [#678](https://github.com/KovoPraha/evidenceTreninku/pull/678) byl po 12/12 kontrolách sloučen do main jako `2bf4d09f`. Po ověření shody stromů a obnově ze zálohy `pr-677-681/kis-678.bundle` byla odstraněna také jeho vlastní větev.
+- PASS · Na `2bf4d09f` uspělo 11/11 kontrol ve čtyřech bězích na main. [Testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941576), [kvalita PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941626), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086941470) a [CodeQL](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51086939276).
+- PASS · Místní i vzdálená větev `codex/kis-ux-677-doklad-20261222` odpovídala zdrojové revizi #682 `d337f20ec89e9ebd6c7f8323d1395e3d9ca40a81`. Její strom se shodoval s výsledkem sloučení `de6e635c` v historii main. Žádná pracovní kopie, otevřený PR ani aktivní běh tuto větev nepoužívaly.
+- PASS · Soukromá záloha vlastníka `KIS-archiv-20261222/pr-682/kis-682.bundle` má SHA-256 `1d05e0fe0418994db352d442a986c8b1621b992a32cd8e10db60e6735c4a903f`. V samostatném repozitáři prošly obnova větve, `git bundle verify`, `git fsck --strict --full` i kontrola revize a stromu.
+- PASS · Po odstranění s kontrolou očekávané revize na GitHubu a místním úklidu chyběla na každé straně jen zdrojová větev #682. Všechny ostatní revize včetně větve #683 (`5bb46164`) byly při porovnání beze změny. Bez zásahu do produkce.
+
+### Větve po #683 až #685
+
+22. 12. 2026 · Marek a vývoj KIS · `codex/kis-archiv-682-20261222`, `ep-pr-683-685-1222`.
+
+Vlastník dal přednost dokončení #685. Po uvolnění main schválil sloučení [#684](https://github.com/KovoPraha/evidenceTreninku/pull/684) po úspěšném CI a úklid místních i vzdálených zdrojových větví #683 až #685. U každé větve ověřit převzetí obsahu, samostatnou obnovu ze zálohy a ukončení práce na dané revizi. Vlastní větev #684 odebrat až po kontrole výsledku sloučení.
+
+| PR | Odstraněná větev | Archivovaná revize | Výsledek v main |
+| --- | --- | --- | --- |
+| [#683](https://github.com/KovoPraha/evidenceTreninku/pull/683) | `codex/kis-ux-rodina-uat-20261222` | `5bb46164d564f3722a1560c125e15954771b93a1` | `b5f8f0f8` |
+| [#685](https://github.com/KovoPraha/evidenceTreninku/pull/685) | `codex/kis-ux-rodina-doklad-20261222` | `9c1ad4db752a10c3a35fe4ff1b4d0cf906c1c4c7` | `9f003085` |
+
+- PASS · Obě větve odpovídaly místním revizím, vzdáleným revizím a původním revizím PR. U obou se celý strom shodoval s výsledkem sloučení v historii main. Žádnou nepoužívala pracovní kopie, otevřený PR ani aktivní běh.
+- PASS · Ze soukromé zálohy `KIS-archiv-20261222/pr-683-685/kis-683-685.bundle` se podařilo samostatně obnovit obě větve. Prošly `git bundle verify`, `git fsck --strict --full` a ověření obou revizí a jejich stromů. SHA-256 souboru je `1848fc97762dbcec8412525fb8963ffb8bde274b701a330417c33472dfca582c`.
+- PASS · GitHub odstranil oba zdroje atomicky s kontrolou očekávaných revizí. Po místním úklidu chyběly na obou stranách jen uvedené dvě větve. Pracovní kopie a nová větev výsledků přejímky zůstaly v původním vlákně.
+- #684 · Původní verze `1e9883c6` prošla 12/12 kontrolami. Po převzetí #685 z main `9f003085` znovu ověřit CI. [PR #684](https://github.com/KovoPraha/evidenceTreninku/pull/684) dokládá konečnou revizi a stav sloučení. Úklid nezahrnuje nasazení ani přejímku.

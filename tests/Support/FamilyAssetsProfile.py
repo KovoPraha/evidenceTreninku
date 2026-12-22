@@ -1,6 +1,7 @@
 """Owned MariaDB + real PHP/Apache/Chrome comparison of family account CSS duplicates."""
 import base64, gzip, hashlib, json, os, re, shutil, signal, socket, statistics, subprocess, tempfile, time
 from pathlib import Path
+from JourneyAssetPair import historical_css_pair
 from WorkspaceAssetsApache import WorkspaceAssetsApache
 
 root=Path(__file__).resolve().parents[2]
@@ -158,6 +159,8 @@ try:
         source = subprocess.check_output(['git','show',base+':'+route],cwd=root)
         if route == program_route:
             source = program_css_baseline(source, originals[route])
+        elif route == 'booking/moje_rezervace.php':
+            source = historical_css_pair(source, originals[route])
         (baseline_root/route).write_bytes(source)
     (baseline_root/'config.php').symlink_to(root/'config.php')
     # Both roots use the current shared PHP context outside the selected routes.

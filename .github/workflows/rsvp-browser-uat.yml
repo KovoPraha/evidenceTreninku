@@ -1,0 +1,149 @@
+name: Přihlášená přejímka účasti rodiče a sportovce
+
+on:
+  workflow_dispatch:
+    inputs:
+      potvrzeni:
+        description: Po schválení vlastníkem TEST-RODINA-677 nebo jen UKLID-677
+        type: string
+        required: true
+      cleanup_tag:
+        description: Pouze pro obnovení úklidu, např. ux123456789011
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkce-kis
+  cancel-in-progress: false
+
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    steps:
+      - name: Ověřit cíl, rozsah a potvrzení vlastníka
+        env:
+          APP_HOST: ${{ vars.KIS_APP_HOST }}
+          REMOTE_DIR: ${{ vars.KIS_REMOTE_DIR }}
+          CONFIRM: ${{ inputs.potvrzeni }}
+          CLEANUP: ${{ inputs.cleanup_tag }}
+        run: |
+          set -euo pipefail
+          test "$APP_HOST" = kis.kovopraha.cz
+          test "$REMOTE_DIR" = kis.kovopraha.cz
+          case "$CONFIRM" in
+            TEST-RODINA-677) test -z "$CLEANUP"; tag="ux${GITHUB_RUN_ID}${GITHUB_RUN_ATTEMPT}" ;;
+            UKLID-677) tag="$CLEANUP" ;;
+            *) exit 1 ;;
+          esac
+          [[ "$tag" =~ ^ux[0-9]{6,20}$ ]]
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "Rozsah přejímky $tag"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Připravit prohlížeč před vytvořením záznamů
+        if: inputs.potvrzeni == 'TEST-RODINA-677'
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Připravit ověřené SSH spojení
+        env:
+          SSH_HOST_SECRET: ${{ secrets.SSH_HOST }}
+          SSH_PORT_SECRET: ${{ secrets.SSH_PORT }}
+          SSH_USER_SECRET: ${{ secrets.SSH_USER }}
+          SSH_KEY_SECRET: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS_SECRET: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST_SECRET SSH_USER_SECRET SSH_KEY_SECRET SSH_KNOWN_HOSTS_SECRET; do test -n "${!name}"; done
+          PORT="${SSH_PORT_SECRET:-22}"
+          [[ "$PORT" =~ ^[0-9]+$ ]] && [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ]
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY_SECRET" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS_SECRET" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+          if [ "$PORT" = 22 ]; then LOOKUP="$SSH_HOST_SECRET"; else LOOKUP="[$SSH_HOST_SECRET]:$PORT"; fi
+          ssh-keygen -F "$LOOKUP" -f ~/.ssh/known_hosts >/dev/null
+          echo "SSH_HOST=$SSH_HOST_SECRET" >> "$GITHUB_ENV"
+          echo "SSH_PORT=$PORT" >> "$GITHUB_ENV"
+          echo "SSH_USER=$SSH_USER_SECRET" >> "$GITHUB_ENV"
+
+      - name: Zajistit obnovitelný úklid ve vyhrazeném adresáři
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          path="data/.kis-deploy/$TAG-close.php"
+          production_retry "${SCP[@]}" .github/scripts/rsvp-browser-uat.php "$SSH_USER@$SSH_HOST:$path"
+          production_retry "${SSH[@]}" "chmod 600 '$path'"
+          echo "CLOSE_READY=yes" >> "$GITHUB_ENV"
+
+      - name: Vytvořit pouze izolovanou rodinu a dva neveřejné termíny
+        if: inputs.potvrzeni == 'TEST-RODINA-677'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          umask 077
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          php <<'PHP'
+          <?php
+          $secrets = ['parent' => bin2hex(random_bytes(26)), 'athlete' => bin2hex(random_bytes(26))];
+          $files = ['keys' => $secrets, 'hashes' => [
+              'tag' => getenv('TAG'), 'end' => time() + 1500,
+              'hashes' => array_map(static fn ($pw) => password_hash($pw, PASSWORD_BCRYPT), $secrets),
+          ]];
+          foreach ($files as $name => $data) {
+              $json = json_encode($data, JSON_THROW_ON_ERROR);
+              if (file_put_contents(getenv('RUNNER_TEMP') . '/uat.' . $name, $json) !== strlen($json)) {
+                  exit(1);
+              }
+          }
+          PHP
+          path="data/.kis-deploy/$TAG"
+          production_retry "${SCP[@]}" .github/scripts/rsvp-browser-uat.php "$SSH_USER@$SSH_HOST:$path-prepare.php"
+          production_retry "${SCP[@]}" "$RUNNER_TEMP/uat.hashes" "$SSH_USER@$SSH_HOST:$path.hashes"
+          production_retry "${SSH[@]}" "chmod 600 '$path-prepare.php' '$path.hashes'"
+          echo "PREPARE_STARTED=yes" >> "$GITHUB_ENV"
+          "${SSH[@]}" "php '$path-prepare.php'" > "$RUNNER_TEMP/uat.json"
+          jq -e --arg tag "$TAG" '.tag == $tag and (.start|type == "number")' "$RUNNER_TEMP/uat.json" >/dev/null
+
+      - name: Přihlásit obě role a porovnat odkazy před začátkem i po něm
+        if: inputs.potvrzeni == 'TEST-RODINA-677'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          node .github/scripts/rsvp-browser-uat.cjs --production "$RUNNER_TEMP/uat.json" "$RUNNER_TEMP/uat.keys"
+
+      - name: Uzavřít TEST přístupy a ověřit nulový počet odpovědí
+        if: always() && env.CLOSE_READY == 'yes'
+        run: |
+          set -euo pipefail
+          source .github/scripts/production-ssh-retry.sh
+          production_ssh_init
+          path="data/.kis-deploy/$TAG"
+          if [ "${{ inputs.potvrzeni == 'UKLID-677' }}" = true ] || [ "${PREPARE_STARTED:-}" = yes ]; then
+            result=$(production_retry_capture "${SSH[@]}" "php '$path-close.php'")
+            jq -e '.closed == true and .active == 0 and .answers == 0' <<<"$result" >/dev/null
+            echo "PASS $TAG closed=true active=0 answers=0"
+            production_retry "${SSH[@]}" "rm -f -- '$path.scope'"
+          fi
+          production_retry "${SSH[@]}" "rm -f -- '$path-prepare.php' '$path.hashes' '$path-close.php'"
+
+      - name: Odstranit dočasné přístupy z běhového prostředí
+        if: always()
+        run: |
+          rm -f -- "$RUNNER_TEMP/uat.keys" "$RUNNER_TEMP/uat.hashes" "$RUNNER_TEMP/uat.json" ~/.ssh/id_ed25519

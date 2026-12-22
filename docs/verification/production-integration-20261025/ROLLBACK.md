@@ -10,7 +10,7 @@ se při běžném návratu kódu neobnovují ze starého dumpu.
   `40131981680`. Předletová čtecí kontrola ověřila metadata a všechny kontrolované
   otisky 54 cest v živém i uloženém předchozím release, včetně očekávané absence
   nových souborů. Úložiště release: `data/.kis-deploy/releases/<sha>-<run_id>`.
-- [Připravená návratová větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/integration-rollback-ready-20261025):
+- Připravená návratová větev `codex/integration-rollback-ready-20261025` ([obnova z archivu](../branch-documentation-audit-20261121/RESULTS.md#obnova-větve)):
   `4a7485c74db10a765478bc2f69cb6cc790641d3e`. Má integrovaný main jako předka,
   takže případný PR skutečně vrací změněné aplikační soubory; nejde o opětovné
   sloučení staré větve, které by nové chování ponechalo.

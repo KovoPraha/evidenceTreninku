@@ -2,6 +2,9 @@
 require_once dirname(__DIR__) . '/includes/session_security.php';
 app_session_start();
 require_once __DIR__ . '/../db.php';
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    throw new RuntimeException('Databázové připojení není dostupné.');
+}
 require_once __DIR__ . '/../csrf_helper.php';
 require_once __DIR__ . '/../includes/individual_lesson_context.php';
 require_once __DIR__ . '/../includes/public_seo.php';
@@ -42,7 +45,25 @@ $sportovist = $pdo->query(
     "SELECT * FROM sportovist WHERE je_verejne=1 AND aktivni=1 ORDER BY poradi"
 )->fetchAll(PDO::FETCH_ASSOC);
 
+function calendarVenueMatches(array $venue, string $choice): bool
+{
+    $code = mb_strtolower((string)$venue['kod']);
+    $name = mb_strtolower((string)$venue['nazev']);
+    return str_starts_with($code, $choice)
+        || ($choice === 'posilovna' && (preg_match('/^gym(?:_|-|$)/', $code) || str_contains($name, 'posilovna')))
+        || ($choice === 'velodrom' && str_contains($name, 'velodrom'));
+}
+
 $filterSport = (int)($_GET['sportoviste_id'] ?? 0);
+$venueChoice = (string)($_GET['misto'] ?? '');
+if (in_array($venueChoice, ['posilovna','velodrom'], true)) {
+    foreach ($sportovist as $venue) {
+        if (calendarVenueMatches($venue, $venueChoice)) {
+            $filterSport = (int)$venue['id'];
+            break;
+        }
+    }
+}
 
 // Měsíc z ?od= parametru (nebo aktuální)
 $filterOd = trim($_GET['od'] ?? date('Y-m-01'));
@@ -80,6 +101,52 @@ $lessonContext = individualLessonContextCondition(
     INDIVIDUAL_LESSON_CONTEXT_LESSON
 );
 
+require_once dirname(__DIR__) . '/includes/public_velodrome.php';
+$nearest = [];
+$availabilityError = false;
+try {
+    $calendarNow = new DateTimeImmutable('now', new DateTimeZone('Europe/Prague'));
+    $starts = $calendarNow->format('Y-m-d H:i');
+    $future = $pdo->prepare(
+        "SELECT il.id,il.datum,il.sportoviste_id,il.cas_od,il.cas_do,il.slot_delka_min,il.max_osob,il.cena_kc,
+                r.slot_cas_od,COUNT(r.id) AS reserved
+         FROM individualni_lekce il JOIN sportovist s ON s.id=il.sportoviste_id JOIN treneri t ON t.id=il.trener_id
+         LEFT JOIN verejne_rezervace r ON r.lekce_id=il.id AND r.stav IN ('ceka','potvrzena')
+         WHERE {$lessonContext} AND il.stav='aktivni' AND s.aktivni=1 AND s.je_verejne=1
+           AND il.datum BETWEEN ? AND ? AND (il.datum>=? OR il.vyjimka_3_dny=1)
+         GROUP BY il.id,il.datum,il.sportoviste_id,il.cas_od,il.cas_do,il.slot_delka_min,il.max_osob,il.cena_kc,r.slot_cas_od
+         ORDER BY il.datum,il.cas_od,il.id"
+    );
+    $future->execute([substr($starts, 0, 10), $calendarNow->modify('+12 months')->format('Y-m-d'), $minDatum]);
+    $windows = [];
+    foreach ($future as $window) {
+        $windows[$window['id']]['lesson'] = $window;
+        $windows[$window['id']]['reserved'][substr((string)$window['slot_cas_od'], 0, 5)] = (int)$window['reserved'];
+    }
+    foreach ($windows as $entry) {
+        $lesson = $entry['lesson'];
+        $key = (int)$lesson['sportoviste_id'];
+        foreach (generateSloty($lesson['cas_od'], $lesson['cas_do'], max(15, (int)($lesson['slot_delka_min'] ?: 60))) as $slot) {
+            $stamp = $lesson['datum'].' '.$slot['cas_od'];
+            $left = (int)$lesson['max_osob'] - ($entry['reserved'][$slot['cas_od']] ?? 0);
+            if ($left > 0 && $stamp > $starts && (!isset($nearest[$key]) || $nearest[$key]['start'] > $stamp)) {
+                $nearest[$key] = ['start' => $stamp, 'end' => $slot['cas_do'], 'left' => $left, 'price' => $lesson['cena_kc'],
+                    'url' => 'rezervovat.php?' . http_build_query(['lekce_id' => $lesson['id'],'slot_od' => $slot['cas_od'],'slot_do' => $slot['cas_do']])];
+            }
+        }
+    }
+    foreach (publicVelodromeSlots($pdo) as $ride) {
+        $key = $ride['public_exclusive_booking'] ? 'exclusive' : 'shared';
+        $stamp = $ride['datum'].' '.substr($ride['cas_od'], 0, 5);
+        if (!isset($nearest[$key]) && $stamp > $starts && $ride['remaining_capacity'] > 0) {
+            $nearest[$key] = ['start' => $stamp,'end' => substr($ride['cas_do'], 0, 5),'left' => $ride['remaining_capacity'],
+                'price' => $ride['cena_kc'],'url' => 'velodrom.php#slot-'.(int)$ride['id']];
+        }
+    }
+} catch (Throwable $exception) {
+    $availabilityError = true;
+    error_log('Calendar availability: ' . $exception->getMessage());
+}
 $lekceArr = $pdo->prepare("
     SELECT il.*, s.nazev AS sport_nazev, s.kod AS sport_kod, t.jmeno AS trener_jmeno
     FROM individualni_lekce il
@@ -260,6 +327,13 @@ foreach ($dayData as $date => $day) {
 $mesiceCS = ['','Leden','Únor','Březen','Duben','Květen','Červen',
              'Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
 $dnyHeader = ['Po','Út','St','Čt','Pá','So','Ne'];
+require_once dirname(__DIR__).'/includes/journey_counts.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    journeyCounts('hours');
+    if (!$availabilityError && $nearest === []) {
+        journeyCounts('no_hours');
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="cs">
@@ -346,9 +420,47 @@ publicShellNav('lessons');
 ?>
 
 <div class="container mt-3 pb-5">
+<section id="terminy" class="mb-3">
+<h2 class="h5">Nejbližší volno</h2>
+<div class="d-flex flex-wrap gap-2 mb-2">
+<a class="btn btn-outline-primary" href="?misto=posilovna#terminy">Posilovna</a>
+<a class="btn btn-outline-primary" href="?misto=velodrom#terminy">Velodrom</a>
+<a class="btn btn-link" href="?misto=vse#terminy">Vše</a></div>
+<?php
+$choices = [];
+foreach ($sportovist as $place) {
+    if (in_array($venueChoice, ['velodrom','posilovna'], true) && !calendarVenueMatches($place, $venueChoice)) {
+        continue;
+    }
+    $choices[(int)$place['id']] = $place['nazev'] . ' · lekce s trenérem';
+}
+if ($venueChoice !== 'posilovna') {
+    $choices += ['shared' => 'Velodrom · sdílená jízda','exclusive' => 'Velodrom · celý ovál'];
+}
+?>
+<?php if ($availabilityError): ?><div class="alert alert-warning">Část nabídky se nepodařilo ověřit. <a href="kalendar.php">Zkusit znovu</a></div><?php endif; ?>
+<?php if (!$choices): ?>
+<p>Pro toto sportoviště teď nejsou vypsané lekce. <a href="?misto=vse#terminy">Všechna sportoviště</a></p>
+<?php endif; ?>
+<div class="row g-2">
+<?php foreach ($choices as $key => $title): $offer = $nearest[$key] ?? null; ?>
+<div class="col-md-6"><div class="card card-body h-100"><strong><?= h($title) ?></strong>
+<?php if ($offer): ?>
+<a href="<?= h($offer['url']) ?>"><?= h((new DateTimeImmutable($offer['start']))->format('j. n. Y H:i').'–'.$offer['end']) ?> · <?= (int)$offer['left'] ?> volno · <?=
+number_format((float)$offer['price'], 2, ',', ' ') ?> Kč</a>
+<small><?= is_int($key) ? 'Potvrzení najdete v rezervacích. Platbu řešte po potvrzení s klubem. Storno nejpozději 3 dny předem.' : ((float)$offer['price'] > 0 ?
+'Objednávka a úhrada QR nebo převodem. Storno řešte s klubem přes objednávku.' : 'Potvrzení a storno v rezervacích velodromu.') ?></small>
+<?php else: ?>
+<span><?= $availabilityError ? 'Dostupnost neověřena' : 'Bez volného termínu' ?></span>
+<a href="mailto:velodromtrebesin@gmail.com?subject=<?= rawurlencode('Prosím o upozornění na volný termín – '.$title) ?>">Požádat e-mailem o upozornění</a>
+<?php endif; ?>
+<a class="small" href="<?= is_int($key) ? '?sportoviste_id='.$key.'&amp;od='.($offer ? substr($offer['start'], 0, 10) : $mesicOd).'#rozpis' : 'velodrom.php' ?>">Celý rozpis a podmínky</a>
+</div></div>
+<?php endforeach; ?>
+</div></section>
 
     <div class="mb-3">
-        <h1 class="h3 mb-1">Individuální lekce</h1>
+        <h1 id="rozpis" class="h3 mb-1">Individuální lekce</h1>
         <p class="text-muted mb-0">Vyberte veřejné sportoviště, den a konkrétní čas lekce. Pronájem velodromu najdete samostatně v části Velodrom.</p>
     </div>
 

@@ -95,7 +95,7 @@ $events = $pdo->query(
     <div class="d-flex justify-content-between align-items-start mb-3">
 <div>
 <h1 class="h4 mb-1">Omezené přístupy sportovců</h1>
-<p class="text-muted small mb-0">Jeden přístup je svázaný právě s jedním sportovcem. Umožňuje pouze čtení jeho vlastních dat.</p>
+<p class="text-muted small mb-0">Jeden přístup je svázaný právě s jedním sportovcem. Sportovec vidí vlastní údaje a může odpovídat na plánované tréninky.</p>
 </div>
 <a href="kis_roster_hierarchy_admin.php" class="btn btn-outline-secondary btn-sm">Soupisky</a>
 </div>

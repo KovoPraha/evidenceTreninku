@@ -1,4 +1,23 @@
 # Průběžný plán, registr rozpracované a plánované práce
+## KIS-UX-02
+
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · Vydání s #667 a #670 · [stav a důkazy](CURRENT_STATE.md). [KIS-UX-03](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-03) · [#672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · Návrat k vybraným kroužkům · [stav a důkazy](CURRENT_STATE.md) · codex/kis-ux-672-vydani-20261221. Lidská přejímka otevřena. [KIS-UX-04](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-04) · [#675](https://github.com/KovoPraha/evidenceTreninku/pull/675) · Obrázky kroužků · [stav a důkazy](CURRENT_STATE.md) · codex/kis-ux-675-vydani-20261221. [KIS-UX-05](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-05) · [#676](https://github.com/KovoPraha/evidenceTreninku/pull/676) sloučen. [#677](https://github.com/KovoPraha/evidenceTreninku/pull/677) v main jako 06ab3a0a. [Vydání](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062009015) PASS, [verze a účetnictví](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062958544) a [DB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51063076886) 16/16 PASS. Náhledy 24/24, druhé načtení 0 B. [Ověření účasti na produkci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51070322800) PASS 3/3, živý vzorek rodiny 0 odkazů, sportovec 3 formuláře. Testy #679–681 v main bez dalšího vydání. [KIS-UX-06](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-06) · [#682](https://github.com/KovoPraha/evidenceTreninku/pull/682) v main de6e635c. [#683](https://github.com/KovoPraha/evidenceTreninku/pull/683) v main b5f8f0f8. [#685](https://github.com/KovoPraha/evidenceTreninku/pull/685) v main 9f003085 bez vydání webu. [Produkční přejímka](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099507513) rodiče i závodníka PASS, úklid PASS, 0 odpovědí.
+
+## KIS-CESTY-02
+
+[KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Oprava #670](https://github.com/KovoPraha/evidenceTreninku/pull/670) PASS na obou MariaDB. Společný [doklad s #669](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669). 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
+
+## DOC-UX-05
+
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Marek a vývoj KIS · `codex/kis-archiv-682-20261222`, `ep-pr-683-685-1222`. Po #674 až #683 a #685 uklizeno. Vlastní větev odstranit po ověření sloučení #684.
+
+## DOC-REMOTE-04
+
+[DOC-REMOTE-04](verification/branch-documentation-audit-20261121/RESULTS.md#doc-remote-04) · Marek a vývoj KIS, `codex/kis-archiv-github-20261221`, `ep-remote-1221`. Ověřeno 581 odstraněných větví. U čtyř dalších nejprve předat náhradu odkazů do main.
+
+## DOC-LOCAL-03
+
+[DOC-LOCAL-03](verification/branch-documentation-audit-20261121/RESULTS.md#doc-local-03) · Marek a vývoj KIS, `codex/kis-lokalni-uklid-20261221`, `ep-clean-1221` · HOTOVO · Inventura před předáním [#668](https://github.com/KovoPraha/evidenceTreninku/pull/668). Archiv Git ověřen. Odstraněno 256 kopií a 618 místních větví. Živé změny i předchozí rozpracované soubory zachovány. [Historie](DECISION_LOG.md).
 
 ## UX-CESTY-01
 
@@ -114,7 +133,7 @@ K OVĚŘENÍ · [Plán](TRAINING-RSVP-AND-MAKEUPS-2026-10-14.md#training-plan-co
 
 ## KIS-MANUAL-PERSON-01 — ruční založení osoby (8. 12. 2026)
 
-NASAZENO, KLUBOVÁ PŘEJÍMKA OTEVŘENÁ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Pracovní větev](https://github.com/KovoPraha/evidenceTreninku/tree/codex/kis-manual-person-entry-20261208), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Společné CI 11/11 a merge [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) PASS. Stav vydání a čtecí postcheck v [CURRENT_STATE](CURRENT_STATE.md); další krok je první ruční založení registrářem.
+NASAZENO, KLUBOVÁ PŘEJÍMKA OTEVŘENÁ · Správa sportovců, jeden údaj na řádek při ručním zadání a předvyplnění z tabulátoru. Vlastník Marek, vývoj KIS. [Původní revize](https://github.com/KovoPraha/evidenceTreninku/tree/d063e1fc178718f9562ee0176ae77dba570f6495), [Plán a ověření](MEMBER_EVIDENCE_WORK_PLAN_2026-11-02.md#kis-manual-person-01--ruční-založení-osoby-8-12-2026). Společné CI 11/11 a merge [PR #606](https://github.com/KovoPraha/evidenceTreninku/pull/606) PASS. Stav vydání a čtecí postcheck v [CURRENT_STATE](CURRENT_STATE.md); další krok je první ruční založení registrářem.
 
 ## KIS-MOBILE-01
 

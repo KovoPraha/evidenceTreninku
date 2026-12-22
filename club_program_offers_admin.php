@@ -29,6 +29,9 @@ function offerAdminMinor(string$value, bool$optional = false): ?int
     [$whole,$fraction] = array_pad(explode('.', $value, 2), 2, '');
     return((int)$whole * 100) + (int)str_pad($fraction, 2, '0');
 }
+$blockedOnly = isset($_GET['blokace']);
+$phrase = mb_substr(trim((string)($_GET['q'] ?? '')), 0, 100);
+$filters = http_build_query(array_filter(['q' => $phrase,'blokace' => $blockedOnly ? 1 : 0]));
 $errors = [];
 $actorId = (int)$_SESSION['trener_id'];
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -75,7 +78,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 throw new InvalidArgumentException('Neznámá akce nabídky.');
             }
             $_SESSION['offer_admin_flash'] = $message;
-            header('Location: club_program_offers_admin.php?id='.$id, true, 303);
+            header('Location: club_program_offers_admin.php?id='.$id.'&'.$filters.'#editor', true, 303);
             exit;
         } catch (Throwable$exception) {
             if (!($exception instanceof InvalidArgumentException || $exception instanceof ClubProgramException
@@ -162,10 +165,15 @@ integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxq
 </div>
 <?php endif;?>
 <div class="row g-3">
-<section class="col-xl-7">
+<section class="col-xl-7" id="nabidky">
+<form class="d-flex gap-2 flex-wrap mb-2" method="get">
+<input type="search" class="form-control" name="q" value="<?=offerAdminH($phrase)?>" aria-label="Program, období nebo SKU" placeholder="Program, období nebo SKU">
+<label><input type="checkbox" name="blokace" value="1" <?= $blockedOnly ? 'checked' : '' ?>> Nelze koupit</label>
+<button class="btn btn-primary btn-sm">Filtrovat</button><a href="club_program_offers_admin.php">Zrušit filtr</a>
+</form>
 <div class="card border-0 shadow-sm">
 <div class="table-responsive">
-<table class="table table-sm align-middle mb-0">
+<table class="table table-sm align-middle mb-0 journey-cards">
 <thead>
 <tr>
 <th>Program / období</th>
@@ -178,7 +186,14 @@ integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxq
 </tr>
 </thead>
 <tbody>
-<?php foreach ($offers as $offer):?>
+<?php $shownOffers = 0;
+foreach ($offers as $offer):
+    if (($blockedOnly && $offer['saleable']) || ($phrase !== '' && mb_stripos(implode(' ', [$offer['program_name'],$offer['name'],$offer['sku'],$offer['starts_on'],
+$offer['ends_on']]), $phrase) === false)) {
+        continue;
+    }
+    $shownOffers++;
+    ?>
 <tr>
 <td>
 <strong>
@@ -213,12 +228,15 @@ integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxq
 </span>
 </td>
 <td>
-<a class="btn btn-sm btn-outline-primary" href="?id=<?=(int)$offer['id']?>">Upravit</a>
+<a class="btn btn-sm btn-outline-primary" href="?id=<?=(int)$offer['id']?>&amp;<?= offerAdminH($filters) ?>#editor">Upravit</a>
+<?php if (!empty($offer['product_id']) && $offer['saleable']): ?><a href="booking/produkt.php?id=<?= (int)$offer['product_id'] ?>&amp;variant_id=<?=
+(int)$offer['variant_id'] ?>#varianta-<?= (int)$offer['variant_id'] ?>">Náhled</a><?php endif; ?>
 </td>
 </tr>
 <?php endforeach;?>
+<?php if (!$shownOffers): ?><tr><td colspan="6">Žádná nabídka neodpovídá filtru.</td></tr><?php endif; ?>
 </tbody></table></div></div></section>
-<aside class="col-xl-5"><?php if ($selected === null):?><div class="alert alert-secondary">Vyberte nabídku k úpravě.</div><?php else:?>
+<aside class="col-xl-5" id="editor"><a href="#nabidky">Zpět na filtrované nabídky</a><?php if ($selected === null):?><div class="alert alert-secondary">Vyberte nabídku k úpravě.</div><?php else:?>
 <div class="card border-0 shadow-sm mb-3">
 <div class="card-header bg-white fw-semibold">Upravit <?=offerAdminH($selected['name'])?>
 </div>

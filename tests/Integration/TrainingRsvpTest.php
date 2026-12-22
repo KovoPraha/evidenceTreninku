@@ -26,6 +26,108 @@ final class TrainingRsvpTest extends TestCase
             ? 'APP_BASE_URL'
             : 'APP_BASE_URL=' . $this->widgetPreviousBaseUrl);
     }
+
+    public function testReleaseProbeChecksBothProfilesWithoutAnyWrites(): void
+    {
+        require_once dirname(__DIR__, 2) . '/.github/scripts/training-month-release.php';
+        require_once dirname(__DIR__, 2) . '/includes/family_calendar_feed.php';
+        $pdo = $this->database();
+        $pdo->exec('PRAGMA query_only=ON');
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Prague'));
+        self::assertSame(
+            ['boundary_cases' => 3, 'family_links' => 1, 'athlete_forms' => 1],
+            \monthReleaseRsvpProbe($pdo, $now, 100, 500)
+        );
+        self::assertSame(
+            ['boundary_cases' => 3, 'family_links' => null, 'athlete_forms' => null],
+            \monthReleaseRsvpProbe($pdo, $now, 0, 0)
+        );
+    }
+
+    public function testPragueStartClosesBothReadingAndWritingAtTheFirstSecond(): void
+    {
+        $plan = ['datum' => '2026-12-22', 'cas_od' => '16:00:00'];
+        $start = new \DateTimeImmutable('2026-12-22 15:00:00 UTC');
+        self::assertTrue(\trainingRsvpBeforeStart($plan, $start->modify('-1 second')));
+        self::assertFalse(\trainingRsvpBeforeStart($plan, $start));
+        self::assertFalse(\trainingRsvpBeforeStart($plan, $start->modify('+1 second')));
+        $untimed = ['datum' => '2026-07-01', 'cas_od' => null];
+        self::assertTrue(\trainingRsvpBeforeStart($untimed, new \DateTimeImmutable('2026-07-01 21:59:58 UTC')));
+        self::assertFalse(\trainingRsvpBeforeStart($untimed, new \DateTimeImmutable('2026-07-01 21:59:59 UTC')));
+    }
+
+    public function testAgendaKeepsOnlyAvailableFormsEvenWhenViewingALaterMonth(): void
+    {
+        $pdo = $this->database();
+        $today = new \DateTimeImmutable('today', new \DateTimeZone('Europe/Prague'));
+        $day = $today->format('Y-m-d');
+        $future = (string)$pdo->query('SELECT datum FROM planovane_treninky WHERE id=100')->fetchColumn();
+        $pdo->prepare("UPDATE planovane_treninky SET datum=?, cas_od='00:00:00' WHERE id=101")->execute([$day]);
+        $agenda = [
+            ['uid' => 'family-training-101-person-10', 'start' => $day . ' 00:00:00'],
+            ['uid' => 'family-training-100-person-10', 'start' => $future . ' 16:00:00'],
+            ['uid' => 'family-training-100-person-11', 'start' => $future . ' 16:00:00'],
+            ['uid' => 'family-event-100', 'start' => $future],
+        ];
+        $expected = ['family-training-100-person-10' => '?mesic=' . substr($future, 0, 7) . '&dite=10#training-rsvp-100-10'];
+        $rows = \trainingRsvpUpcomingForAccount($pdo, 100, $day, $future);
+        self::assertSame($expected, \trainingRsvpAgendaLinks($pdo, 100, $agenda, $rows, $day));
+        self::assertSame($expected, \trainingRsvpAgendaLinks($pdo, 100, $agenda, [], $today->modify('+2 months')->format('Y-m-d')));
+        self::assertSame([], \trainingRsvpAgendaLinks($pdo, 100, $agenda, [], $day));
+        self::assertSame([], \trainingRsvpUpcomingForChild($pdo, 500, $day, $day));
+        foreach (['account' => 100, 'athlete' => 500] as $actor => $id) {
+            try {
+                \trainingRsvpSave($pdo, 101, 10, 'going', $actor, $id);
+                self::fail('Started training accepted an answer.');
+            } catch (TrainingRsvpException $error) {
+                self::assertStringContainsString('trénink začal', $error->getMessage());
+            }
+        }
+        self::assertSame(0, (int)$pdo->query('SELECT COUNT(*) FROM training_rsvps')->fetchColumn());
+    }
+
+    public function testNextTrainingActionsKeepProfileMonthNoteAndRevision(): void
+    {
+        require_once dirname(__DIR__, 2) . '/csrf_helper.php';
+        $previous = $_SESSION ?? [];
+        $row = [
+            'datum' => '2027-01-03', 'cas_od' => '13:00', 'cas_do' => '14:00', 'plan_id' => 80, 'sportovec_id' => 7,
+            'jmeno' => 'Eva', 'prijmeni' => 'A', 'nazev' => 'Sprint', 'venue' => 'Dráha', 'member_note' => 'A & B',
+        ];
+        ob_start();
+        try {
+            \trainingWebNext([$row], true, 7, false, false);
+            $html = (string)ob_get_contents();
+        } finally {
+            ob_end_clean();
+            $_SESSION = $previous;
+        }
+        self::assertStringContainsString('action="?mesic=2027-01&amp;dite=7#potvrzeni-treninku"', $html);
+        self::assertStringContainsString('name="profile_id" value="7"', $html);
+        self::assertStringContainsString('name="revision" value="' . \trainingWebRevision($row) . '"', $html);
+        self::assertStringContainsString('name="csrf_token"', $html);
+        self::assertStringContainsString('A &amp; B</textarea>', $html);
+        self::assertStringContainsString('name="response" value="going"', $html);
+        self::assertStringContainsString('name="response" value="not_going"', $html);
+        self::assertStringNotContainsString('value="maybe"', $html);
+        self::assertStringNotContainsString('oznameni.php', $html);
+    }
+
+    public function testOlderAthleteWindowCannotOverwriteParent(): void
+    {
+        $pdo = $this->database();
+        $guard = \trainingWebGuard(\trainingWebRevision([]));
+        \trainingRsvpSave($pdo, 100, 10, 'going', 'account', 100, 'Rodič', $guard);
+        $before = $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC);
+        try {
+            \trainingRsvpSave($pdo, 100, 10, 'not_going', 'athlete', 500, '', $guard);
+            self::fail('Starší formulář nesmí přepsat rodiče.');
+        } catch (\TrainingRsvpException $exception) {
+            self::assertStringContainsString('Mezitím', $exception->getMessage());
+        }
+        self::assertSame($before, $pdo->query('SELECT * FROM training_rsvps')->fetchAll(PDO::FETCH_ASSOC));
+    }
+
     public function testRevokedGuardianCannotReadOrChangeExistingExcuseButChildAccessRemainsIndependent(): void
     {
         $pdo = $this->database();

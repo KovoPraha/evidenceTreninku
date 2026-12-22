@@ -27,6 +27,7 @@ $instrument = ($argv[4] ?? '') === 'profile';
 $pdo = w72Connection($database, $instrument);
 $root = $argv[6];
 $_SERVER['REQUEST_METHOD'] = ($argv[5] ?? '') === 'POST' ? 'POST' : 'GET';
+$_SERVER['REQUEST_TIME'] = (int)$argv[7];
 $_SERVER['HTTP_HOST'] = 'localhost';
 $_SERVER['SERVER_NAME'] = 'localhost';
 $_SERVER['SCRIPT_NAME'] = '/booking/sportovni_prehled.php';
