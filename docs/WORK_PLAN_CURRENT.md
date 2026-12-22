@@ -9,7 +9,7 @@
 
 ## DOC-UX-05
 
-[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Marek a vývoj KIS, `codex/kis-archiv-674-676-20261222`, `ep-pr-674-676-1222`. HOTOVO · Po ověřené obnově odstraněny tři místní i vzdálené větve po #674 až #676.
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Marek a vývoj KIS, `codex/kis-archiv-674-676-20261222`, `ep-pr-674-676-1222`. HOTOVO · Po ověřené obnově odstraněny tři místní i vzdálené větve po #674 až #676. Pokračování v ep-pr-677-681-1222 · po #677 a #679 až #681 uklizeno. Vlastní větev odstranit až po sloučení #678.
 
 ## DOC-REMOTE-04
 

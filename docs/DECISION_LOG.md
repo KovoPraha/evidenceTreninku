@@ -17,7 +17,7 @@
 
 ## 22. 12. 2026 · DOC-UX-05
 
-[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Po sloučení porovnat přesné stromy Git a chránit revize při odstranění. Podobnost názvů větví není dokladem převzetí. #677 spravuje samostatné vlákno.
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Po sloučení porovnat přesné stromy Git a chránit revize při odstranění. Podobnost názvů větví není dokladem převzetí. #677 spravuje samostatné vlákno. Větev dokladu #682 má stejné číslo vydání v názvu jako část uklízených větví. Rozhodují přesná jména a revize zdrojů PR, nikoli společná předpona.
 
 ## 21. 12. 2026 · DOC-REMOTE-04
 
