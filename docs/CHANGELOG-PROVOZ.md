@@ -5,6 +5,10 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 22. 12. 2026 — KIS-UX-05 na produkci
+
+[#677](https://github.com/KovoPraha/evidenceTreninku/pull/677) vydán jako 06ab3a0a. [Doklad a omezení provozní zkoušky](verification/ux-cesty-20261221/IMPLEMENTACE.md#výsledek-produkční-kontroly) zahrnují náhledy i hranici účasti. [#679](https://github.com/KovoPraha/evidenceTreninku/pull/679), [#680](https://github.com/KovoPraha/evidenceTreninku/pull/680) a [#681](https://github.com/KovoPraha/evidenceTreninku/pull/681) doplňují kontrolu bez dalšího vydání webu.
+
 ## 22. 12. 2026 — doklad #676 a opravy KIS-UX-05
 
 [Doklad #676](https://github.com/KovoPraha/evidenceTreninku/pull/676) sloučen jako fda74a65. [Výsledky místních zkoušek obou oprav](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-05) jsou vedeny odděleně od vydání #675.
