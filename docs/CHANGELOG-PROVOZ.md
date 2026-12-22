@@ -5,6 +5,10 @@ Text uvnitř bloků je přesunut beze změny; shodné zápisy obou zdrojů zůst
 kvůli úplnosti zachované. Hodnoty a oprávnění jsou historické, nikoli aktuální.
 Aktuální stav je pouze v [CURRENT_STATE.md](CURRENT_STATE.md).
 
+## 22. 12. 2026 — převzetí dokladu #682
+
+[#682](https://github.com/KovoPraha/evidenceTreninku/pull/682) sloučen do main jako de6e635c. [KIS-UX-06](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-06) sleduje odděleně přihlášenou přejímku obou rolí.
+
 ## 22. 12. 2026 — KIS-UX-05 na produkci
 
 [#677](https://github.com/KovoPraha/evidenceTreninku/pull/677) vydán jako 06ab3a0a. [Doklad a omezení provozní zkoušky](verification/ux-cesty-20261221/IMPLEMENTACE.md#výsledek-produkční-kontroly) zahrnují náhledy i hranici účasti. [#679](https://github.com/KovoPraha/evidenceTreninku/pull/679), [#680](https://github.com/KovoPraha/evidenceTreninku/pull/680) a [#681](https://github.com/KovoPraha/evidenceTreninku/pull/681) doplňují kontrolu bez dalšího vydání webu.

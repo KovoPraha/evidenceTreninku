@@ -389,3 +389,32 @@ KIS-UX-05 · 22. 12. 2026 · Technické ověření dokončeno. Vlastník Marek, 
 | Přihlášená přejímka v prohlížeči na produkci a fyzické telefony | NOT RUN. Nebyla dostupná přihlášená relace, zkouška neobnovovala účty a nezapisovala odpovědi. Produkční příznak UAT zůstává vypnutý |
 
 Otevřená stránka se sama při startu nepřekreslí. Při dalším načtení se odkaz skryje. Při pozdním odeslání platí kontrola na serveru. Pro případnou lidskou přejímku ověřit na přihlášeném profilu s budoucím termínem cíl odkazu a po začátku stránku znovu načíst.
+
+## KIS-UX-06
+
+22. 12. 2026 · Marek a vývoj KIS. Větev `codex/kis-ux-rodina-uat-20261222` v `evidencePavel-ux-20261221`. Vlastník schválil sloučení dokladu #682 a přihlášenou přejímku na produkci pro rodiče i závodníka po vydání #677. Bez nového nasazení aplikace. Koordinace se správou větví a samostatným #678.
+
+Cíl je přihlášení obou rolí přes skutečný formulář ve dvou oddělených relacích a kontrola přehledů, nabídky účasti, správnosti cílů a uzávěrky. Použít jen vyhrazená testovací data, bez odpovědí skutečných členů, zasílání zpráv, objednávek a plateb. Rozlišit prázdnou nabídku, případ s otevřeným formulářem a již zahájený trénink. Závislosti jsou živá verze 06ab3a0a, vyhrazená testovací rodina a chráněné prostředí. Nejprve ověřit [pravidla produkční zkoušky](../../PRODUKCNI-UZIVATELSKE-TESTOVANI.md) a [stav TEST profilů](../../PRODUKCNI-UAT-UCTY-A-DATA.md). Uložit jen neosobní výsledky.
+
+[#682](https://github.com/KovoPraha/evidenceTreninku/pull/682) po 12/12 kontrolách sloučen do main de6e635c, shoda s d337f20e. Spuštěna [čtecí kontrola připravenosti](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083713958).
+
+Kontrola připravenosti 51083713958 vrátila ready=false. Aktivní rodiče 2/2, aktivní dětské přístupy 0/2, očekávané schválené vazby 0/2, testovací trénink 0. Konfigurace okna končí 22. 10. 2026 a obecné schválení UAT je vypnuté. Stávající workflow pro nákup rodičem nemá kroky pro účast ani přihlášení sportovce. Vlastníka jsme požádali o schválení cílené přejímky přes chráněný test a oddělené dočasné identity.
+
+Po sloučení #682 prošly [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437584), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437406), [kvalita PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437451) a [kontrola hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083436804). Místní přihlášená zkouška přechodu přes začátek tréninku pro obě role PASS, dvakrát ověřený úklid. Produkční přihlášení obou rolí NOT RUN.
+
+### Průběh zkoušky a hranice oprávnění
+
+- Chrome na produkci 22. 12. kolem 15:50 SEČ otevřel z přehledu rodiče správný návrat po přihlášení. Z odkazu Můj sport byl přepínač samostatného sportovce předvolený. Obě relace skončily na přihlášení. Bez odeslání údajů. Žádné otevřené testovací přihlášení.
+- Místní izolovaná MariaDB, PHP 8.2 a Chromium, šířky 390 a 1366 px, dvě samostatné relace. Přihlášení rodiče i sportovce PASS. Při prvním průchodu bylo nutné zpřesnit hledání názvu tréninku na přesnou shodu. Poté cíle A a B před začátkem shodné u obou rolí (−60 a −58 s), správný profil dítěte, volby ano i ne. Po načtení v +3 a +4 s zůstal A v programu rodiny bez odkazu a B vedl na svůj formulář. Obě role 2 → 1 formulář, bez vodorovného přesahu, bez chyb skriptu, po jednom přihlášení, bez odeslání účasti.
+- Úklid místně PASS i po opakování. Další zkouška odmítla osm stavů včetně kolize označení, cizího rodiče, záměny termínu a chybějícího souboru s rozsahem. Ověřeno vrácení transakce. Po uzavření 0 aktivních přístupů, 0 odpovědí. `TrainingRsvpTest` PASS 17 testů, 124 tvrzení.
+- Produkční přihlášení a případná zkouška na fyzickém telefonu NOT RUN. Místní simulace šířky displeje neposuzuje pohodlí skutečného uživatele. Ze zkoušky nelze odvodit uložení účasti ani chování při souběhu odpovědí.
+
+### Návrh pro vyhrazený produkční běh
+
+Po samostatném souhlasu vlastníka a úspěchu kontrol lze sloučit [ruční test](../../../.github/workflows/rsvp-browser-uat.yml) do chráněné hlavní větve. Bez vydání webu a bez změny globálního nastavení UAT. Vyžaduje prostředí production, volnou skupinu produkčních běhů a aplikaci 06ab3a0a. Pouze pro tuto přejímku použít potvrzení `TEST-RODINA-677`, ne v posledních 45 minutách pražského dne. [Příprava a úklid](../../../.github/scripts/rsvp-browser-uat.php) používá pouze vyhrazeného TEST správce jako autora, náhodná hesla a unikátní rozsah jednoho běhu. Bez zakládání produktů nebo zásahu do původních TEST rodin.
+
+[Prohlížeč](../../../.github/scripts/rsvp-browser-uat.cjs) má dvě relace, jednu dočasnou rodinu, samostatný přístup sportovce a dva neveřejné tréninky na vlastní jednodenní soupisce mimo sdílený závodní kalendář. Test pokrývá osobní přehled závodníka a rodinnou účast. Povolí jediný POST přihlášení za každou roli. Přípravu znovu nespouštět při neznámém výsledku zápisu.
+
+Vždy zkontrolovat krok uzavření i při selhání prohlížeče. Vyžadovat `closed=true active=0 answers=0`. Zruší se oba termíny, členství na soupisce i vazba rodiče, uzavře se soupiska, profil se archivuje, zneplatní se relace a přístupy. Uzavřené TEST záznamy a auditní historie zůstanou v databázi. Po tvrdém přerušení před potvrzeným úklidem použít samostatné `UKLID-677` a přesný `cleanup_tag` z původního běhu. Při chybě rozsahu zastavit a posoudit stav, nikdy nerozšiřovat výběr na jiné účty.
+
+Převzato [#678](https://github.com/KovoPraha/evidenceTreninku/pull/678) z main 2bf4d09f. Návrh chráněného testu se předává samostatně přes GitHub. Čeká na schválení sloučení a dočasných TEST dat. Žádná aktivace ani nové nasazení.
