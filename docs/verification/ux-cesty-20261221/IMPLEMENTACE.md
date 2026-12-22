@@ -295,6 +295,12 @@ Po vynucení všech 27 obrázků se přeneslo 7 242 435 B před a 1 875 434 B po
 - PASS `node tests/Support/KisJourneys.cjs` v izolované ukázce. Host, rodina, košík, posilovna, velodrom, objednávka, rodič včetně přechodu od sourozence z lednového přehledu, závodník, trenér a hospodář. Ukázkový trénink po každém běhu obnoven na 21. 12. 16:00 a lokální služby ukončeny.
 - PASS styl čtyř změněných souborů PHP, PHPStan tří změněných aplikačních souborů, kontrola dokumentace a rozdílů.
 
+### Přechod přes začátek v otevřeném prohlížeči
+
+PASS v izolované MariaDB a dvou nezávislých relacích Chromium. Ukázkovému tréninku nastavit dnešní začátek zhruba minutu v budoucnu. Rodič otevřel formulář 50 sekund a závodník 48 sekund před začátkem. Oba po začátku stiskli „Zúčastním se“ bez obnovení stránky. V obou odpovědích server vysvětlil uzavření účasti. Po odeslání nula odkazů a formulářů. Ověřena shoda uložené odpovědi a času i počtu a posledního ID událostí před pokusem a po něm. Obnoven původní termín a zastaveny obě místní služby.
+
 ### Předání KIS-UX-05
+
+Po sloučení #676 na main fda74a65 PASS pro [dokumentaci](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418106), [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418176), [analýzu kódu](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052417405) i [testy včetně obou verzí MariaDB](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51052418257).
 
 Lokální implementace a ověření dokončeny. Odesláno jako [návrh #677](https://github.com/KovoPraha/evidenceTreninku/pull/677) nad fda74a65, implementace a3d1eeaf. [Výsledky CI pro předávanou revizi](https://github.com/KovoPraha/evidenceTreninku/pull/677/checks) ověřit před sloučením. Sloučení oprav, nasazení, aktivace, kontrola změněných hlaviček na skutečném hostingu a přihlášená přejímka na produkci NOT RUN. Bez skutečných objednávek nebo plateb. Po případném vydání zopakovat GET, HEAD, kontrolu stáří proti Date u nového požadavku a opakované otevření stejného obrázku. U rodiče i závodníka ověřit budoucí a již zahájený trénink po načtení stránky.
