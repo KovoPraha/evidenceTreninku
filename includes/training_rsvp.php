@@ -47,6 +47,48 @@ function trainingRsvpEligibleMemberIds(PDO $pdo, int $planId, string $date): arr
     return $ids;
 }
 
+/** @param array<string,mixed> $plan */
+function trainingRsvpBeforeStart(array $plan, DateTimeImmutable $now): bool
+{
+    $time = (string)($plan['cas_od'] ?? '');
+    $start = new DateTimeImmutable(
+        $plan['datum'] . ' ' . ($time !== '' ? $time : '23:59:59'),
+        new DateTimeZone('Europe/Prague')
+    );
+    return $start > $now;
+}
+
+/**
+ * The family agenda always starts today, independently of the selected month and child.
+ * @param list<array<string,mixed>> $agenda
+ * @param list<array<string,mixed>> $upcoming
+ * @return array<string,string> Links by calendar UID, only for available forms.
+ */
+function trainingRsvpAgendaLinks(PDO $pdo, int $accountId, array $agenda, array $upcoming, string $from): array
+{
+    $dates = [];
+    foreach ($agenda as $item) {
+        if (str_starts_with($item['uid'], 'family-training-')) {
+            $dates[$item['uid']] = substr($item['start'], 0, 10);
+        }
+    }
+    // Only read uncovered dates when a later month hides part of the 30-day agenda.
+    $earlier = array_filter($dates, static fn (string $date): bool => $date < $from);
+    if ($earlier) {
+        $upcoming = array_merge($upcoming, trainingRsvpUpcomingForAccount($pdo, $accountId, min($earlier), max($earlier)));
+    }
+    $links = [];
+    foreach ($upcoming as $row) {
+        $plan = (int)$row['plan_id'];
+        $person = (int)$row['sportovec_id'];
+        $uid = 'family-training-' . $plan . '-person-' . $person;
+        if (($dates[$uid] ?? null) === $row['datum']) {
+            $links[$uid] = '?mesic=' . substr($row['datum'], 0, 7) . '&dite=' . $person . '#training-rsvp-' . $plan . '-' . $person;
+        }
+    }
+    return $links;
+}
+
 /** @param list<int> $personIds @return list<array<string,mixed>> */
 function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from, string $to, bool $includeRevision = false): array
 {
@@ -101,11 +143,7 @@ function trainingRsvpUpcomingForPeople(PDO $pdo, array $personIds, string $from,
     $result = [];
     foreach ($plans as $planId => $entry) {
         $plan = $entry['plan'];
-        $trainingStart = new DateTimeImmutable(
-            (string)$plan['datum'] . ' ' . ((string)($plan['cas_od'] ?? '') !== '' ? (string)$plan['cas_od'] : '23:59:59'),
-            new DateTimeZone('Europe/Prague')
-        );
-        if ($trainingStart <= $now) {
+        if (!trainingRsvpBeforeStart($plan, $now)) {
             continue;
         }
         foreach ($people as $personId => $person) {
@@ -225,11 +263,7 @@ function trainingRsvpSave(
         if (!$eligibleTraining || kisRosterPersonTargetIds($pdo, $sportovecId, trainingRsvpTargetIds($pdo, $planId), (string)($eligibleTraining['datum'] ?? $now->format('Y-m-d'))) === []) {
             throw new TrainingRsvpException('Trénink už není dostupný nebo sportovec není v jeho soupisce.');
         }
-        $trainingStart = new DateTimeImmutable(
-            (string)$eligibleTraining['datum'] . ' ' . ((string)($eligibleTraining['cas_od'] ?? '') !== '' ? (string)$eligibleTraining['cas_od'] : '23:59:59'),
-            new DateTimeZone('Europe/Prague')
-        );
-        if ($trainingStart <= $now) {
+        if (!trainingRsvpBeforeStart($eligibleTraining, $now)) {
             throw new TrainingRsvpException('Odpověď už nelze změnit, protože trénink začal nebo proběhl.');
         }
         $selectSql = 'SELECT * FROM training_rsvps WHERE plan_id=? AND sportovec_id=?';

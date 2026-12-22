@@ -204,6 +204,7 @@ try {
     $overview = [];
     $familyOrderItems = [];
     $familyAgenda = [];
+    $agendaLinks = [];
     $trainingRsvps = [];
     $weeklySummary = null;
     $annualPaidOverview = null;
@@ -252,8 +253,9 @@ try {
             $pdo,
             $accountId,
             $trainingCalendarRange['from'],
-            max($trainingCalendarRange['to'], (new DateTimeImmutable('today', new DateTimeZone('Europe/Prague')))->modify('+30 days')->format('Y-m-d'))
+            max($trainingCalendarRange['to'], $today->modify('+30 days')->format('Y-m-d'))
         );
+        $agendaLinks = trainingRsvpAgendaLinks($pdo, $accountId, $familyAgenda, $trainingRsvps, $trainingCalendarRange['from']);
         $availableChildren = array_map(static fn (array $p): int => (int)$p['person']['sportovec_id'], $overview);
         if (!in_array($selectedChild, $availableChildren, true)) {
             $selectedChild = 0;
@@ -829,8 +831,8 @@ endif;
          familyPageH($item['time_label'])
 
     ?>
-<?php if (preg_match('/^family-training-(\d+)-person-(\d+)$/D', $item['uid'], $target)): ?>
-<a class="d-block" href="?mesic=<?= familyPageH(substr($item['start'], 0, 7)) ?>&amp;dite=<?= (int)$target[2] ?>#training-rsvp-<?= (int)$target[1] ?>-<?= (int)$target[2] ?>">Účast na tréninku</a>
+<?php if (isset($agendaLinks[$item['uid']])): ?>
+<a class="d-block" href="<?= familyPageH($agendaLinks[$item['uid']]) ?>">Účast na tréninku</a>
 <?php endif; ?></div></div></div></div>
                 <?php
 endforeach;

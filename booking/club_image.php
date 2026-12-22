@@ -20,7 +20,10 @@ if (!$stream) {
     exit;
 }
 header('Content-Type: image/jpeg');
-header('Cache-Control: public, max-age=3600');
+// An explicit Expires keeps the server's default JPEG lifetime out of this response.
+$maxAge = 3600;
+header('Cache-Control: public, max-age=' . $maxAge);
+header('Expires: ' . gmdate('D, d M Y H:i:s', time() + $maxAge) . ' GMT');
 $stat = fstat($stream);
 if ($stat !== false) {
     header('Content-Length: ' . $stat['size']);
