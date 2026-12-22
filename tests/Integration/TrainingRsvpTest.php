@@ -27,6 +27,23 @@ final class TrainingRsvpTest extends TestCase
             : 'APP_BASE_URL=' . $this->widgetPreviousBaseUrl);
     }
 
+    public function testReleaseProbeChecksBothProfilesWithoutAnyWrites(): void
+    {
+        require_once dirname(__DIR__, 2) . '/.github/scripts/training-month-release.php';
+        require_once dirname(__DIR__, 2) . '/includes/family_calendar_feed.php';
+        $pdo = $this->database();
+        $pdo->exec('PRAGMA query_only=ON');
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Prague'));
+        self::assertSame(
+            ['boundary_cases' => 3, 'family_links' => 1, 'athlete_forms' => 1],
+            \monthReleaseRsvpProbe($pdo, $now, 100, 500)
+        );
+        self::assertSame(
+            ['boundary_cases' => 3, 'family_links' => null, 'athlete_forms' => null],
+            \monthReleaseRsvpProbe($pdo, $now, 0, 0)
+        );
+    }
+
     public function testPragueStartClosesBothReadingAndWritingAtTheFirstSecond(): void
     {
         $plan = ['datum' => '2026-12-22', 'cas_od' => '16:00:00'];

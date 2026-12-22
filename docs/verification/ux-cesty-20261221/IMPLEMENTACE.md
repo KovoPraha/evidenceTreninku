@@ -316,3 +316,11 @@ Po 12/12 kontrolách včetně 2 722 testů PHPUnit a 65 153 kontrol sloučeno do
 Před vydáním PASS. Čtecí běh 51059197068 potvrdil 5ea6bc43 z vydání 50850700101, účetnictví 14 kontrol, sklad v pořádku a UAT bez schválení. [Databázová pravidla](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51059368407) PASS 16/16 bez porušení. Všech 24 náhledů při GET i HEAD mělo před vydáním dvě max-age (3 600 a 1 209 600 s) a Expires za 14 dní. Součet 599 926 B. Statický originál měl jedinou platnost 14 dní.
 
 V Chrome obě chráněné stránky vyžádaly přihlášení. Testovací okno skončilo 22. 10. a přímé SSH není dostupné. Standardní čtecí zkouška měsíčního plánu kontroluje odkazy v plánu, nikoli odkaz v rodinném programu. Pro přesnější provozní zkoušku připravit oddělené rozšíření testu na chráněné větvi. Bez dalšího souhlasu je neslučovat.
+
+### Čtecí test pro KIS-UX-05
+
+Dodatečně schváleno vlastníkem dne 22. 12. 2026. Po úspěšných kontrolách sloučit samostatný návrh na větvi dokladu s čtecím testem a dokumentací. Vydávaná aplikace zůstane na verzi 06ab3a0a. Neměnit GitHub oprávnění, konfiguraci, účty ani data. Bez dalšího nasazení.
+
+Rozšíření `.github/scripts/training-month-release.php` běží při `mode=probe` ze stávajícího workflow na main. Nejdříve ověřuje nasazenou revizi. V transakci READ ONLY používá funkce z nasazeného webu. Na dvojici umělých položek pouze v paměti otestuje propojení na správné dítě sekundu před začátkem, v okamžiku startu a sekundu po něm. Vzorek z již ověřených profilů dovoluje navíc zkontrolovat skutečné dostupné formuláře a odkazy v třicetidenním programu. Hodnota null znamená nedostupnou roli a nula prázdný výsledek. Počty nevypovídají o ruční přejímce. Do protokolu nejdou jména, identifikátory osob či tréninků, HTML ani texty odpovědí. Porovnat také otisky přehledu, stránky závodníka a knihovny účasti s vydaným commitem.
+
+Čtecí test lokálně PASS. SQLite v režimu query_only včetně kladného příkladu pro obě role a chybějících profilů. Cílená sada 42 testů a 334 kontrol. Samostatný PHPStan upozornil na dvě duplicitní podmínky původní diagnostiky. Zjednodušeno se zachováním vstupní kontroly CLI a výběru vzorku, opakovaně PHPStan i styl PASS. Kód pro zařazování soupisek se nemění.
