@@ -111,7 +111,7 @@ function monthReleaseRsvpProbe(PDO $pdo, DateTimeImmutable $now, int $familyId, 
 }
 
 /** No sessions, account writes, names, IDs, event details or HTML in the report. */
-function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now, bool $checkRsvp = false): array
+function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now, ?PDO $rsvpReader = null): array
 {
     $familyId = $childId = 0;
     $day = $now->format('Y-m-d');
@@ -238,8 +238,8 @@ function monthReleaseProbe(PDO $pdo, DateTimeImmutable $now, bool $checkRsvp = f
         }
         $result[$kind . '_check'] = $best;
     }
-    if ($checkRsvp) {
-        $result['rsvp'] = monthReleaseRsvpProbe($pdo, $now, $familyId, $childId);
+    if ($rsvpReader !== null) {
+        $result['rsvp'] = monthReleaseRsvpProbe($rsvpReader, $now, $familyId, $childId);
     }
     return $result;
 }
@@ -270,18 +270,24 @@ try {
     require_once $root . '/includes/training_month_view.php';
     require_once $root . '/includes/child_access.php';
     require_once $root . '/includes/family_portal.php';
-    $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
+    $connect = static fn (): PDO => new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+    $pdo = $connect();
     $phase = 'classification';
     $changed = $mode === 'classify' ? monthReleaseClassify($pdo, $run) : 0;
     $phase = 'read_only';
     $pdo->exec('START TRANSACTION READ ONLY');
+    $rsvpReader = null;
     if ($mode === 'probe') {
         require_once $root . '/includes/training_rsvp.php';
         require_once $root . '/includes/family_calendar_feed.php';
+        // In an explicit transaction the roster helper requests FOR UPDATE.
+        // Match normal page reads while keeping every statement read-only on the server.
+        $rsvpReader = $connect();
+        $rsvpReader->exec('SET SESSION TRANSACTION READ ONLY');
     }
-    $report = monthReleaseProbe($pdo, new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')), $mode === 'probe');
+    $report = monthReleaseProbe($pdo, new DateTimeImmutable('now', new DateTimeZone('Europe/Prague')), $rsvpReader);
     $pdo->rollBack();
     if ($mode === 'probe') {
         foreach (['booking/sportovni_prehled.php', 'booking/muj_sport.php', 'includes/training_rsvp.php'] as $file) {
