@@ -392,6 +392,8 @@ Otevřená stránka se sama při startu nepřekreslí. Při dalším načtení s
 
 ## KIS-UX-06
 
+**Dokončeno** · [Výsledek KIS-UX-06](#výsledek-kis-ux-06) · Obě role a úklid na produkci PASS. Níže je chronologie včetně původních omezení.
+
 22. 12. 2026 · Marek a vývoj KIS. Větev `codex/kis-ux-rodina-uat-20261222` v `evidencePavel-ux-20261221`. Vlastník schválil sloučení dokladu #682 a přihlášenou přejímku na produkci pro rodiče i závodníka po vydání #677. Bez nového nasazení aplikace. Koordinace se správou větví a samostatným #678.
 
 Cíl je přihlášení obou rolí přes skutečný formulář ve dvou oddělených relacích a kontrola přehledů, nabídky účasti, správnosti cílů a uzávěrky. Použít jen vyhrazená testovací data, bez odpovědí skutečných členů, zasílání zpráv, objednávek a plateb. Rozlišit prázdnou nabídku, případ s otevřeným formulářem a již zahájený trénink. Závislosti jsou živá verze 06ab3a0a, vyhrazená testovací rodina a chráněné prostředí. Nejprve ověřit [pravidla produkční zkoušky](../../PRODUKCNI-UZIVATELSKE-TESTOVANI.md) a [stav TEST profilů](../../PRODUKCNI-UAT-UCTY-A-DATA.md). Uložit jen neosobní výsledky.
@@ -402,14 +404,14 @@ Kontrola připravenosti 51083713958 vrátila ready=false. Aktivní rodiče 2/2, 
 
 Po sloučení #682 prošly [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437584), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437406), [kvalita PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083437451) a [kontrola hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51083436804). Místní přihlášená zkouška přechodu přes začátek tréninku pro obě role PASS, dvakrát ověřený úklid. Produkční přihlášení obou rolí NOT RUN.
 
-### Průběh zkoušky a hranice oprávnění
+### Příprava před schválením vyhrazených dat
 
 - Chrome na produkci 22. 12. kolem 15:50 SEČ otevřel z přehledu rodiče správný návrat po přihlášení. Z odkazu Můj sport byl přepínač samostatného sportovce předvolený. Obě relace skončily na přihlášení. Bez odeslání údajů. Žádné otevřené testovací přihlášení.
 - Místní izolovaná MariaDB, PHP 8.2 a Chromium, šířky 390 a 1366 px, dvě samostatné relace. Přihlášení rodiče i sportovce PASS. Při prvním průchodu bylo nutné zpřesnit hledání názvu tréninku na přesnou shodu. Poté cíle A a B před začátkem shodné u obou rolí (−60 a −58 s), správný profil dítěte, volby ano i ne. Po načtení v +3 a +4 s zůstal A v programu rodiny bez odkazu a B vedl na svůj formulář. Obě role 2 → 1 formulář, bez vodorovného přesahu, bez chyb skriptu, po jednom přihlášení, bez odeslání účasti.
 - Úklid místně PASS i po opakování. Další zkouška odmítla osm stavů včetně kolize označení, cizího rodiče, záměny termínu a chybějícího souboru s rozsahem. Ověřeno vrácení transakce. Po uzavření 0 aktivních přístupů, 0 odpovědí. `TrainingRsvpTest` PASS 17 testů, 124 tvrzení.
 - Produkční přihlášení a případná zkouška na fyzickém telefonu NOT RUN. Místní simulace šířky displeje neposuzuje pohodlí skutečného uživatele. Ze zkoušky nelze odvodit uložení účasti ani chování při souběhu odpovědí.
 
-### Návrh pro vyhrazený produkční běh
+### Původní návrh pro vyhrazený produkční běh
 
 Po samostatném souhlasu vlastníka a úspěchu kontrol lze sloučit [ruční test](../../../.github/workflows/rsvp-browser-uat.yml) do chráněné hlavní větve. Bez vydání webu a bez změny globálního nastavení UAT. Vyžaduje prostředí production, volnou skupinu produkčních běhů a aplikaci 06ab3a0a. Pouze pro tuto přejímku použít potvrzení `TEST-RODINA-677`, ne v posledních 45 minutách pražského dne. [Příprava a úklid](../../../.github/scripts/rsvp-browser-uat.php) používá pouze vyhrazeného TEST správce jako autora, náhodná hesla a unikátní rozsah jednoho běhu. Bez zakládání produktů nebo zásahu do původních TEST rodin.
 
@@ -426,3 +428,26 @@ Vlastník 22. 12. 2026 schválil sloučení [#683](https://github.com/KovoPraha/
 [První běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095937885) FAIL v přípravě prohlížeče. Ubuntu 26.04 z ubuntu-latest odmítl Playwright 1.56.1. SSH, příprava rodiny i přihlášení přeskočeny. Odstranění dočasných souborů běhového prostředí PASS. Na produkci nevznikla data k uzavření.
 
 Jednořádková oprava prostředí testu na téže větvi dokladu. Playwright 1.56.1 má pro ubuntu-24.04 závislosti a instalační plán Chromium 1194. Ověřen přesný rozdíl proti #683, syntaxe YAML, Bash a odkazy dokumentace. Po kontrolách zopakovat schválený scénář.
+
+[#685](https://github.com/KovoPraha/evidenceTreninku/pull/685) po 12/12 kontrolách v main jako 9f003085, strom odpovídá 9c1ad4db. Změněn pouze systém pro spuštění testu a doprovodná dokumentace. [Produkční přejímka](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099507513) spuštěna z této revize. Doklad na větvi `codex/kis-ux-rodina-vysledek-20261222`. Souběžné vlákno spravuje #684 a zdrojové větve. Žádné nové vydání aplikace.
+
+Kontroly po sloučení #683 PASS · [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095871554), [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095871478), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095871555) a [kontrola hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51095872102). Místně zopakováno s Playwright 1.56.1, dvěma relacemi a časovým odstupem 150 s. Obě role PASS, 2 → 1 formulář, po úklidu 0 aktivních přístupů a 0 odpovědí. Prošlé okno i cizí označení byly odmítnuty. Regrese účasti 17/17, 124 tvrzení.
+
+### Výsledek KIS-UX-06
+
+**PASS 22. 12. 2026 od 16:43 do 16:47 SEČ.** [Běh 51099507513](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099507513) na Ubuntu 24.04 s Playwrightem 1.56.1 otevřel živý portál kis.kovopraha.cz. Test vyžadoval vydanou revizi 06ab3a0a (#677) a dva skutečné průchody přihlašovacím formulářem v oddělených relacích Chromium. Každá role se přihlásila jednou. Před začátkem i po něm proběhlo načtení přehledu a kontrola na šířkách 390 a 1366 px. Časy jsou odchylky okamžiku dokončení kontroly od začátku tréninku A.
+
+| Role a cesta | Před začátkem A | Po novém načtení | Výsledek |
+| --- | --- | --- | --- |
+| Rodič, Sportovní přehled | −141 s, dvě účasti, odkaz A otevřel formulář pro správné dítě | +6 s, A zůstal v rodinném programu bez odkazu na účast, odkaz B otevřel formulář pro stejné dítě | PASS |
+| Závodník, Můj sport | −139 s, dva formuláře, odkaz A vedl na správný trénink | +8 s, odkaz i formulář A chyběly, odkaz B vedl na jediný dostupný formulář | PASS |
+
+Obě role mířily na tytéž dva termíny a u otevřených formulářů měly volby ano i ne. Kontrola nezachytila vodorovný přesah ani chybu JavaScriptu. Jediným odeslaným formulářem v každé relaci bylo přihlášení.
+
+**Úklid PASS v 16:47:10 SEČ.** Rozsah `ux510995075131` prošel kontrolou identity. Oba přístupy byly deaktivovány, hesla vyměněna a relace zneplatněny. Vazba byla odvolána, členství na soupisce ukončeno, samostatná soupiska uzavřena, profil archivován a oba tréninky zrušeny. Kontrola po zápisu vrátila `closed=true active=0 answers=0`. Odstranění pomocných souborů a dočasných přístupů z pracovního prostředí prošlo. Uzavřené záznamy TEST a auditní historie zůstaly v databázi. Není potřeba znovu spouštět úklid.
+
+**Rozsah výsledku.** Přihlášená automatizovaná přejímka osobní a rodinné účasti splněna. Bez změny původních uživatelů, plateb a obecného okna UAT. Závodník používal samostatný přístup sportovce a izolovanou soupisku mimo sdílený kalendář týmu. Test neověřoval zápis odpovědi, aktualizaci bez obnovení stránky, skutečný telefon ani lidské hodnocení pohodlí. Zkouška nezakládá oprávnění k dalšímu produkčnímu běhu.
+
+Po sloučení #685 PASS · [testy](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099476172), [PHP](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099476398), [dokumentace](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099476345) a [kontrola hlavní větve](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099474063). Doklad porovnán s výstupem všech dvanácti kroků běhu 51099507513 včetně čtyř měření, shody termínů a úklidu.
+
+Před předáním převzato [#684](https://github.com/KovoPraha/evidenceTreninku/pull/684) z main 57621529 včetně DOC-UX-05. Následuje samostatný dokumentační PR s výsledkem, bez dalších zásahů do provozu.
