@@ -7,6 +7,10 @@
 
 [KIS-CESTY-02](UI_UX_AUDIT_2026-12-01.md#kis-cesty-02) · [PR #667](https://github.com/KovoPraha/evidenceTreninku/pull/667) · Sloučeno do main `d2b0a44c` po 16/16 kontrolách. [Oprava #670](https://github.com/KovoPraha/evidenceTreninku/pull/670) PASS na obou MariaDB. Společný [doklad s #669](verification/ux-cesty-20261221/IMPLEMENTACE.md#vydání-pr-669). 21. 12. 2026 · Vývoj KIS pro Marka · větev codex/kis-cesty-realizace-20261221 v odděleném pracovním stromu kis-cesty-implement, základ 1f48e76e. Ověření a další krok v plánu.
 
+## DOC-UX-05
+
+[DOC-UX-05](verification/branch-documentation-audit-20261121/RESULTS.md#doc-ux-05) · Marek a vývoj KIS, `codex/kis-archiv-674-676-20261222`, `ep-pr-674-676-1222`. HOTOVO · Po ověřené obnově odstraněny tři místní i vzdálené větve po #674 až #676.
+
 ## DOC-REMOTE-04
 
 [DOC-REMOTE-04](verification/branch-documentation-audit-20261121/RESULTS.md#doc-remote-04) · Marek a vývoj KIS, `codex/kis-archiv-github-20261221`, `ep-remote-1221`. Ověřeno 581 odstraněných větví. U čtyř dalších nejprve předat náhradu odkazů do main.
