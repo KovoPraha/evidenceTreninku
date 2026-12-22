@@ -351,3 +351,11 @@ V čerstvém kontextu Chromium a pak v nové kartě téhož kontextu nechat dek�
 | 1 366 × 900 | 607 126 B | 0 B | 24/24 |
 
 Zpětný návrat k výběru i po resetu filtrů na obou šířkách PASS. Veřejný průchod 41 načtení bez chyby, 12/12 scénářů (úvod, kroužky, e-shop, posilovna, velodrom a jízdy ve dvou šířkách), 19/19 chráněných stránek vyžádalo přihlášení včetně rodiny a sportovce. Bez objednávek, plateb a odesílání produkčních formulářů.
+
+#### Kontrola shody nasazené aplikace a testu
+
+[Kontroly #679](https://github.com/KovoPraha/evidenceTreninku/pull/679/checks) PASS 12/12. Main 16bb8ce2 má shodný strom s 80383a39, žádné další vydání. [První zkouška](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51063630349) FAIL ještě před SSH. Nasazená revize byla správná. Původní porovnání uznávalo mezi verzemi pouze dokumentaci a jeden soubor workflow. Samotné doplnění testu ve skriptu a PHPUnit proto zkoušku zastavilo.
+
+Oprava spouštění schváleného testu ve větvi dokladu zachovává stejnou kontrolu pro zápisový režim. U režimu probe vyžaduje přesné SHA dvou schválených předků. Samostatně porovná rozdíl #677 → #679 (jen dokumentace, diagnostický skript a jeho test) a rozdíl od #679 (jen dokumentace a tento workflow). SSH je až za oběma kroky. Test na oddělené lokální kopii spustil přímo příkazy z YAML, 11/11 očekávaných výsledků včetně reprodukce původního odmítnutí. Povolena totožná revize, běžný předek pro oba režimy a přesná čtecí kombinace. Odmítnut zápis přes dvě revize, jiná verze, změněné UI, dodatečná změna diagnostiky, jiný workflow i neplatné SHA.
+
+Po vydání prošla také místní přihlášená regrese nad aplikačním stromem shodným s 06ab3a0a. Při prvním startu nebyla soukromá MariaDB ještě připravena. Po ověření datového adresáře a zopakování otevřeli rodič a závodník formuláře 69 a 65 sekund před začátkem. Obě opožděná odeslání zamítnuta, bez změny odpovědi a historie, bez neplatných odkazů. Prošly nákupní, sportovní a administrativní scénáře včetně přechodu od sourozence. Obnoven původní termín, služby ukončeny.

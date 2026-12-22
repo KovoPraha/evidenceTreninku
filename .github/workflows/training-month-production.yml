@@ -51,15 +51,25 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
 
       - name: Ověřit shodu aplikace s nasazeným commitem
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
           [[ "$DEPLOYED_SHA" =~ ^[0-9a-f]{40}$ ]]
           if [ "$DEPLOYED_SHA" != "$GITHUB_SHA" ]; then
-            test "$(git rev-parse HEAD^)" = "$DEPLOYED_SHA"
-            git diff --exit-code "$DEPLOYED_SHA" "$GITHUB_SHA" -- . ':(exclude)docs/' ':(exclude).github/workflows/training-month-production.yml'
+            parent=$(git rev-parse HEAD^)
+            # Only the reviewed probe #679 may sit between release #677 and this workflow.
+            if [ "$MODE" = probe ] && [ "$parent" = 16bb8ce223c54c568c7dcd5d1e44e6b2586c8f0f ] && [ "$DEPLOYED_SHA" = 06ab3a0a9e1a312aa68955e8e58ad42b284f7a77 ]; then
+              test "$(git rev-parse HEAD^^)" = "$DEPLOYED_SHA"
+              git diff --exit-code "$DEPLOYED_SHA" "$parent" -- . ':(exclude)docs/' \
+                ':(exclude).github/scripts/training-month-release.php' ':(exclude)tests/Integration/TrainingRsvpTest.php'
+            else
+              test "$parent" = "$DEPLOYED_SHA"
+            fi
+            git diff --exit-code "$parent" "$GITHUB_SHA" -- . ':(exclude)docs/' ':(exclude).github/workflows/training-month-production.yml'
           fi
 
       - name: Připravit ověřené SSH spojení
