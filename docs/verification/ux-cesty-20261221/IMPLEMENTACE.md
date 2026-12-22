@@ -369,3 +369,23 @@ Po vydání prošla také místní přihlášená regrese nad aplikačním strom
 V původní explicitní transakci vyžádalo čtení potomků soupisky zámek FOR UPDATE. Účast proto používá druhé spojení s režimem pouze pro čtení nastaveným na celou relaci. Měsíčnímu plánu zůstává původní samostatná transakce READ ONLY. Nasazený kód soupisek, jeho zámky ani oprávnění se nemění. Test porovnává přesnou posloupnost revizí #677, #679 a #680 a odděleně poslední změnu spouštění testu. Pravidla pro režim zápisu zůstávají původní.
 
 Lokální MariaDB 10.4.32 se stejnou ukázkovou rodinou a budoucím termínem, stejné místo chyby jako na serveru. Po opravě při otevřené původní transakci dva úspěšné průchody druhým připojením, pokaždé tři hraniční případy, jeden odkaz rodiny a jeden formulář sportovce. Neúčinný UPDATE s WHERE 1=0 pouze v místní ukázce byl databází odmítnut s 25006. Původní termín obnoven. PHPUnit 42 testů a 334 kontrol, PHPStan i styl PASS. Příkazy z YAML na izolované kopii prošly 13/13 pozitivních i negativních případů včetně odmítnutí jiného workflow, změny aplikace a pokusu o zápisový režim přes starší verzi. Další krok je zopakovat čtecí test po CI, bez vydání aplikace.
+
+### Výsledek produkční kontroly
+
+KIS-UX-05 · 22. 12. 2026 · Technické ověření dokončeno. Vlastník Marek, vývoj KIS. Samostatný závěrečný doklad `codex/kis-ux-677-doklad-20261222` v témže worktree. Stav k předání návrhu, jeho přijetí do main se sleduje odděleně. Předchozí neúspěšné pokusy jsou výše včetně příčin. Produkční okno uvolněno a předáno souběžnému vláknu.
+
+- [Vydání #677](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51062009015) je jediným nasazením aplikace. Ověřená revize `06ab3a0a9e1a312aa68955e8e58ad42b284f7a77`. Dvě kontroly se shodly na aktivní verzi, před doplněním diagnostiky i po něm.
+- [#679](https://github.com/KovoPraha/evidenceTreninku/pull/679), [#680](https://github.com/KovoPraha/evidenceTreninku/pull/680) a [#681](https://github.com/KovoPraha/evidenceTreninku/pull/681) prošly každá 12/12 kontrolami. Závěrečný test sloučený jako 6d0b440d má shodný strom s be1afc4d. Oproti #677 jsou odlišné jen testovací soubory, workflow a dokumentace. [Testy sloučeného #680](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51066468481) prošly.
+- [Kontrola měsíčního plánu a účasti](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51070322800) PASS v režimu probe. Potvrzena shoda aplikace, úklid dočasné diagnostiky i `changed=0`. SHA-256 souborů `booking/sportovni_prehled.php`, `booking/muj_sport.php` a `includes/training_rsvp.php` přímo z webu shodné s bajty z `git show 06ab3a0a:<cesta>`.
+- Schválený rozsah výjimky pro ověření přes více revizí je omezený na toto pořadí commitů. Pro další vydání je rozhodující shoda revizí podle workflow. Žádné trvalé právo spouštět diagnostiku z vývojové větve nevzniklo.
+
+| Kontrola | Výsledek |
+| --- | --- |
+| Náhledy na živém webu | PASS 24/24 GET i HEAD, jediná hodina, obsah nezměněn, druhé načtení všech náhledů 0 B na obou šířkách |
+| Rodinný odkaz na serveru, umělé položky pouze v paměti | PASS 3/3. V 15:59:59 SEČ jediný odkaz pro oprávněné dítě, v 16:00:00 a 16:00:01 již žádný |
+| Produkční data, autorizovaný vzorek na 30 dní | Rodina 0 odkazů, sportovec 3 dostupné položky pro odpověď. Kontrola cílů prošla. Kladné prokliknutí skutečného rodinného odkazu tento vzorek nedokládá |
+| Měsíční plán | PASS. Kontrola nad 10 závodními soupiskami a 34 kroužky, v kalendáři 43 navázaných plánů za prosinec a 32 za leden. Přístup k cizím rozsahům zamítnut ve čtyřech zkouškách |
+| Přihlášená místní ukázka | PASS pro rodiče, přechod od sourozence, závodníka i opožděné odeslání obou rolí bez změny uložené účasti |
+| Přihlášená přejímka v prohlížeči na produkci a fyzické telefony | NOT RUN. Nebyla dostupná přihlášená relace, zkouška neobnovovala účty a nezapisovala odpovědi. Produkční příznak UAT zůstává vypnutý |
+
+Otevřená stránka se sama při startu nepřekreslí. Při dalším načtení se odkaz skryje. Při pozdním odeslání platí kontrola na serveru. Pro případnou lidskou přejímku ověřit na přihlášeném profilu s budoucím termínem cíl odkazu a po začátku stránku znovu načíst.
