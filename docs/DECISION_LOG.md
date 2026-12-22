@@ -48,6 +48,10 @@
 
 [DOC-BRANCH-CLOSE-02](verification/branch-documentation-audit-20261121/RESULTS.md#doc-branch-close-02) · Staré přehledy by obnovily již překonané stavy. Zachovat tematické doklady a revize, odložit P15 do S0 a měření #384 do nového požadavku. #581 a #640 nahradily novější změny. Archivace bez mazání větví až po ověření nástupce.
 
+## 21. 12. 2026 · KIS-KNIHOVNA-09
+
+[KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · Po každé změně nástrojů v Sites ověřit konkrétní názvy a vstupy i v připojeném klientovi. Při neshodě použít Znovu načíst nástroje ve správě aplikace a ověřit výsledek. Samotný úspěch vydání a funkční staré příkazy neprokazují aktualizaci katalogu.
+
 ## 20. 12. 2026 · KIS-KNIHOVNA-09
 
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · 21. 12. schváleno. Oddělit uložení s obrázky od čistě textového. Přenášet jen vybrané soubory přes privátní doplněk a omezit cíle stažení. Uložit výhradně při shodě všech značek a obrázků. Žádné automatické vydání, veřejné odkazy ani přístup k celému vláknu.
