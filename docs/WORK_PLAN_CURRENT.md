@@ -1,7 +1,7 @@
 # Průběžný plán, registr rozpracované a plánované práce
 ## KIS-UX-02
 
-[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · Vydání s #667 a #670 · [stav a důkazy](CURRENT_STATE.md). [KIS-UX-03](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-03) · [#672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · Návrat k vybraným kroužkům · [stav a důkazy](CURRENT_STATE.md) · codex/kis-ux-672-vydani-20261221. Lidská přejímka otevřena. [KIS-UX-04](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-04) · Obrázky kroužků · měření a testy PASS na codex/kis-ux-obrazky-20261221. Čeká na revizi a rozhodnutí o vydání.
+[KIS-UX-02](verification/ux-cesty-20261221/IMPLEMENTACE.md) · [#669](https://github.com/KovoPraha/evidenceTreninku/pull/669) · Vydání s #667 a #670 · [stav a důkazy](CURRENT_STATE.md). [KIS-UX-03](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-03) · [#672](https://github.com/KovoPraha/evidenceTreninku/pull/672) · Návrat k vybraným kroužkům · [stav a důkazy](CURRENT_STATE.md) · codex/kis-ux-672-vydani-20261221. Lidská přejímka otevřena. [KIS-UX-04](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-04) · [#675](https://github.com/KovoPraha/evidenceTreninku/pull/675) · Obrázky kroužků · [stav a důkazy](CURRENT_STATE.md) · codex/kis-ux-675-vydani-20261221.
 
 ## KIS-CESTY-02
 
