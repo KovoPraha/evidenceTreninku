@@ -33,6 +33,24 @@ final class LibraryPilotTest extends TestCase
         libraryPilotConfig($off . "define('KIS_LIBRARY', true);\n", true);
     }
 
+    public function testSeriesStagesPreservePilotAndAllowRollback(): void
+    {
+        $base = libraryPilotConfig("<?php\ndeclare(strict_types=1);\n", true);
+        $base = libraryPasteConfig($base, 7);
+        $source = $base;
+        foreach (['off','web','read','write','read','web','off'] as $stage) {
+            $flags = librarySeriesFlags('series-'.$stage);
+            $source = libraryPilotFlags($source, $flags);
+            self::assertSame($source, libraryPilotFlags($source, $flags));
+            self::assertStringEndsWith(substr($base, strpos($base, "define('KIS_LIBRARY_IMPORT_OWNER'")), $source);
+            self::assertSame($stage !== 'off', $flags['KIS_LIBRARY_SERIES']);
+            self::assertSame(in_array($stage, ['read','write'], true), $flags['KIS_SERIES_READ']);
+            self::assertSame($stage === 'write', $flags['KIS_SERIES_WRITE']);
+        }
+        $this->expectException(RuntimeException::class);
+        libraryPilotFlags($source."define('KIS_SERIES_WRITE', true);\n", $flags);
+    }
+
     private function fixture(): PDO
     {
         $db = new PDO('sqlite::memory:');

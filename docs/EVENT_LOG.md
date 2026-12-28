@@ -1,4 +1,5 @@
 # Deník událostí projektu
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Po souhlasu s vydáním sloučen #688 na 32c4301b. Zahájena příprava chráněné aktivace.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Kontroly #688](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52290489791) · Zkouška obnovy PASS MariaDB 10.3 i 11.4. Profily čtení FAIL na dřívějším rozdílu schémat. Před opakováním aktualizovat počty o tři tabulky a jeden záznam migrace.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) odeslána jako draft včetně obou commitů #687. Test přerušení migrace a obnovy lokálně PASS. CI běží, bez merge a nasazení.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Etapy 1–3 připraveny. Web, soukromý doplněk f32dfe8 a syntetický přenos pěti diagramů lokálně PASS. Bez provozních změn.

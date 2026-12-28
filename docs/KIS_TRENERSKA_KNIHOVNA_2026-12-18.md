@@ -435,6 +435,12 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ## KIS-KNIHOVNA-10
 
+### Vydání etap 1–3 dne 28. 12. 2026
+
+V PŘÍPRAVĚ · Marek a vývoj KIS · `codex/kis-knihovna-serie-aktivace-10` v `ep-knihovna-release`, výchozí main 32c4301b. Vlastník po implementaci schválil produkční dokončení této fáze. [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) zahrnuje i plán #687. [CI PR](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52291603743) 13/13 PASS. Níže uvedené starší stavy před vydáním jsou historické.
+
+Doplnit do chráněné konfigurace stupně web → čtení → zápis, s ověřením přesného vydání, migrace, jediného stávajícího vlastníka a vypnutých statistik. Nasadit na KIS bez importu a bez schválení UAT. Ověřit soukromý doplněk ve stejném projektu, čtení přes MCP a dostupnost změn bez vytváření obsahu. Při chybě omezit režim na poslední ověřený stupeň, případně vypnout série na obou stranách. Žádné zveřejnění, změny rolí, běžných článků ani etap 4–9. Fyzický mobil zvlášť.
+
 **Soukromá příprava metodických sérií** · 28. 12. 2026 · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-10) · Marek a vývoj KIS.
 Větev `codex/kis-knihovna-serie-plan-10`, pracovní kopie `ep-knihovna-plan-1228`, základ `348d12e7` po [#666](https://github.com/KovoPraha/evidenceTreninku/pull/666).
 **[Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · K OVĚŘENÍ. Etapy 4–9 KONCEPT.**

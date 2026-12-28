@@ -10,7 +10,23 @@ require_once __DIR__ . '/board-flag.php';
 
 function libraryPilotConfig(string $source, bool $enabled): string
 {
-    foreach (['KIS_LIBRARY_STATS' => false, 'KIS_LIBRARY_TIME' => false, 'KIS_LIBRARY' => $enabled] as $flag => $value) {
+    return libraryPilotFlags($source, ['KIS_LIBRARY_STATS' => false, 'KIS_LIBRARY_TIME' => false, 'KIS_LIBRARY' => $enabled]);
+}
+
+function librarySeriesFlags(string $action): array
+{
+    $stage = match ($action) {
+        'series-off' => 0,
+        'series-web' => 1,
+        'series-read' => 2,
+        'series-write' => 3,
+    };
+    return ['KIS_LIBRARY_SERIES' => $stage >= 1, 'KIS_SERIES_READ' => $stage >= 2, 'KIS_SERIES_WRITE' => $stage === 3];
+}
+
+function libraryPilotFlags(string $source, array $flags): string
+{
+    foreach ($flags as $flag => $value) {
         $line = "define('$flag', " . ($value ? 'true' : 'false') . ');';
         $pattern = "~^([ \t]*)(?:defined\\('$flag'\\)\\s*\\|\\|\\s*)?define\\('$flag',\\s*(?:true|false|getenv\\('$flag'\\) === '1')\\);[ \t]*\\r?$~m";
         $next = preg_replace_callback($pattern, static fn (array $m): string => $m[1] . $line, $source, -1, $count);
@@ -128,7 +144,9 @@ try {
     $app = realpath($target);
     $private = realpath('data/.kis-backups/config');
     if (!$app || !$private || str_starts_with($private.'/', $app.'/')
-        || !in_array($action, ['enable', 'disable', 'paste-on', 'paste-off', 'draft-on', 'draft-off', 'edit-on', 'edit-off'], true) || !in_array($mode, ['apply', 'verify'], true)
+        || !in_array($action, ['enable', 'disable', 'paste-on', 'paste-off', 'draft-on', 'draft-off', 'edit-on', 'edit-off',
+            'series-off', 'series-web', 'series-read', 'series-write'], true)
+        || !in_array($mode, ['apply', 'verify'], true)
         || !preg_match('/^[a-f0-9]{40}$/D', $release) || !is_file($app . '/coach_library.php')) {
         throw new RuntimeException();
     }
@@ -150,6 +168,60 @@ try {
         throw new RuntimeException();
     }
     require_once $app . '/includes/library/media.php';
+    if (str_starts_with($action, 'series-')) {
+        $step = 'series_config';
+        $flags = librarySeriesFlags($action);
+        $new = libraryPilotFlags($old, $flags);
+        $enabled = $flags['KIS_LIBRARY_SERIES'];
+        if ($enabled) {
+            require_once $app.'/includes/library/intake_bridge.php';
+            kbCheck(kbEnabled() && !kbFlag('KIS_LIBRARY_STATS') && !kbFlag('KIS_LIBRARY_TIME'));
+            $step = 'series_schema';
+            $db = new PDO(
+                'mysql:host='.constant('DB_HOST').';dbname='.constant('DB_NAME').';charset=utf8mb4',
+                (string)constant('DB_USER'),
+                (string)constant('DB_PASS'),
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
+            );
+            $file = $app.'/migrations/20261228123000_coach_library_series.php';
+            $migration = require $file;
+            $checksum = kbQuery($db, 'SELECT checksum FROM evidence_schema_migrations WHERE id=?', [$migration['id']])->fetchColumn();
+            kbCheck($checksum === hash_file('sha256', $file) && $migration['verify']($db));
+            $step = 'series_owner';
+            [$login, $digest] = explode("\n", (string)stream_get_contents(STDIN), 2);
+            $id = libraryPasteOwner($db, $login);
+            $actors = kbCoaches($db);
+            kbCheck(array_keys(array_filter($actors, 'kbIntakeOwner')) === [$id]);
+            if ($flags['KIS_SERIES_READ']) {
+                kbCheck(preg_match('/^[a-f0-9]{64}$/D', $digest) === 1);
+                foreach (['KIS_LIBRARY_DRAFT_AUTH', 'KIS_LIBRARY_EDIT_AUTH'] as $name) {
+                    kbCheck(hash_equals(kbIntakeSetting($name), $id.':'.$digest));
+                }
+            }
+            $step = 'series_read';
+            $page = ksRead($db, $id, ['op' => 'read','series' => 0,'chapter' => '','offset' => 0], kbCatalog($db, $actors[$id]));
+            kbCheck(is_array($page['items']));
+        }
+        $step = 'series_switch';
+        $changed = $mode === 'apply' && $old !== $new;
+        if ($changed) {
+            boardFlagPersist($path, $old, $new, $private);
+        }
+        if ($mode === 'verify') {
+            kbCheck($old === $new);
+            foreach ($flags as $name => $value) {
+                kbCheck(kbFlag($name) === $value);
+            }
+            if ($enabled) {
+                kbCheck(array_keys(array_filter($actors, 'ksAllowed')) === [$id]);
+            }
+        }
+        ob_end_clean();
+        echo json_encode(['ok' => true,'mode' => $mode,'release' => $release,'backup_and_change' => $changed,
+            'eligible_count' => $mode === 'verify' ? (int)$enabled : null,'enabled_at_read' => kbEnabled(),'stats' => kbFlag('KIS_LIBRARY_STATS'),
+            'time' => kbFlag('KIS_LIBRARY_TIME'),'grant_created' => false,'series' => $action], JSON_THROW_ON_ERROR).PHP_EOL;
+        exit(0);
+    }
     $editor = in_array($action, ['edit-on','edit-off'], true);
     if ($editor || $action === 'draft-on' || $action === 'draft-off') {
         $step = 'draft';
