@@ -437,7 +437,7 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 28. 12. 2026 · Marek a vývoj KIS · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-11) · `codex/kis-knihovna-pokyn-11`, worktree `ep-knihovna-pokyn-11` z 067f7d3e s převzetím dokladu #690.
 
-K OVĚŘENÍ · Vlastník výslovně schválil implementaci a produkční vydání. V detailu soukromé série nabídnout stejný postup kopírování jako u importu. Z názvu a ID uložené série sestavit pokyn pro mobilní chat, bez pevného počtu dílů. Zachovat rozbor v pěti bodech, čtení všech stran, kontrolu úplnosti a zápis až po výslovném schválení. Bez přenosu při kliknutí a bez změny oprávnění, dat nebo doplňku.
+IMPLEMENTOVÁNO · Vlastník výslovně schválil implementaci a produkční vydání. V detailu soukromé série nabídnout stejný postup kopírování jako u importu. Z názvu a ID uložené série sestavit pokyn pro mobilní chat, bez pevného počtu dílů. Zachovat rozbor v pěti bodech, čtení všech stran, kontrolu úplnosti a zápis až po výslovném schválení. Bez přenosu při kliknutí a bez změny oprávnění, dat nebo doplňku.
 
 Akceptace zahrnuje dvě různé série, zvláštní znaky, rozcestník i redakční plán, nedostupnou schránku, mobilní šířku, původní import a nepřístupnost ostatním. Po CI chráněné vydání bez importu a schválení UAT. Ověřit živý detail bez zápisu.
 
@@ -446,6 +446,14 @@ Lokálně 24 testů knihovny / 464 ověření PASS po opravě vymezení proměnn
 ### Podmínka vydání 28. 12. 2026
 
 [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) sloučeno po 12/12 kontrolách. Mezitím vyšel [bezpečnostní bulletin](https://github.com/Masterminds/html5-php/security/advisories/GHSA-qx53-78cf-2vg2) a [audit main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52326300796) na 9d845a8f selhal před nasazením. Pro schválené vydání je nutné v composer.lock změnit jen nepřímou závislost dompdf, masterminds/html5 2.13.0 → 2.13.1. Bez výjimek z auditu. Větev codex/kis-knihovna-11-html5 ve worktree ep-knihovna-11-html5. Lokální composer audit --locked a validate --strict PASS. Před nasazením znovu ověřit CI a výslednou verzi main.
+
+### Ověření pokynu 28. 12. 2026
+
+- [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) · 12/12 kontrol PASS, sloučeno do main 9d845a8f. Včetně celého dokladu [#690](https://github.com/KovoPraha/evidenceTreninku/pull/690), duplicitní PR uzavřen. Po opravě závislosti [#692](https://github.com/KovoPraha/evidenceTreninku/pull/692) 12/12 kontrol PASS. Na 20b1eb5f [testy main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52330139292) a další tři kontroly main PASS.
+- Chromium lokálně na testovacích datech PASS při šířkách 390 a 1280 px. Přesná shoda zkopírovaného textu se zobrazeným pokynem, při odmítnutí schránky rozbalení a výběr celého textu. Kliknutí bez síťového požadavku. Původní import zachován. Seznam bez tlačítka. Cizí trenér i jiný šéfredaktor HTTP 403.
+- Po aktualizaci balíčku na 2.13.1 místní testy PDF a knihovny 37/37, 590 ověření PASS se zdrojovým intake_text.php v LF podle Gitu. Převod na CRLF při Windows checkoutu mění text šablony. Celá místní sada před opravou závislosti na Windows FAIL ve 2 z 2 729 testů, 8 přeskočeno. Stejné dvě chyby potvrzeny na původním 067f7d3e. GlobalFunctionAvailabilityTest vyžaduje opcache_invalidate, TrainingBotProductionConfigTest ověřuje unixový režim 0600. Bez úprav těchto testů.
+- Produkční postup a odkazy viz [CURRENT](CURRENT_STATE.md#knihovna-a-pracovní-pozice). Kontroly po vydání PASS včetně 16 databázových invariantů. V přihlášeném produkčním detailu ověřeno tlačítko a náhled se správným názvem, ID, pěti body a závěrem bez ukládání. Soukromý doplněk přečetl osnovu s pěti vydanými zdroji. Žádné úpravy série ani přístupů.
+- Fyzický telefon a předání do mobilního vlákna NOT RUN. V rámci S11 otevřít detail, zkopírovat pokyn a vložit s vybranou Trenérskou knihovnou. Porovnat název, ID a pořadí s detailem, bez ukládání.
 
 ## KIS-KNIHOVNA-10
 

@@ -62,7 +62,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-KNIHOVNA-11
 
-[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) · Marek a vývoj KIS. Nutná aktualizace masterminds/html5 v codex/kis-knihovna-11-html5, worktree ep-knihovna-11-html5. Dále CI, vydání a kontrola detailu.
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) · Marek a vývoj KIS. Implementace sloučena. Doklad v codex/kis-knihovna-pokyn-doklad-11, worktree ep-knihovna-11-doklad. Další krok je přejímka na telefonu se soukromým doplňkem v rámci S11.
 
 ## KIS-KNIHOVNA-10
 
