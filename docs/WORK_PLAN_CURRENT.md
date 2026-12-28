@@ -62,7 +62,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-KNIHOVNA-11
 
-[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · K OVĚŘENÍ · Pokyn pro detail série, lokální testy knihovny PASS. Dále prohlížeč, CI a vydání.
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) · Marek a vývoj KIS. Nutná aktualizace masterminds/html5 v codex/kis-knihovna-11-html5, worktree ep-knihovna-11-html5. Dále CI, vydání a kontrola detailu.
 
 ## KIS-KNIHOVNA-10
 
