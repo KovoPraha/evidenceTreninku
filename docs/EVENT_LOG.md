@@ -1,4 +1,9 @@
 # Deník událostí projektu
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Pokyn načítá název a ID uložené série. Lokální testy knihovny PASS. Navazuje ověření v prohlížeči a CI.
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Zahájen schválený pokyn pro soukromé série.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Přejímka přes web](verification/knihovna-serie-10/RESULTS.md) · První soukromá série potvrzena po opětovném načtení. Pořadí 5/5, vydané verze beze změny. Bez nového nasazení.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Doklad etap 1–3](verification/knihovna-serie-10/RESULTS.md) · Nasazení po opravě a postupná aktivace PASS, přehled přes soukromý doplněk ověřen. Bez publikace článků, mobil otevřený.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · #689 sloučen jako 067f7d3e. Kontrola přesunu beze změny verze a instalace bez vývojových závislostí PASS.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [První vydání 32c4301b](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52300878657) FAIL při instalaci bez vývojových balíčků. SSH, záloha a migrace vynechány. Oprava v #689.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Po souhlasu s vydáním sloučen #688 na 32c4301b. Zahájena příprava chráněné aktivace.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Kontroly #688](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52290489791) · Zkouška obnovy PASS MariaDB 10.3 i 11.4. Profily čtení FAIL na dřívějším rozdílu schémat. Před opakováním aktualizovat počty o tři tabulky a jeden záznam migrace.

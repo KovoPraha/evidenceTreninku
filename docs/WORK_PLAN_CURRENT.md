@@ -60,9 +60,13 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 ## KIS-ASSISTANT-01
 [Zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) · KONCEPT #624. Vlastník posoudí pilot pro své svěřence. Plány v TrainingPeaks, bez synchronizace.
 
+## KIS-KNIHOVNA-11
+
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · K OVĚŘENÍ · Pokyn pro detail série, lokální testy knihovny PASS. Dále prohlížeč, CI a vydání.
+
 ## KIS-KNIHOVNA-10
 
-[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52300878657) FAIL před SSH. Beze změny produkce. Oprava instalace bez vývojových balíčků a chráněná aktivace [#689](https://github.com/KovoPraha/evidenceTreninku/pull/689), poté CI a nové vydání.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · [#689](https://github.com/KovoPraha/evidenceTreninku/pull/689) · [Doklad](verification/knihovna-serie-10/RESULTS.md) · Etapy 1–3 technicky dokončeny. Marek a vývoj KIS, codex/kis-knihovna-serie-doklad-10 v ep-knihovna-10-doklad. První práce přes web PASS. Dále mobilní přejímka S11 a zápis přes MCP. Etapy 4–9 KONCEPT.
 
 ## KIS-KNIHOVNA-09
 
