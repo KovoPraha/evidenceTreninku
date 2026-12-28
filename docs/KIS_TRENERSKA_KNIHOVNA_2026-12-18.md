@@ -437,6 +437,8 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ### Vydání etap 1–3 dne 28. 12. 2026
 
+[Aktivace #689](https://github.com/KovoPraha/evidenceTreninku/pull/689) · lokálně 28 testů / 500 ověření PASS, styl a odkazy PASS. Jednorázové vstupy původního jmenování již nejsou dostupné. Žádné nové přihlašovací údaje. Vyžadovat shodu vlastníka importu s jediným oprávněným aktivním trenérem a pro MCP i se stávajícím oprávněním konceptů a editace. Ověřená výchozí verze doplňku 7, soukromá jen pro vlastníka, zdroj 83bbc381. Aplikovaná změna odpovídá bajtově testované verzi, místní testy doplňku PASS.
+
 V PŘÍPRAVĚ · Marek a vývoj KIS · `codex/kis-knihovna-serie-aktivace-10` v `ep-knihovna-release`, výchozí main 32c4301b. Vlastník po implementaci schválil produkční dokončení této fáze. [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) zahrnuje i plán #687. [CI PR](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52291603743) 13/13 PASS. Níže uvedené starší stavy před vydáním jsou historické.
 
 Doplnit do chráněné konfigurace stupně web → čtení → zápis, s ověřením přesného vydání, migrace, jediného stávajícího vlastníka a vypnutých statistik. Nasadit na KIS bez importu a bez schválení UAT. Ověřit soukromý doplněk ve stejném projektu, čtení přes MCP a dostupnost změn bez vytváření obsahu. Při chybě omezit režim na poslední ověřený stupeň, případně vypnout série na obou stranách. Žádné zveřejnění, změny rolí, běžných článků ani etap 4–9. Fyzický mobil zvlášť.

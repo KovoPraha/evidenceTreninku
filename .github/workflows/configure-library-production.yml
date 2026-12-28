@@ -101,8 +101,8 @@ jobs:
           source .github/scripts/production-ssh-retry.sh
           production_ssh_init
           helper="$DEPLOY_BASE/library-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/library-pilot.php"
-          if [[ "$ACTION" == disable || "$ACTION" == paste-off || "$ACTION" == draft-off || "$ACTION" == edit-off || "$ACTION" == series-off ]]; then LOGIN=''; else test -n "$LOGIN"; fi
-          if [[ "$ACTION" == draft-on || "$ACTION" == edit-on || ( "$ACTION" == series-* && "$ACTION" != series-off ) ]]; then
+          if [[ "$ACTION" == disable || "$ACTION" == paste-off || "$ACTION" == draft-off || "$ACTION" == edit-off || "$ACTION" == series-* ]]; then LOGIN=''; else test -n "$LOGIN"; fi
+          if [[ "$ACTION" == draft-on || "$ACTION" == edit-on ]]; then
             [[ "$DRAFT_HASH" =~ ^[a-f0-9]{64}$ ]]
             LOGIN+=$'\n'"$DRAFT_HASH"
           fi

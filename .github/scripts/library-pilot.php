@@ -188,15 +188,12 @@ try {
             $checksum = kbQuery($db, 'SELECT checksum FROM evidence_schema_migrations WHERE id=?', [$migration['id']])->fetchColumn();
             kbCheck($checksum === hash_file('sha256', $file) && $migration['verify']($db));
             $step = 'series_owner';
-            [$login, $digest] = explode("\n", (string)stream_get_contents(STDIN), 2);
-            $id = libraryPasteOwner($db, $login);
             $actors = kbCoaches($db);
-            kbCheck(array_keys(array_filter($actors, 'kbIntakeOwner')) === [$id]);
+            $id = (int)kbIntakeSetting('KIS_LIBRARY_IMPORT_OWNER');
+            kbCheck($id > 0 && array_keys(array_filter($actors, 'kbIntakeOwner')) === [$id]);
             if ($flags['KIS_SERIES_READ']) {
-                kbCheck(preg_match('/^[a-f0-9]{64}$/D', $digest) === 1);
-                foreach (['KIS_LIBRARY_DRAFT_AUTH', 'KIS_LIBRARY_EDIT_AUTH'] as $name) {
-                    kbCheck(hash_equals(kbIntakeSetting($name), $id.':'.$digest));
-                }
+                $auth = kbIntakeSetting('KIS_LIBRARY_DRAFT_AUTH');
+                kbCheck(preg_match('/^'.$id.':[a-f0-9]{64}$/D', $auth) === 1 && hash_equals(kbIntakeSetting('KIS_LIBRARY_EDIT_AUTH'), $auth));
             }
             $step = 'series_read';
             $page = ksRead($db, $id, ['op' => 'read','series' => 0,'chapter' => '','offset' => 0], kbCatalog($db, $actors[$id]));
