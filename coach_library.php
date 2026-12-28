@@ -15,6 +15,7 @@ require_once __DIR__.'/csrf_helper.php';
 require_once __DIR__.'/includes/library/editor.php';
 require_once __DIR__.'/includes/library/admin.php';
 require_once __DIR__.'/includes/library/intake_view.php';
+require_once __DIR__.'/includes/library/series_view.php';
 
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
@@ -38,7 +39,17 @@ try {
     $importPage = ($_GET['tab'] ?? '') === 'import';
     $source = $importError = '';
     $preview = null;
-    if ($importPage) {
+    $studio = ($_GET['tab'] ?? '') === 'series';
+    if ($studio) {
+        kbCheck(ksAllowed($kbUser));
+        if ($libraryPost) {
+            kbCheck(csrf_verify((string)($_POST['csrf_token'] ?? '')), 'Formulář vypršel. Obnovte stránku.');
+            ksSubmit($pdo, $_POST, $_FILES, $libraryJson);
+        }
+        if (isset($_GET['file'])) {
+            kbSendFile(ksVersion($pdo, (int)$kbUser['id'], (int)($_GET['asset'] ?? 0)), (string)$_GET['file']);
+        }
+    } elseif ($importPage) {
         kbCheck(kbIntakeOwner($kbUser));
         if ($libraryPost) {
             kbCheck(csrf_verify((string)($_POST['csrf_token'] ?? '')), 'Formulář vypršel. Obnovte stránku.');
@@ -109,10 +120,15 @@ try {
     if (kbIntakeOwner($kbUser)) {
         $kbTabs['import'] = 'Vložit text';
     }
+    if (ksAllowed($kbUser)) {
+        $kbTabs['series'] = 'Soukromá příprava';
+    }
     kbCheck(isset($kbTabs[$kbTab]));
     $kbCatalog = $importPage ? [] : kbCatalog($pdo, $kbUser);
     ob_start();
-    if ($importPage) {
+    if ($studio) {
+        ksPage($pdo, $kbUser, $kbCatalog, $_GET);
+    } elseif ($importPage) {
         kbPasteForm($source, $preview, $importError);
     } elseif (isset($_GET['edit'])) {
         $kbDraft = $_GET['edit'] === 'new' ? null : kbAccessibleVersion($pdo, $kbUser, (int)$_GET['edit']);
@@ -176,14 +192,18 @@ try {
 <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
 <link rel="stylesheet" href="assets/coach-library.css?v=20261220-3">
-<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js?v=20261220-3"></script>
+<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-library.js?v=20261228-1"></script>
+<?php if ($studio): ?>
+<link rel="stylesheet" href="assets/coach-series.css?v=1">
+<script defer nonce="<?= kbH(app_csp_nonce()) ?>" src="assets/coach-series.js?v=1"></script>
+<?php endif; ?>
 </head>
 <body class="bg-light">
 <?php require __DIR__.'/hlavicka.php'; ?>
 <main id="kb">
 <header class="kb-row kb-between"><div><div class="kb-eyebrow">KIS · <?= $kbUser['chief'] ? 'Šéfredaktor' : 'Trenér' ?></div>
 <h1><a href="coach_library.php">Trenérská knihovna</a></h1></div>
-<a class="btn btn-primary" href="?edit=new">+ Napsat článek</a></header>
+<?php if (!$studio): ?><a class="btn btn-primary" href="?edit=new">+ Napsat článek</a><?php endif; ?></header>
 <nav class="kb-row kb-tabs"><?php foreach ($kbTabs as $key => $label): ?>
 <a href="?tab=<?= $key ?>" <?= $key === $kbTab ? 'aria-current="page"' : '' ?>><?= $label ?></a>
 <?php endforeach; ?></nav>

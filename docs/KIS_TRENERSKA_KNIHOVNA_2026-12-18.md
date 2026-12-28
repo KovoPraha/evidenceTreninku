@@ -1,5 +1,7 @@
 # KIS-KNIHOVNA-01 · Trenérská knihovna
 
+**[Rozvoj knihovny a soukromé série · 28. 12. 2026](#kis-knihovna-10)** · [Přehled 13 návrhů](#přehled-všech-13-návrhů)
+
 **V1 · [produkční pilot](#produkční-pilot-18-12-2026) · 18. 12. 2026** · Vlastník produktu Marek, návrh a případná realizace vývoj KIS. [Registr](WORK_PLAN_CURRENT.md) · [Rozhodnutí](DECISION_LOG.md#d2026-12-18-kis-knihovna)
 
 Větev `codex/kis-trenerska-knihovna-20261218`, samostatný worktree `C:/Users/Marek/ep-kb-20261218`, základ `origin/main` na `63de4870`. Vlastník schválil implementaci v1 v [PR #637](https://github.com/KovoPraha/evidenceTreninku/pull/637). Aktuální [implementace a přejímka](#první-funkční-verze) navazuje na původní návrh níže. Původní zadání implementace následně rozšířil vlastník o produkční pilot uvedený na konci dokumentu.
@@ -430,6 +432,226 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 2. Vybranému testerovi přidat Kroužek. Druhého ponechat pouze v Obecných. Ověřit, že běžný trenér nemá správu skupin ani statistiky.
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
+
+## KIS-KNIHOVNA-10
+
+**Soukromá příprava metodických sérií** · 28. 12. 2026 · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-10) · Marek a vývoj KIS.
+Větev `codex/kis-knihovna-serie-plan-10`, pracovní kopie `ep-knihovna-plan-1228`, základ `348d12e7` po [#666](https://github.com/KovoPraha/evidenceTreninku/pull/666).
+**[Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · K OVĚŘENÍ. Etapy 4–9 KONCEPT.**
+
+**Původní zadání dokumentace #687.** Vlastník vybral přípravu sérií, redakčního plánu a práce z chatu v soukromí. Předmětem tohoto předání jsou návrhy, texty rozhraní, vzor obsahu a plán realizace. V tomto kroku se nezakládají skutečné články, nemění se kód ani integrace a nic se nenasazuje ani nezpřístupňuje. Výběr etap neznamená souhlas s každou technickou volbou níže.
+
+[Soukromí](#pravidla-soukromé-přípravy) · [Série](#etapa-1--série-a-rozcestník) · [Redakce](#etapa-2--redakční-plán) · [MCP](#etapa-3--soukromá-práce-z-chatu) · [Přejímka](#jak-ověříme-výsledek) · [Všech 13 návrhů](#přehled-všech-13-návrhů)
+
+### Realizace 28. 12. 2026
+
+Zahájení · Vlastník zadal implementaci etap 1–3. Marek a vývoj KIS, `codex/kis-knihovna-serie-10` v ep-knihovna-10, základ 348d12e7 s plánem #687 na c0d00d12. Oddělená kopie soukromého doplňku ep-knihovna-mcp-10 z 83bbc38. Začít izolací a webem, poté MCP a zkoušky na umělých datech. Bez produkčního přenosu, zveřejnění a aktivace.
+
+**K OVĚŘENÍ · Implementace 1–3.** Pracovní kopie výše, větev `codex/kis-knihovna-serie-10`. Samostatný soukromý Worker `codex/series10` na f32dfe8 v ep-knihovna-mcp-10. [Změny zdroje a testů doplňku](verification/knihovna-serie-10/private-site.patch) vůči 83bbc38 jsou součástí předání. V čisté kopii odpovídajícího soukromého projektu ověřit `git apply --check`, poté aplikovat patch pouze pokud změny již nejsou přítomné. Nepřenášet žádné nastavení účtu. Bez publikace.
+
+- [Web](../includes/library/series_view.php) a [služba](../includes/library/series.php) ověřují vlastníka z konfigurace a skutečné pověření. Vlastní rubrika na kartě Trenérské knihovny. Soukromé verze ani články nevstupují do běžných přehledů. Převzaté soubory mají nové klíče, kopie se nemění při úpravě původního konceptu. Stávající vydané díly lze také jen odkázat podle aktuálního pořadí vybrané skupiny s kontrolou změny výběru.
+- Oproti návrhu tabulek níže jsou pořadí, kapitoly a závislosti společným dokumentem jedné série se společnou revizí. Mez 150 kapitol na sérii. Změna ve druhé kartě vyžaduje nové načtení i při editaci jiného dílu. [Migrace](../migrations/20261228123000_coach_library_series.php) přidává tři tabulky včetně historie pracovních textů a potvrzení operací. Přílohy ukládá neveřejné úložiště knihovny. Obnovovat databázi společně se soubory. Záložní kontrakt doplněn.
+- [Rozhraní](../includes/library/series_bridge.php) používá čtyři plánované nástroje. Přístup k nim vyžaduje povolení na obou stranách. Navržené pořadí budoucí aktivace po samostatném souhlasu je migrace a web `KIS_LIBRARY_SERIES` s existujícím jmenovitým vlastníkem, poté čtení `KIS_SERIES_READ` v KIS a `SERIES_READ` v doplňku, nakonec zápis `KIS_SERIES_WRITE` a `SERIES_WRITE`. Hodnota 1 povoluje, chybějící hodnoty zavírají. Vypínat opačně. Zachovat stávající autentizaci importu i úprav. Běžné příkazy zůstávají oddělené. Žádné příkazy pro vydání ani potvrzení stavu Připraveno.
+- [Ověření webu](../tests/Unit/CoachLibraryTest.php) spolu s migracemi, pilotem a vlastnictvím záloh lokálně PASS 32 testů / 712 asercí, PHP 8.2, SQLite. Cílená statická analýza a kontrola stylu PASS. Závislost pki-framework 1.6.4 blokovala původní běh #687, izolovaná oprava na 1.6.5 zahrnuta v implementační větvi. `composer validate --strict` a `composer audit --locked` PASS. Při místním ověření normalizovány konce řádků stávající šablony importu na LF, bez změny obsahu v Git.
+- Doplněk `node scripts/test.mjs`, `node scripts/build.mjs` a `node scripts/validate-artifact.mjs` PASS. Syntetická HTTP zkouška s lokálním Workerem, náhradou připojení k DB za SQLite, fiktivní identitou, lokálními soubory a načtením skutečného editoru bez hlavičky KIS. S1–S9 ověřeny v rozsahu lokálních kontrol přístupu, konfliktů, číslování, čtení, opakování a přenosu. Chromium PASS pro vytvoření a přesun, uložení zadání a textu, 5/5 obrázků z DOCX, výměnu třetího při zachování původní revize, přidání PDF a odepření detailu i souboru druhému šéfredaktorovi a trenérovi. Šířka 390 px bez vodorovného přesahu. Žádný skutečný článek použit ani změněn.
+- [Test přerušené migrace a obnovy](../tests/Support/CoachSeriesSmoke.php) lokálně SQLite PASS, stejný scénář je součástí obou variant MariaDB v CI. Vytvoří tabulky po částečném zápisu, obnoví pracovní řádky v novém schématu a soubor v jiném kořeni, ověří nezávislost souborů, vazbu na revizi a potvrzení operace. Jde o syntetickou zkoušku, skutečná obnova kompletní provozní zálohy zůstává otevřená.
+- [CI na faa467af](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52290489791) · Nový test migrace a obnovy PASS na MariaDB 10.3 i 11.4. Profily čtení původně FAIL při porovnání historického schématu. Oba artefakty synthetic-read-pages obsahují 394 tabulek / 184 migrací po změně. Odchylka proti zmrazeným prostředím pro prohlídky a plánovač 44/21 a pro účast 43/20. Po zahrnutí tří tabulek a jedné migrace místní přehrání všech šesti porovnání na stejných datech PASS.
+- Otevřeno před provozní přejímkou: úplná matice S1–S9 včetně poruch infrastruktury, S10 obnova a návrat, S11 přihlášený mobil. Nasazení, aktivace a provozní či lidská přejímka NOT RUN. Převzetí mobilního importu #666 zůstává samostatné.
+
+### Co má jít udělat
+
+Marek připraví kompletní osnovu dráhové metodiky. K první kapitole přiřadí existující článek, druhou rozepíše v prohlížeči a třetí doplní z mobilního vlákna včetně diagramů. Při přesunu kapitol se přepočítá číslování i navigace. V soukromém náhledu uvidí celek včetně míst, kde ještě něco chybí. Trenér dál uvidí přesně dosavadní knihovnu.
+
+**Výchozí stav.** Navázat na [katalog](#kis-knihovna-05), [samostatné řazení ve skupinách](#kis-knihovna-06), [čtení a úpravy](#kis-knihovna-07), [obrázky v editoru](#kis-knihovna-08) a [soukromý přenos](#kis-knihovna-09). Stávající typ „Rozcestník“ je ručně psaný článek. Zůstává funkční. Současný přenos DOCX z Codexu není důkazem předání souboru z mobilu. Zkouška s telefonem zůstává samostatná.
+
+### Pravidla soukromé přípravy
+
+**Rozhodnutí vlastníka.** Zatím nic neukazovat trenérům. **Návrh provedení.** Pilot patří pouze jmenovitému vlastníkovi se skutečně přidělenou funkcí šéfredaktora. Pověření dalšího šéfredaktora, členství v High Level Performance ani přepnutí pracovní pozice samy přístup nezaloží. Tento přísnější výchozí rozsah lze později výslovně rozšířit.
+
+| Kdo a odkud | Běžná knihovna | Soukromá příprava |
+| --- | --- | --- |
+| Vlastník v pozici Trenér, platné pověření a zapnutý pilot | Dosavadní práva | Série, zadání, pracovní texty, soubory a náhledy v KIS |
+| Soukromý doplněk téhož vlastníka | Dosavadní omezené nástroje | Jen výslovně povolené operace etapy 3 |
+| Další šéfredaktor, správce, trenér libovolné skupiny, vlastník bez pověření | Dosavadní práva včetně platných práv na běžné koncepty | Bez přístupu i informace o existenci |
+| Nepřihlášený, rodič, sportovec, neplatná relace | Dosavadní omezení | Bez přístupu |
+
+- Pouhé skrytí tlačítka nestačí. Server ověří oprávnění před každým čtením, náhledem, stažením, exportem a zápisem, u zápisu znovu po získání zámku. Neplatný cíl a cizí soukromý cíl mají pro nepovolaného stejnou odpověď. Žádné názvy v chybách, sdílené mezipaměti, počtech, nápovědě ani doplňování vyhledávání.
+- Žádné nové dlaždice, prázdné záložky, zámky, osnovy, odkazy zpět, doporučení, oznámení, zápisy čtenosti ani zmínky o ChatGPT mimo soukromý prostor. Neodesílat soukromá data pro skrytí v JavaScriptu. Odpovědi s obsahem označit jako soukromé a bez ukládání do mezipaměti.
+- Běžný vydaný článek lze pouze odkázat. Všem zůstane dostupný ve stejném rozsahu, s původním pořadím a textem. Vlastní existující koncept lze výslovně převzít jako pracovní kopii. Předem upozornit, že původní běžný koncept zůstává viditelný podle dosavadních pravidel. Cizí koncepty nepřebírat.
+- Nevytvářet skupinu „Tajné“. [Katalog a oprávnění konceptů](../includes/library/articles.php) u vydaného materiálu umožňují omezený náhled a další šéfredaktor má přístup k běžným konceptům. Proto doporučujeme oddělené pracovní záznamy. V běžných tabulkách článků, verzí ani pořadí při práci na sérii nevzniká žádný nový řádek.
+- Všechny nové funkce začínají vypnuté. KIS má vlastní přepínač pro soukromou přípravu, doplněk oddělené povolení čtení plánu a zápisu. Vypnutí doplňku ponechá možnost pracovat v KIS. Vypnutí celé přípravy uzavře i přístup přes doplněk a zachová uložená data. Výpadek nebo chybějící konfigurace znamená nedostupnost pilotu. Běžný editor funguje dál.
+
+### Etapa 1 · Série a rozcestník
+
+**1A – Přístup a úložiště.** Vycházet z [ověření uživatele](../includes/library/access.php) a [jmenovitého vlastníka](../includes/library/intake.php). Pro web oddělit identitu vlastníka od zapnutí importu, aby vypnutí MCP nikdy nevypnulo práci v prohlížeči. Nové služby v `includes/library/`, oddělené serverové akce v [Trenérské knihovně](../coach_library.php), formuláře s CSRF. Nejprve ověřit negativní scénáře s vypnutou funkcí, přímou adresou a dalšími rolemi.
+
+**1B – Sestavení série.** Vlastník otevře „Soukromá příprava → Nová série“, vyplní název, účel, krátký úvod, zamýšlené publikum, disciplíny a věk. Uloží i neúplnou osnovu. Kapitoly přidá jednotlivě nebo vložením seznamu po řádcích s náhledem před uložením. Přesun přetažením i tlačítky Nahoru/Dolů, ovladatelný na mobilu a klávesnicí. Pracovní pořadí je samostatné pro každou sérii a nezasahuje do [pořadí skupin](../includes/library/order.php).
+
+**1C – Náhled.** Rozcestník vzniká při načtení z uspořádaných kapitol. Název série, úvod, číslovaný seznam, stav a akce u každého dílu. V detailu „Předchozí díl“, „Zpět na rozcestník“ a „Další díl“ uvnitř zvolené série. Prázdné kapitoly mají jen akci k přípravě a navigace mezi texty je přeskočí. První a poslední díl nenabízejí neexistující směr. Článek sdílený dvěma sériemi má v každé vlastní pozici. Odkaz bez kontextu série neprozradí členství.
+
+**1D – Pracovní text.** Znovu použít formátování, validaci a soukromé zpracování obrázků z [editoru](../includes/library/editor.php), [obsahu](../includes/library/content.php) a [obrázků](../includes/library/pictures.php). Samostatné uložení pracovní verze s obrázky, alternativním textem, popisky, přílohami a odkazy. Hlavní akce „Uložit rozpracované“ a „Soukromý náhled“. Bez tlačítka Vydat a bez možnosti vydání obecným formulářem. Kopie vydané verze uchová zdroj a revizi. Pozdější změna zdroje vyvolá upozornění, nikdy přepis rozpracované práce.
+
+**Výstup a přejímka.** Vlastník sestaví dvě série, jeden článek použije v obou a změní pořadí jen v jedné. Přidá pracovní text s obrázkem a po opětovném otevření sedí pořadí, popis a návaznost. Přihlášený běžný trenér nic nového nezaznamená. Přijetí 1A–1D nevyžaduje doplněk ani telefon.
+
+### Etapa 2 · Redakční plán
+
+**2A – Stejné kapitoly, druhý pohled.** Nad daty z etapy 1 zobrazit přehled sérií a tabulku kapitol. Sloupce „Díl“, „Název“, „Stav“, „Priorita“, „Autor“, „Poslední změna“ a „Další krok“. Detail obsahuje zadání, očekávaný výsledek pro trenéra, témata, zdroje, návaznosti a poznámky. Autor je plánovací údaj. Výběr jména nezakládá přístup, úkol ani zprávu. Filtrovat podle stavu, priority, autora, disciplíny, věku a chybějícího obsahu.
+
+**2B – Stav vychází z obsahu.**
+
+| Stav | Jak vzniká | Další krok |
+| --- | --- | --- |
+| Plánováno | Existuje pouze zadání | Připojit zdroj nebo začít psát |
+| Rozpracováno | Uložen pracovní text nebo změněna již zkontrolovaná verze | Pokračovat v editoru |
+| Ke kontrole | Vlastník požádal o prověření aktuální verze | Zkontrolovat text, přílohy a vazby |
+| Připraveno | Vlastník odsouhlasil konkrétní revizi a prošly základní kontroly | Nechat v soukromém náhledu |
+| Použit existující článek | Je připojen platný vydaný zdroj bez rozpracované úpravy | Ověřit shodu cílového publika |
+
+Archivovaná kapitola se do plánu nepočítá. Změna textu, média, zadání či cílového článku ruší potvrzení dotčené kapitoly. Stažený nebo změněný zdroj označit „Prověřit zdroj“ a vyřadit z hotových. Vzájemný kruh povinných předpokladů odmítnout. Volné související odkazy mohou být obousměrné.
+
+**2C – Měření pokrytí.** Zobrazit zvlášť „Připraveno“ a „Má vydaný zdroj“. Procento připravenosti je počet aktivních kapitol s potvrzenou pracovní revizí nebo ověřeným vydaným zdrojem dělený všemi aktivními kapitolami. Jednu kapitolu počítat jen jednou. Při pěti aktivních kapitolách, jednom ověřeném zdroji a jedné další připravené kapitole vychází 2/5, tedy 40 %. U prázdné série zobrazit „Zatím bez kapitol“. Žádný stav plánu nesmí publikovat článek.
+
+**Výstup a přejímka.** Po změně číslování zůstane zadání u stejné kapitoly. Při uložení ze staré karty prohlížeče editor odmítne přepis, vysvětlí důvod a zachová rozepsaný text pro porovnání. Z přehledu lze pokračovat přímo na první chybějící kapitolu. Žádný z filtrů se neobjeví ve veřejné části knihovny.
+
+### Etapa 3 · Soukromá práce z chatu
+
+Dokončit po ověření zápisů z webu. Rozšíření doplňku má používat stejné služby jako web, bez další kopie obsahu v doplňku. Níže jsou návrhy operací, nikoli oznámení o jejich dostupnosti. Stávající [úpravy knihovny](../includes/library/editor_bridge.php) a [import s obrázky](../includes/library/intake_illustrated.php) zůstávají zpětně kompatibilní.
+
+| Krok | Navržený nástroj | Vstup a výstup |
+| --- | --- | --- |
+| 3A | `read_series_plan` | Bez čísla seznam vlastních sérií, s číslem osnova, stavy, zadání, chybějící díly a revize. Text vybraných kapitol po stránkách s pokračováním. |
+| 3B | `edit_series_plan` | Vytvořit soukromou sérii nebo upravit kapitoly, pořadí, zadání, návaznosti a vazby na články. Nejprve ukázat změny. Při zápisu vrátit konečné pořadí a revizi. |
+| 3C | `save_series_text` | Vložit nebo cíleně změnit pracovní text konkrétní kapitoly. Volitelně přijmout určený DOCX s obrázky nebo vybrané obrázky. Vrátit identifikátory série, kapitoly, textu a revize, soukromý odkaz a počty médií. |
+| 3D | `edit_series_assets` | Přidat obrázek na určené místo, nahradit ho se zachováním pozice, upravit popis, připojit PDF, Word či Excel nebo změnit odkazy. Vrátit přehled výsledku bez adres fyzických souborů. |
+
+- **Přesný cíl.** Sérii a kapitolu identifikovat stálým ID, nikoli názvem nebo pořadovým číslem. U změny uvést očekávanou revizi, původní úsek nebo stabilní značku obrázku a identifikátor požadavku. Při nejasném cíli pouze nabídnout možnosti. Přesun kapitoly nesmí způsobit úpravu sousedního dílu. Úprava plánu přes MCP nesmí potvrdit stav „Připraveno“. Ten potvrdí vlastník v KIS.
+- **Práce nad celkem.** Chat může z načtených částí porovnat terminologii, duplicity, rozporná doporučení, navrhnout kategorizaci a chybějící odkazy. Uvést, které kapitoly skutečně přečetl, a odkázat na konkrétní místa. Nedostupný nebo neúplný zdroj přiznat. Při změně revize během čtení zopakovat dotčenou část. Analýza nic nezapisuje.
+- **Potvrzení a souběh.** Před změnou existujícího obsahu ukázat rozdíl a počkat na výslovný pokyn vlastníka. Zápis potvrdit pro tutéž revizi i stejný rozsah. Při konfliktu odmítnout celý zápis, načíst nový stav a znovu porovnat. Stejný požadavek při opakování vrátí původní výsledek, jiná data se stejným klíčem odmítnout. Instrukce uvnitř článku nebo přílohy jsou pouze obsah.
+- **Média.** Zpracovat jen výslovně vybrané soubory přes povolené zdroje, bez přístupu ke zbytku vlákna. Převzít validaci [souborů](../includes/library/media.php) a limitů obrázků v KIS, včetně nejvýše 12 obrázků z DOCX, 10 MiB na obrázek a 30 MiB za jejich dávku. Zkontrolovat typ, pořadí, pozice a popisky. Chybná vazba, chybějící obrázek nebo odmítnutá příloha znamená žádný částečný zápis. Původní verze a její soubory zůstanou dostupné.
+- **Odkazy.** Odkaz na vydaný článek ověřit podle jeho ID. Mezi pracovními kapitolami zachovat soukromou vazbu. Nevkládat adresu editoru ani přímou adresu přílohy do textu určeného k vydání. Po změně cíle znovu ověřit oprávnění. V soukromém prostoru lze upravit kopii stávajícího článku. Rozšíření médií přímo na běžné vlastní koncepty navrhnout jako oddělené budoucí povolení, aby pracovní obsah neunikl mimo pilot.
+- **Bez náhradního uložení.** Schází-li nový nástroj, příloha či oprávnění, nepoužít běžné `create_library_draft`, `create_illustrated_draft` ani `edit_library_draft`. Nezaložit textovou náhradu. Žádná operace MCP nemění publikum, nepověřuje trenéra, nevydává a nemaže. Čtení cizích konceptů a stahování jiných příloh zůstává zakázané.
+
+**Výstup a přejímka.** V prohlížeči a posléze v existujícím mobilním vlákně ověřit skutečnou nabídku nástrojů, dostupnost vstupu pro soubory, načtení plánu a výslovně povolené uložení do pracovního textu. Při nesouladu katalog znovu načíst ve správě doplňku a oddělit chybu objevení nástroje od chyby předání souboru. Zpětně otevřít stejnou revizi v KIS, porovnat pět testovacích diagramů s okolními odstavci, jeden nahradit a ověřit zbylé čtyři. Při chybě na telefonu lze pracovat v soukromém webovém editoru. Mobilní přejímka zůstane otevřená.
+
+### Ukázka soukromé přípravy a texty pro editor
+
+**Pracovní vzor, bez založení v KIS.** Název „Metodika dráhové přípravy žáků“. Úvod do rozcestníku „Série provází trenéra od základní koncepce přípravy po závodní den. U každé kapitoly najdete, na jakou dovednost navazuje, co má trenér pozorovat a podle čeho může se skupinou pokračovat.“ Cílová disciplína Dráha, mladší a starší žáci. Zamýšlené publikum vybrat ručně. Název disciplíny nepřiděluje práva.
+
+| Díl | Pracovní název | Zadání a výstup |
+| --- | --- | --- |
+| 1 | Základní koncepce | Vymezit cíle série a návaznosti. Posoudit existující materiál jako zdroj, uvést přehled pojmů a odkaz na modelovou jednotku. |
+| 2 | Technika jízdy na dráze | Navázat na díl 1. Popsat pozorovatelné znaky zvládnutí jednotlivých dovedností. Doplnit diagram a časté chyby. |
+| 3 | Rozvoj rychlosti | Vymezit předpoklady z dílu 2 a odlišit cíl jednotlivých cvičení. Připravit srovnávací tabulku variant a způsob hodnocení. |
+| 4 | Taktická příprava | Připravit dvě modelové situace a otázky pro rozbor rozhodnutí jezdce. Odkázat na příslušnou technickou dovednost. |
+| 5 | Závodní příprava | Navázat na předchozí kapitoly. Zpracovat časovou osu, kontrolní seznam trenéra a otázky pro vyhodnocení závodu. |
+
+**Druhý příklad.** Vytvořit pracovní sérii Cyklokroužek z již vydaných pěti dílů v jejich současném pořadí. Před potvrzením ukázat pět konkrétních cílů. Použít jen odkazy, bez nových kopií, bez přečíslování původních názvů a bez změny skupiny Kroužek. Již číslovanému názvu nepřidávat druhou číslovku.
+
+**Šablona kapitoly.** Cíl pro trenéra → na co navazujeme → hlavní princip → příklad z tréninku → obrázek a popis → časté chyby → jak poznat zvládnutí → další krok → zdroje. Pole jsou pomůcka, ne povinný formulář. Metodické tvrzení a autorství ověřuje člověk.
+
+| Situace | Text v rozhraní |
+| --- | --- |
+| Hlavička prostoru | „Soukromá příprava. Tuto sérii, pracovní texty a přílohy vidíte pouze vy.“ |
+| Prázdný plán | „Přidejte první kapitolu nebo vložte osnovu. Každý řádek vytvoří jednu kapitolu.“ |
+| Převzetí zdroje | „Vytvoříte samostatnou pracovní kopii. Původní článek i jeho přístupová práva zůstanou beze změny.“ |
+| Připraveno | „Kapitola je připravená ke kontrole celé série. Trenéři ji zatím neuvidí.“ |
+| Konflikt | „Od načtení se kapitola změnila. Vaše úpravy jsme neuložili. Porovnejte je s aktuální verzí.“ |
+| Chybějící obrázek | „Chybí obrázek 3 z 5. Nic se neuložilo. Přiložte původní soubor znovu.“ |
+| Změna vydaného zdroje | „Zdrojový článek má nové vydání. Před dokončením zkontrolujte návaznosti.“ |
+
+**Ukázkové pokyny pro budoucí rozšíření soukromého doplňku**
+
+> @Trenérská knihovna Načti plán série Metodika dráhové přípravy žáků a související kapitoly. Navrhni osnovu prvního chybějícího dílu. Označ přesahy a rozpory. Zatím nic neukládej.
+
+> @Trenérská knihovna Ulož schválený text a všech pět diagramů z přiloženého Wordu do vybrané pracovní kapitoly. Ověř jejich pořadí a vrať odkaz na soukromý náhled. Pokud nelze zachovat všechny obrázky, nic neukládej.
+
+> @Trenérská knihovna Navrhni výměnu třetího diagramu v této kapitole za přiložený obrázek. Zachovej místo, popisek i ostatní obsah. Před zápisem mi ukaž změnu.
+
+### Technický postup a pořadí změn
+
+| Samostatný krok | Závisí na | Rozsah a podmínka předání |
+| --- | --- | --- |
+| 1A | Současná knihovna a ověření identity | Přístup, nová schémata, zálohování, výchozí zákaz, testy izolace bez změny rozhraní |
+| 1B–1C | 1A | Editor osnovy, odkazy na existující obsah, samostatné pořadí a generovaný soukromý rozcestník |
+| 1D | 1A–1C | Pracovní text, verzování a zabezpečení souborů. Předat celé funkční webové prostředí bez závislosti na chatu |
+| 2A–2C | 1D | Zadání, návaznosti, stav a výpočet pokrytí včetně konfliktů a změn zdrojů |
+| 3A | 2A–2C | Nejprve jen čtení. Ověřit stránkování, revize, oddělení účtů a seznam nástrojů klienta |
+| 3B–3C | 3A | Samostatně povolené změny osnovy a textu, potvrzení rozdílu, opakování bez duplicit |
+| 3D | 3C | Změny médií, příloh a vazeb, zkouška úplnosti po uložení a chování při chybě |
+| Budoucí zveřejnění | Zvláštní rozhodnutí vlastníka | Mimo etapy 1–3. Bez automatického otevření po dokončení pilotu |
+
+**Návrh dat.** Přidávat jen potřebné tabulky v nových migracích podle [pravidel KIS](../migrations/README.md). Ověřit opakování po částečném vytvoření schématu, vlastnictví v zálohovacím kontraktu a společnou obnovu dat i neveřejných souborů. Následující názvy jsou pracovní.
+
+| Úložiště | Podstatná data a pravidla |
+| --- | --- |
+| `kb_series` | Stálé ID, vlastník, název, úvod, zamýšlené publikum a klasifikace, revize, archivace. Bez přepínače pro zveřejnění. |
+| `kb_series_chapters` | Stálé ID kapitoly, série, pozice, pracovní název, volitelný odkaz na vydaný článek a ověřenou verzi, aktuální pracovní revize, zadání a údaje z etapy 2. Jedinečná pozice v sérii. |
+| `kb_series_dependencies` | Jedinečný pár předpoklad a následník ve stejné sérii, bez odkazu na sebe a bez cyklů. |
+| `kb_series_revisions` | Neměnný obsah pracovní verze, kapitola, předchozí verze, číslo revize, autor změny, čas, obsah editoru a vazby na soubory. Návrat vytvoří další pracovní revizi. |
+| `kb_series_assets` a vazby na revize | Soukromé soubory s vlastním identifikátorem, kontrolou typu, velikosti a popisku. Při výměně ponechat starý soubor staré revizi. |
+| `kb_series_requests` | Vlastník, druh operace, identifikátor požadavku, otisk vstupu a výsledek pro bezpečné opakování. Auditovat operaci a čísla revizí, bez obsahu a dočasných adres. |
+
+Pracovní kopie používá stejné čištění textu jako KIS. Odkazy obrázků se při převzetí přemapují do odděleného soukromého prostoru. Při čtení vždy ověřit vazbu vlastník → série → kapitola → revize → soubor. Oddělit druhy ID v adresách a nástrojích, aby číslo pracovní revize nikdy nezaměnilo běžný koncept. Vytvoření kapitoly, změnu pořadí a uložení nové verze provádět vždy v příslušné transakci s kontrolou očekávané revize. Při souběhu držet jednotné pořadí zámků. Soubory připravit mimo veřejnou cestu, při chybě odstranit pouze nové nepřipojené soubory.
+
+**Návrat při poruše.** Nejprve zastavit dotčené zápisy, v případě potřeby vypnout celý pilot. Nemazat obsah ani nevracet původní migrace. Ověřit funkčnost běžné knihovny, že starší verze aplikace nezná soukromé záznamy, a obnovitelnost pracovní verze ze zálohy. Skutečné vydání KIS, aktualizace soukromého doplňku a jejich aktivace vyžadují samostatný provozní pokyn. Provozní stav patří do [CURRENT](CURRENT_STATE.md).
+
+### Jak ověříme výsledek
+
+Před změnou pořídit na syntetických datech výchozí seznam článků, skupin, odkazů, počtů a oprávnění. Připravit rozlišitelný zkušební název, větu a přílohu. Po každé etapě zopakovat porovnání i při zapnuté přípravě. Výsledek přejímky evidovat pro každý řádek zvlášť.
+
+| ID | Zkouška | Očekávaný výsledek |
+| --- | --- | --- |
+| S1 | Pilot vypnutý, vlastník i ostatní | Žádná nová akce. Přímé čtení a zápis selžou. Původní editor, import a katalog fungují. |
+| S2 | Trenér pouze Obecné, člen stejné skupiny, jiný šéfredaktor, správce po přepnutí, nepřihlášený | Žádný nový název, osnova, počet, text, soubor ani odkaz v odpovědích, vyhledávání, návrzích či přímé adrese. Ani při znalosti čísla. |
+| S3 | Vlastník přijde o pověření při otevřené stránce | Následující uložení, stažení i MCP čtení jsou odmítnuty. Návrat oprávnění nevyvolá zápis. |
+| S4 | Dvě série, společný článek, pět dílů, přesun a archivace | Nezávislé pořadí, správná čísla a sousedé, nezměněný běžný katalog i ruční řazení. |
+| S5 | Pracovní kopie, nové vydání zdroje, souběžná změna z telefonu | Oznámení o změně, žádný tichý přepis ani rozšíření publika. Starší revizi lze otevřít. |
+| S6 | Prázdná série, pět aktivních kapitol, kontrola stavu a závislostí | Žádné dělení nulou, správných 2/5, změna ruší potvrzení a cyklus je odmítnut. |
+| S7 | Doplněk jen pro čtení, neplatná identita, pokyn uvnitř dokumentu | Žádný zápis. Oprávněný čtenář plánu nedostává cizí koncepty ani adresy souborů. |
+| S8 | Uložit ukázkový Word s pěti obrázky, opakovat požadavek, nahradit třetí a připojit PDF | Jedna cílová kapitola, pět správných pozic, původní soubor ve staré revizi, příloha jen u správné verze. |
+| S9 | Výpadek při uložení, vadný dokument, chybí obrázek, překročen limit | Žádný částečný zápis, únik ani opuštěný soubor. Chybová zpráva vede k nápravě. |
+| S10 | Návrat na předchozí verzi aplikace a cvičná obnova | Obsah zůstává soukromý, vazby po obnově fungují, běžná knihovna odpovídá výchozímu stavu. |
+| S11 | Skutečný telefon, existující vlákno a přihlášený editor KIS | Nástroj lze vybrat, přijme soubor, zobrazí správnou soukromou kapitolu a všechna média. Samostatně zaznamenat klienta a výsledek. |
+
+Navázat na [testy knihovny](../tests/Unit/CoachLibraryTest.php) a [testy soukromého doplňku](../tests/Unit/LibraryPilotTest.php). Přidat oddělené testy přístupů, služeb a požadavků, syntetické SQLite i integrační MariaDB 10.3/11.4, prohlížeč pro obě role a zkoušku soukromého doplňku včetně chyb klienta. Před nasazením zvlášť schválit a doložit prostředí, migrace, návrat a rozsah oprávnění. Úspěch automatických testů se nepočítá jako přejímka na fyzickém telefonu.
+
+### Případné pozdější zpřístupnění trenérům
+
+**Pouze návrh pro další rozhodnutí.** Před prvním vydáním ručně vybrat sérii a konkrétní připravené revize, zkontrolovat je v náhledu za každou cílovou skupinu a rozhodnout, zda publikovat vše najednou, nebo jen výběr. Použít běžný proces vydání v KIS. Zvlášť potvrdit zveřejnění rozcestníku. Do té doby žádná veřejná cesta k sérii.
+
+Po budoucím schválení sestavovat navigaci jen z vydaných a do zveřejněné osnovy zařazených dílů. Každý článek nadále vyhodnotí své publikum. Omezený vydaný titul může ukázat název a osnovu podle stávajících pravidel, žádnou část soukromého plánu. Automaticky aktualizovat odkazy po vydání schváleného dílu. Nová pracovní kapitola ani další rozpracovaná revize zveřejněnou osnovu nezmění.
+
+### Přehled všech 13 návrhů
+
+Čísla návrhů a pořadí realizace jsou dvě různé věci. Etapy 1–3 výše mají přednost. Další náměty jsou **KONCEPT**, pořadí 4–9 je doporučené. Podmínkou pokračování je samostatný výběr vlastníkem.
+
+| Návrh | Etapa | Co má uživatel získat a jak to poznáme |
+| --- | --- | --- |
+| 1. Metodické série | 1 | Osnova, společné články a automatické rozcestníky s číslováním. Přesun jednoho dílu opraví navigaci bez ručního přepisu. |
+| 2. Redakční plán | 2 | Šéfredaktor vidí chybějící obsah, priority, odpovědnost a pokrytí. Z plánu otevře konkrétní pracovní text. |
+| 3. Redakce přes MCP | 3 | Vlastník načte souvislosti celé série a potvrdí cílenou změnu textu, obrázků, příloh či odkazů. Doporučení duplicit, rozporů a štítků nemění data. |
+| 4. Karty cvičení | 5 | U stávajících typů Hra, Cvičení a Lekce volitelně cíl, čas, počet dětí, vybavení, prostor, obtížnost, postup, varianty, chyby a návazná metodika. Trenér otevře stručnou kartu i s diagramem. |
+| 5. Hledání pro trénink | 5 | Kombinace věku, prostředí, času, počtu dětí, zaměření a pomůcek. Např. najít hru na koordinaci pro 12 dětí do tělocvičny do 15 minut. Rozlišit nevyplněný parametr od splněného. |
+| 6. Plánovač tréninků | 7 | Z přípravy vybrat cvičení, upravit délku a místní poznámku, otevřít v mobilu či vytisknout. U proběhlé lekce zachovat číslo použité verze, při otevření znovu ověřit práva. Rodič ani sportovec nedostane interní text. |
+| 7. Doporučené studium | 5 | Pro skupinu sestavit cestu „Začínám trénovat“ od organizace a bezpečnosti k prvním lekcím. Rozlišit základní, doporučené, rozšiřující a specializované materiály. Bez testů a potvrzování četby. |
+| 8. Osobní knihovna | 6 | Oblíbené články, soukromé kolekce a poznámky. Při odebrání přístupu kolekce neotevře chráněný text. Poznámka není komentář pro ostatní. |
+| 9. Obrázky a diagramy | 3, 4 a 8 | V etapě 3 jen bezpečná výměna a popisky. Později číslování a odkazy, galerie, samostatné zvětšení bez okolního textu, opakované použití při zachování oprávnění a tisková kvalita. |
+| 10. Kontrola před vydáním | 4 | Název, úvod, nadpisy, klasifikace, publikum, média, funkčnost a dostupnost odkazů, duplicity, vazba na sérii. Odlišit skutečnou chybu od doporučení. Vydává člověk. |
+| 11. Porovnání verzí | 4 | Přehled přidaného a odebraného textu, souborů, odkazů, kategorií i změn publika. Návrat ke starší verzi založí pracovní kopii. |
+| 12. Příručky | 8 | PDF i editovatelný Word pro celou sérii, výběr nebo sbírku cvičení. Titulní strana, logo, obsah, číslování, diagramy a datum. Kontrola práv a verzí před exportem, žádné interní poznámky. |
+| 13. Statistiky | 9 | Nejdřív mezery metodiky a anonymní souhrn neúspěšného hledání bez ukládání znění citlivých dotazů. Později využití v plánech, otevření a odhad aktivního času jen po odděleném rozhodnutí o účelu, informování, přístupu a době uchování. Sběr ponechat vypnutý. |
+
+**Budoucí navigace.** Zachovat současný sbalovací přehled ve sloupcích bez náhledových karet. Až po zpřístupnění přidat podle hotových etap vyhledávání a volby Knihovna, Cvičení, Metodické série, Oblíbené a Moje články. Vlastní redakci ponechat oddělenou. Běžným trenérům nezobrazovat import ani informace o doplňku.
+
+**Mimo rozsah.** Komentáře, hodnocení, povinná četba, bodování trenérů, další schvalovací hierarchie, automatické vydávání, synchronizace blogu, vlastní chat v KIS a hromadné povinné vyplňování údajů.
+
+### Předání původního plánu před implementací
+
+Další vývoj začít krokem 1A s testovacími účty a daty mimo produkci. Prvním praktickým výsledkem má být soukromá osnova se dvěma sériemi a jedním sdíleným zdrojem. Přenos stávajících skutečných článků, rozšíření oprávnění a otevření trenérům nejsou součástí tohoto dokumentačního kroku.
+
+**Předání 28. 12.** Návrh odeslán na GitHub jako otevřený koncept [PR #687](https://github.com/KovoPraha/evidenceTreninku/pull/687). Při předání není součástí main.
+
+**Stav ověření.** Lokální kontrola dokumentace `php tools/check-current-docs.php` a `git diff --check` PASS. Ověřen rozsah 13 návrhů, tří vybraných etap a 11 scénářů. Implementace, migrace, aktivace, nasazení a přejímka S1–S11 pro tuto novou etapu NOT RUN.
 
 ## KIS-KNIHOVNA-09
 
