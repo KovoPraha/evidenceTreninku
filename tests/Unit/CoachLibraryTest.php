@@ -753,6 +753,7 @@ final class CoachLibraryTest extends TestCase
 
     private function privatePilot(): string
     {
+        require_once dirname(__DIR__, 2).'/includes/session_security.php';
         require_once dirname(__DIR__, 2).'/includes/library/series_view.php';
         require_once dirname(__DIR__, 2).'/csrf_helper.php';
         $m = require dirname(__DIR__, 2).'/migrations/20261228123000_coach_library_series.php';
@@ -776,6 +777,37 @@ final class CoachLibraryTest extends TestCase
     {
         return ksWrite($this->db, $p + ['request' => bin2hex(random_bytes(16)),'op' => 'create','title' => 'Soukromá série',
             'outline' => "První\nDruhý\nTřetí\nČtvrtý\nPátý",'ages' => ['young'],'groups' => ['club'],'sports' => ['track']]);
+    }
+
+    public function testPrivateSeriesPromptUsesSavedIdentityAndNoArticleContent(): void
+    {
+        $this->privatePilot();
+        $actor = kbActor($this->db);
+        $this->series(['title' => 'Základy','outline' => 'Skrytá kapitola']);
+        $second = $this->series(['title' => "Dráha & </textarea><script>1</script>\nDíl „A“",'outline' => '']);
+        foreach ([1 => 'Základy',2 => 'Dráha & </textarea><script>1</script> Díl „A“'] as $id => $title) {
+            $s = ksLoad($this->db, 3, $id);
+            $prompt = ksSeriesPrompt($s);
+            self::assertStringContainsString("„{$title}“ (ID série $id)", $prompt);
+            self::assertStringContainsString("series=$id, chapter=\"\", offset=0", $prompt);
+            foreach (['read_series_plan','next_offset','Po mém výslovném schválení','Nikdy automaticky nepublikuj','Načtení ani uložení nesimuluj'] as $phrase) {
+                self::assertStringContainsString($phrase, $prompt);
+            }
+            self::assertStringEndsWith('Nic neukládej.', $prompt);
+            self::assertStringNotContainsString('Skrytá kapitola', $prompt);
+            self::assertStringNotContainsString('pěti', $prompt);
+            ob_start();
+            try {
+                ksPage($this->db, $actor, [], ['series' => $id,'title' => 'Jiný název']);
+                $html = (string)ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
+            self::assertStringContainsString(kbH($prompt).'</textarea>', $html);
+            self::assertStringNotContainsString('</textarea><script>1', $html);
+        }
+        $this->series(['series' => $second['series'],'revision' => 1,'op' => 'settings','title' => 'Nový název']);
+        self::assertStringContainsString('„Nový název“ (ID série 2)', ksSeriesPrompt(ksLoad($this->db, 3, 2)));
     }
 
     public function testSeriesIsInvisibleByDefaultAndToOtherChiefs(): void
@@ -855,6 +887,7 @@ final class CoachLibraryTest extends TestCase
             } finally {
                 ob_end_clean();
             }
+            self::assertSame(isset($query['series']) && !isset($query['chapter']) ? 1 : 0, substr_count($html, 'Kopírovat pokyn'));
             self::assertStringContainsString('Soukromá příprava', $html);
             self::assertStringNotContainsString('Náhled a vydání', $html);
         }

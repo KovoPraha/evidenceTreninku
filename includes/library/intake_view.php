@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/intake.php';
+require_once __DIR__.'/prompt_view.php';
 
 function kbPasteForm(string $source, ?array $preview, string $error): void
 {
@@ -51,31 +52,11 @@ function kbPasteForm(string $source, ?array $preview, string $error): void
     <aside class="kb-box">
         <h2>Příprava textu</h2>
         <p class="kb-muted">Pokyn použijte pro převod hotového článku do formátu KIS 1.</p>
-        <button type="button" class="btn btn-outline-primary" id="kb-copy">Kopírovat pokyn</button>
-        <span role="status" id="kb-copy-status"></span>
-        <details><summary>Pokyn a vzor KIS 1</summary>
-        <textarea id="kb-prompt" rows="10" class="form-control" readonly aria-label="Pokyn a vzor KIS 1"><?= kbH(kbInputPrompt()) ?></textarea>
-        </details>
+        <?php kbPromptControl(kbInputPrompt(), 'Pokyn a vzor KIS 1'); ?>
         <hr>
         <p>Po uložení můžete v editoru změnit zařazení, přidat soubory a zvolit publikum.</p>
         <a href="?tab=drafts">Otevřít koncepty</a>
     </aside>
-    <script nonce="<?= kbH(app_csp_nonce()) ?>">
-    (() => {
-        const input = document.getElementById('kb-prompt');
-        const status = document.getElementById('kb-copy-status');
-        document.getElementById('kb-copy').addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(input.value);
-                status.textContent = 'Pokyn zkopírován.';
-            } catch {
-                input.closest('details').open = true;
-                input.select();
-                status.textContent = 'Zkopírujte označený text ručně.';
-            }
-        });
-    })();
-    </script>
     </div>
     <?php
 }

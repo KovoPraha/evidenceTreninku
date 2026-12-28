@@ -433,6 +433,16 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 3. První tester uloží koncept se dvěma nadpisy a neosobní přílohou. Vidí ho pouze autor a šéfredaktor. Po vydání pro Kroužek ověřit plný text u prvního a pouze název, osnovu a zámek u druhého. Přímý odkaz na přílohu nesmí obejít omezení.
 4. Šéfredaktor může povýšit článek na klubovou metodiku. Po zkoušce může testovací článek archivovat a vrátit zkušební členství do původního stavu. Zapsat výsledky bez přihlašovacích údajů a osobních příloh.
 
+## KIS-KNIHOVNA-11
+
+28. 12. 2026 · Marek a vývoj KIS · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-11) · `codex/kis-knihovna-pokyn-11`, worktree `ep-knihovna-pokyn-11` z 067f7d3e s převzetím dokladu #690.
+
+K OVĚŘENÍ · Vlastník výslovně schválil implementaci a produkční vydání. V detailu soukromé série nabídnout stejný postup kopírování jako u importu. Z názvu a ID uložené série sestavit pokyn pro mobilní chat, bez pevného počtu dílů. Zachovat rozbor v pěti bodech, čtení všech stran, kontrolu úplnosti a zápis až po výslovném schválení. Bez přenosu při kliknutí a bez změny oprávnění, dat nebo doplňku.
+
+Akceptace zahrnuje dvě různé série, zvláštní znaky, rozcestník i redakční plán, nedostupnou schránku, mobilní šířku, původní import a nepřístupnost ostatním. Po CI chráněné vydání bez importu a schválení UAT. Ověřit živý detail bez zápisu.
+
+Lokálně 24 testů knihovny / 464 ověření PASS po opravě vymezení proměnné u českých uvozovek. [Doklad předchozí etapy](verification/knihovna-serie-10/RESULTS.md) převzat včetně změn #690 pro společnou kontrolu nad aktuálním main.
+
 ## KIS-KNIHOVNA-10
 
 ### Vydání etap 1–3 dne 28. 12. 2026
