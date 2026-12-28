@@ -1,4 +1,5 @@
 # Deník událostí projektu
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · [#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) sloučeno. [audit main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52326300796) FAIL, bez nasazení. Po úpravě composer.lock jen pro masterminds/html5 na 2.13.1 místní audit PASS.
 [KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Pokyn načítá název a ID uložené série. Lokální testy knihovny PASS. Navazuje ověření v prohlížeči a CI.
 [KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Zahájen schválený pokyn pro soukromé série.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Přejímka přes web](verification/knihovna-serie-10/RESULTS.md) · První soukromá série potvrzena po opětovném načtení. Pořadí 5/5, vydané verze beze změny. Bez nového nasazení.

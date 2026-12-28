@@ -1,4 +1,5 @@
 # Rozhodovací log a rejstřík uzavřených plánů
+[KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Kvůli PKSA-6wck-thwd-6py1 opravit pouze verzi nepřímé závislosti dompdf. Zachovat povinný audit i původní rozsah vydání.
 [KIS-KNIHOVNA-11](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-11) · 28. 12. 2026 · Tlačítko a náhradní ruční výběr sdílet s importem. Použít údaje načtené po kontrole vlastníka. Počet článků může růst a série může obsahovat i kapitoly bez textu.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Při starém seznamu v chatu nabídnout soukromou kontrolu spojení přes pevné čtení přehledu. Žádné libovolné operace, přenos názvů nebo zápisy do knihovny. Počet nástrojů serveru a dostupnost v konkrétním klientovi ověřovat odděleně.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Při přechodu na pki-framework 1.6.5 zůstal potřebný polyfill jen ve vývojovém oddílu zámku Composeru. Přepočítat zařazení stejné verze a ověřovat i instalaci bez vývojových balíčků v každém CI.

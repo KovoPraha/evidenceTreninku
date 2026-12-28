@@ -443,6 +443,10 @@ Akceptace zahrnuje dvě různé série, zvláštní znaky, rozcestník i redakč
 
 Lokálně 24 testů knihovny / 464 ověření PASS po opravě vymezení proměnné u českých uvozovek. [Doklad předchozí etapy](verification/knihovna-serie-10/RESULTS.md) převzat včetně změn #690 pro společnou kontrolu nad aktuálním main.
 
+### Podmínka vydání 28. 12. 2026
+
+[#691](https://github.com/KovoPraha/evidenceTreninku/pull/691) sloučeno po 12/12 kontrolách. Mezitím vyšel [bezpečnostní bulletin](https://github.com/Masterminds/html5-php/security/advisories/GHSA-qx53-78cf-2vg2) a [audit main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52326300796) na 9d845a8f selhal před nasazením. Pro schválené vydání je nutné v composer.lock změnit jen nepřímou závislost dompdf, masterminds/html5 2.13.0 → 2.13.1. Bez výjimek z auditu. Větev codex/kis-knihovna-11-html5 ve worktree ep-knihovna-11-html5. Lokální composer audit --locked a validate --strict PASS. Před nasazením znovu ověřit CI a výslednou verzi main.
+
 ## KIS-KNIHOVNA-10
 
 ### Vydání etap 1–3 dne 28. 12. 2026
