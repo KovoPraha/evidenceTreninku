@@ -19,7 +19,15 @@ Vlastník schválil provozní dokončení etap 1–3. Příprava zůstává souk
 - Původní hledání článků v MCP PASS. Po první změně měla dlouho otevřená relace Codexu stále šest původních nástrojů. Soukromý web proto nabízí vlastní kontrolu. Verze 9 FAIL pro přímé volání /mcp z prohlížeče, požadavek nebyl vidět v obsluze. Verze 10 volá stejnou obsluhu na serveru. Ověřený vlastník kliknutím vyvolá pouze seznam nástrojů a pevně určené čtení přehledu. Do prohlížeče se nevrací články, série, přihlašovací údaje ani pracovní texty. Negativní test jiné identity a chybného požadavku PASS.
 - Verze 10, zdroj 2e7e011a. Skutečné přihlášení vlastníka na webu doplňku a čtení ze živého KIS PASS. Při čtení sedm nástrojů, po zapnutí zápisu deset. Výsledný seznam zahrnuje `read_series_plan`, `edit_series_plan`, `save_series_text`, `edit_series_assets`. Ruční obnovení seznamu v nastavení ChatGPT potvrzeno. Opraven původní popis z doby bez přístupu ke KIS. Přístup k projektu zůstal pouze vlastníkovi.
 - Pro obnovu zdrojů z 83bbc381 použít postupně [změnu sérií](private-site.patch) a [změnu kontroly](private-check.patch). Předem ověřit čistý stav, LF a `git apply --check`. Bez přenosu konfigurace účtu.
-- NOT RUN · Výběr nových nástrojů přímo v tomto původním vlákně Codexu (stále původní nabídka), zápis do reálné série, přihlášený editor na produkci, fyzický telefon a úplné zkoušky výpadků. V produkci nebyla založena ani publikována žádná zkušební série nebo článek. Zápis a obnova ověřeny na izolovaných datech.
+- NOT RUN · Výběr nových nástrojů přímo v tomto původním vlákně Codexu (stále původní nabídka), zápis přes MCP do reálné série, fyzický telefon a úplné zkoušky výpadků. V produkci nebyla založena ani publikována žádná zkušební série nebo článek. Zápis a obnova ověřeny na izolovaných datech.
+
+## První soukromá série přes web · 28. 12. 2026
+
+Na výslovný pokyn vlastníka v přihlášeném KIS vytvořena soukromá série z vydaných článků. Bez vyplnění zamýšleného publika. Ověření nezveřejňuje názvy, adresy soukromé práce ani identifikátory.
+
+- PASS · Před vytvořením prázdný přehled. Připojení pěti vydaných zdrojů z jedné skupiny bez kopírování textů. Po novém načtení sedí 5/5 titulů i jejich pořadí. Stav Plánováno je samostatný redakční údaj. Při opětovném čtení přes doplněk beze změny všech pět verzí článků.
+- PASS · Přístup v pozici Trenér pod účtem vlastníka. Nepřihlášený přímý požadavek na detail vede na přihlášení s HTTP 302 a prázdným tělem. [Poslední produkční kontrola](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52309443504) zjistila právě jeden způsobilý účet. Seznam i detail kontrolují vlastníka. Na stejném kódu izolované testy testSeries v CoachLibraryTest PASS 4/4, 80 ověření včetně odepření jinému trenérovi a dalšímu šéfredaktorovi.
+- NOT RUN · Přihlášení pod účtem jiného člověka v produkci. Práce přes web neověřuje zápis z mobilního chatu.
 
 ## Provozní postup
 
