@@ -62,7 +62,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-KNIHOVNA-10
 
-[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · VYDÁNÍ V PŘÍPRAVĚ · 32c4301b v main, [CI PR](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52291603743) 13/13 PASS. Dále chráněná aktivace etap 1–3 pouze pro vlastníka, bez statistik a publikace. Etapy 4–9 KONCEPT.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [#688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · [První pokus](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52300878657) FAIL před SSH. Beze změny produkce. Oprava instalace bez vývojových balíčků a chráněná aktivace [#689](https://github.com/KovoPraha/evidenceTreninku/pull/689), poté CI a nové vydání.
 
 ## KIS-KNIHOVNA-09
 

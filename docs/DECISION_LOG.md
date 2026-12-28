@@ -1,4 +1,5 @@
 # Rozhodovací log a rejstřík uzavřených plánů
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Při přechodu na pki-framework 1.6.5 zůstal potřebný polyfill jen ve vývojovém oddílu zámku Composeru. Přepočítat zařazení stejné verze a ověřovat i instalaci bez vývojových balíčků v každém CI.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · #689 pouze ověří stávající identitu importu a shodu obou oprávnění MCP na serveru. Dočasné vstupy z prvního pověření není důvod obnovovat ani znovu předávat.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Použít stávající chráněný postup se zálohou konfigurace a ověřením v novém procesu. Samostatné stupně umožní vrátit jen zápis nebo i čtení bez výpadku dosavadní knihovny.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Ze souhrnů obou MariaDB u #688 vychází 394 tabulek / 184 migrací proti 350/163 (plánovač, prohlídky) a 351/164 (účast). Posunout očekávaný rozdíl přesně o +3/+1 pro KIS-KNIHOVNA-10, ostatní parametry porovnání zachovat.
