@@ -60,6 +60,10 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 ## KIS-ASSISTANT-01
 [Zápisník](TRAINING_TELEGRAM_CONCEPT_2026-12-01.md#kis-assistant-01) · KONCEPT #624. Vlastník posoudí pilot pro své svěřence. Plány v TrainingPeaks, bez synchronizace.
 
+## KIS-KNIHOVNA-10
+
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · PLÁNOVÁNO · Marek a vývoj KIS, codex/kis-knihovna-serie-plan-10 v ep-knihovna-plan-1228. Etapy 1–3 v soukromí nad 05–09. Další krok 1A, izolovaný přístup a testy soukromí. Etapy 4–9 KONCEPT. Bez aktivace pro trenéry.
+
 ## KIS-KNIHOVNA-09
 
 [KIS-KNIHOVNA-09](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-09) · [PR #659](https://github.com/KovoPraha/evidenceTreninku/pull/659) · K MOBILNÍ PŘEJÍMCE · Katalog ChatGPT obnoven z 5 na 6 nástrojů. Příkaz pro obrázky ověřen na webu a v Codexu. Přenos DOCX přes MCP z Codexu PASS, v editoru 5/5 obrázků na správných místech. Mobilní přejímka otevřená. Marek / vývoj, codex/kis-knihovna-mcp-obrazky-09 v ep-nav-1219, doklad codex/kis-knihovna-659-release.
