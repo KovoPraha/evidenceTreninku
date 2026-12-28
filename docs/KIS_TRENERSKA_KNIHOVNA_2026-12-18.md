@@ -437,6 +437,8 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 ### Vydání etap 1–3 dne 28. 12. 2026
 
+[Doklad a postup přejímky](verification/knihovna-serie-10/RESULTS.md) · Technické dokončení etap 1–3, soukromé čtení PASS. Přejímka na telefonu a první skutečný zápis otevřeny. Provozní stav a přepínače v [CURRENT](CURRENT_STATE.md).
+
 [První běh](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52300878657) po [CI main](https://github.com/KovoPraha/evidenceTreninku/actions/runs/52298363117) FAIL na kroku Composer bez vývojových balíčků. SSH, záloha i migrace přeskočeny. Bez částečného DDL. Lokální reprodukce FAIL, po přepočtu zámku přes Composer PASS. Jediný přesun symfony/polyfill-intl-normalizer 1.43.0 do produkčních balíčků, obsah všech balíčků a verze zachovány. Kontrola nově v CI. Lokální izolovaná simulace chráněného CLI s náhradou spojení za SQLite PASS, dvě pověření, jediný vlastník, odmítnutí jiného SHA a odebraného přístupu. Zapnutí a návrat po stupních, šest záloh pro šest změn, opakování bez další změny. Zdroj doplňku 7d1ede2d sestaven a ověřen.
 
 [Aktivace #689](https://github.com/KovoPraha/evidenceTreninku/pull/689) · lokálně 28 testů / 500 ověření PASS, styl a odkazy PASS. Jednorázové vstupy původního jmenování již nejsou dostupné. Žádné nové přihlašovací údaje. Vyžadovat shodu vlastníka importu s jediným oprávněným aktivním trenérem a pro MCP i se stávajícím oprávněním konceptů a editace. Ověřená výchozí verze doplňku 7, soukromá jen pro vlastníka, zdroj 83bbc381. Aplikovaná změna odpovídá bajtově testované verzi, místní testy doplňku PASS.
