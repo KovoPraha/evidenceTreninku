@@ -750,4 +750,182 @@ final class CoachLibraryTest extends TestCase
             $this->denied(fn () => kbInputPayload($block));
         }
     }
+
+    private function privatePilot(): string
+    {
+        require_once dirname(__DIR__, 2).'/includes/library/series_view.php';
+        require_once dirname(__DIR__, 2).'/csrf_helper.php';
+        $m = require dirname(__DIR__, 2).'/migrations/20261228123000_coach_library_series.php';
+        $m['up']($this->db);
+        $m['up']($this->db);
+        self::assertTrue($m['verify']($this->db));
+        $this->user(3);
+        $key = bin2hex(random_bytes(32));
+        $auth = '3:'.hash('sha256', $key);
+        foreach (['KIS_LIBRARY_SERIES','KIS_SERIES_READ','KIS_SERIES_WRITE'] as $name) {
+            $this->env[$name] = getenv($name);
+            putenv($name.'=1');
+        }
+        putenv('KIS_LIBRARY_IMPORT_OWNER=3');
+        putenv('KIS_LIBRARY_DRAFT_AUTH='.$auth);
+        putenv('KIS_LIBRARY_EDIT_AUTH='.$auth);
+        return $key;
+    }
+
+    private function series(array $p = []): array
+    {
+        return ksWrite($this->db, $p + ['request' => bin2hex(random_bytes(16)),'op' => 'create','title' => 'Soukromá série',
+            'outline' => "První\nDruhý\nTřetí\nČtvrtý\nPátý",'ages' => ['young'],'groups' => ['club'],'sports' => ['track']]);
+    }
+
+    public function testSeriesIsInvisibleByDefaultAndToOtherChiefs(): void
+    {
+        $key = $this->privatePilot();
+        $db = $this->db;
+        $server = ['REQUEST_METHOD' => 'POST','HTTP_X_KIS_DRAFT_KEY' => $key];
+        $q = ['intake' => 'series'];
+        putenv('KIS_LIBRARY_SERIES=0');
+        self::assertFalse(kbBridgeAllowed($server, $q, []));
+        $this->denied(fn () => $this->series());
+        putenv('KIS_LIBRARY_SERIES=1');
+        self::assertTrue(kbBridgeAllowed($server, $q, []));
+        self::assertFalse(kbBridgeAllowed($server, $q, ['session' => 'a']));
+        $s = $this->series();
+        $p = ['series' => 1,'chapter' => $s['order'][0],'revision' => 1,'op' => 'save'];
+        $this->series($p + self::SAVE);
+        self::assertSame([], kbDrafts($db, kbActor($db)));
+        self::assertSame([], kbCatalog($db, kbActor($db)));
+        $this->denied(fn () => kbAccessibleVersion($db, kbActor($db), 1));
+        $this->user(4, 'system_admin');
+        kbAssign($db, 2, 0, true, [], 'Další šéfredaktor');
+        foreach ([1,2,4] as $user) {
+            $this->user($user);
+            $this->denied(fn () => ksActor($db));
+            $this->denied(fn () => $this->series());
+            $this->denied(fn () => ksVersion($db, $user, 1));
+            $this->denied(fn () => ksLoad($db, $user, 1));
+        }
+        $this->user(3);
+        $db->exec('UPDATE kb_access SET chief=0 WHERE trainer_id=3');
+        $this->denied(fn () => ksActor($db, $key));
+        $this->denied(fn () => ksActor($db));
+        self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM kb_visits')->fetchColumn());
+    }
+
+    public function testSeriesPlanOrderingProgressAndCopies(): void
+    {
+        $this->privatePilot();
+        $db = $this->db;
+        kbWrite($db, self::SAVE);
+        kbWrite($db, ['label' => 1] + self::PUBLISH);
+        $actor = kbActor($db);
+        $catalog = kbCatalog($db, $actor);
+        $s = $this->series();
+        $b = $this->series();
+        [$a,$c] = $s['order'];
+        $r = 1;
+        $edit = function (string $op, string $chapter, array $params = []) use (&$r): array {
+            $out = $this->series(['op' => $op,'series' => 1,'revision' => $r,'chapter' => $chapter] + $params);
+            ++$r;
+            return $out;
+        };
+        $edit('details', $a, ['source' => 1,'depends' => [$c]]);
+        $this->denied(fn () => $edit('details', $c, ['depends' => [$a]]));
+        $edit('review', $a);
+        $edit('ready', $a);
+        $copy = $edit('copy', $c, ['kind' => 'article','target' => 1,'expected' => '1.2']);
+        $edit('review', $c);
+        $edit('ready', $c);
+        self::assertEquals(40, ksProgress(ksLoad($db, 3, 1), $catalog)['percent']);
+        $edit('order', $c, ['direction' => 'up']);
+        self::assertSame($c, array_key_first(ksLoad($db, 3, 1)['chapters']));
+        self::assertSame($b['order'], array_keys(ksLoad($db, 3, 2)['chapters']));
+        $edit('save', $c, ['title' => 'Nová verze'] + self::SAVE);
+        $edit('restore', $c, ['target' => $copy['version']]);
+        $plan = ksLoad($db, 3, 1);
+        self::assertSame('draft', $plan['chapters'][$c]['state']);
+        self::assertSame('Zatáčky', ksVersion($db, 3, $plan['chapters'][$c]['text'])['title']);
+        self::assertSame($catalog, kbCatalog($db, $actor));
+        foreach ([[],['series' => 1],['series' => 1,'mode' => 'plan'],['series' => 1,'chapter' => $c],['series' => 1,'chapter' => $c,'mode' => 'edit'],
+            ['series' => 1,'chapter' => $c,'mode' => 'preview']] as $query) {
+            ob_start();
+            try {
+                ksPage($db, $actor, $catalog, $query);
+                $html = (string)ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
+            self::assertStringContainsString('Soukromá příprava', $html);
+            self::assertStringNotContainsString('Náhled a vydání', $html);
+        }
+        $edit('archive', $c);
+        self::assertSame(4, ksProgress(ksLoad($db, 3, 1), $catalog)['count']);
+        $db->exec('UPDATE kb_articles SET archived=1');
+        self::assertSame('stale', ksStatus($plan['chapters'][$a], kbCatalog($db, $actor)));
+    }
+
+    public function testSeriesMcpIsScopedPaginatedAndIdempotent(): void
+    {
+        $key = $this->privatePilot();
+        $db = $this->db;
+        $s = $this->series();
+        $id = $s['order'][0];
+        $read = ['op' => 'read','chapter' => $id,'series' => 1,'offset' => 0];
+        $p = ['op' => 'append','revision' => 1,'confirmed' => true,'request' => str_repeat('r', 20),
+            'series' => 1,'chapter' => $id,'body' => "## Úvod\nTady začínáme\n".str_repeat('x', 9000),'captions' => []];
+        putenv('KIS_SERIES_WRITE=0');
+        $this->denied(fn () => ksBridge($db, $key, $p, []));
+        self::assertSame([], ksBridge($db, $key, $read, [])['parts']);
+        putenv('KIS_SERIES_WRITE=1');
+        $this->denied(fn () => ksBridge($db, $key, ['confirmed' => false] + $p, []));
+        $this->denied(fn () => ksBridge($db, $key, ['op' => 'ready'] + $p, []));
+        $this->denied(fn () => ksBridge($db, $key, ['body' => '[OBRÁZEK 1]'] + $p, []));
+        $out = ksBridge($db, $key, $p, []);
+        self::assertFalse($out['published']);
+        self::assertTrue(ksBridge($db, $key, $p, [])['repeated']);
+        $this->denied(fn () => ksBridge($db, $key, ['body' => 'Změna'] + $p, []));
+        $this->denied(fn () => ksBridge($db, $key, ['request' => str_repeat('x', 20)] + $p, []));
+        $page = ksBridge($db, $key, $read, []);
+        self::assertSame(8000, $page['next_offset']);
+        self::assertNull(ksBridge($db, $key, ['offset' => 8000] + $read, [])['next_offset']);
+        $patch = ['op' => 'patch','series' => 1,'chapter' => $id,'revision' => 2,'request' => str_repeat('p', 18),
+            'index' => $page['parts'][1]['index'],'before' => 'Tady','after' => 'Zde','confirmed' => true];
+        ksBridge($db, $key, $patch, []);
+        self::assertSame('Zde začínáme', ksBridge($db, $key, $read, [])['parts'][1]['text']);
+        self::assertSame(2, (int)$db->query('SELECT COUNT(*) FROM kb_series_revisions')->fetchColumn());
+        self::assertSame(0, (int)$db->query('SELECT COUNT(*) FROM kb_articles')->fetchColumn());
+    }
+
+    public function testSeriesUsesTheReviewedGroupOrderWithoutEditingTheGroup(): void
+    {
+        $key = $this->privatePilot();
+        $db = $this->db;
+        for ($i = 1; $i <= 5; ++$i) {
+            kbWrite($db, ['title' => $i.'. Lekce','groups' => ['club']] + self::SAVE);
+            kbWrite($db, ['version' => $i,'label' => 1] + self::PUBLISH);
+        }
+        $order = [1,2,3,4,5];
+        kbQuery($db, 'INSERT INTO kb_group_order(group_code,article_ids) VALUES(?,?)', ['club',kbJson($order)]);
+        $catalog = kbCatalog($db, kbActor($db));
+        $items = kbSections($catalog, kbGroupOrders($db))['club'];
+        $this->series(['outline' => '']);
+        $p = ['op' => 'sources','series' => 1,'revision' => 1,'group' => 'club','selected' => [5,3,2,1,4]];
+        $this->denied(fn () => $this->series($p + ['snapshot' => 'obsolete']));
+        $this->series($p + ['snapshot' => kbOrderSnapshot('club', $items, true)]);
+        $s = ksLoad($db, 3, 1);
+        self::assertSame($order, array_column($s['chapters'], 'source'));
+        self::assertSame($order, kbGroupOrders($db)['club']);
+        self::assertSame($catalog, kbCatalog($db, kbActor($db)));
+        self::assertSame([], kbDrafts($db, kbActor($db)));
+        self::assertSame('1. Lekce', ksNumber(1, '1. Lekce'));
+        $sources = ksBridge($db, $key, ['op' => 'read','series' => 0,'chapter' => 'sources','offset' => 0], []);
+        self::assertCount(5, $sources['items']);
+        $copy = ['op' => 'copy_source','series' => 1,'chapter' => array_key_first($s['chapters']),'revision' => 2,'sourceVersion' => 1,
+            'request' => bin2hex(random_bytes(16)),'confirmed' => true];
+        $this->denied(fn () => ksBridge($db, $key, ['sourceVersion' => 2] + $copy, []));
+        $result = ksBridge($db, $key, $copy, []);
+        self::assertSame('1. Lekce', ksVersion($db, 3, $result['version'])['title']);
+        self::assertSame([], kbDrafts($db, kbActor($db)));
+        self::assertSame($catalog, kbCatalog($db, kbActor($db)));
+    }
 }

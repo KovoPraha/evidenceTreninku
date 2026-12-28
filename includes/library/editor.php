@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__.'/views.php';
 
-function kbEditor(array $actor, ?array $v, array $catalog): void
+function kbEditor(array $actor, ?array $v, array $catalog, array $series = []): void
 {
     $v ??= kbPayload([], [], 0) + ['revision' => 1,'id' => 0,'article' => 0];
     $groups = $actor['chief'] ? KB_GROUPS : array_intersect_key(KB_GROUPS, array_flip($actor['groups']));
@@ -18,14 +18,14 @@ function kbEditor(array $actor, ?array $v, array $catalog): void
         }
     }
     ?>
-    <form method="post" id="kb-editor" enctype="multipart/form-data">
-    <?= csrf_field().kbHidden('action', 'save').kbHidden('version', $v['id']).kbHidden('revision', $v['revision']) ?>
+    <form method="post" id="kb-editor" <?= $series ? 'action="coach_library.php?tab=series"' : '' ?> enctype="multipart/form-data">
+    <?= $series ? ksFields($series, 'save', $v['chapter']) : csrf_field().kbHidden('action', 'save').kbHidden('version', $v['id']).kbHidden('revision', $v['revision']) ?>
     <input type="hidden" name="body" id="kb-body">
     <div class="kb-row kb-between kb-box kb-sticky">
-        <div><strong>Koncept</strong> · vidíte vy a šéfredaktor
+        <div><strong><?= $series ? 'Soukromý pracovní text' : 'Koncept' ?></strong><?= $series ? '' : ' · vidíte vy a šéfredaktor' ?>
         <div role="status" id="kb-status"><?= $v['id'] ? 'Uloženo '.date('j. n. H:i', $v['modified']) : 'Nový článek' ?></div></div>
-        <div class="kb-row"><button type="submit" class="btn btn-outline-primary" disabled>Uložit koncept</button>
-        <button type="submit" class="btn btn-primary" name="preview" value="1" disabled>Náhled a vydání</button></div>
+        <div class="kb-row"><button type="submit" class="btn btn-outline-primary" disabled><?= $series ? 'Uložit rozpracované' : 'Uložit koncept' ?></button>
+        <button type="submit" class="btn btn-primary" name="preview" value="1" disabled><?= $series ? 'Soukromý náhled' : 'Náhled a vydání' ?></button></div>
     </div>
     <noscript>Editor vyžaduje zapnutý JavaScript.</noscript>
     <div class="kb-layout"><section class="kb-box">
@@ -53,7 +53,7 @@ function kbEditor(array $actor, ?array $v, array $catalog): void
     <?php endforeach; ?>
     </div>
     <div class="kb-text" id="kb-text" role="textbox" aria-multiline="true" aria-label="Text článku" contenteditable="true"><?= $v['body'] ?: '<p><br></p>' ?></div>
-    <p class="kb-muted">Pro osnovu označte název kapitoly a zvolte H2 nebo H3. Nadpisy uvidí i trenéři bez přístupu.</p>
+    <p class="kb-muted">Pro osnovu označte název kapitoly a zvolte H2 nebo H3. <?= $series ? 'Osnova je soukromá.' : 'Nadpisy uvidí i trenéři bez přístupu.' ?></p>
     <h2>Odkazy na články</h2>
     <div class="kb-row"><input type="search" id="kb-find" placeholder="Najít podle názvu" aria-label="Najít článek">
     <select id="kb-target" aria-label="Vydaný článek"><option value="">Vyberte článek</option><?php kbOptionList($others, ''); ?></select></div>
@@ -81,10 +81,10 @@ function kbEditor(array $actor, ?array $v, array $catalog): void
         </div>
     <?php endforeach; ?>
     </section>
-    <aside><div class="kb-box"><?= kbBadge((int)$actor['chief']) ?>
-    <fieldset><legend>Kdo může číst celý článek</legend><?php kbChecks('groups', $groups, $v['groups'], !$actor['chief']); ?></fieldset>
+    <aside><div class="kb-box"><?= $series ? 'Zamýšlené zařazení' : kbBadge((int)$actor['chief']) ?>
+    <fieldset><legend><?= $series ? 'Budoucí publikum' : 'Kdo může číst celý článek' ?></legend><?php kbChecks('groups', $groups, $v['groups'], !$actor['chief']); ?></fieldset>
     <?php if (array_diff($v['groups'], array_keys($groups))): ?><p class="kb-notice">Původní skupina už není dostupná. Zkontrolujte publikum.</p><?php endif; ?>
-    <p class="kb-muted">O rozšíření přístupu požádejte šéfredaktora.</p>
+    <?php if (!$series): ?><p class="kb-muted">O rozšíření přístupu požádejte šéfredaktora.</p><?php endif; ?>
     <fieldset><legend>Disciplíny</legend><?php kbChecks('sports', KB_SPORTS, $v['sports']); ?></fieldset>
     <fieldset><legend>Věkové kategorie</legend><?php kbChecks('ages', KB_AGES, $v['ages']); ?></fieldset>
     <label class="kb-label">Forma<select name="form"><option value="">Neurčeno</option><?php kbOptionList(KB_FORMS, $v['form']); ?></select></label>

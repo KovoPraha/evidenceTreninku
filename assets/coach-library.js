@@ -468,7 +468,7 @@
         busy(true);
         status.textContent = 'Ukládám…';
         try {
-            const response = await fetch('coach_library.php', {method:'POST', headers:{Accept:'application/json'}, body:data});
+            const response = await fetch(form.getAttribute('action') || 'coach_library.php', {method:'POST', headers:{Accept:'application/json'}, body:data});
             const result = await response.json();
             if (result.url) {
                 dirty = false;

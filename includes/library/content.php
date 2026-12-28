@@ -33,6 +33,9 @@ function kbTags(string $s): array
 
 function kbFileUrl(int $id, string $key): string
 {
+    if ($id < 0) {
+        return 'coach_library.php?tab=series&asset='.(-$id).'&file='.$key;
+    }
     return 'coach_library.php?version='.$id.'&file='.$key;
 }
 

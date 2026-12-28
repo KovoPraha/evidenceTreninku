@@ -1,0 +1,22 @@
+#ks { --accent: #145751; color: #192f40; }
+#ks h2 { margin: 1.2rem 0 .65rem; }
+#ks .ks-note { background: #e4f4f1; padding: .8rem 1rem; border-left: 4px solid var(--accent); color: #164b49; }
+#ks .ks-form { display: grid; gap: 1rem; margin-block: 1rem; }
+#ks .ks-form label:not(.kb-chip) { font-weight: 600; display: grid; gap: .3rem; min-width: 0; }
+#ks .ks-form input:not([type=checkbox]), #ks .ks-form textarea, #ks .ks-form select, #ks-filter select, #ks-filter input[type=search] { padding: .55rem; background: white; font-weight: 400; border: 1px solid #8497a4; border-radius: .4rem; max-width: 100%; }
+#ks .ks-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 1rem; padding: .9rem; border-bottom: 1px solid #d5e0e7; background: white; }
+#ks .ks-row[draggable=true] { cursor: grab; }
+#ks [hidden], #ks ol:empty { display: none; }
+#ks .ks-name { font-weight: 650; overflow-wrap: anywhere; }
+#ks .ks-state { background: #eef2f6; padding: .25rem .55rem; border-radius: .4rem; font-size: .9rem; justify-self: start; }
+#ks [data-state=ready] .ks-state, #ks [data-state=source] .ks-state { color: #11554c; background: #dbf4eb; }
+#ks [data-state=stale] .ks-state { color: #703907; background: #fff0cd; }
+#ks .ks-progress, #ks nav, #ks-filter { margin: 1rem 0; }
+#ks progress { accent-color: var(--accent); vertical-align: middle; margin-right: .4rem; }
+#ks summary { font-weight: 650; cursor: pointer; }
+#ks .ks-form, #ks .ks-form fieldset { min-width: 0; grid-template-columns: minmax(0,1fr); }
+#ks .ks-form legend { font-size: 1rem; font-weight: 600; }
+@media (max-width: 780px) {
+    #ks .ks-row { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+    #ks .ks-row button { min-height: 42px; }
+}

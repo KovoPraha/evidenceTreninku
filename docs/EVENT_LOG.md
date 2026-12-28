@@ -1,4 +1,6 @@
 # Deník událostí projektu
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Etapy 1–3 připraveny. Web, soukromý doplněk f32dfe8 a syntetický přenos pěti diagramů lokálně PASS. Bez provozních změn.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Zahájena implementace 1–3 podle #687. Soukromá příprava včetně MCP, bez zpřístupnění.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [PR #687](https://github.com/KovoPraha/evidenceTreninku/pull/687) otevřen jako koncept. Zpracováno 13 návrhů, podrobný postup etap 1–3, texty a přejímka S1–S11. Lokální kontrola dokumentace PASS. Vývoj a zveřejnění nezahájeny.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Po kontrolách 12/12 sloučen doklad [#666](https://github.com/KovoPraha/evidenceTreninku/pull/666) do main `348d12e7`. Shoda stromů s `91ae33fb` ověřena. Mobilní přejímka otevřená. Zahájen plán sérií bez zásahu do KIS.
 [KIS-UX-06](verification/ux-cesty-20261221/IMPLEMENTACE.md#kis-ux-06) · 22. 12. 2026 · [Produkční přejímka](https://github.com/KovoPraha/evidenceTreninku/actions/runs/51099507513) PASS pro obě přihlášené role, před začátkem 2 formuláře a po načtení po začátku 1. Úklid ověřen v 16:47 SEČ, v rozsahu běhu 0 aktivních přístupů a 0 odpovědí.

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/editor_bridge.php';
+require_once __DIR__.'/series_bridge.php';
 require_once __DIR__.'/intake_illustrated.php';
 
 function kbBridgeInput(#[SensitiveParameter] string $raw): string
@@ -14,7 +15,9 @@ function kbBridgeInput(#[SensitiveParameter] string $raw): string
 
 function kbBridgeAllowed(#[SensitiveParameter] array $server, array $query, #[SensitiveParameter] array $cookies): bool
 {
-    return ($query === ['intake' => 'mcp'] || (in_array($query, [['intake' => 'editor'],['intake' => 'illustrated']], true)
+    return ($query === ['intake' => 'mcp'] ||
+        ($query === ['intake' => 'series'] && kbFlag('KIS_LIBRARY_SERIES') && kbFlag('KIS_SERIES_READ')
+            && kbEditorCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? '')) || (in_array($query, [['intake' => 'editor'],['intake' => 'illustrated']], true)
             && kbEditorCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? ''))) && ($server['REQUEST_METHOD'] ?? '') === 'POST'
         && !isset($server['HTTP_ORIGIN']) && !$cookies && !isset($server['HTTP_COOKIE'])
         && kbIntakeCredential($server['HTTP_X_KIS_DRAFT_KEY'] ?? '');
@@ -35,7 +38,15 @@ function kbBridgeHttp(): never
             $illustrated = $_GET['intake'] === 'illustrated';
             $editor = $_GET['intake'] === 'editor';
             $type = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
-            if ($illustrated) {
+            $captions = $uploads = [];
+            $series = $_GET['intake'] === 'series';
+            if ($series) {
+                kbCheck($type === 'multipart/form-data' && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= PRIVATE_STORAGE_MAX_BATCH_BYTES + 262144);
+                kbEditorFields($_POST, ['payload']);
+                kbCheck(is_string($_POST['payload']) && strlen($_POST['payload']) <= 250000);
+                $input = json_decode($_POST['payload'], true, 6, JSON_THROW_ON_ERROR);
+                kbCheck(is_array($input));
+            } elseif ($illustrated) {
                 kbCheck($type === 'multipart/form-data' && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) <= PRIVATE_STORAGE_MAX_BATCH_BYTES + 262144);
                 [$input,$captions,$uploads] = kbIllustratedFields($_POST, $_FILES);
             } else {
@@ -55,7 +66,9 @@ function kbBridgeHttp(): never
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES => false]
             );
             $status = 422;
-            if ($illustrated) {
+            if ($series) {
+                $result = ksBridge($db, $key, $input, $_FILES);
+            } elseif ($illustrated) {
                 $result = kbImportIllustrated($db, $key, $input, $captions, kbPictureBytes($uploads));
             } elseif ($editor) {
                 $result = kbEditorRequest($db, $key, $input);
