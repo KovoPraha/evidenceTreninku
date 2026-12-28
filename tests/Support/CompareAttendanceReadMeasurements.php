@@ -27,9 +27,10 @@ $newCases = array_values($newCases);
 // Unsigned announcement FK preparation adds one ledger row and no additional tables.
 // KIS-KNIHOVNA-01 adds five tables in one migration.
 // KIS-KNIHOVNA-06 adds one group order table in one migration.
-$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 40
+// KIS-KNIHOVNA-10 adds the series, immutable revisions and operation receipts in one migration.
+$knownSchemaOnly = $after['fixture_tables'] === $before['fixture_tables'] + 43
     // Product guides: +2 tables/+1 migration.
-    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 19;
+    && $after['migration_ledger_count'] === $before['migration_ledger_count'] + 20;
 if (!$before['complete'] || !$after['complete'] || count($oldCases) !== 9 || count($newCases) !== 9
     || $before['server'] !== $after['server'] || $before['php'] !== $after['php']
     || (!$knownSchemaOnly && ($before['fixture_tables'] !== $after['fixture_tables']

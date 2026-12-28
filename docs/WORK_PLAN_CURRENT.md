@@ -62,7 +62,7 @@ Uzavřený případ AUTH-MAIL-06: [navigace, dvě odmítnuté žádosti a pří�
 
 ## KIS-KNIHOVNA-10
 
-[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [Plán #687](https://github.com/KovoPraha/evidenceTreninku/pull/687) · [Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · K OVĚŘENÍ · Marek a vývoj KIS, codex/kis-knihovna-serie-10 v ep-knihovna-10. Etapy 1–3 v soukromí nad 05–09. Web a doplněk lokálně ověřeny. Dále CI, odděleně provozní souhlas a přejímka. Etapy 4–9 KONCEPT. Bez aktivace pro trenéry.
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · [Plán #687](https://github.com/KovoPraha/evidenceTreninku/pull/687) · [Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · K OVĚŘENÍ · Marek a vývoj KIS, codex/kis-knihovna-serie-10 v ep-knihovna-10. Etapy 1–3 v soukromí nad 05–09. Web a doplněk lokálně ověřeny. Obnova MariaDB a přehrání profilů 6/6 PASS. Dále opakování CI, odděleně provozní souhlas a přejímka. Etapy 4–9 KONCEPT. Bez aktivace pro trenéry.
 
 ## KIS-KNIHOVNA-09
 
