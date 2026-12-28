@@ -632,6 +632,8 @@ Po budoucím schválení sestavovat navigaci jen z vydaných a do zveřejněné 
 
 Další vývoj začít krokem 1A s testovacími účty a daty mimo produkci. Prvním praktickým výsledkem má být soukromá osnova se dvěma sériemi a jedním sdíleným zdrojem. Přenos stávajících skutečných článků, rozšíření oprávnění a otevření trenérům nejsou součástí tohoto dokumentačního kroku.
 
+**Předání 28. 12.** Návrh odeslán na GitHub jako otevřený koncept [PR #687](https://github.com/KovoPraha/evidenceTreninku/pull/687). Při předání není součástí main.
+
 **Stav ověření.** Lokální kontrola dokumentace `php tools/check-current-docs.php` a `git diff --check` PASS. Ověřen rozsah 13 návrhů, tří vybraných etap a 11 scénářů. Implementace, migrace, aktivace, nasazení a přejímka S1–S11 pro tuto novou etapu NOT RUN.
 
 ## KIS-KNIHOVNA-09
