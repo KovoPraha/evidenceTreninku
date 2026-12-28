@@ -162,6 +162,11 @@ jobs:
           EVIDENCE_MARIADB_SMOKE_PORT: '3306'
         run: php vendor/bin/phpunit tests/Integration/AthleteReadSchemaInventoryTest.php
 
+      - name: Ověřit migraci, soukromé verze a obnovu souborů Trenérské knihovny
+        env:
+          EVIDENCE_MARIADB_SMOKE_PORT: '3306'
+        run: php tests/Support/CoachSeriesSmoke.php --mariadb
+
       - name: Ověřit nástěnku KIS na MariaDB
         env:
           EVIDENCE_MARIADB_SMOKE_PORT: '3306'

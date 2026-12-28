@@ -437,7 +437,9 @@ Vlastník Marek výslovně schválil nasazení v1 a jmenování svého přihlá�
 
 **Soukromá příprava metodických sérií** · 28. 12. 2026 · [Registr](WORK_PLAN_CURRENT.md#kis-knihovna-10) · Marek a vývoj KIS.
 Větev `codex/kis-knihovna-serie-plan-10`, pracovní kopie `ep-knihovna-plan-1228`, základ `348d12e7` po [#666](https://github.com/KovoPraha/evidenceTreninku/pull/666).
-**PLÁNOVÁNO · etapy 1–3. KONCEPT · etapy 4–9.** Vlastník vybral přípravu sérií, redakčního plánu a práce z chatu v soukromí. Předmětem tohoto předání jsou návrhy, texty rozhraní, vzor obsahu a plán realizace. V tomto kroku se nezakládají skutečné články, nemění se kód ani integrace a nic se nenasazuje ani nezpřístupňuje. Výběr etap neznamená souhlas s každou technickou volbou níže.
+**[Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) · K OVĚŘENÍ. Etapy 4–9 KONCEPT.**
+
+**Původní zadání dokumentace #687.** Vlastník vybral přípravu sérií, redakčního plánu a práce z chatu v soukromí. Předmětem tohoto předání jsou návrhy, texty rozhraní, vzor obsahu a plán realizace. V tomto kroku se nezakládají skutečné články, nemění se kód ani integrace a nic se nenasazuje ani nezpřístupňuje. Výběr etap neznamená souhlas s každou technickou volbou níže.
 
 [Soukromí](#pravidla-soukromé-přípravy) · [Série](#etapa-1--série-a-rozcestník) · [Redakce](#etapa-2--redakční-plán) · [MCP](#etapa-3--soukromá-práce-z-chatu) · [Přejímka](#jak-ověříme-výsledek) · [Všech 13 návrhů](#přehled-všech-13-návrhů)
 
@@ -452,6 +454,7 @@ Zahájení · Vlastník zadal implementaci etap 1–3. Marek a vývoj KIS, `code
 - [Rozhraní](../includes/library/series_bridge.php) používá čtyři plánované nástroje. Přístup k nim vyžaduje povolení na obou stranách. Navržené pořadí budoucí aktivace po samostatném souhlasu je migrace a web `KIS_LIBRARY_SERIES` s existujícím jmenovitým vlastníkem, poté čtení `KIS_SERIES_READ` v KIS a `SERIES_READ` v doplňku, nakonec zápis `KIS_SERIES_WRITE` a `SERIES_WRITE`. Hodnota 1 povoluje, chybějící hodnoty zavírají. Vypínat opačně. Zachovat stávající autentizaci importu i úprav. Běžné příkazy zůstávají oddělené. Žádné příkazy pro vydání ani potvrzení stavu Připraveno.
 - [Ověření webu](../tests/Unit/CoachLibraryTest.php) spolu s migracemi, pilotem a vlastnictvím záloh lokálně PASS 32 testů / 712 asercí, PHP 8.2, SQLite. Cílená statická analýza a kontrola stylu PASS. Závislost pki-framework 1.6.4 blokovala původní běh #687, izolovaná oprava na 1.6.5 zahrnuta v implementační větvi. `composer validate --strict` a `composer audit --locked` PASS. Při místním ověření normalizovány konce řádků stávající šablony importu na LF, bez změny obsahu v Git.
 - Doplněk `node scripts/test.mjs`, `node scripts/build.mjs` a `node scripts/validate-artifact.mjs` PASS. Syntetická HTTP zkouška s lokálním Workerem, náhradou připojení k DB za SQLite, fiktivní identitou, lokálními soubory a načtením skutečného editoru bez hlavičky KIS. S1–S9 ověřeny v rozsahu lokálních kontrol přístupu, konfliktů, číslování, čtení, opakování a přenosu. Chromium PASS pro vytvoření a přesun, uložení zadání a textu, 5/5 obrázků z DOCX, výměnu třetího při zachování původní revize, přidání PDF a odepření detailu i souboru druhému šéfredaktorovi a trenérovi. Šířka 390 px bez vodorovného přesahu. Žádný skutečný článek použit ani změněn.
+- [Test přerušené migrace a obnovy](../tests/Support/CoachSeriesSmoke.php) lokálně SQLite PASS, stejný scénář je součástí obou variant MariaDB v CI. Vytvoří tabulky po částečném zápisu, obnoví pracovní řádky v novém schématu a soubor v jiném kořeni, ověří nezávislost souborů, vazbu na revizi a potvrzení operace. Jde o syntetickou zkoušku, skutečná obnova kompletní provozní zálohy zůstává otevřená.
 - Otevřeno před provozní přejímkou: úplná matice S1–S9 včetně poruch infrastruktury, S10 obnova a návrat, S11 přihlášený mobil. Nasazení, aktivace a provozní či lidská přejímka NOT RUN. Převzetí mobilního importu #666 zůstává samostatné.
 
 ### Co má jít udělat
@@ -641,7 +644,7 @@ Po budoucím schválení sestavovat navigaci jen z vydaných a do zveřejněné 
 
 **Mimo rozsah.** Komentáře, hodnocení, povinná četba, bodování trenérů, další schvalovací hierarchie, automatické vydávání, synchronizace blogu, vlastní chat v KIS a hromadné povinné vyplňování údajů.
 
-### Předání plánu
+### Předání původního plánu před implementací
 
 Další vývoj začít krokem 1A s testovacími účty a daty mimo produkci. Prvním praktickým výsledkem má být soukromá osnova se dvěma sériemi a jedním sdíleným zdrojem. Přenos stávajících skutečných článků, rozšíření oprávnění a otevření trenérům nejsou součástí tohoto dokumentačního kroku.
 

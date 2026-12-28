@@ -1,4 +1,5 @@
 # Deník událostí projektu
+[KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [Implementace #688](https://github.com/KovoPraha/evidenceTreninku/pull/688) odeslána jako draft včetně obou commitů #687. Test přerušení migrace a obnovy lokálně PASS. CI běží, bez merge a nasazení.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Etapy 1–3 připraveny. Web, soukromý doplněk f32dfe8 a syntetický přenos pěti diagramů lokálně PASS. Bez provozních změn.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · Zahájena implementace 1–3 podle #687. Soukromá příprava včetně MCP, bez zpřístupnění.
 [KIS-KNIHOVNA-10](KIS_TRENERSKA_KNIHOVNA_2026-12-18.md#kis-knihovna-10) · 28. 12. 2026 · [PR #687](https://github.com/KovoPraha/evidenceTreninku/pull/687) otevřen jako koncept. Zpracováno 13 návrhů, podrobný postup etap 1–3, texty a přejímka S1–S11. Lokální kontrola dokumentace PASS. Vývoj a zveřejnění nezahájeny.
